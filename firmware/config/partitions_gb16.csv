@@ -1,0 +1,14 @@
+# partitions_gb16.csv -- ESP32 (MOD2, Smart Web Server) flash layout for the GB-16, design revision M (rev J: P3-FW-5, P3-FW-6; rev M: P6-CX-6 event log).
+# For a 4 MB flash [HUMAN: confirm the flash size of the ESP32-DevKitC-32UE module bought].  ESP-IDF partition-table CSV format.
+# Two OTA slots of 1.875 MB each (the SWS image is about 1.3 MB [EST, R6.12]), otadata for slot selection and rollback,
+# the SWS's own settings in "nvs", and "fctry": the per-unit credentials written at the programming station (namespace "factory").
+# rev M (P6-CX-6): "evlog", 64 kB in the unused gap between fctry (ends 0x3D6000) and coredump (0x3F0000): ring buffer of 2048
+# 32-byte event records (firmware/gb16/gb16_evlog.c); OTA slots unchanged.  Overlap check: dvp/stage6/revM/elec/fw_tests.
+# Name,    Type, SubType,  Offset,   Size
+nvs,       data, nvs,      0x9000,   0x5000
+otadata,   data, ota,      0xe000,   0x2000
+app0,      app,  ota_0,    0x10000,  0x1E0000
+app1,      app,  ota_1,    0x1F0000, 0x1E0000
+fctry,     data, nvs,      0x3D0000, 0x6000
+evlog,     data, 0x40,     0x3E0000, 0x10000
+coredump,  data, coredump, 0x3F0000, 0x10000

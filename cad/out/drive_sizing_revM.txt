@@ -1,0 +1,49 @@
+GB-16 DRIVE SIZING (CAD revision M)
+==============================================================================
+tube assembly 92.0 kg, inertia about the altitude axis 19.0 kg.m2
+everything that turns in azimuth 154.5 kg, inertia about the pier axis 44.5 kg.m2, centre of gravity 250 mm from the pier axis
+
+1  LOAD TORQUE ON EACH AXIS (N.m)
+   altitude  friction  0.54   imbalance  4.70   wind 10.58   acceleration  0.66   total  16.5
+   azimuth   friction  1.67   imbalance  6.62   wind  8.82   acceleration  1.55   total  18.7
+   (imbalance: 1.0 kg extra at the eyepieces, 479 mm from the altitude axis; base 1 degree out of level for azimuth;
+    wind: gust of 10 m/s; acceleration: to 2 deg/s in 1 s)
+   clutch working torque 35 N.m altitude: 2.1 times the altitude load; 31 N.m azimuth: 1.7 times the azimuth load
+
+2  CLUTCHES
+   altitude: 35 N.m needs 1101 N on the two friction faces (friction 0.3, mean radius 53 mm), 0.13 MPa on the facing
+             each disc spring is flattened 0.34 mm of 1.95 mm; four in series: the knob travels 1.37 mm = 0.91 turn
+             torque at the 92 mm knob 3.0 N.m (64 N at its rim)
+             unshimmed the knob would bottom after 1.75 mm: 1343 N, 42.7 N.m; with the selected stop shim 0.350 mm (set 0.05-0.60 mm in 0.025 mm steps, EOL-06) it bottoms after 1.400 mm at 35.71 N.m (window 34.8-36.2 N.m)
+   azimuth:  31 N.m needs 1566 N on the two opposed shoes (friction 0.18 at each), 6.3 MPa on each face
+             torque at the 70 mm knob 1.8 N.m (51 N at its rim)
+
+3  WORM GEARS (module 1.5, single-start worm of 30 mm pitch diameter, bronze wheels 16 mm wide)
+   lead angle 2.86 deg; friction angle 4.87 deg running, 8.47 deg at rest: self-locking (yes), so each axis holds with the motor off
+   efficiency with the worm driving: 0.37 running, 0.25 breaking away
+   altitude  110 teeth, 165 mm: at 35 N.m the tooth load is 424 N (allowed on one tooth 659 N: factor 1.6; 1.5 at the 36 N.m the clutch can reach)
+             the worm bearings carry 424 N along the worm and 155 N across it (7001 pair: about 2700 N static)
+   azimuth   170 teeth, 255 mm: at 31 N.m the tooth load is 243 N (allowed on one tooth 672 N: factor 2.8)
+             the worm bearings carry 243 N along the worm and 89 N across it (7001 pair: about 2700 N static)
+
+4  BELT AND MOTOR (GT2 belt 9 mm, 24 : 72 teeth; NEMA 23 stepper, 3.0 N.m holding torque at 4.2 A, driven at 2.0 A r.m.s. from 24 V)
+   usable motor torque (open loop, 70% of the ideal): 1.00 N.m at low speed, 1.00 at 200, 0.88 at 300, 0.30 at 400, 0.00 at 600 rev/min: above about 250 rev/min the 24 V supply limits the current
+   altitude  ratio 330 : 1; motor torque for the design load 0.14 N.m, to slip the clutch 0.30 N.m running and 0.44 N.m from rest
+             from rest 1.00 N.m usable: factor 2.3 at the clutch limit; 2 deg/s needs 110 rev/min, where 1.00 N.m is usable: factor 3.3 on slipping the clutch, 7 on the design load
+             fastest slewing with twice the torque that slips the clutch: 340 rev/min = 6.2 deg/s; belt pull 56 N (working pull taken as 160 N); one turn of the worm moves the axis 3.27 deg
+   azimuth   ratio 510 : 1; motor torque for the design load 0.10 N.m, to slip the clutch 0.17 N.m running and 0.25 N.m from rest
+             from rest 1.00 N.m usable: factor 3.9 at the clutch limit; 2 deg/s needs 170 rev/min, where 1.00 N.m is usable: factor 5.8 on slipping the clutch, 10 on the design load
+             fastest slewing with twice the torque that slips the clutch: 390 rev/min = 4.6 deg/s; belt pull 32 N (working pull taken as 160 N); one turn of the worm moves the axis 2.12 deg
+
+5  RESOLUTION
+   altitude  one microstep (1/256 of a full step) moves the axis 0.077 arcsec; at 15 arcsec/s the motor turns at 0.23 rev/min, 196 microsteps a second
+   azimuth   one microstep (1/256 of a full step) moves the axis 0.050 arcsec; at 15 arcsec/s the motor turns at 0.35 rev/min, 302 microsteps a second
+   axis encoders: 20 bit, 1.24 arcsec per count; they read the axes themselves, so the pointing is kept when a clutch slips
+
+ASSUMPTIONS
+   friction: worm on wheel 0.08 running and 0.14 at rest; clutch facing 0.3; bronze shoe on the anodised tube 0.18; threads 0.15
+   motor: 0.82 ohm and 3.6 mH a phase; torque constant from the holding torque; current in step with the back-EMF, then 70% of that torque counted on; iron losses left out; allowable bending stress of the bronze 60 MPa
+   tooth strength: Lewis formula with one tooth carrying the whole load (two to three share it in a worm gear)
+   belt: working pull of a 9 mm GT2 belt taken as 160 N; to be confirmed from the maker's table for the 24-tooth pulley
+
+RESULT: the drives carry the design loads with the factors listed

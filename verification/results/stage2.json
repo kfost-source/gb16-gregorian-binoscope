@@ -1,0 +1,2875 @@
+{
+ "plossl": {
+  "shape": [
+   -0.24747022563045754,
+   0.7297808327917967,
+   -0.6038804156218521,
+   0.08,
+   0.3,
+   0.03
+  ],
+  "fe": 25.0,
+  "efl": 25.0,
+  "ffd": 16.97253793496306,
+  "bfd": 16.97253793496306,
+  "surfaces": [
+   {
+    "radius": -131.623331095126,
+    "thickness": 2.6058284355474597,
+    "glass": "F2"
+   },
+   {
+    "radius": 23.771045572579627,
+    "thickness": 9.771856633302974,
+    "glass": "N-BK7"
+   },
+   {
+    "radius": -19.67010948372051,
+    "thickness": 0.9771856633302973,
+    "glass": "air"
+   },
+   {
+    "radius": 19.67010948372051,
+    "thickness": 9.771856633302974,
+    "glass": "N-BK7"
+   },
+   {
+    "radius": -23.771045572579627,
+    "thickness": 2.6058284355474597,
+    "glass": "F2"
+   },
+   {
+    "radius": 131.623331095126,
+    "thickness": 0.0,
+    "glass": "air"
+   }
+  ],
+  "length": 25.732555801031165,
+  "efl_486": 24.95352982639927,
+  "efl_656": 25.03638410031915,
+  "efl_real_ray": 24.999997171922455,
+  "generic_f13": [
+   {
+    "h": 0.0,
+    "blur_fixed": 0.1953158993116316,
+    "blur_refocused": 0.08911582818506453,
+    "accommodation_D": 0.034581358041496056,
+    "V_tan": 0.040690774720256256,
+    "V_sag": 0.040690774720259525,
+    "lateral_colour": -0.0
+   },
+   {
+    "h": 5.25,
+    "blur_fixed": 2.806706237104692,
+    "blur_refocused": 1.4847638625030044,
+    "accommodation_D": 0.48479392452473724,
+    "V_tan": 0.446098810510439,
+    "V_sag": 0.5692275371005401,
+    "lateral_colour": 1.795910258503128
+   },
+   {
+    "h": 7.35,
+    "blur_fixed": 3.8888934300151035,
+    "blur_refocused": 1.9577223119722358,
+    "accommodation_D": 0.7048829168868268,
+    "V_tan": 0.457003143313568,
+    "V_sag": 1.0004675752335588,
+    "lateral_colour": 1.5996104976680818
+   },
+   {
+    "h": 8.924999999999999,
+    "blur_fixed": 4.855293229205907,
+    "blur_refocused": 3.075535668278071,
+    "accommodation_D": 0.8209731236954628,
+    "V_tan": 0.23168975528467964,
+    "V_sag": 1.3772724085850103,
+    "lateral_colour": 0.7745642476465169
+   },
+   {
+    "h": 10.5,
+    "blur_fixed": 6.635322811268642,
+    "blur_refocused": 4.149839214650898,
+    "accommodation_D": 1.215518805770074,
+    "V_tan": 0.36452163423942363,
+    "V_sag": 1.8788975153602128,
+    "lateral_colour": -0.843562465240931
+   }
+  ]
+ },
+ "eyepieces": [
+  {
+   "fe": 40.0,
+   "kind": "plossl",
+   "field_stop": 27.0,
+   "M": 132.07710707771201,
+   "exit_pupil": 3.076990471640788,
+   "high_power": false,
+   "criterion": 3.0,
+   "true_field_arcmin": 17.568574693829458,
+   "afov_deg": 40.619617206070885,
+   "eye_relief": 26.128580018023285,
+   "airy_dia_arcmin": 1.6029312058124439,
+   "vignetting_nom": 0.0013657985211699142,
+   "vignetting_all": 0.0013657985211699142,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 0.0873756951112469,
+     "blur_refocused": 0.0873756951112469,
+     "accommodation_D": 2.6671841627370114e-14,
+     "parts": {
+      "field curvature": 0.0,
+      "astigmatism": 0.0022294602980673897,
+      "lateral colour": 0.001009306123649623,
+      "coma and higher": 0.08734141574363036
+     },
+     "limiting": "coma and higher",
+     "V_sag": 0.0036141744992327,
+     "V_tan": 0.004051004309371486,
+     "lateral_colour": 5.39758027967394e-13,
+     "rms_by_wl": {
+      "486": 0.03331220193950267,
+      "507": 0.04220594539950065,
+      "588": 0.03687539230599443,
+      "656": 0.058160589427025185
+     },
+     "tan_app": 1.2218650080327836e-15,
+     "tan_true": 0.0,
+     "app_deg": 7.000770809499693e-14,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.685981926049212,
+     "blur_refocused": 1.403710344663044,
+     "accommodation_D": 0.1186872626163212,
+     "parts": {
+      "field curvature": 0.9338802510228862,
+      "astigmatism": 0.08464073167326476,
+      "lateral colour": 1.2870745874100937,
+      "coma and higher": 0.5537848722193417
+     },
+     "limiting": "lateral colour",
+     "V_sag": 0.1366633338226551,
+     "V_tan": 0.1226858326677825,
+     "lateral_colour": 1.6125331967302539,
+     "rms_by_wl": {
+      "486": 0.4923704322207043,
+      "507": 0.5300257370414765,
+      "588": 0.5817736843523942,
+      "656": 0.5618318633792371
+     },
+     "tan_app": 0.17229768955491157,
+     "tan_true": 0.0012776262812022492,
+     "app_deg": 9.775946702285147,
+     "image_mm": 6.75,
+     "eye_relief": 27.2730953036629,
+     "frac": 0.5,
+     "distortion_pct": 2.1052490749645436,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.174300644124292,
+     "blur_refocused": 1.6770532896249812,
+     "accommodation_D": 0.179049004976712,
+     "parts": {
+      "field curvature": 1.3838625490984786,
+      "astigmatism": 0.5023201370824013,
+      "lateral colour": 1.4476236089346748,
+      "coma and higher": 0.681592329019654
+     },
+     "limiting": "lateral colour",
+     "V_sag": 0.25176333281026386,
+     "V_tan": 0.13974760105435324,
+     "lateral_colour": 1.7889574873749492,
+     "rms_by_wl": {
+      "486": 0.7211951049463413,
+      "507": 0.7688335978167806,
+      "588": 0.8642714541112075,
+      "656": 0.8720243524184261
+     },
+     "tan_app": 0.24633677759911635,
+     "tan_true": 0.0017886777279902608,
+     "app_deg": 13.838532960337961,
+     "image_mm": 9.45,
+     "eye_relief": 26.128580018023285,
+     "frac": 0.7,
+     "distortion_pct": 4.272457412377673,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.882002973491817,
+     "blur_refocused": 2.7249566372648597,
+     "accommodation_D": 0.12872209496125375,
+     "parts": {
+      "field curvature": 0.9383775701932898,
+      "astigmatism": 2.431018558638055,
+      "lateral colour": 0.9490010379261673,
+      "coma and higher": 0.7841775771763836
+     },
+     "limiting": "astigmatism",
+     "V_sag": 0.4385612178697901,
+     "V_tan": -0.17852869034040053,
+     "lateral_colour": 0.9697551780179385,
+     "rms_by_wl": {
+      "486": 1.4542768864941498,
+      "507": 1.3967730815374457,
+      "588": 1.3104044532940236,
+      "656": 1.2826828703374769
+     },
+     "tan_app": 0.3701058620542082,
+     "tan_true": 0.002555256733423948,
+     "app_deg": 20.309808603035442,
+     "image_mm": 13.5,
+     "eye_relief": 23.31409470179257,
+     "frac": 1.0,
+     "distortion_pct": 9.663947443132038,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    }
+   ]
+  },
+  {
+   "fe": 40.0,
+   "kind": "perfect",
+   "field_stop": 27.0,
+   "M": 132.0812525286994,
+   "exit_pupil": 3.076893898410715,
+   "high_power": false,
+   "criterion": 3.0,
+   "true_field_arcmin": 17.568574693829458,
+   "afov_deg": 38.67549112807045,
+   "eye_relief": null,
+   "airy_dia_arcmin": 1.602981516368882,
+   "vignetting_nom": 0.0013657985211699142,
+   "vignetting_all": 0.0013657985211699142,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 3.757195992322486e-05,
+     "blur_refocused": 3.076579654452816e-05,
+     "accommodation_D": 2.603646378033179e-06,
+     "parts": {
+      "field curvature": 2.1566593042321593e-05,
+      "astigmatism": 1.0304968227009276e-06,
+      "lateral colour": 6.431098710768743e-13,
+      "coma and higher": 3.0748533514912605e-05
+     },
+     "limiting": "coma and higher",
+     "V_sag": 2.500732067121095e-06,
+     "V_tan": 2.701677288361295e-06,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 1.878597996161243e-05,
+      "507": 1.878597996161243e-05,
+      "588": 1.878597996161243e-05,
+      "656": 1.878597996161243e-05
+     },
+     "tan_app": 3.3306690738754696e-16,
+     "tan_true": 0.0,
+     "app_deg": 1.90833280887811e-14,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 0.688091150008706,
+     "blur_refocused": 0.3431079474973741,
+     "accommodation_D": -0.07527892282809504,
+     "parts": {
+      "field curvature": 0.5964447728704165,
+      "astigmatism": 0.057814233295266644,
+      "lateral colour": 0.0,
+      "coma and higher": 0.33820197820879366
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.08245003199052187,
+     "V_tan": -0.06785404133940583,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.344045575004353,
+      "507": 0.344045575004353,
+      "588": 0.344045575004353,
+      "656": 0.344045575004353
+     },
+     "tan_app": 0.17037120390706662,
+     "tan_true": 0.0012776262812022492,
+     "app_deg": 9.668715072083208,
+     "image_mm": 6.75,
+     "eye_relief": 40.83057754690567,
+     "frac": 0.5,
+     "distortion_pct": 0.9604265583348592,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.2205603315483329,
+     "blur_refocused": 0.4885945896771063,
+     "accommodation_D": -0.1425159321812104,
+     "parts": {
+      "field curvature": 1.1185002681660996,
+      "astigmatism": 0.11714587122388784,
+      "lateral colour": 0.0,
+      "coma and higher": 0.4743432490474974
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.1569938795295539,
+     "V_tan": -0.1271272428959456,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.6102801657741663,
+      "507": 0.6102801657741663,
+      "588": 0.6102801657741663,
+      "656": 0.6102801657741663
+     },
+     "tan_app": 0.24074841076618572,
+     "tan_true": 0.0017886777279902608,
+     "app_deg": 13.536271754345387,
+     "image_mm": 9.45,
+     "eye_relief": 40.45280040844037,
+     "frac": 0.7,
+     "distortion_pct": 1.9037464356790768,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.3018220025888003,
+     "blur_refocused": 0.7110205795985428,
+     "accommodation_D": -0.28657243136327,
+     "parts": {
+      "field curvature": 2.189254271890149,
+      "astigmatism": 0.21020782341644992,
+      "lateral colour": 0.0,
+      "coma and higher": 0.6792370245997831
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.31263675935670243,
+     "V_tan": -0.2575236696755529,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 1.1509110012944002,
+      "507": 1.1509110012944002,
+      "588": 1.1509110012944002,
+      "656": 1.1509110012944002
+     },
+     "tan_app": 0.35093476575619603,
+     "tan_true": 0.002555256733423948,
+     "app_deg": 19.337745564035224,
+     "image_mm": 13.5,
+     "eye_relief": 39.64536397269707,
+     "frac": 1.0,
+     "distortion_pct": 3.9802061560624713,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    }
+   ]
+  },
+  {
+   "fe": 32.0,
+   "kind": "plossl",
+   "field_stop": 26.88,
+   "M": 165.09766781479556,
+   "exit_pupil": 2.461573233462597,
+   "high_power": false,
+   "criterion": 3.0,
+   "true_field_arcmin": 17.49049247725362,
+   "afov_deg": 52.711210757547526,
+   "eye_relief": 19.60624177818758,
+   "airy_dia_arcmin": 2.0036795899192623,
+   "vignetting_nom": 0.0013544953609947452,
+   "vignetting_all": 0.0013544953609947452,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 0.08738153570524258,
+     "blur_refocused": 0.08738153570524258,
+     "accommodation_D": -2.802802905706918e-14,
+     "parts": {
+      "field curvature": 0.0,
+      "astigmatism": 0.00222971823963906,
+      "lateral colour": 0.001009306276851938,
+      "coma and higher": 0.08734725204388466
+     },
+     "limiting": "coma and higher",
+     "V_sag": 0.004517685926886985,
+     "V_tan": 0.005063786066366207,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.03331600475289687,
+      "507": 0.04220895557876928,
+      "588": 0.036878864469053856,
+      "656": 0.058162799819035015
+     },
+     "tan_app": 1.1109603372722738e-15,
+     "tan_true": 0.0,
+     "app_deg": 6.365333853213177e-14,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.1192794738474308,
+     "blur_refocused": 1.5972806690553494,
+     "accommodation_D": 0.22334568626611312,
+     "parts": {
+      "field curvature": 1.3928531697681341,
+      "astigmatism": 0.3099141578884604,
+      "lateral colour": 1.4329258729101286,
+      "coma and higher": 0.6340206567793647
+     },
+     "limiting": "lateral colour",
+     "V_sag": 0.28285628256097445,
+     "V_tan": 0.1995749337243151,
+     "lateral_colour": 1.785236446861659,
+     "rms_by_wl": {
+      "486": 0.7011563518560588,
+      "507": 0.7487112016272264,
+      "588": 0.8302069848742749,
+      "656": 0.8256526625499626
+     },
+     "tan_app": 0.21695913740430842,
+     "tan_true": 0.0012719479360365417,
+     "app_deg": 12.241127655118289,
+     "image_mm": 6.72,
+     "eye_relief": 21.120560863101687,
+     "frac": 0.5,
+     "distortion_pct": 3.3160210636149046,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.639172929429219,
+     "blur_refocused": 2.0398989259234863,
+     "accommodation_D": 0.2772338767317273,
+     "parts": {
+      "field curvature": 1.6745286272405777,
+      "astigmatism": 1.3810247565337879,
+      "lateral colour": 1.3124299310301006,
+      "coma and higher": 0.7290308127650779
+     },
+     "limiting": "field curvature",
+     "V_sag": 0.5038607160660354,
+     "V_tan": 0.08746617292461266,
+     "lateral_colour": 1.562585469348416,
+     "rms_by_wl": {
+      "486": 1.075889704513803,
+      "507": 1.1034992839823234,
+      "588": 1.1868394851585835,
+      "656": 1.206842655733353
+     },
+     "tan_app": 0.3143867154237182,
+     "tan_true": 0.0017807280323561111,
+     "app_deg": 17.452454987458346,
+     "image_mm": 9.408,
+     "eye_relief": 19.60624177818758,
+     "frac": 0.7,
+     "distortion_pct": 6.936422898832184,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 4.7567409845790065,
+     "blur_refocused": 4.456020276088552,
+     "accommodation_D": 0.3112728586490317,
+     "parts": {
+      "field curvature": 1.6644723168203681,
+      "astigmatism": 4.154221101816039,
+      "lateral colour": 1.0934229580904582,
+      "coma and higher": 1.18447877687164
+     },
+     "limiting": "astigmatism",
+     "V_sag": 0.922910445927346,
+     "V_tan": -0.5168105186212197,
+     "lateral_colour": -0.9966520134835796,
+     "rms_by_wl": {
+      "486": 2.5471084708974034,
+      "507": 2.4016545080096074,
+      "588": 2.158467128112158,
+      "656": 2.1033033771576592
+     },
+     "tan_app": 0.4954389177634802,
+     "tan_true": 0.0025438999877256266,
+     "app_deg": 26.355605378773763,
+     "image_mm": 13.44,
+     "eye_relief": 15.36800526957839,
+     "frac": 1.0,
+     "distortion_pct": 17.963906621252402,
+     "criterion": 3.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    }
+   ]
+  },
+  {
+   "fe": 32.0,
+   "kind": "perfect",
+   "field_stop": 27.0,
+   "M": 165.1017816813353,
+   "exit_pupil": 2.4615118980629593,
+   "high_power": false,
+   "criterion": 3.0,
+   "true_field_arcmin": 17.568574693829458,
+   "afov_deg": 48.344363910088056,
+   "eye_relief": null,
+   "airy_dia_arcmin": 2.003729517156457,
+   "vignetting_nom": 0.0013657985211699142,
+   "vignetting_all": 0.0013657985211699142,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 4.696494992443007e-05,
+     "blur_refocused": 3.8457244692849846e-05,
+     "accommodation_D": 4.0681975777708596e-06,
+     "parts": {
+      "field curvature": 2.695824274759941e-05,
+      "astigmatism": 1.2881210073870389e-06,
+      "lateral colour": 0.0,
+      "coma and higher": 3.843566590597925e-05
+     },
+     "limiting": "coma and higher",
+     "V_sag": 3.907393971277119e-06,
+     "V_tan": 4.221370870440926e-06,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 2.3482474962215035e-05,
+      "507": 2.3482474962215035e-05,
+      "588": 2.3482474962215035e-05,
+      "656": 2.3482474962215035e-05
+     },
+     "tan_app": 3.3306690738754696e-16,
+     "tan_true": 0.0,
+     "app_deg": 1.90833280887811e-14,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 0.8588884927490408,
+     "blur_refocused": 0.428187640747275,
+     "accommodation_D": -0.11801905842672146,
+     "parts": {
+      "field curvature": 0.7445433414436003,
+      "astigmatism": 0.06828790409121843,
+      "lateral colour": 0.0,
+      "coma and higher": 0.42270724839248497
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.12857270283420216,
+     "V_tan": -0.10691684855740649,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.4294442463745204,
+      "507": 0.4294442463745204,
+      "588": 0.4294442463745204,
+      "656": 0.4294442463745204
+     },
+     "tan_app": 0.21412392374641254,
+     "tan_true": 0.0012776262812022492,
+     "app_deg": 12.085893840104019,
+     "image_mm": 6.75,
+     "eye_relief": 32.29480807599893,
+     "frac": 0.5,
+     "distortion_pct": 1.510179639786302,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.5211299393811542,
+     "blur_refocused": 0.6071959712221776,
+     "accommodation_D": -0.2241754812470575,
+     "parts": {
+      "field curvature": 1.3946861098517007,
+      "astigmatism": 0.13157205367122204,
+      "lateral colour": 0.0,
+      "coma and higher": 0.5927695523229753
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.24436819676275015,
+     "V_tan": -0.2020263931521389,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.760564969690577,
+      "507": 0.760564969690577,
+      "588": 0.760564969690577,
+      "656": 0.760564969690577
+     },
+     "tan_app": 0.3042110354745279,
+     "tan_true": 0.0017886777279902608,
+     "app_deg": 16.920339692931726,
+     "image_mm": 9.45,
+     "eye_relief": 31.823888298009535,
+     "frac": 0.7,
+     "distortion_pct": 3.012779398414378,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.858983827991803,
+     "blur_refocused": 0.8723675360037535,
+     "accommodation_D": -0.45380744385434396,
+     "parts": {
+      "field curvature": 2.7226390526188746,
+      "astigmatism": 0.2023648226126939,
+      "lateral colour": 0.0,
+      "coma and higher": 0.8485715034351513
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.4847226619527302,
+     "V_tan": -0.41700634232062533,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 1.4294919139959013,
+      "507": 1.4294919139959013,
+      "588": 1.4294919139959013,
+      "656": 1.4294919139959013
+     },
+     "tan_app": 0.4488343675485951,
+     "tan_true": 0.002555256733423948,
+     "app_deg": 24.172181955044028,
+     "image_mm": 13.5,
+     "eye_relief": 30.814057156190053,
+     "frac": 1.0,
+     "distortion_pct": 6.389753443357282,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    }
+   ]
+  },
+  {
+   "fe": 24.0,
+   "kind": "plossl",
+   "field_stop": 20.16,
+   "M": 220.13264724631287,
+   "exit_pupil": 1.8461596000581735,
+   "high_power": false,
+   "criterion": 3.0,
+   "true_field_arcmin": 13.117881737824884,
+   "afov_deg": 52.708859488164045,
+   "eye_relief": 14.576423651271817,
+   "airy_dia_arcmin": 2.6716021988701044,
+   "vignetting_nom": 0.0010116328356802873,
+   "vignetting_all": 0.0010116328356802873,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 0.08739127066911598,
+     "blur_refocused": 0.08739127066911598,
+     "accommodation_D": -1.687053388147621e-14,
+     "parts": {
+      "field curvature": 0.0,
+      "astigmatism": 0.0022301481424504784,
+      "lateral colour": 0.0010093065321793388,
+      "coma and higher": 0.08735697985135198
+     },
+     "limiting": "coma and higher",
+     "V_sag": 0.006023509686697695,
+     "V_tan": 0.006751782932345703,
+     "lateral_colour": -8.096370419510864e-13,
+     "rms_by_wl": {
+      "486": 0.03332234280205985,
+      "507": 0.042213972849394536,
+      "588": 0.036884651573415334,
+      "656": 0.058166484183355446
+     },
+     "tan_app": 1.8878704399121848e-15,
+     "tan_true": 0.0,
+     "app_deg": 1.0816700847447427e-13,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.222320756164078,
+     "blur_refocused": 1.6080175127442877,
+     "accommodation_D": 0.32779613169951577,
+     "parts": {
+      "field curvature": 1.5339456385365662,
+      "astigmatism": 0.339391856580251,
+      "lateral colour": 1.4414152006287106,
+      "coma and higher": 0.6267820262067423
+     },
+     "limiting": "field curvature",
+     "V_sag": 0.41293909305644,
+     "V_tan": 0.2890052151483779,
+     "lateral_colour": 1.79741586828144,
+     "rms_by_wl": {
+      "486": 0.766153588284121,
+      "507": 0.8144377334907821,
+      "588": 0.895624100541521,
+      "656": 0.8898750892601315
+     },
+     "tan_app": 0.21694632679533457,
+     "tan_true": 0.0009539607269531586,
+     "app_deg": 12.240426656247994,
+     "image_mm": 5.04,
+     "eye_relief": 15.702626358316664,
+     "frac": 0.5,
+     "distortion_pct": 3.3088076574697034,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.879169854546689,
+     "blur_refocused": 2.0596385044304,
+     "accommodation_D": 0.4436851827971666,
+     "parts": {
+      "field curvature": 2.0118420122857827,
+      "astigmatism": 1.3870945484352917,
+      "lateral colour": 1.3407452570887992,
+      "coma and higher": 0.7214441338227652
+     },
+     "limiting": "field curvature",
+     "V_sag": 0.7463422762230014,
+     "V_tan": 0.1880209647111352,
+     "lateral_colour": 1.6048802798224415,
+     "rms_by_wl": {
+      "486": 1.1834257580522454,
+      "507": 1.2233973640516145,
+      "588": 1.326753801270863,
+      "656": 1.3513361597859437
+     },
+     "tan_app": 0.3143672107340316,
+     "tan_true": 0.001335545406662748,
+     "app_deg": 17.451437966194018,
+     "image_mm": 7.055999999999999,
+     "eye_relief": 14.576423651271817,
+     "frac": 0.7,
+     "distortion_pct": 6.928660748150128,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 4.9039144498546685,
+     "blur_refocused": 4.114281448978498,
+     "accommodation_D": 0.6617588043812218,
+     "parts": {
+      "field curvature": 2.6685323850545277,
+      "astigmatism": 3.8152535463979733,
+      "lateral colour": 1.00591940025304,
+      "coma and higher": 1.1658809451658698
+     },
+     "limiting": "astigmatism",
+     "V_sag": 1.4086684992859932,
+     "V_tan": -0.32995385110825715,
+     "lateral_colour": -0.8218929613911097,
+     "rms_by_wl": {
+      "486": 2.4908897003950923,
+      "507": 2.4086152290741287,
+      "588": 2.334401583158682,
+      "656": 2.3520215703538665
+     },
+     "tan_app": 0.49541336281364823,
+     "tan_true": 0.001907923190194776,
+     "app_deg": 26.354429744082022,
+     "image_mm": 10.08,
+     "eye_relief": 11.429285192497566,
+     "frac": 1.0,
+     "distortion_pct": 17.956634688089814,
+     "criterion": 3.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    }
+   ]
+  },
+  {
+   "fe": 24.0,
+   "kind": "perfect",
+   "field_stop": 27.0,
+   "M": 220.136331192701,
+   "exit_pupil": 1.8461287048717512,
+   "high_power": false,
+   "criterion": 3.0,
+   "true_field_arcmin": 17.568574693829458,
+   "afov_deg": 64.45915188011743,
+   "eye_relief": null,
+   "airy_dia_arcmin": 2.6716469084549574,
+   "vignetting_nom": 0.0013657985211699142,
+   "vignetting_all": 0.0013657985211699142,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 6.261993325500089e-05,
+     "blur_refocused": 5.1276324049606594e-05,
+     "accommodation_D": 7.232351577029259e-06,
+     "parts": {
+      "field curvature": 3.594432685168137e-05,
+      "astigmatism": 1.717494631148967e-06,
+      "lateral colour": 0.0,
+      "coma and higher": 5.124755233406019e-05
+     },
+     "limiting": "coma and higher",
+     "V_sag": 6.946478516049243e-06,
+     "V_tan": 7.504659634649728e-06,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 3.130996662750044e-05,
+      "507": 3.130996662750044e-05,
+      "588": 3.130996662750044e-05,
+      "656": 3.130996662750044e-05
+     },
+     "tan_app": 4.996003610813203e-16,
+     "tan_true": 0.0,
+     "app_deg": 2.862499213317165e-14,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.1416705036634847,
+     "blur_refocused": 0.5688631809283632,
+     "accommodation_D": -0.21126215086180836,
+     "parts": {
+      "field curvature": 0.9898516153036773,
+      "astigmatism": 0.07947854878574516,
+      "lateral colour": 0.0,
+      "coma and higher": 0.5632836575819039
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.22751540393789865,
+     "V_tan": -0.1935585030491176,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.5708352518317423,
+      "507": 0.5708352518317423,
+      "588": 0.5708352518317423,
+      "656": 0.5708352518317423
+     },
+     "tan_app": 0.28890982011616295,
+     "tan_true": 0.0012776262812022492,
+     "app_deg": 16.114525120138683,
+     "image_mm": 6.75,
+     "eye_relief": 23.792294038636033,
+     "frac": 0.5,
+     "distortion_pct": 2.722774937315986,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.0151197502477167,
+     "blur_refocused": 0.8003912289308764,
+     "accommodation_D": -0.4039145760051048,
+     "parts": {
+      "field curvature": 1.8493462327235919,
+      "astigmatism": 0.1321989862184578,
+      "lateral colour": 0.0,
+      "coma and higher": 0.7893982185135021
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.4305412998723842,
+     "V_tan": -0.37260471694451014,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 1.0075598751238584,
+      "507": 1.0075598751238584,
+      "588": 1.0075598751238584,
+      "656": 1.0075598751238584
+     },
+     "tan_app": 0.41545023284911076,
+     "tan_true": 0.0017886777279902608,
+     "app_deg": 22.560452923908976,
+     "image_mm": 9.45,
+     "eye_relief": 23.163806043762502,
+     "frac": 0.7,
+     "distortion_pct": 5.510379026501999,
+     "criterion": 3.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 3.760182790731575,
+     "blur_refocused": 1.1325895531350636,
+     "accommodation_D": -0.8276269950230442,
+     "parts": {
+      "field curvature": 3.5855565152209232,
+      "astigmatism": 0.09365332020235165,
+      "lateral colour": 0.0,
+      "coma and higher": 1.1287108360805964
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.8460216940939981,
+     "V_tan": -0.8022225436176246,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 1.8800913953657874,
+      "507": 1.8800913953657874,
+      "588": 1.8800913953657874,
+      "656": 1.8800913953657874
+     },
+     "tan_app": 0.6304547461809381,
+     "tan_true": 0.002555256733423948,
+     "app_deg": 32.229575940058716,
+     "image_mm": 13.5,
+     "eye_relief": 21.80629026081824,
+     "frac": 1.0,
+     "distortion_pct": 12.07987887203592,
+     "criterion": 3.0,
+     "ok_fixed": false,
+     "ok_refocused": true
+    }
+   ]
+  },
+  {
+   "fe": 19.0,
+   "kind": "plossl",
+   "field_stop": 15.959999999999999,
+   "M": 278.0654356410973,
+   "exit_pupil": 1.4615264894862583,
+   "high_power": true,
+   "criterion": 1.0,
+   "true_field_arcmin": 10.384994412604302,
+   "afov_deg": 52.707148338194266,
+   "eye_relief": 11.476202698789045,
+   "airy_dia_arcmin": 3.3746935703603222,
+   "vignetting_nom": 0.0008364338529648352,
+   "vignetting_all": 0.0008364338529648352,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 0.08740151886313265,
+     "blur_refocused": 0.08740151886313265,
+     "accommodation_D": -6.5216358787946544e-15,
+     "parts": {
+      "field curvature": 0.0,
+      "astigmatism": 0.002230600671732513,
+      "lateral colour": 0.0010093068009707573,
+      "coma and higher": 0.08736722051208515
+     },
+     "limiting": "coma and higher",
+     "V_sag": 0.007608548680109301,
+     "V_tan": 0.00852865856563415,
+     "lateral_colour": -2.698790139836965e-13,
+     "rms_by_wl": {
+      "486": 0.03332901446848323,
+      "507": 0.04221925459777247,
+      "588": 0.03689074348532413,
+      "656": 0.05817036297142214
+     },
+     "tan_app": 2.5539237013384974e-15,
+     "tan_true": 0.0,
+     "app_deg": 1.4632904928512567e-13,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 1.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.2892191631303924,
+     "blur_refocused": 1.6148950771477868,
+     "accommodation_D": 0.43783765799274615,
+     "parts": {
+      "field curvature": 1.6225406825861894,
+      "astigmatism": 0.357610545246598,
+      "lateral colour": 1.4466445300580266,
+      "coma and higher": 0.6222703687126507
+     },
+     "limiting": "field curvature",
+     "V_sag": 0.5499053991041056,
+     "V_tan": 0.3832986856782072,
+     "lateral_colour": 1.80493234090418,
+     "rms_by_wl": {
+      "486": 0.8076491784523082,
+      "507": 0.8562620318855576,
+      "588": 0.9371430186347817,
+      "656": 0.9306831687522369
+     },
+     "tan_app": 0.21693851785399165,
+     "tan_true": 0.0007552188233256481,
+     "app_deg": 12.239999347721321,
+     "image_mm": 3.9899999999999993,
+     "eye_relief": 12.36305487449443,
+     "frac": 0.5,
+     "distortion_pct": 3.3039325928589935,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    },
+    {
+     "blur_fixed": 3.038820872492271,
+     "blur_refocused": 2.071920937346289,
+     "accommodation_D": 0.6188953605465138,
+     "parts": {
+      "field curvature": 2.2229655697920205,
+      "astigmatism": 1.3907966092118034,
+      "lateral colour": 1.3582401773918054,
+      "coma and higher": 0.7167459682046023
+     },
+     "limiting": "field curvature",
+     "V_sag": 1.0015659709154143,
+     "V_tan": 0.2939026404426059,
+     "lateral_colour": 1.630970543812577,
+     "rms_by_wl": {
+      "486": 1.257966853616353,
+      "507": 1.304157274472863,
+      "588": 1.4173054780294585,
+      "656": 1.4440180871484265
+     },
+     "tan_app": 0.31435517401535845,
+     "tan_true": 0.0010573065456288757,
+     "app_deg": 17.45081033717213,
+     "image_mm": 5.585999999999999,
+     "eye_relief": 11.476202698789045,
+     "frac": 0.7,
+     "distortion_pct": 6.923381205510215,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    },
+    {
+     "blur_fixed": 5.118954292958082,
+     "blur_refocused": 3.9073445583147404,
+     "accommodation_D": 1.0308267882559383,
+     "parts": {
+      "field curvature": 3.3070155058605586,
+      "astigmatism": 3.60854222456751,
+      "lateral colour": 0.9543203861249547,
+      "coma and higher": 1.1554380604478531
+     },
+     "limiting": "astigmatism",
+     "V_sag": 1.9194409019818184,
+     "V_tan": -0.13582983012321656,
+     "lateral_colour": -0.7145615249532746,
+     "rms_by_wl": {
+      "486": 2.5196789533004935,
+      "507": 2.477876525617736,
+      "588": 2.500146338424043,
+      "656": 2.5545666606700044
+     },
+     "tan_app": 0.495394765376902,
+     "tan_true": 0.001510438508138163,
+     "app_deg": 26.353574169097133,
+     "image_mm": 7.979999999999999,
+     "eye_relief": 9.000342154884926,
+     "frac": 1.0,
+     "distortion_pct": 17.950926296899027,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    }
+   ]
+  },
+  {
+   "fe": 19.0,
+   "kind": "perfect",
+   "field_stop": 22.549653935766738,
+   "M": 278.06801471215385,
+   "exit_pupil": 1.4615129338794712,
+   "high_power": true,
+   "criterion": 1.0,
+   "true_field_arcmin": 14.672797788976048,
+   "afov_deg": 68.00102950716418,
+   "eye_relief": null,
+   "airy_dia_arcmin": 3.374724870814807,
+   "vignetting_nom": 0.0011655569009952904,
+   "vignetting_all": 0.0011655569009952904,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 7.909886301261933e-05,
+     "blur_refocused": 6.477009054634205e-05,
+     "accommodation_D": 1.153970831587951e-05,
+     "parts": {
+      "field curvature": 4.54033644183751e-05,
+      "astigmatism": 2.169466812403784e-06,
+      "lateral colour": 0.0,
+      "coma and higher": 6.473374732804541e-05
+     },
+     "limiting": "coma and higher",
+     "V_sag": 1.1083578488522032e-05,
+     "V_tan": 1.1974194258727364e-05,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 3.9549431506309664e-05,
+      "507": 3.9549431506309664e-05,
+      "588": 3.9549431506309664e-05,
+      "656": 3.9549431506309664e-05
+     },
+     "tan_app": 4.996003610813203e-16,
+     "tan_true": 0.0,
+     "app_deg": 2.862499213317165e-14,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 1.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.0764787343871844,
+     "blur_refocused": 0.5965615624516922,
+     "accommodation_D": -0.2419803317897239,
+     "parts": {
+      "field curvature": 0.896058462262943,
+      "astigmatism": 0.059678924042606184,
+      "lateral colour": 0.0,
+      "coma and higher": 0.5935689714093225
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.2573485742450117,
+     "V_tan": -0.22507961165339802,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.5382393671935922,
+      "507": 0.5382393671935922,
+      "588": 0.5382393671935922,
+      "656": 0.5382393671935922
+     },
+     "tan_app": 0.30573190214211754,
+     "tan_true": 0.0010670379910600613,
+     "app_deg": 17.000063961431426,
+     "image_mm": 5.6374134839416845,
+     "eye_relief": 18.706855073449873,
+     "frac": 0.5,
+     "distortion_pct": 3.0409465894535526,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.8595192892821697,
+     "blur_refocused": 0.8363302712093857,
+     "accommodation_D": -0.45967829631101603,
+     "parts": {
+      "field curvature": 1.6608322205061234,
+      "astigmatism": 0.09471318833013888,
+      "lateral colour": 0.0,
+      "coma and higher": 0.8309498989093773
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.48362077951122917,
+     "V_tan": -0.43097655826393194,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.9297596446410851,
+      "507": 0.9297596446410851,
+      "588": 0.9297596446410851,
+      "656": 0.9297596446410851
+     },
+     "tan_app": 0.44105622526466276,
+     "tan_true": 0.001493853731758291,
+     "app_deg": 23.800176195553266,
+     "image_mm": 7.892378877518357,
+     "eye_relief": 18.154203587692926,
+     "frac": 0.7,
+     "distortion_pct": 6.178074117983234,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 3.408660081202347,
+     "blur_refocused": 1.1856602139908716,
+     "accommodation_D": -0.9375983005191043,
+     "parts": {
+      "field curvature": 3.1958055957992046,
+      "astigmatism": 0.019705065306456535,
+      "lateral colour": 0.0,
+      "coma and higher": 1.1854964586375398
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.9424156712472986,
+     "V_tan": -0.9306605511769516,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 1.7043300406011734,
+      "507": 1.7043300406011734,
+      "588": 1.7043300406011734,
+      "656": 1.7043300406011734
+     },
+     "tan_app": 0.6745215885086479,
+     "tan_true": 0.0021340784119179388,
+     "app_deg": 34.00051475358209,
+     "image_mm": 11.274826967883369,
+     "eye_relief": 16.958234075161343,
+     "frac": 1.0,
+     "distortion_pct": 13.667012427473836,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    }
+   ]
+  },
+  {
+   "fe": 13.0,
+   "kind": "plossl",
+   "field_stop": 10.92,
+   "M": 406.41497286064543,
+   "exit_pupil": 0.9999631586884212,
+   "high_power": true,
+   "criterion": 1.0,
+   "true_field_arcmin": 7.105525366747979,
+   "afov_deg": 52.704856747384966,
+   "eye_relief": 7.800026108160502,
+   "airy_dia_arcmin": 4.932385762541273,
+   "vignetting_nom": 0.0006593510102198552,
+   "vignetting_all": 0.0006593510102198552,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 0.08742422570940282,
+     "blur_refocused": 0.08742422570940282,
+     "accommodation_D": -8.309185755667058e-14,
+     "parts": {
+      "field curvature": 0.0,
+      "astigmatism": 0.0022316031978382544,
+      "lateral colour": 0.0010093073965148581,
+      "coma and higher": 0.08738991066842526
+     },
+     "limiting": "coma and higher",
+     "V_sag": 0.011119878499096158,
+     "V_tan": 0.012465256035110788,
+     "lateral_colour": -2.698790139836906e-13,
+     "rms_by_wl": {
+      "486": 0.03334379490619021,
+      "507": 0.04223095720307727,
+      "588": 0.036904240228781485,
+      "656": 0.05817895784165898
+     },
+     "tan_app": 2.7205407800195098e-15,
+     "tan_true": 0.0,
+     "app_deg": 1.5587550468834684e-13,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 1.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.37181402118684,
+     "blur_refocused": 1.623304487053266,
+     "accommodation_D": 0.681761133294177,
+     "parts": {
+      "field curvature": 1.7292727643177697,
+      "astigmatism": 0.3792648442513574,
+      "lateral colour": 1.4528422828401708,
+      "coma and higher": 0.6168670333175713
+     },
+     "limiting": "field curvature",
+     "V_sag": 0.8533938056303375,
+     "V_tan": 0.5924270573781154,
+     "lateral_colour": 1.8138556191728974,
+     "rms_by_wl": {
+      "486": 0.8582035454511397,
+      "507": 0.9071097787335405,
+      "588": 0.9875372723769675,
+      "656": 0.980256156321253
+     },
+     "tan_app": 0.21692934449994267,
+     "tan_true": 0.0005167286163418894,
+     "app_deg": 12.239497376196208,
+     "image_mm": 2.73,
+     "eye_relief": 8.402936108675021,
+     "frac": 0.5,
+     "distortion_pct": 3.2966152319520825,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    },
+    {
+     "blur_fixed": 3.2384484210577607,
+     "blur_refocused": 2.0865940221514796,
+     "accommodation_D": 1.007054577958894,
+     "parts": {
+      "field curvature": 2.4766254384894806,
+      "astigmatism": 1.3951448761172196,
+      "lateral colour": 1.3790252591932575,
+      "coma and higher": 0.7111502811847342
+     },
+     "limiting": "field curvature",
+     "V_sag": 1.566958380679258,
+     "V_tan": 0.5285267545701864,
+     "lateral_colour": 1.6619326966556487,
+     "rms_by_wl": {
+      "486": 1.3533585289671686,
+      "507": 1.4057424403808065,
+      "588": 1.5284550658581586,
+      "656": 1.5571454321400993
+     },
+     "tan_app": 0.3143408833390445,
+     "tan_true": 0.0007234201246896174,
+     "app_deg": 17.45006517472414,
+     "image_mm": 3.8219999999999996,
+     "eye_relief": 7.800026108160502,
+     "frac": 0.7,
+     "distortion_pct": 6.915478396368302,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    },
+    {
+     "blur_fixed": 5.450306250366247,
+     "blur_refocused": 3.6532313118682644,
+     "accommodation_D": 1.8402100860381294,
+     "parts": {
+      "field curvature": 4.044717444366993,
+      "astigmatism": 3.3512596006180853,
+      "lateral colour": 0.903670449278639,
+      "coma and higher": 1.1395340391495015
+     },
+     "limiting": "field curvature",
+     "V_sag": 3.050166726561529,
+     "V_tan": 0.2888064760486655,
+     "lateral_colour": -0.5876544075823941,
+     "rms_by_wl": {
+      "486": 2.6001918771709005,
+      "507": 2.6035418982327476,
+      "588": 2.7246164159860595,
+      "656": 2.813914690023458
+     },
+     "tan_app": 0.49536985991658994,
+     "tan_true": 0.0010334575086256795,
+     "app_deg": 26.352428373692483,
+     "image_mm": 5.46,
+     "eye_relief": 6.118855144371359,
+     "frac": 1.0,
+     "distortion_pct": 17.941664997960906,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    }
+   ]
+  },
+  {
+   "fe": 13.0,
+   "kind": "perfect",
+   "field_stop": 18.605209826259554,
+   "M": 406.41185856884533,
+   "exit_pupil": 0.999970821302097,
+   "high_power": true,
+   "criterion": 1.0,
+   "true_field_arcmin": 12.10619970857932,
+   "afov_deg": 82.00084434238995,
+   "eye_relief": null,
+   "airy_dia_arcmin": 4.932347966471835,
+   "vignetting_nom": 0.0008948335138698749,
+   "vignetting_all": 0.0008948335138698749,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 0.00011560603056871441,
+     "blur_refocused": 9.466396890670487e-05,
+     "accommodation_D": 2.464991207141954e-05,
+     "parts": {
+      "field curvature": 6.635877707345837e-05,
+      "astigmatism": 3.170758982994136e-06,
+      "lateral colour": 1.8189894035458565e-12,
+      "coma and higher": 9.46108518968165e-05
+     },
+     "limiting": "coma and higher",
+     "V_sag": 2.367557572556193e-05,
+     "V_tan": 2.5578015023425505e-05,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 5.7803015284357203e-05,
+      "507": 5.7803015284357203e-05,
+      "588": 5.7803015284357203e-05,
+      "656": 5.7803015284357203e-05
+     },
+     "tan_app": 7.771561172376096e-16,
+     "tan_true": 0.0,
+     "app_deg": 4.4527765540489235e-14,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 1.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.1650001765374483,
+     "blur_refocused": 0.7152588462840339,
+     "accommodation_D": -0.36655253717840053,
+     "parts": {
+      "field curvature": 0.9195815320811518,
+      "astigmatism": 0.03703726739084306,
+      "lateral colour": 0.0,
+      "coma and higher": 0.7142992776223328
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.380340424068598,
+     "V_tan": -0.35074471142142355,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.5825000882687241,
+      "507": 0.5825000882687241,
+      "588": 0.5825000882687241,
+      "656": 0.5825000882687241
+     },
+     "tan_app": 0.37388572009645543,
+     "tan_true": 0.0008803888240348848,
+     "app_deg": 20.500052310204723,
+     "image_mm": 4.651302456564888,
+     "eye_relief": 12.564051570814023,
+     "frac": 0.5,
+     "distortion_pct": 4.495595655845053,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.9571305545582567,
+     "blur_refocused": 0.9985192169031681,
+     "accommodation_D": -0.6938867237781015,
+     "parts": {
+      "field curvature": 1.6832466786126723,
+      "astigmatism": 0.03294350860316518,
+      "lateral colour": 0.0,
+      "coma and higher": 0.9979756268395683
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.7057759671128281,
+     "V_tan": -0.678374748259866,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.9785652772791283,
+      "507": 0.9785652772791283,
+      "588": 0.9785652772791283,
+      "656": 0.9785652772791283
+     },
+     "tan_app": 0.5474872830473193,
+     "tan_true": 0.0012325446593532026,
+     "app_deg": 28.70014436536525,
+     "image_mm": 6.511823439190843,
+     "eye_relief": 12.01223072416542,
+     "frac": 0.7,
+     "distortion_pct": 9.296184237493833,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 3.500246479736378,
+     "blur_refocused": 1.4311477120600629,
+     "accommodation_D": -1.410072783168756,
+     "parts": {
+      "field curvature": 3.194298302471476,
+      "astigmatism": 0.18137953882788194,
+      "lateral colour": 0.0,
+      "coma and higher": 1.4196074234200586
+     },
+     "limiting": "field curvature",
+     "V_sag": -1.349618156286794,
+     "V_tan": -1.5161150884187407,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 1.750123239868189,
+      "507": 1.750123239868189,
+      "588": 1.750123239868189,
+      "656": 1.750123239868189
+     },
+     "tan_app": 0.8692996740847333,
+     "tan_true": 0.0017607790128222579,
+     "app_deg": 41.00042217119498,
+     "image_mm": 9.302604913129777,
+     "eye_relief": 10.807678885810507,
+     "frac": 1.0,
+     "distortion_pct": 21.478184318416172,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    }
+   ]
+  },
+  {
+   "fe": 10.0,
+   "kind": "plossl",
+   "field_stop": 8.4,
+   "M": 528.3575170874802,
+   "exit_pupil": 0.769176148453874,
+   "high_power": true,
+   "criterion": 1.0,
+   "true_field_arcmin": 5.465789538124347,
+   "afov_deg": 52.703615588367946,
+   "eye_relief": 5.9799756343697155,
+   "airy_dia_arcmin": 6.41232058078611,
+   "vignetting_nom": 0.0004992229077379617,
+   "vignetting_all": 0.0004992229077379617,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 0.08744580123783643,
+     "blur_refocused": 0.08744580123783643,
+     "accommodation_D": 1.2953531760114043e-13,
+     "parts": {
+      "field curvature": 0.0,
+      "astigmatism": 0.0022325555977265664,
+      "lateral colour": 0.0010093079619581363,
+      "coma and higher": 0.08741147034038602
+     },
+     "limiting": "coma and higher",
+     "V_sag": 0.014455461627394146,
+     "V_tan": 0.016205195338378244,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.033357836489258524,
+      "507": 0.04224207659306249,
+      "588": 0.0369170631754628,
+      "656": 0.05818712534465779
+     },
+     "tan_app": 4.052723649556813e-15,
+     "tan_true": 0.0,
+     "app_deg": 2.3220396065246143e-13,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 1.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.4139980779764696,
+     "blur_refocused": 1.6275687473063416,
+     "accommodation_D": 0.9135619964180682,
+     "parts": {
+      "field curvature": 1.7828086530151672,
+      "astigmatism": 0.3900068900001813,
+      "lateral colour": 1.455909555246008,
+      "coma and higher": 0.6141677457373451
+     },
+     "limiting": "field curvature",
+     "V_sag": 1.141736919967252,
+     "V_tan": 0.7912219118088758,
+     "lateral_colour": 1.8182779801600162,
+     "rms_by_wl": {
+      "486": 0.8837601010818278,
+      "507": 0.9327782715279777,
+      "588": 1.012949633600572,
+      "656": 1.0052696362545372
+     },
+     "tan_app": 0.21692483755443825,
+     "tan_true": 0.00039748353658829584,
+     "app_deg": 12.239250752692026,
+     "image_mm": 2.1,
+     "eye_relief": 6.442257620784535,
+     "frac": 0.5,
+     "distortion_pct": 3.290943626994025,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    },
+    {
+     "blur_fixed": 3.341117101124029,
+     "blur_refocused": 2.0939003225931754,
+     "accommodation_D": 1.375807482918729,
+     "parts": {
+      "field curvature": 2.6035830930599526,
+      "astigmatism": 1.3972802184727653,
+      "lateral colour": 1.3893314277504647,
+      "coma and higher": 0.7083676558718365
+     },
+     "limiting": "field curvature",
+     "V_sag": 2.104068115303012,
+     "V_tan": 0.7514502149733571,
+     "lateral_colour": 1.6772730940434741,
+     "rms_by_wl": {
+      "486": 1.4031143948452558,
+      "507": 1.4581496165310481,
+      "588": 1.5848932489627594,
+      "656": 1.6143746498512082
+     },
+     "tan_app": 0.3143337999121809,
+     "tan_true": 0.000556476979357872,
+     "app_deg": 17.44969581949835,
+     "image_mm": 2.94,
+     "eye_relief": 5.9799756343697155,
+     "frac": 0.7,
+     "distortion_pct": 6.909423859567099,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    },
+    {
+     "blur_fixed": 5.649620443839217,
+     "blur_refocused": 3.528513904062193,
+     "accommodation_D": 2.607901037972754,
+     "parts": {
+      "field curvature": 4.412233084084045,
+      "astigmatism": 3.2239480601495876,
+      "lateral colour": 0.8807256865392045,
+      "coma and higher": 1.1317647907970882
+     },
+     "limiting": "field curvature",
+     "V_sag": 4.123913254151555,
+     "V_tan": 0.6899002858300056,
+     "lateral_colour": -0.5249649504255346,
+     "rms_by_wl": {
+      "486": 2.662122298877273,
+      "507": 2.6860398350842543,
+      "588": 2.8495414199017066,
+      "656": 2.9530561316696016
+     },
+     "tan_app": 0.4953563709619137,
+     "tan_true": 0.0007949671987759729,
+     "app_deg": 26.351807794183973,
+     "image_mm": 4.2,
+     "eye_relief": 4.69170805772362,
+     "frac": 1.0,
+     "distortion_pct": 17.934440982601394,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    }
+   ]
+  },
+  {
+   "fe": 10.0,
+   "kind": "perfect",
+   "field_stop": 12.566370614359172,
+   "M": 528.3434446037047,
+   "exit_pupil": 0.7691966355423014,
+   "high_power": true,
+   "criterion": 1.0,
+   "true_field_arcmin": 8.176799895645578,
+   "afov_deg": 72.0003370359111,
+   "eye_relief": null,
+   "airy_dia_arcmin": 6.4121497924951925,
+   "vignetting_nom": 0.0006656026575951879,
+   "vignetting_all": 0.0006656026575951879,
+   "exit_pupil_ok": true,
+   "rows": [
+    {
+     "blur_fixed": 0.0001502878397744954,
+     "blur_refocused": 0.00012306314778247083,
+     "accommodation_D": 4.165835555172662e-05,
+     "parts": {
+      "field curvature": 8.626642708466687e-05,
+      "astigmatism": 4.12198640786606e-06,
+      "lateral colour": 0.0,
+      "coma and higher": 0.00012299409567204282
+     },
+     "limiting": "coma and higher",
+     "V_sag": 4.001172737719832e-05,
+     "V_tan": 4.322684927923199e-05,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 7.51439198872477e-05,
+      "507": 7.51439198872477e-05,
+      "588": 7.51439198872477e-05,
+      "656": 7.51439198872477e-05
+     },
+     "tan_app": 9.436895709313829e-16,
+     "tan_true": 0.0,
+     "app_deg": 5.4069429584879776e-14,
+     "image_mm": 0.0,
+     "frac": 0.0,
+     "distortion_pct": 0.0,
+     "criterion": 1.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 0.8665131861323402,
+     "blur_refocused": 0.6271094370158903,
+     "accommodation_D": -0.3071411809504947,
+     "parts": {
+      "field curvature": 0.5979789760073784,
+      "astigmatism": 0.011317801294097268,
+      "lateral colour": 0.0,
+      "coma and higher": 0.627007299294238
+     },
+     "limiting": "coma and higher",
+     "V_sag": -0.31265117019012206,
+     "V_tan": -0.3010081148118305,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.4332565930661701,
+      "507": 0.4332565930661701,
+      "588": 0.4332565930661701,
+      "656": 0.4332565930661701
+     },
+     "tan_app": 0.324920094886321,
+     "tan_true": 0.0005946340189926065,
+     "app_deg": 18.000020660019214,
+     "image_mm": 3.141592653589793,
+     "eye_relief": 9.742710316200307,
+     "frac": 0.5,
+     "distortion_pct": 3.421420021759869,
+     "criterion": 1.0,
+     "ok_fixed": true,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 1.3859165800098214,
+     "blur_refocused": 0.8759633508639092,
+     "accommodation_D": -0.5658659902494354,
+     "parts": {
+      "field curvature": 1.0739892805281586,
+      "astigmatism": 0.014934780021191576,
+      "lateral colour": 0.0,
+      "coma and higher": 0.8758360259788625
+     },
+     "limiting": "field curvature",
+     "V_sag": -0.5729657624021599,
+     "V_tan": -0.5571447040064026,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 0.6929582900049107,
+      "507": 0.6929582900049107,
+      "588": 0.6929582900049107,
+      "656": 0.6929582900049107
+     },
+     "tan_app": 0.47056550521295426,
+     "tan_true": 0.0008324877207845289,
+     "app_deg": 25.20005741630603,
+     "image_mm": 4.39822971502571,
+     "eye_relief": 9.418132582731017,
+     "frac": 0.7,
+     "distortion_pct": 6.98574823637268,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": true
+    },
+    {
+     "blur_fixed": 2.3711796157751555,
+     "blur_refocused": 1.2470458192832452,
+     "accommodation_D": -1.1197320414493244,
+     "parts": {
+      "field curvature": 2.016772048317755,
+      "astigmatism": 0.06829318757702127,
+      "lateral colour": 0.0,
+      "coma and higher": 1.245174411848553
+     },
+     "limiting": "field curvature",
+     "V_sag": -1.0891040412780022,
+     "V_tan": -1.1666728657156034,
+     "lateral_colour": -0.0,
+     "rms_by_wl": {
+      "486": 1.1855898078875777,
+      "507": 1.1855898078875777,
+      "588": 1.1855898078875777,
+      "656": 1.1855898078875777
+     },
+     "tan_app": 0.7265470217582622,
+     "tan_true": 0.001189268458498191,
+     "app_deg": 36.00016851795555,
+     "image_mm": 6.283185307179586,
+     "eye_relief": 8.714132613646763,
+     "frac": 1.0,
+     "distortion_pct": 15.629195172123556,
+     "criterion": 1.0,
+     "ok_fixed": false,
+     "ok_refocused": false
+    }
+   ]
+  }
+ ],
+ "curves": {
+  "40_plossl": [
+   {
+    "frac": 0.0,
+    "app_deg": 7.000770809499693e-14,
+    "V_tan": 0.006711411761890735,
+    "V_sag": 0.0058516469376022175,
+    "lateral_colour": 5.39758027967394e-13,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 1.9345136728475665,
+    "V_tan": -0.0012844643972087456,
+    "V_sag": 0.0028246393705943632,
+    "lateral_colour": 0.3836672332148884,
+    "distortion_pct": 0.08133527224576387
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 3.874120590631179,
+    "V_tan": 0.009823817888955325,
+    "V_sag": 0.015149840258811775,
+    "lateral_colour": 0.7527046899481737,
+    "distortion_pct": 0.32793855376864744
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 5.823974549898831,
+    "V_tan": 0.033182442524268545,
+    "V_sag": 0.039625252016626956,
+    "lateral_colour": 1.0918466312086017,
+    "distortion_pct": 0.7427289314718921
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 7.789379391966461,
+    "V_tan": 0.06344106495165287,
+    "V_sag": 0.07520336886720969,
+    "lateral_colour": 1.384572397723573,
+    "distortion_pct": 1.331892008663793
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 9.775946702285147,
+    "V_tan": 0.09272638189708551,
+    "V_sag": 0.12036736020407525,
+    "lateral_colour": 1.6125331967302539,
+    "distortion_pct": 2.1052490749645436
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 11.789885270196857,
+    "V_tan": 0.1104969744293611,
+    "V_sag": 0.17317029722032104,
+    "lateral_colour": 1.7550770670168037,
+    "distortion_pct": 3.0778070564290827
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 13.838532960337961,
+    "V_tan": 0.1036350216255088,
+    "V_sag": 0.2313438580449681,
+    "lateral_colour": 1.7889574873749492,
+    "distortion_pct": 4.27245741237765
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 15.931329687456392,
+    "V_tan": 0.057194717346775115,
+    "V_sag": 0.2925507678394324,
+    "lateral_colour": 1.6883381582535408,
+    "distortion_pct": 5.724691669944293
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 18.081596284043084,
+    "V_tan": -0.04329298400162384,
+    "V_sag": 0.35491904307348193,
+    "lateral_colour": 1.425171511904773,
+    "distortion_pct": 7.490969758912569
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 20.309808603035442,
+    "V_tan": -0.20592070028225878,
+    "V_sag": 0.41812240184920546,
+    "lateral_colour": 0.9697551780179385,
+    "distortion_pct": 9.663947443132038
+   }
+  ],
+  "40_perfect": [
+   {
+    "frac": 0.0,
+    "app_deg": 1.90833280887811e-14,
+    "V_tan": 3.921649955391005e-06,
+    "V_sag": 3.5256323322027667e-06,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 1.9337329211532839,
+    "V_tan": -0.008417803112402008,
+    "V_sag": -0.006501415678564947,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.037772837380734
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 3.867468365613202,
+    "V_tan": -0.02111464656566629,
+    "V_sag": -0.01898356988179141,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.15199788628990074
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 5.801208856695235,
+    "V_tan": -0.038168095430128765,
+    "V_sag": -0.03743861009331834,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.34307040320573634
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 7.7349569177323065,
+    "V_tan": -0.059692896590694204,
+    "V_sag": -0.06185620718710344,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.6120467550794428
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 9.668715072083208,
+    "V_tan": -0.08584044770810298,
+    "V_sag": -0.09222125819403557,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.9604265583348592
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 11.60248584314175,
+    "V_tan": -0.11680100044392895,
+    "V_sag": -0.12851390698844498,
+    "lateral_colour": -0.0,
+    "distortion_pct": 1.3901740350548142
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 13.536271754345387,
+    "V_tan": -0.15280650541876606,
+    "V_sag": -0.1707095704135737,
+    "lateral_colour": -0.0,
+    "distortion_pct": 1.9037464356790545
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 15.470075329183539,
+    "V_tan": -0.19413417625985005,
+    "V_sag": -0.21877897005778704,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.5041303085259647
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 17.40389909120678,
+    "V_tan": -0.2411108728753479,
+    "V_sag": -0.2726881695074017,
+    "lateral_colour": -0.0,
+    "distortion_pct": 3.1948866373347817
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 19.337745564035224,
+    "V_tan": -0.29411843104368035,
+    "V_sag": -0.3323986173476205,
+    "lateral_colour": -0.0,
+    "distortion_pct": 3.9802061560624713
+   }
+  ],
+  "32_plossl": [
+   {
+    "frac": 0.0,
+    "app_deg": 6.365333853213177e-14,
+    "V_tan": 0.00838967714676961,
+    "V_sag": 0.007314847239733903,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.4079761248237537,
+    "V_tan": 0.0006990384761535523,
+    "V_sag": 0.006970535001807886,
+    "lateral_colour": 0.47543126176102884,
+    "distortion_pct": 0.1256389057090468
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.825729801917074,
+    "V_tan": 0.02697838110512973,
+    "V_sag": 0.03634597727114875,
+    "lateral_colour": 0.9231249255356194,
+    "distortion_pct": 0.5076089719410648
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.263250817185206,
+    "V_tan": 0.07353576426305983,
+    "V_sag": 0.0904352966249255,
+    "lateral_colour": 1.31353286919036,
+    "distortion_pct": 1.153793385476054
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.731098368057937,
+    "V_tan": 0.1245789341766017,
+    "V_sag": 0.16616933887655455,
+    "lateral_colour": 1.6135820865299308,
+    "distortion_pct": 2.0805985050682763
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.241127655118289,
+    "V_tan": 0.15698465613197418,
+    "V_sag": 0.2592491373404512,
+    "lateral_colour": 1.785236446861659,
+    "distortion_pct": 3.3160210636149046
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.808014242178052,
+    "V_tan": 0.14089277512095955,
+    "V_sag": 0.3645618118246689,
+    "lateral_colour": 1.7846755210533507,
+    "distortion_pct": 4.907329493252166
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 17.452454987458346,
+    "V_tan": 0.04380934914462024,
+    "V_sag": 0.4773039706679632,
+    "lateral_colour": 1.562585469348416,
+    "distortion_pct": 6.936422898832162
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 20.207924886403177,
+    "V_tan": -0.15520217795305147,
+    "V_sag": 0.5957227726902237,
+    "lateral_colour": 1.06576482512516,
+    "distortion_pct": 9.55141191146225
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 23.135242305393216,
+    "V_tan": -0.42160954042258736,
+    "V_sag": 0.727580828453738,
+    "lateral_colour": 0.2376830176269989,
+    "distortion_pct": 13.034840357894106
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 26.355605378773763,
+    "V_tan": -0.5177999483485979,
+    "V_sag": 0.9058416189637271,
+    "lateral_colour": -0.9966520134835796,
+    "distortion_pct": 17.963906621252402
+   }
+  ],
+  "32_perfect": [
+   {
+    "frac": 0.0,
+    "app_deg": 1.90833280887811e-14,
+    "V_tan": 6.127578062965754e-06,
+    "V_sag": 5.508800581547839e-06,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.4064231861268266,
+    "V_tan": -0.01308340732637004,
+    "V_sag": -0.010091587138707739,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.05849717078529881
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.812849484518474,
+    "V_tan": -0.03282821388572176,
+    "V_sag": -0.029437908473638287,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.2355794756985663
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.219282007450587,
+    "V_tan": -0.05941609904913938,
+    "V_sag": -0.0580125944598741,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.5323944250381407
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.62572386721982,
+    "V_tan": -0.0931158942045434,
+    "V_sag": -0.09577705533082155,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.951496875274338
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.032178176155137,
+    "V_tan": -0.1342860680896369,
+    "V_sag": -0.14267689978338038,
+    "lateral_colour": -0.0,
+    "distortion_pct": 1.4965416172016965
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.438648046627774,
+    "V_tan": -0.1833828224359413,
+    "V_sag": -0.19864198049055126,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.1723652140297256
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 16.84513659106218,
+    "V_tan": -0.2409707751921109,
+    "V_sag": -0.263586453140572,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.985097004611448
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 19.2516469219469,
+    "V_tan": -0.3077366952410298,
+    "V_sag": -0.33740884846455255,
+    "lateral_colour": -0.0,
+    "distortion_pct": 3.94230414375627
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 21.658182151844763,
+    "V_tan": -0.3845069114906263,
+    "V_sag": -0.4199921569896257,
+    "lateral_colour": -0.0,
+    "distortion_pct": 5.053177294801103
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 24.06474539340396,
+    "V_tan": -0.47226922523030157,
+    "V_sag": -0.5112039258512633,
+    "lateral_colour": -0.0,
+    "distortion_pct": 6.328765832762739
+   }
+  ],
+  "24_plossl": [
+   {
+    "frac": 0.0,
+    "app_deg": 1.0816700847447427e-13,
+    "V_tan": 0.011187152739486691,
+    "V_sag": 0.009753770914784004,
+    "lateral_colour": -8.096370419510864e-13,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.407978940609333,
+    "V_tan": 0.0017135504113916283,
+    "V_sag": 0.010798401140907818,
+    "lateral_colour": 0.47506470040561505,
+    "distortion_pct": 0.12465476277763177
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.8256834316814015,
+    "V_tan": 0.03868588778003204,
+    "V_sag": 0.054188328047661986,
+    "lateral_colour": 0.9230100411781998,
+    "distortion_pct": 0.5055359083921074
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.263066721586682,
+    "V_tan": 0.10438990227414478,
+    "V_sag": 0.13335021642027764,
+    "lateral_colour": 1.3149827548203175,
+    "distortion_pct": 1.150096843711923
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.730682617123813,
+    "V_tan": 0.1788060229123122,
+    "V_sag": 0.244381694977602,
+    "lateral_colour": 1.6187628125064337,
+    "distortion_pct": 2.07504384490369
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.240426656247994,
+    "V_tan": 0.23285360268052827,
+    "V_sag": 0.38185707520383155,
+    "lateral_colour": 1.79741586828144,
+    "distortion_pct": 3.3088076574697034
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.807068386788725,
+    "V_tan": 0.22956441221241466,
+    "V_sag": 0.5394241217587458,
+    "lateral_colour": 1.8085771913693907,
+    "distortion_pct": 4.899201415566923
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 17.45143796619397,
+    "V_tan": 0.13023158457524112,
+    "V_sag": 0.7113581180415408,
+    "lateral_colour": 1.6048802798233845,
+    "distortion_pct": 6.9286607481498175
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 20.207107749342082,
+    "V_tan": -0.08530659371898511,
+    "V_sag": 0.8962849191125489,
+    "lateral_colour": 1.1358189664946101,
+    "distortion_pct": 9.545452335451522
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 23.134727534264766,
+    "V_tan": -0.3567298038627008,
+    "V_sag": 1.1058750014005179,
+    "lateral_colour": 0.349056381816483,
+    "distortion_pct": 13.030871581408077
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 26.354429744082022,
+    "V_tan": -0.33536425329702513,
+    "V_sag": 1.3858169152892132,
+    "lateral_colour": -0.8218929613911097,
+    "distortion_pct": 17.956634688089814
+   }
+  ],
+  "24_perfect": [
+   {
+    "frac": 0.0,
+    "app_deg": 2.862499213317165e-14,
+    "V_tan": 1.0893472124341414e-05,
+    "V_sag": 9.793423441213751e-06,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.406422959191008,
+    "V_tan": -0.016348517536176072,
+    "V_sag": -0.011909308886700148,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.05820582139890451
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.812847669030303,
+    "V_tan": -0.03937382266209305,
+    "V_sag": -0.033068761329451433,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.23526192342282481
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.219275880169601,
+    "V_tan": -0.06926882358799283,
+    "V_sag": -0.06343928293511952,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.5320325423828098
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.62570934326746,
+    "V_tan": -0.10631434729005983,
+    "V_sag": -0.10296810326047459,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.9510715213902232
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.032149808992296,
+    "V_tan": -0.1508790832087849,
+    "V_sag": -0.15158236937346428,
+    "lateral_colour": -0.0,
+    "distortion_pct": 1.4960321810097765
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.438599028026237,
+    "V_tan": -0.20342768837396263,
+    "V_sag": -0.20918920034557287,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.1717491022713586
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 16.84505875106815,
+    "V_tan": -0.2645314137318771,
+    "V_sag": -0.2756757591101724,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.9843490535965023
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 19.251530728837032,
+    "V_tan": -0.33488170902181286,
+    "V_sag": -0.3509093409923137,
+    "lateral_colour": -0.0,
+    "distortion_pct": 3.941395928874636
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 21.658016712075607,
+    "V_tan": -0.41530741855554526,
+    "V_sag": -0.43473747882737157,
+    "lateral_colour": -0.0,
+    "distortion_pct": 5.052076305236319
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 24.064518451553216,
+    "V_tan": -0.506796381344601,
+    "V_sag": -0.5269880635561563,
+    "lateral_colour": -0.0,
+    "distortion_pct": 6.327434469678317
+   }
+  ],
+  "19_plossl": [
+   {
+    "frac": 0.0,
+    "app_deg": 1.4632904928512567e-13,
+    "V_tan": 0.014132358975129504,
+    "V_sag": 0.012321405381700595,
+    "lateral_colour": -2.698790139836965e-13,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.407980839737154,
+    "V_tan": 0.0027907407220137716,
+    "V_sag": 0.014830721485046144,
+    "lateral_colour": 0.47483503462910587,
+    "distortion_pct": 0.123602058543959
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.8256555169231525,
+    "V_tan": 0.051045947806458845,
+    "V_sag": 0.07298122070571107,
+    "lateral_colour": 0.9229335329767429,
+    "distortion_pct": 0.5038170672702291
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.262954983182703,
+    "V_tan": 0.13694483027258064,
+    "V_sag": 0.1785467637462833,
+    "lateral_colour": 1.3158719753616956,
+    "distortion_pct": 1.1473842360591346
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.730429664558796,
+    "V_tan": 0.23600916017038662,
+    "V_sag": 0.3267437308608811,
+    "lateral_colour": 1.621956843406946,
+    "distortion_pct": 2.0711918074782343
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.239999347721321,
+    "V_tan": 0.312870316039353,
+    "V_sag": 0.510953993890386,
+    "lateral_colour": 1.80493234090418,
+    "distortion_pct": 3.3039325928589935
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.806489895967939,
+    "V_tan": 0.3230463967386813,
+    "V_sag": 0.72351131978797,
+    "lateral_colour": 1.8233280751475278,
+    "distortion_pct": 4.893745784452586
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 17.45081033717213,
+    "V_tan": 0.2212328535637085,
+    "V_sag": 0.9577075659574336,
+    "lateral_colour": 1.630970543812577,
+    "distortion_pct": 6.923381205510193
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 20.206587071529558,
+    "V_tan": -0.012026629186873984,
+    "V_sag": 1.2125474889199879,
+    "lateral_colour": 1.1789980407094176,
+    "distortion_pct": 9.541174321364188
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 23.13435578674705,
+    "V_tan": -0.28950639772786707,
+    "V_sag": 1.503785805404459,
+    "lateral_colour": 0.41761469436664506,
+    "distortion_pct": 13.027605104960749
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 26.353574169097133,
+    "V_tan": -0.14630722412449304,
+    "V_sag": 1.8904589080596446,
+    "lateral_colour": -0.7145615249532746,
+    "distortion_pct": 17.950926296899027
+   }
+  ],
+  "19_perfect": [
+   {
+    "frac": 0.0,
+    "app_deg": 2.862499213317165e-14,
+    "V_tan": 1.7381274061725e-05,
+    "V_sag": 1.5626072062009587e-05,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.4064228502820595,
+    "V_tan": -0.019784737171200783,
+    "V_sag": -0.0138219281335535,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.05781670178919285
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.812846797758421,
+    "V_tan": -0.04626398979172798,
+    "V_sag": -0.03689122553880376,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.23485978771466964
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.219272939624703,
+    "V_tan": -0.07964328364430819,
+    "V_sag": -0.06915747855680694,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.531608392807259
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.625702373079392,
+    "V_tan": -0.12021869355394092,
+    "V_sag": -0.11055776771352452,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.9506158675263388
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.032136195324558,
+    "V_tan": -0.1683733996886782,
+    "V_sag": -0.16100647433666812,
+    "lateral_colour": -0.0,
+    "distortion_pct": 1.49553481780893
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.438575503568021,
+    "V_tan": -0.22458593765340273,
+    "V_sag": -0.220395361039431,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.1711988614476985
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 16.845021395023654,
+    "V_tan": -0.289440946562999,
+    "V_sag": -0.2885936768506649,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.9837335181304825
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 19.251474966913825,
+    "V_tan": -0.36364287494879566,
+    "V_sag": -0.36544828713661515,
+    "lateral_colour": -0.0,
+    "distortion_pct": 3.940701098112198
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 21.657937316469734,
+    "V_tan": -0.44803325729271276,
+    "V_sag": -0.45078382726401584,
+    "lateral_colour": -0.0,
+    "distortion_pct": 5.051286194841986
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 24.064409540933394,
+    "V_tan": -0.5436123748899325,
+    "V_sag": -0.5444028798417201,
+    "lateral_colour": -0.0,
+    "distortion_pct": 6.32653062632087
+   }
+  ],
+  "13_plossl": [
+   {
+    "frac": 0.0,
+    "app_deg": 1.5587550468834684e-13,
+    "V_tan": 0.020658932097204086,
+    "V_sag": 0.018010968626694483,
+    "lateral_colour": -2.698790139836906e-13,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.407983257984907,
+    "V_tan": 0.005190534336517075,
+    "V_sag": 0.023768057596439268,
+    "lateral_colour": 0.4745588644027803,
+    "distortion_pct": 0.12083457417964016
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.825623085849725,
+    "V_tan": 0.07848183208129601,
+    "V_sag": 0.11463150924981369,
+    "lateral_colour": 0.9228369663702259,
+    "distortion_pct": 0.5002606180045666
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.262824217150129,
+    "V_tan": 0.2091802756128741,
+    "V_sag": 0.2787084249554598,
+    "lateral_colour": 1.316921907126384,
+    "distortion_pct": 1.1426493179508057
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.730133006898173,
+    "V_tan": 0.36291695036712474,
+    "V_sag": 0.5092567761288024,
+    "lateral_colour": 1.625745338702107,
+    "distortion_pct": 2.0651015940640116
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.239497376196208,
+    "V_tan": 0.4903679220728684,
+    "V_sag": 0.7970073527121608,
+    "lateral_colour": 1.8138556191728974,
+    "distortion_pct": 3.2966152319520825
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.805808347087464,
+    "V_tan": 0.5303593549163697,
+    "V_sag": 1.1313691737560054,
+    "lateral_colour": 1.8408400616619491,
+    "distortion_pct": 4.88570583811867
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 17.45006517472414,
+    "V_tan": 0.4228854553974955,
+    "V_sag": 1.5034355759288651,
+    "lateral_colour": 1.6619326966556487,
+    "distortion_pct": 6.91547839636828
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 20.20595238045317,
+    "V_tan": 0.14989053644262082,
+    "V_sag": 1.9130219643382635,
+    "lateral_colour": 1.2302052591087975,
+    "distortion_pct": 9.534320956183539
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 23.133860151500212,
+    "V_tan": -0.1421478785085383,
+    "V_sag": 2.384888515226418,
+    "lateral_colour": 0.49883189918622506,
+    "distortion_pct": 13.021697748278482
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 26.352428373692483,
+    "V_tan": 0.26814622921941333,
+    "V_sag": 3.007573927190063,
+    "lateral_colour": -0.5876544075823941,
+    "distortion_pct": 17.941664997960906
+   }
+  ],
+  "13_perfect": [
+   {
+    "frac": 0.0,
+    "app_deg": 4.4527765540489235e-14,
+    "V_tan": 3.712804704063508e-05,
+    "V_sag": 3.3378770787300723e-05,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.4064227530238282,
+    "V_tan": -0.027394438310847008,
+    "V_sag": -0.018056087817935575,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.05664111968861629
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.812846019692657,
+    "V_tan": -0.0615266726165237,
+    "V_sag": -0.04535831307016185,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.23367111688510356
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.219270313651457,
+    "V_tan": -0.10262958602476792,
+    "V_sag": -0.081832216585065,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.530397607465094
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.625696148546238,
+    "V_tan": -0.15103686785432027,
+    "V_sag": -0.12739936958009232,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.9493734808312837
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.0321240380235,
+    "V_tan": -0.20716924828835948,
+    "V_sag": -0.18195557648922808,
+    "lateral_colour": -0.0,
+    "distortion_pct": 1.4942506745494022
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.438554495731065,
+    "V_tan": -0.2715432557252819,
+    "V_sag": -0.2453710107628169,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.1698619062645363
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 16.844988035318302,
+    "V_tan": -0.3447824848546098,
+    "V_sag": -0.31749038830850984,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.982331529899862
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 19.251425170436274,
+    "V_tan": -0.4276318517910311,
+    "V_sag": -0.39813317982622526,
+    "lateral_colour": -0.0,
+    "distortion_pct": 3.939220379000208
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 21.657866414737757,
+    "V_tan": -0.5209754671904365,
+    "V_sag": -0.4870938610150242,
+    "lateral_colour": -0.0,
+    "distortion_pct": 5.049711199672058
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 24.064312281878188,
+    "V_tan": -0.6258589632970398,
+    "V_sag": -0.5841422001318812,
+    "lateral_colour": -0.0,
+    "distortion_pct": 6.324843513858691
+   }
+  ],
+  "10_plossl": [
+   {
+    "frac": 0.0,
+    "app_deg": 2.3220396065246143e-13,
+    "V_tan": 0.02686148491677087,
+    "V_sag": 0.02341766875480629,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.4079845234567423,
+    "V_tan": 0.0074769975175519796,
+    "V_sag": 0.03226045866261419,
+    "lateral_colour": 0.4744205462824956,
+    "distortion_pct": 0.11746657233397961
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.825607301717231,
+    "V_tan": 0.10457395084597272,
+    "V_sag": 0.154207925360503,
+    "lateral_colour": 0.9227867434629737,
+    "distortion_pct": 0.4964971394467721
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.262760176544158,
+    "V_tan": 0.2778639754982522,
+    "V_sag": 0.3738797844025423,
+    "lateral_colour": 1.3174398899493687,
+    "distortion_pct": 1.1382934754367025
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.729987460940816,
+    "V_tan": 0.4835751003482483,
+    "V_sag": 0.6826703103220991,
+    "lateral_colour": 1.627621523661412,
+    "distortion_pct": 2.060060296780719
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.239250752692026,
+    "V_tan": 0.6591126163498814,
+    "V_sag": 1.0687868416004653,
+    "lateral_colour": 1.8182779801600162,
+    "distortion_pct": 3.290943626994025
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.805472675790599,
+    "V_tan": 0.7274209276353812,
+    "V_sag": 1.5188526708457755,
+    "lateral_colour": 1.8495191477432267,
+    "distortion_pct": 4.879640610437241
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 17.44969581949835,
+    "V_tan": 0.6144832779480598,
+    "V_sag": 2.0218621148289464,
+    "lateral_colour": 1.6772730940434741,
+    "distortion_pct": 6.9094238595670765
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 20.205631063255993,
+    "V_tan": 0.30348895284363236,
+    "V_sag": 2.5783855948062633,
+    "lateral_colour": 1.2555621859205637,
+    "distortion_pct": 9.528693667920285
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 23.1335924335119,
+    "V_tan": -0.002982437136054976,
+    "V_sag": 3.221716066150677,
+    "lateral_colour": 0.539013819111149,
+    "distortion_pct": 13.016387786722138
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 26.351807794183973,
+    "V_tan": 0.6595640281037712,
+    "V_sag": 4.068383639179062,
+    "lateral_colour": -0.5249649504255346,
+    "distortion_pct": 17.934440982601394
+   }
+  ],
+  "10_perfect": [
+   {
+    "frac": 0.0,
+    "app_deg": 5.4069429584879776e-14,
+    "V_tan": 6.274639961995731e-05,
+    "V_sag": 5.641012499288189e-05,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.0
+   },
+   {
+    "frac": 0.1,
+    "app_deg": 2.4064227180717874,
+    "V_tan": -0.0346199451912232,
+    "V_sag": -0.022074571019287097,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.055119395421776574
+   },
+   {
+    "frac": 0.2,
+    "app_deg": 4.812845740075356,
+    "V_tan": -0.07602312004096662,
+    "V_sag": -0.05339907449162995,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.23214274405902735
+   },
+   {
+    "frac": 0.30000000000000004,
+    "app_deg": 7.219269369942618,
+    "V_tan": -0.12446587496066502,
+    "V_sag": -0.09387439682272715,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.5288580275002897
+   },
+   {
+    "frac": 0.4,
+    "app_deg": 9.625693911606227,
+    "V_tan": -0.18031965029763178,
+    "V_sag": -0.14341103881621642,
+    "lateral_colour": -0.0,
+    "distortion_pct": 0.9478179414172727
+   },
+   {
+    "frac": 0.5,
+    "app_deg": 12.032119668998241,
+    "V_tan": -0.2440437106361574,
+    "V_sag": -0.20189224419305005,
+    "lateral_colour": -0.0,
+    "distortion_pct": 1.4926741430663526
+   },
+   {
+    "frac": 0.6000000000000001,
+    "app_deg": 14.438546946051664,
+    "V_tan": -0.31619447660915323,
+    "V_sag": -0.2691741753098221,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.1682589735274815
+   },
+   {
+    "frac": 0.7000000000000001,
+    "app_deg": 16.84497604669972,
+    "V_tan": -0.3974374126681147,
+    "V_sag": -0.345086135676565,
+    "lateral_colour": -0.0,
+    "distortion_pct": 2.980696300513941
+   },
+   {
+    "frac": 0.8,
+    "app_deg": 19.2514072748769,
+    "V_tan": -0.4885619666853214,
+    "V_sag": -0.429430839911986,
+    "lateral_colour": -0.0,
+    "distortion_pct": 3.9375463438483305
+   },
+   {
+    "frac": 0.9,
+    "app_deg": 21.657840934517594,
+    "V_tan": -0.590500219571509,
+    "V_sag": -0.5219847301974961,
+    "lateral_colour": -0.0,
+    "distortion_pct": 5.047991084906811
+   },
+   {
+    "frac": 1.0,
+    "app_deg": 24.06427732955754,
+    "V_tan": -0.7043501096203417,
+    "V_sag": -0.6224983391040777,
+    "lateral_colour": -0.0,
+    "distortion_pct": 6.3230690992628125
+   }
+  ]
+ }
+}

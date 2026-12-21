@@ -1,0 +1,54 @@
+GB16_Controller_P1: rule checks
+============================================================
+parts 178, nets 121, pins connected 520, pins marked unused 36
+
+Supply rails (amperes)
+  +24V        24.0 V   source 8.00   loads 5.77   margin  28 %
+      1.00  azimuth driver (2.0 A phase current)
+      1.00  altitude driver
+      0.42  5 V logic regulator at full load
+      0.42  5 V handset regulator at full load
+      1.20  12 V fan regulator at full load (2 A, Stage 4 P4-ELE-2)
+      0.60  12 V dew-heater regulator at full load
+      0.03  status light
+      0.60  12 V accessory regulator at full load (rev J, P3-ELE-7)
+      0.25  fine-stage x driver (rev J, P3-TUB-3; Stage 4 P4-ICD-OI-08: 0.5 A a phase as the CAD actuator, 10 ohm a phase [ASSUME])
+      0.25  fine-stage y driver [ASSUME as x]
+  +5V          5.0 V   source 1.50   loads 1.08   margin  28 %
+      0.10  mount computer GB16-MCU1 at 528 MHz [ASSUME as Teensy 4.1 at 600 MHz]
+      0.50  ESP32 module, peak
+      0.20  two axis encoders
+      0.25  3.3 V regulator
+      0.03  buzzer
+  +5V_AUX      5.0 V   source 1.50   loads 1.10   margin  27 %
+      1.10  handset charging
+  +12V_FAN    12.0 V   source 2.00   loads 0.88   margin  56 %
+      0.88  four 80 mm fans of 0.22 A (9GA0812P4H001, P3-STR-31; Stage 4 P4-ICD-1)
+  +12V_AUX    12.0 V   source 1.00   loads 0.59   margin  41 %
+      0.59  two M2 heaters of 2 W and two eyepiece straps of 1.5 W (rev J, P3-ELE-1/P3-DET-2)
+  +12V_ACC    12.0 V   source 1.00   loads 1.00   margin   0 %
+      1.00  accessory socket, at the regulator's rating (rev J, P3-ELE-7)
+  +3V3         3.3 V   source 0.80   loads 0.16   margin  80 %
+      0.06  two RS-422 transceivers
+      0.04  GPS module
+      0.05  driver logic, four drivers
+      0.01  sensors and pull-ups
+      0.00  ANVIL_OK pull-up 10k, switch closed (anvil fitted), rev L D-029
+
+Notes for the build
+  - Connectors: every pluggable connector is the top-entry type, so that the board fits its enclosure with 9 mm to the front and rear walls; the strip along the rear edge (y below 16) carries low parts only, because the panel connectors reach 6 mm over it, 5 mm above the board.
+  - Driver modules DRV1, DRV2: set each SilentStepStick for step/direction with SPI (its SD_MODE link to VIO), not for its internal motion controller.
+  - Driver modules DRV3, DRV4 (rev J, fine stage): SD_MODE link to GND, so that the TMC5160 runs its own positioning ramp and STEP/DIR become the REFL/REFR home inputs [HUMAN: confirm against the TMC5160 data sheet and the Watterott module before the first build]. They share SCK and SDI with DRV2 and the SDO line with DRV1/DRV2: the firmware must make every driver access from one task (no interleaving).
+  - Rev J protection (P3-ELE-3): every user- or service-accessible connector line has a suppressor to ground near its connector; the parts marked [HUMAN part] are placeholders by standoff class (3.3 V, 5 V, 15 V, 28 V) whose order codes are still to be chosen and confirmed.
+  - Rev J (P3-ELE-9): acrylic conformal coat on both sides after test, masked on all sockets, connectors, the fuse holder and the buzzer.
+  - Rev J (P3-ELE-1): heaters are controlled in closed loop by the firmware (M2 held at max(ambient, dew point + 1 K) from its DS18B20 and the outside BME280); all heater outputs are off while the Teensy is in reset.
+  - Driver current: 2.0 A r.m.s. is set by the firmware over SPI; the 4.2 A motors then give 1.00 N.m usable from rest, 2.3 times what slips the altitude clutch (35 N.m) and 3.9 times what slips the azimuth clutch (31 N.m from rev L, D-030; was 4.9 at 25 N.m) [CALC drive sizing, dvp/stage5/revL/elec].
+  - The 24 V rail must stay below 35 V (driver modules) and 36 V (regulator modules): use a regulated 24 V supply.
+  - Board: four layers (tracks, ground plane, power plane with a 24 V island in the 3.3 V plane, tracks), 1.6 mm, 35 um copper on all four; 24 V input path 2.0 to 2.4 mm wide with seven 0.6 mm vias into the island, motor tracks 1.0 mm, supply branches 0.6 mm, signals 0.25 mm; clearance 0.2 mm; vias 0.8 / 0.4 mm.
+  - Rev L (D-029): J20 is the docking-anvil switch input ANVIL_OK (pin 1, active low, closed = anvil fitted; pin 2 GND). The switch carries only 0.33 mA: it needs gold-plated contacts for logic level [HUMAN part, CAD Sw_AnvilPresent].
+  - Rev L (P5-PRD-2): fit the coding profiles and keys per the part notes before the first plug is mated.
+  - Rev L (P5-PRD-3): TP1..TP12 are bare pads for the bed-of-nails fixture FX-16; keep them free of conformal coat (mask them with the sockets).
+
+Findings: 0
+
+RESULT: no findings

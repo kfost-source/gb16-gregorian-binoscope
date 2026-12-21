@@ -1,0 +1,11 @@
+BLENDER MODEL AGAINST THE CAD MODEL (revision M), PART FOR PART
+======================================================================================
+CAD model: 1729 solids (308 bought, 986 fastener, 12 optic, 351 part, 72 soft)
+  PASS  every CAD solid is in the Blender model: 1729 of 1729
+  PASS  same place, size, volume and mass: 1729 of 1729
+        largest difference: shape 0.001 mm (Ins_Scr_StopGuard_L2); place after the edge finish 0.275 mm (Fork_Handset); volume 9.77 % (Baffle_Stop_1_L); mass 0.000 g
+  PASS  in the Blender model only: 1 engraved scale marks; 2 light path; 10 printed logos and labels
+  PASS  mass of the tube assembly: CAD 91.98 kg, Blender 91.96 kg (the Blender mirrors follow the exact conic surfaces)
+  PASS  mass of the mount: CAD 157.19 kg, Blender 157.19 kg
+
+RESULT: THE TWO MODELS MATCH

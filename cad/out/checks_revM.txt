@@ -1,0 +1,232 @@
+GB-16 revision M: 671 part definitions in the tube assembly, 642 in the mount, 654 fastener definitions, 2608 joints   (46 s)
+tube assembly: 91.98 kg, centre of gravity (0.28, 11.03, 240.5) mm; trunnion axis at y = 11.1, z = 240.7; residual imbalance 0.219 N.m
+leads: 40 leads measured against every solid part; 0 places where a lead passes through a part or goes deeper into its own end than 30 mm3   (52 s)
+eye spacing 65 mm: 1126 solids in the tube assembly, 0 interferences, 0 parts in the light path   (106 s)
+    beam M2-M3 L      closest part Baffle_Primary_L at 3.12 mm from the 27 mm-field beam
+    beam M3-M4 L      closest part M6_Mirror_L at 3.13 mm from the 27 mm-field beam
+    beam M4-M5 L      closest part Carriage_Body_L at 3.67 mm from the 27 mm-field beam
+    beam M5-M6 L      closest part M4_Mirror_L at 3.90 mm from the 27 mm-field beam
+    beam M6-focus L   closest part Focuser_Drawtube_L at 1.42 mm from the 27 mm-field beam
+eye spacing 54 mm: 1126 solids in the tube assembly, 0 interferences, 0 parts in the light path   (120 s)
+    beam M2-M3 L      closest part Baffle_Primary_L at 2.94 mm from the 27 mm-field beam
+    beam M3-M4 L      closest part M6_Mirror_L at 3.13 mm from the 27 mm-field beam
+    beam M4-M5 L      closest part Carriage_Body_L at 3.67 mm from the 27 mm-field beam
+    beam M5-M6 L      closest part M4_Mirror_L at 3.90 mm from the 27 mm-field beam
+    beam M6-focus L   closest part Focuser_Drawtube_L at 1.25 mm from the 27 mm-field beam
+eye spacing 76 mm: 1126 solids in the tube assembly, 0 interferences, 0 parts in the light path   (133 s)
+    beam M2-M3 L      closest part Baffle_Primary_L at 3.29 mm from the 27 mm-field beam
+    beam M3-M4 L      closest part M6_Mirror_L at 3.13 mm from the 27 mm-field beam
+    beam M4-M5 L      closest part Carriage_Body_L at 3.67 mm from the 27 mm-field beam
+    beam M5-M6 L      closest part M4_Mirror_L at 3.90 mm from the 27 mm-field beam
+    beam M6-focus L   closest part Focuser_Drawtube_L at 1.59 mm from the 27 mm-field beam
+closest any part comes to the light path over the whole travel: Focuser_Drawtube_L at 1.25 mm (leg M6-focus L)
+mount: 603 solids, 0 interferences   (143 s)
+tube assembly against the mount at altitude 0 deg: 0 interferences   (143 s)
+tube assembly against the mount at altitude 38 deg: 0 interferences   (144 s)
+trunnion journals in the altitude bearings: gap 0.000 / 0.000 mm
+tube assembly against the mount at altitude 90 deg: 0 interferences   (145 s)
+    overhang (along the arm, across it, mm2): []
+altitude drive plate: 415 cm2 on the face of the right arm, 0.0 mm2 hanging over its edge
+worm gears: centre distance 97.500 mm in altitude (nominal 97.500), 142.500 mm in azimuth (nominal 142.500)
+clearances in the drives (mm):
+    Alt_WormWheel              to Alt_Drive_WormBlock           2.00
+    Alt_WormWheel              to Alt_DriveCover                7.50
+    Alt_ClutchPlate            to Alt_Drive_WormBlock          14.50
+    Alt_DriveHub               to Alt_DrivePlate                4.00
+    Alt_ClutchSleeve           to Alt_DriveCover                1.00
+    Alt_ClutchKnob             to Alt_DriveCover                3.00
+    Alt_ClutchKnob             to Alt_ClutchSleeve              5.00
+    Alt_ClutchSpring_1         to Alt_ClutchKnob                1.00
+    Alt_DriveCover             to Fork_Arm_R                    0.50
+    Alt_ClutchKnob             to Alt_SlowMotionHandwheel      70.82
+    Alt_Drive_Belt             to Alt_DriveCover               12.68
+    Alt_Drive_Motor            to Alt_DriveCover                5.40
+    Alt_Drive_Motor            to Alt_DrivePlate                1.40
+    Alt_Enc_Rotor              to Alt_Enc_Stator                1.10
+    Alt_Enc_Rotor              to Alt_BearingCover_L            4.00
+    Alt_Enc_CableBlock         to Alt_BearingCover_L            4.59
+    Alt_EncoderHub             to Alt_BearingCover_L            6.40
+    Trunnion_Spacer_L          to Alt_BearingCover_L            2.00
+    Alt_Bearing_R              to Alt_DrivePlate                2.00
+    Trunnion_Sleeve_L          to Fork_Arm_L                    1.00
+    Az_WormWheel               to Az_FixedBase                  4.00
+    Az_WheelDisc               to Pier_TopFlange               13.00
+    Az_WheelDisc               to Az_Drive_WormBlock            1.50
+    Az_WormWheel               to Az_Drive_WormBlock            2.00
+    Az_Drive_Pulley_Worm       to Az_FixedBase                  2.14
+    Az_Drive_WormBlock         to Az_FixedBase                  1.00
+    Az_Drive_Belt              to Az_DriveCover                12.68
+    Az_Drive_Motor             to Az_DriveCover                 5.40
+    Az_DriveTube               to Az_Bearing_Inner              2.50
+    Az_DriveTube               to Fork_CrossBeam                0.30
+    Az_ClutchKnob              to Az_ScaleRing                  6.00
+    Az_ClutchShoe              to Az_TubeBush_1                 2.10
+    Az_ClutchShoe              to Az_TubeBush_2                 1.10
+    Az_Enc_Rotor               to Az_Enc_Stator                 1.10
+    Az_Standpipe               to Az_Enc_Stator                 5.40
+    Az_Standpipe               to Az_Enc_Seat                   3.00
+    Az_Standpipe               to Az_WheelDisc                  5.00
+    Az_Standpipe               to Az_DriveTube                 11.00
+    Az_EncoderHub              to Az_Enc_Stator                 6.62
+    Az_SlipRing_Body           to Az_Standpipe                  1.95
+    Az_SlipRing_Rotor          to Az_Hatch                     23.22
+    Az_Enc_Rotor               to Fork_CrossBeam               28.90
+    Az_Enc_Stator              to Fork_CrossBeam               18.00
+    Ctl_Lid                    to Az_DriveCover                92.55
+    Ctl_Box                    to Az_RotatingHousing           23.60
+    Ctl_Antenna                to Fork_Arm_L                   57.52
+    Ctl_Modules                to Ctl_Lid                      15.91
+    Ctl_Connectors             to Ctl_Lid                      11.91
+    Ctl_PowerSwitch            to Ctl_PCB                       7.94
+    Ctl_Conn_USB               to Ctl_Components                8.85
+    Ctl_Conn_Aux               to Ctl_Connectors               11.11
+    Base_Caster_Wheel_1        to Base_CasterPad_1              9.58
+    Base_Caster_Fork_1         to Base_LevellingFoot_Pad_1    134.54
+    Az_Enc_CableBlock          to Az_Enc_Seat                   1.50
+    Az_SlipRing_Dog            to Az_Hatch                     26.00
+    Ctl_PowerSwitch            to Ctl_Box                       0.00
+    Ctl_PowerSwitch            to Ctl_Components               16.51
+    Tube_Conn_Socket           to Fork_Arm_L                    5.50
+    Tube_Conn_Plug             to Fork_Arm_L                    5.50
+    Pwr_Supply                 to Pier_AccessoryTray           63.00
+    Pwr_Supply                 to Base_HubCollar               20.00
+    Pwr_Supply                 to Pier_LiftColumn_Outer         9.00
+    Pwr_Plug                   to Pier_AccessoryTray           87.04
+    Pwr_SupplyBracket          to Pier_TrayClamp               41.00
+azimuth axis: the closest a turning part passes one that stands still on the axis is 1.17 mm (Az_Enc_Stator past Scr_Az_Enc_Rotor_2, 160 pairs measured, 21 fixed parts on the axis)
+azimuth: as the fork turns through 360 degrees, the closest a turning part passes a fixed one is 2.9 mm (Ctl_Lid past Az_GuardDeck, 33 pairs measured); the fixed parts reach z = 803 mm and the tube assembly never comes below z = 985 mm (Eyepiece_EyeCup_R at altitude 90 deg)
+lifting the tube out of the fork (bearing caps, encoder cup, drive cover, clutch knob and springs off; 2 plate screws in the cap out): 0 interferences over 260 mm of lift
+fasteners: 577 threaded fastener definitions measured, 0 with findings   (320 s)
+joints: 2608 registered, 0 with findings; the instrument is 1 connected assembly; 0 part definitions not tied in   (800 s)
+named clearances (mm) at 54 / 65 / 76 mm eye spacing:
+    Carriage_Body_L              to Carriage_Body_R                 4.00   15.00   26.00
+    M4_Bracket_L                 to M4_Bracket_R                    3.09   14.09   25.09
+    M4_Cell_L                    to M4_Cell_R                       3.00   14.00   25.00
+    M4_Mirror_L                  to M4_Mirror_R                     4.50   15.50   26.50
+    IPD_CarriagePlate_L          to IPD_CarriagePlate_R             2.00   13.00   24.00
+    IPD_GuideBlock_1_L           to IPD_GuideBlock_1_R              1.10   12.10   23.10
+    Eyepiece_Body_L              to Eyepiece_Body_R                 8.00   19.00   30.00
+    Focuser_Ring_L               to Focuser_Ring_R                  2.00   13.00   24.00
+    IPD_Rack_L                   to Carriage_Body_R                 1.00    1.00    3.16
+    IPD_Rack_R                   to Carriage_Body_L                 1.00    1.00    3.16
+    Carriage_Body_L              to Optics_BackPlate                2.24    2.24    2.24
+    Carriage_Body_L              to Bridge_Box                      8.00    8.00    3.00
+    M5_AdjScrew_Vertical_L       to IPD_Rail_Bottom                 1.96    1.96    1.96
+    M5_AdjScrew_Vertical_L       to IPD_GuideBlock_2_L              6.55    6.55    6.55
+    M5_AdjScrew_Vertical_L       to IPD_GuideBlock_4_L              4.55    4.55    4.55
+    M5_AdjScrew_Vertical_L       to Optics_BackPlate                3.50    3.50    3.50
+    M5_AdjCap_Vertical_L         to IPD_Rail_Bottom                 7.22    7.22    7.30
+    M5_AdjCap_Horizontal_L       to IPD_GuideBlock_1_L             40.52   40.52   40.52
+    Nut_M5_AdjScrew_Horizontal_L to Scr_GuideBlock_1_1_L           49.13   49.13   49.13
+    Nut_M5_AdjScrew_Vertical_L   to Scr_GuideBlock_2_1_L           11.25   11.25   11.25
+    M3_MergeKnob_Horizontal_L    to Scr_BackPlate_28               17.08   17.08   17.08
+    M3_MergeKnob_Vertical_L      to M3_PullBolt_L                   9.83    9.83    9.83
+    M3_MergeKnob_Vertical_L      to Nut_M3_PivotScrew_L            20.24   20.24   20.24
+    M3_Stalk_L                   to Scr_BackPlate_23                9.97    9.97    9.97
+    M3_Stalk_L                   to Scr_BackPlate_24                9.97    9.97    9.97
+    Optics_BackPlate_Rib_Top     to Carriage_Body_L                 1.04    1.04    1.04
+    Optics_BackPlate_Rib_Top     to IPD_Shutter_L                   0.50    0.50    0.50
+    Optics_BackPlate_Rib_Top     to IPD_CarriagePlate_L             1.00    1.00    1.00
+    Optics_BackPlate_Rib_Top     to IPD_GuideBlock_1_L              1.00    1.00    1.00
+    Optics_BackPlate_Rib_Top     to IPD_Pointer_L                   1.00    1.00    1.00
+    IPD_Scale                    to IPD_Pointer_L                   0.60    0.60    0.60
+    Optics_BackPlate_Rib_Bottom  to IPD_Knob                        8.00    8.00    8.00
+    Optics_BackPlate_Rib_Bottom  to IPD_LowerBearingPlate           1.00    1.00    1.00
+    Optics_BackPlate_Rib_Bottom  to IPD_CarriagePlate_L             1.00    1.00    1.00
+    Scr_BackPlate_33             to IPD_Rack_L                     19.48   14.31    9.47
+    Scr_BackPlate_32             to IPD_Rack_R                     19.48   14.31    9.47
+    Scr_BackPlate_33             to Scr_Rack_L_2                   20.34   15.19   10.01
+    Focuser_ClampPlunger_L       to Focuser_Ring_L                  6.25   11.75   17.25
+    Focuser_ClampPlunger_L       to Eyepiece_Body_L                 0.75    0.75    0.75
+    Focuser_ClampLever_L         to Focuser_Ring_L                 20.74   22.83   25.93
+    Cell_EdgePlunger_1_L         to Fan_Frame_1_L                 129.04  129.04  129.04
+    Nut_Cell_EdgePlunger_1_L     to Tube_L                        445.44  445.44  445.44
+    M2_Cell_L                    to M2_Mirror_L                     1.00    1.00    1.00
+    IPD_Rack_L                   to IPD_PinionBlock                 1.00    1.00    1.00
+    Scr_Rack_L_1                 to IPD_PinionBlock                 1.75    7.25   12.75
+    IPD_Rack_L                   to Optics_BackPlate                1.00    1.00    1.00
+    IPD_Rack_L                   to Bridge_Box                      9.00    8.56    3.16
+    IPD_Rack_R                   to IPD_Rack_L                     12.00   12.00   12.00
+    M4_Cell_L                    to Carriage_Body_L                 5.00    5.00    5.00
+    M4_Mirror_L                  to Carriage_Body_L                 4.50    4.50    4.50
+    M6_Mirror_L                  to M4_Bracket_L                    9.71    9.71    9.71
+    IPD_Shutter_L                to Bridge_Box                      0.60    0.60    0.60
+    Carriage_Body_L              to IPD_PinionBlock                 8.00    8.00    8.94
+    M3_Stalk_L                   to Carriage_Body_L               151.00  145.50  140.00
+    M3_Stalk_L                   to Bridge_Box                      6.33    6.33    6.33
+    IPD_CarriagePlate_L          to IPD_Rail_Top                    3.50    3.50    3.50
+    IPD_Knob                     to Bridge_Box                      5.20    5.20    5.20
+    Bridge_Box                   to Cell_Knob_1_L                  10.70   10.70   10.70
+    Bridge_Box                   to Cell_Knob_2_L                  12.37   12.37   12.37
+    Bridge_Box                   to Cell_Knob_3_L                   9.37    9.37    9.37
+    Bridge_Box                   to Cell_LockRing_3_L              11.35   11.35   11.35
+    Scr_BridgeJoint_16           to Cell_Knob_1_L                  14.80   14.80   14.80
+    Dowel_BridgeJoint_2          to Cell_Knob_1_L                  28.35   28.35   28.35
+    Fan_Frame_1_L                to Cell_Knob_2_L                   9.84    9.84    9.84
+    Fan_Frame_1_L                to Bridge_Box                     50.00   50.00   50.00
+    Scr_EdgePost_1_L             to Fan_Frame_1_L                 109.86  109.86  109.86
+    Trunnion_Saddle_L            to Lift_Handle_Doubler_L           1.00    1.00    1.00
+    Trunnion_Saddle_L            to M1_Mirror_L                   154.82  154.82  154.82
+    Lift_Handle_Doubler_L        to Cell_EdgePost_1_L              24.14   24.14   24.14
+    Spider_Nut_1_L               to Housing_FrontPlate            669.61  669.61  669.61
+    M1_Mirror_L                  to Cell_SafetyClip_1_L             1.60    1.60    1.60
+    M2_Shroud_L                  to Spider_Vane_1_L                57.10   57.10   57.10
+travel: stop pins reach the ends of their slots at 54.0 and 76.5 mm eye spacing (overlap there 0.00 / 0.00 mm3); rack overlap beyond the pinion at the ends 10.0 mm; knob turns 105 degrees for the full 54 to 76 mm
+focus travel: distance from a 29 mm eyepiece barrel to M6 and to the M5-M6 beam (mm)
+    eye spacing 54, eyepiece 0 mm inside the image position (travel -5.5): barrel to M6   9.53, to the rising beam  13.06, focuser can reach it: yes
+    eye spacing 54, eyepiece 3 mm inside the image position (travel -8.5): barrel to M6   6.82, to the rising beam  10.07, focuser can reach it: yes
+    eye spacing 54, eyepiece 5 mm inside the image position (travel -10.5): barrel to M6   5.14, to the rising beam   8.07, focuser can reach it: NO
+    eye spacing 54, eyepiece 8 mm inside the image position (travel -13.5): barrel to M6   2.70, to the rising beam   5.09, focuser can reach it: NO
+    eye spacing 65, eyepiece 0 mm inside the image position (travel +0.0): barrel to M6  14.80, to the rising beam  18.56, focuser can reach it: yes
+    eye spacing 65, eyepiece 3 mm inside the image position (travel -3.0): barrel to M6  11.90, to the rising beam  15.56, focuser can reach it: yes
+    eye spacing 65, eyepiece 5 mm inside the image position (travel -5.0): barrel to M6  10.00, to the rising beam  13.56, focuser can reach it: yes
+    eye spacing 65, eyepiece 8 mm inside the image position (travel -8.0): barrel to M6   7.25, to the rising beam  10.57, focuser can reach it: yes
+    eye spacing 76, eyepiece 0 mm inside the image position (travel +5.5): barrel to M6  20.19, to the rising beam  24.06, focuser can reach it: yes
+    eye spacing 76, eyepiece 3 mm inside the image position (travel +2.5): barrel to M6  17.24, to the rising beam  21.06, focuser can reach it: yes
+    eye spacing 76, eyepiece 5 mm inside the image position (travel +0.5): barrel to M6  15.28, to the rising beam  19.06, focuser can reach it: yes
+    eye spacing 76, eyepiece 8 mm inside the image position (travel -2.5): barrel to M6  12.38, to the rising beam  16.06, focuser can reach it: yes
+M2 assembly: volume of cell, shroud, tilt and spacing hardware outside the 138 mm obstruction: 0.7 mm3 Scr_M2Cell_1_L
+M1 cell: safety clips start 203.8 mm from the axis (clear aperture radius 203.2 mm, blank 206.0 mm)
+M2 spacing travel: 5.0 mm each way (stage against the hub one way, sleeve thread in the ring nut the other)
+carried by the bridge joint: 7131 g, centre of gravity 94.3 mm behind the bulkhead face (x -0.2, y +13.4); dowels 618 mm apart
+moving mass of one carriage with a 0.4 kg eyepiece: 1434 g, centre of gravity (34.8, 44.1, -204.4); fixed part of the module 2539 g
+    Housing              25.44 kg
+    M1_Cell              24.10 kg
+    Tube                 10.02 kg
+    Trunnions             6.51 kg
+    Dampers               5.04 kg
+    M2_Assembly           4.58 kg
+    Bridge                3.88 kg
+    Front_Bridge          3.56 kg
+    Handles               3.13 kg
+    Carriage              1.37 kg
+    Baffle                0.90 kg
+    Fine_Stage_R          0.81 kg
+    M3_Stage              0.80 kg
+    Eyepieces             0.51 kg
+    Tube_Wiring           0.46 kg
+    Fans                  0.45 kg
+    IPD_Slide             0.23 kg
+    Finder                0.18 kg
+    Labels                0.01 kg
+inertia: tube about the altitude axis 19.0 kg.m2; tube and fork about the pier axis 44.5 kg.m2; eyepieces 479 mm from the altitude axis
+mount: rotating part 62.5 kg, fixed part 94.7 kg; complete instrument 249.2 kg
+not modelled (Stage 4 r75 allowance less what rev K models, plus rev L and rev M items not drawn, [EST]): +0.67 kg; instrument with allowance 249.84 kg (REQ-PD-007: 250 kg)
+stability: centre of gravity 977 mm high, worst horizontal offset 160 mm, tipping radius 460 mm -> tips at 17.1 degrees; moment on the azimuth bearing 379 N.m
+    Base                 47.38 kg
+    Fork                 36.00 kg
+    Pier                 28.89 kg
+    Azimuth              18.64 kg
+    Alt_Drive             9.73 kg
+    Az_Drive              7.55 kg
+    Supply                3.20 kg
+    Az_Axis               2.46 kg
+    Controller            1.49 kg
+    Alt_Encoder           1.34 kg
+    Cables                0.52 kg
+    Labels                0.00 kg
+saved GB16_revM.obj   (842 s)
+saved GB16_revM.FCStd and .step: 1729 solids   (853 s)
+saved GB16_TubeAssembly_revM.FCStd and .step: 1126 solids   (857 s)
+exported 1729 solids: OBJ, manifest, BOM (530 lines), fastener schedule (227 lines, 986 fasteners of 103 kinds), joints (2608)   (858 s)
+done

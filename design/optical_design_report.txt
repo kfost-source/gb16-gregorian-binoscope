@@ -1,0 +1,74 @@
+==============================================================================
+GB-16 TWIN-GREGORIAN BINOCULAR TELESCOPE -- OPTICAL PRESCRIPTION (per side)
+==============================================================================
+M1 primary      : dia 406.4 mm, f = 812.8 mm (f/2.00), R = 1625.6 concave, K = -1.0000 (paraboloid)
+M2 secondary    : R = 418.616 mm concave, K = -0.53778 (prolate ellipsoid), f = 209.308 mm
+                  vertex 1054.309 mm in front of M1 vertex (241.509 mm beyond prime focus)
+Magnification   : m = 6.500  ->  system EFL = 5283.2 mm, f/13.00
+Folded back path: M1 vertex -> M3 150.0, M3 -> M4 202.5 (IPD 65), M4 -> M5 37.0, M5 -> M6 56.0, M6 -> focus 70.0  (total 515.5)
+Eyepiece diagonal: M5 at 33.75 deg incidence, M6 at 56.25 deg incidence, both in the vertical plane;
+                  net deviation 45.0 deg (the eyepiece axis rises 45 deg above the tube axis)
+Axis spacing    : 470.0 mm ; IPD range 54-76 mm
+Field           : 27.0 mm fully illuminated = 0.293 deg (17.6 arcmin)
+Plate scale     : 39.04 arcsec/mm ; Airy disc dia (550 nm) = 17.4 um = 0.68 arcsec
+
+On-axis geometric RMS spot radius at nominal focal plane : 0.000000 um  (stigmatic by design)
+On-axis image position in the focal plane (u, v)          : (-0.00000, 0.00000) mm from the eyepiece axis
+Focal point (telescope frame x, y, z)                     : (-202.500, 101.235, -215.067)
+Field  6.75 mm (+x): RMS radius   3.48 um flat focal plane,   2.10 um at best focus (dz = +0.100 mm) ; image at (+6.753, +0.000) mm
+Field  6.75 mm (+y): RMS radius   3.48 um flat focal plane,   2.10 um at best focus (dz = +0.100 mm) ; image at (-0.000, +6.753) mm
+Field 13.50 mm (+x): RMS radius  11.99 um flat focal plane,   4.51 um at best focus (dz = +0.410 mm) ; image at (+13.505, +0.000) mm
+Field 13.50 mm (+y): RMS radius  12.00 um flat focal plane,   4.51 um at best focus (dz = +0.410 mm) ; image at (-0.000, +13.505) mm
+
+Image orientation at the focal plane, in the observer's own frame (u = sideways, v = up while looking
+down the eyepiece): unit object offset -> image offset / (EFL * theta)
+   telescope at +x: object +x -> image (+1.000, +0.000) ; object +y -> image (+0.000, +1.000)   erect
+   telescope at -x: object +x -> image (+1.000, +0.000) ; object +y -> image (+0.000, +1.000)   erect
+   => ERECT and correctly handed in BOTH eyes (no rotation, no mirror flip); relative image rotation left/right = +0.0000 deg
+   for comparison, ONE flat giving the same 45 deg deviation: object +x -> (+1.000, -0.000) ; object +y -> (+0.000, -1.000)
+      i.e. upside down and mirror-reversed -- the reason the diagonal is a mirror pair.
+
+Beam footprints for the full 27 mm field (required clear apertures, minor x major):
+   M2 : dia 125.77 mm
+   M3 : 47.25 x 68.46 mm, centre offset along the major axis +0.87 mm
+   M4 : 36.37 x 52.76 mm over the whole IPD range, offset +0.68 mm
+   M5 : 34.33 x 42.06 mm over the whole IPD range, offset -0.41 mm
+   M6 : 31.24 x 58.64 mm over the whole IPD range, offset -1.18 mm
+
+Selected mirror hardware:
+   M1 : 406.4 mm clear, 412 mm blank, 40 mm edge thickness, 76 mm perforation
+   M2 : 132 mm glass, 127 mm clear aperture (need 125.8), 22 mm thick
+   M3 : 58 x 82.0 x 12 mm elliptical flat (need 47.3 x 68.5)
+   M4 : 41 x 58.0 x 6 mm elliptical flat (need 36.4 x 52.8)
+   M5 : 40 x 47.0 x 6 mm elliptical flat (need 34.3 x 42.1)
+   M6 : 37 x 64.0 x 6 mm elliptical flat (need 31.2 x 58.6)
+   Central obstruction: 138 mm = 34.0 % by diameter, 11.5 % by area
+   M4 pair at minimum IPD (54 mm): each reaches 25.5 mm toward the mid-plane, gap between the two cells 3.0 mm
+
+Baffling:
+   Primary baffle tube : conical, front lip at z = 295 mm, lip inner radius 40.09 mm, base inner radius 31.65 mm, wall 1.2 mm
+   Secondary shroud    : inner radius 67.5 mm, from M2 down to z = 695 mm (critical z = 709.5) -> length 359 mm
+   Perforation         : beam radius at the M1 vertex 29.78 mm, hole radius 38.0 mm
+   Monte-Carlo direct-sky check: 0 of 400000 sampled focal-plane sight lines reach the sky unobstructed
+   Clear-aperture fraction: on-axis 88.48 % , field edge 88.33 % / 88.40 % (obstruction-only ideal 88.47 %)
+   Worst field-edge clear fraction at the two ends of the IPD range: 88.33 %
+
+Reflections and coating budget:
+   6 reflections per side: M1-M4 enhanced aluminium (96 % each), M5-M6 dielectric (99 % each)
+   mirror train reflectance 83.2 % (was 84.9 % with four mirrors): 2.0 % less light = 0.022 mag
+
+Alignment sensitivities:
+   M2 despace -> focus shift: 42.5 mm per mm  (theory m^2+1 = 43.2)
+   M3 tilt -> image shift at focal plane: 0.213 mm per arcmin
+   M4 tilt -> image shift at focal plane: 0.095 mm per arcmin
+   M5 tilt -> image shift at focal plane: 0.073 mm per arcmin  (user image-merge adjustment)
+   M6 tilt -> image shift at focal plane: 0.041 mm per arcmin
+   IPD 54 -> 76 mm moves the focus by -5.50 .. +5.50 mm along the eyepiece axis -> taken up by the helical focusers
+
+Eyepiece table (1.25-in format):
+   40 mm :   132x , exit pupil 3.08 mm , true field  17.6 arcmin
+   32 mm :   165x , exit pupil 2.46 mm , true field  17.6 arcmin
+   24 mm :   220x , exit pupil 1.85 mm , true field  17.6 arcmin
+   19 mm :   278x , exit pupil 1.46 mm , true field  14.7 arcmin
+   13 mm :   406x , exit pupil 1.00 mm , true field  12.1 arcmin
+   10 mm :   528x , exit pupil 0.77 mm , true field   8.2 arcmin

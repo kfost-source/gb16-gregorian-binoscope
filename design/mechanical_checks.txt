@@ -1,0 +1,65 @@
+GB-16 MECHANICAL CHECKS -- measured on the model meshes
+======================================================================================
+1. Requested positions
+  PASS  Fan_Frame_1_L: centre x = +235.0 mm (mirror axis +235.0), y = +158.0, frame 80 x 80 mm
+  PASS  Fan_Frame_2_L: centre x = +235.0 mm (mirror axis +235.0), y = -158.0, frame 80 x 80 mm
+  PASS  Fan_Frame_1_R: centre x = -235.0 mm (mirror axis -235.0), y = +158.0, frame 80 x 80 mm
+  PASS  Fan_Frame_2_R: centre x = -235.0 mm (mirror axis -235.0), y = -158.0, frame 80 x 80 mm
+  PASS  fans are symmetric above/below the mirror axis (y = +158.0 / -158.0)
+  PASS  Lift_Handle_L: z = -6.0 .. 358.0 (centre 176.0); housing shell centre 176.0; overall length 364 mm
+  PASS  Label_Lift_L: centre z = 175.7 (handle centre 176.0)
+  PASS  Lift_Handle_R: z = -6.0 .. 358.0 (centre 176.0); housing shell centre 176.0; overall length 364 mm
+  PASS  Label_Lift_R: centre z = 176.3 (handle centre 176.0)
+  PASS  Logo_Front: centre (+0.2, 190.8), spans x +-28.5, y 183.6..198.1; tube openings start at |x| = 114.9 at that height, top edge of the bridge y = 239.0
+  PASS  vent slots open: top-left 24, top-right 24, bottom-left 24, bottom-right 24 = 96 (was 32)
+  PASS  Fork_Arm_L foot across the beam height: y = -438.0..-222.0, -438.0..-222.0, -438.0..-222.0; cross-beam y = -438.0..-222.0 (centre offset 0.00 mm, width difference 0.00 mm)
+  PASS  Fork_Arm_R foot across the beam height: y = -438.0..-222.0, -438.0..-222.0, -438.0..-222.0; cross-beam y = -438.0..-222.0 (centre offset 0.00 mm, width difference 0.00 mm)
+  PASS  arm-to-beam bolt columns at y = [-400.0, -330.0, -260.0] (mean -330.0), edge distance to the foot 38 mm
+
+2. Static clearances (smallest distance between surfaces, mm)
+  PASS  fans to collimation knobs: 9.3 mm (Fan_Guard_1_L / Cell_Knob_2_L), needed >= 8.0  (finger room)
+  PASS  fans to fold-optics bridge and back plate: 50.0 mm (Fan_Frame_1_L / Bridge_Box), needed >= 20.0
+  PASS  fans to housing shell: 36.1 mm (Fan_Frame_2_R / Housing_Shell), needed >= 10.0
+  PASS  fans to bulkhead screws: 31.5 mm (Fan_Frame_2_R / Scr_Bulkhead_07), needed >= 5.0
+  PASS  jet plates to the M1 cell parts that move in collimation, and to M1: 5.0 mm (JetPlate_L / Cell_Yoke_1_L), needed >= 4.0  (basis: the yokes stand 4 mm above the cell base on wave springs, so no cell part comes down by more than 4 mm in collimation)
+  PASS  jet plates to the cell base: 1.0 mm (JetPlate_L / Cell_Base_L), needed >= 0.5  (basis: drawn 1 mm cut with a foam seal strip, P3-STR-33; fixed to fixed)
+  PASS  handles to trunnions: 43.1 mm (Lift_Handle_L / Trunnion_Flange_L), needed >= 20.0
+  PASS  handle doublers to mirror cells: 22.1 mm (Lift_Handle_Doubler_L / Cell_SafetyClip_1_L), needed >= 3.0
+  PASS  eyepiece bodies left/right: 13.0 mm (Focuser_Ring_L / Focuser_Ring_R), needed >= 3.0
+  PASS  M6 to M4, fixed pair on one carriage (mirrors, cells, bracket): 1.9 mm (M6_Diagonal_L / M4_Quaternary_L), needed >= 1.7  (D-023: 1.4 mm B-rep + 0.25 mm mesh allowance, rounded up)
+  PASS  M5 mirrors to IPD racks and pinion: 5.3 mm (M5_Cell_R / IPD_RackSpacer_R), needed >= 2.0
+  PASS  carriage bodies (turrets) to the bridge box: 8.0 mm (Carriage_Body_L / Bridge_Box), needed >= 1.0
+  PASS  focus rings / eyepieces to back plate, rails and carriage plates (finger room): 5.7 mm (Focuser_Ring_L / Optics_BackPlate_Rib_Top), needed >= 5.0
+  PASS  focuser bodies (non-rotating) to back plate, ribs, rails and carriage plates: 3.1 mm (Focuser_Base_L / Optics_BackPlate_Rib_Top), needed >= 1.0
+  PASS  fold-optics module (plates, knobs, slide) to fans and housing: 115.1 mm (Optics_BackPlate / Fan_Guard_1_L), needed >= 5.0
+  PASS  CAD model revision M, whole instrument: 0 interferences (no exemption for fasteners) and 0 parts in the light path at 54 / 65 / 76 mm eye spacing (closest part to the 27 mm-field beam: 1.25 mm)
+  PASS  CAD model: 577 kinds of threaded fastener measured (seat, clearance holes, thread engaged, standard length): 0 with findings
+  PASS  CAD model: 2608 joints registered, 0 with findings; the instrument is 1 connected assembly, 0 parts not tied in
+  PASS  CAD model: 40 leads measured against every solid part: 0 places where a lead passes through a part
+  PASS  bridge box is joined to the bulkhead: flange seated (gap 0.00 mm), 16 screws on 16 washers, 2 dowels
+  PASS  every joint screw and dowel ends inside the bulkhead: 10.0 to 10.4 mm deep in the 12 mm plate
+  PASS  bridge flange and joint screws to collimation knobs and lock rings: 9.4 mm (Bridge_Box / Cell_Knob_3_L), needed >= 8.0  (finger room)
+  PASS  bridge flange and joint screws to the bulkhead's own perimeter screws: 133.1 mm (Bridge_Box / Scr_Bulkhead_05), needed >= 5.0
+  PASS  bridge flange to fans: 50.0 mm (Bridge_Box / Fan_Frame_1_L), needed >= 20.0
+
+3. Eye-spacing travel
+  PASS  IPD 54 mm: left/right carriages 1.1 mm apart (IPD_GuideBlock_1_L / IPD_GuideBlock_1_R); left rack to right carriage 1.0 mm (Carriage_Body_R); moving optics to fixed parts 1.1 mm (Carriage_Body_L / Optics_BackPlate_Rib_Top)
+  PASS  IPD 65 mm: left/right carriages 12.1 mm apart (IPD_GuideBlock_1_L / IPD_GuideBlock_1_R); left rack to right carriage 1.0 mm (Carriage_Body_R); moving optics to fixed parts 1.1 mm (Carriage_Body_L / Optics_BackPlate_Rib_Top)
+  PASS  IPD 76 mm: left/right carriages 23.1 mm apart (IPD_GuideBlock_1_L / IPD_GuideBlock_1_R); left rack to right carriage 3.2 mm (Carriage_Body_R); moving optics to fixed parts 1.1 mm (Carriage_Body_L / Optics_BackPlate_Rib_Top)
+
+4. Altitude sweep, horizon to zenith
+  PASS  handles to fork: 25.5 mm at altitude 90 deg (Lift_Handle_Grip_L / Fork_Arm_L)
+  PASS  eyepiece end to mount: 145.3 mm at altitude 80 deg (Fan_Guard_2_R / Fork_Handset)
+  PASS  front of the tubes to mount: 513.5 mm at altitude 0 deg (Tube_FrontRing_L / Fork_CrossBeam)
+
+5. Head room (95th-percentile adult head: 166 mm wide, 210 mm long, 244 mm high)
+  PASS  at the main eyepieces (eye point y = 154, z = -268): nearest part of the instrument 33.9 mm from the head (Cbl_EyepieceStrap_L)
+  PASS  head at the main eyepieces to the mount, all altitudes: 228 mm at 90 deg (Az_ClutchKnob)
+        gaze at the eyepieces = pointing altitude - 45 deg
+        altitude  0 deg: the observer looks  -45 deg from horizontal
+        altitude 30 deg: the observer looks  -15 deg from horizontal
+        altitude 45 deg: the observer looks   +0 deg from horizontal
+        altitude 60 deg: the observer looks  +15 deg from horizontal
+        altitude 90 deg: the observer looks  +45 deg from horizontal
+
+RESULT: ALL CHECKS PASS

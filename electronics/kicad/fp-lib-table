@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "GB16")(type "KiCad")(uri "${KIPRJMOD}/GB16.pretty")(options "")(descr "GB-16 controller: plug-in module sockets"))
+)

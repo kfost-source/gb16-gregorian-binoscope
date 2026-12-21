@@ -1,0 +1,134 @@
+references,quantity,value,manufacturer,part number,footprint,note
+BZ1,1,buzzer 5 V,Same Sky (CUI),CEM-1205-IC,Buzzer_12mm_P7.6,"magnetic buzzer with its own drive circuit, 12 mm, pins 7.6 mm apart"
+C1,1,100n 50V,,,0805,"with the two resistors: the transistors turn on over a few milliseconds, which limits the inrush"
+C2 C3,2,470u 50V,Panasonic,EEU-FR1H471,CP_Radial_D12.5_P5.0,
+C4 C6 C8 C10 C28,5,10u 50V,,,1210,
+C5 C7 C9 C11 C29,5,22u 25V,,,1206,
+C12 C13 C14 C16 C18,5,10u 25V,,,1206,
+C15 C17 C20 C22 C24 C26 C27,7,100n,,,0805,
+C19 C21 C23 C25,4,100u 50V,Panasonic,EEU-FR1H101,CP_Radial_D8.0_P3.5,
+C30,1,100n,,,0805,with the 1k: 0.1 ms filter on the anvil-switch lead
+D1,1,12 V zener,Diodes Inc.,BZT52C12-7-F,SOD-123,limits the gate voltage of the two transistors
+D2,1,SMCJ28A,Littelfuse,SMCJ28A,SMC,transient suppressor on the 24 V rail
+D3,1,1N5819HW,Diodes Inc.,1N5819HW-7-F,SOD-123,Schottky 40 V 1 A; feeds the Teensy from the 5 V rail
+D4 D5 D6 D7,4,SM712,Littelfuse,SM712-02HTG,SOT-23-3,surge protection of one RS-422 pair
+D8 D10 D12 D14 D16 D18,6,SS14,onsemi,SS14,SMA,freewheel diode: cathode to the 12 V rail
+D9,1,TVS 15 V uni [HUMAN part],,,SOD-123,"switched fan line on a lead; standoff at least 13.8 V, clamp below the 30 V of the AO3400A [HUMAN: select and confirm the order code]"
+D11,1,TVS 15 V uni [HUMAN part],,,SOD-123,"switched dew1 line on a lead; standoff at least 13.8 V, clamp below the 30 V of the AO3400A [HUMAN: select and confirm the order code]"
+D13,1,TVS 15 V uni [HUMAN part],,,SOD-123,"switched dew2 line on a lead; standoff at least 13.8 V, clamp below the 30 V of the AO3400A [HUMAN: select and confirm the order code]"
+D15,1,TVS 15 V uni [HUMAN part],,,SOD-123,"switched aux4 line on a lead; standoff at least 13.8 V, clamp below the 30 V of the AO3400A [HUMAN: select and confirm the order code]"
+D17,1,TVS 15 V uni [HUMAN part],,,SOD-123,"switched dew3 line on a lead; standoff at least 13.8 V, clamp below the 30 V of the AO3400A [HUMAN: select and confirm the order code]"
+D19,1,TVS 15 V uni [HUMAN part],,,SOD-123,"switched dew4 line on a lead; standoff at least 13.8 V, clamp below the 30 V of the AO3400A [HUMAN: select and confirm the order code]"
+D20,1,TVS 15 V uni [HUMAN part],,,SOD-123,+12V_FAN where it leaves the board [HUMAN: select and confirm the order code]
+D21,1,TVS 15 V uni [HUMAN part],,,SOD-123,+12V_AUX where it leaves the board [HUMAN: select and confirm the order code]
+D22,1,TVS 15 V uni [HUMAN part],,,SOD-123,+12V_ACC where it leaves the board [HUMAN: select and confirm the order code]
+D23,1,TVS 3.3 V uni [HUMAN part],,,SOD-123,one-wire bus on the tube lead [HUMAN: select and confirm the order code]
+D24 D25,2,TVS 3.3 V uni [HUMAN part],,,SOD-123,weather probe lead (outside the box from rev J) [HUMAN: select and confirm the order code]
+D26,1,TVS 3.3 V uni [HUMAN part],,,SOD-123,3.3 V on the leads [HUMAN: select and confirm the order code]
+D27,1,TVS 28 V uni [HUMAN part],,,SOD-123,light-ring line to the switch bezel [HUMAN: select and confirm the order code]
+D28,1,TVS 28 V uni [HUMAN part],,,SOD-123,switch line to the switch bezel (sits near 24 V while open) [HUMAN: select and confirm the order code]
+D29 D30 D31 D32,4,TVS 3.3 V uni [HUMAN part],,,SOD-123,wired-handset line [HUMAN: select and confirm the order code]
+D33,1,TVS 5 V uni [HUMAN part],,,SOD-123,bare charging contacts of the cradle [HUMAN: select and confirm the order code]
+D34,1,TVS 3.3 V uni [HUMAN part],,,SOD-123,Program-button line (the user presses the button) [HUMAN: select and confirm the order code]
+D35,1,TVS 3.3 V uni [HUMAN part],,,SOD-123,fine-stage x home-switch line on the tube lead [HUMAN: select and confirm the order code]
+D36,1,TVS 3.3 V uni [HUMAN part],,,SOD-123,fine-stage y home-switch line on the tube lead [HUMAN: select and confirm the order code]
+D37,1,TVS 28 V bidir. SMCJ28 family [HUMAN],,,SMC,"rev J P3-ELE-3a: bidirectional suppressor at the fused inlet, before the reverse-polarity FET (bidirectional, so a reversed supply does not conduct through it); SMCJ28 family, bidirectional (CA) variant [HUMAN: confirm the order code]"
+D38,1,TVS 3.3 V uni [HUMAN part],,,SOD-123,"docking-anvil switch line on the right-arm lead (rev L, D-029) [HUMAN: select and confirm the order code]"
+DRV1,1,SilentStepStick TMC5160,Watterott,201899-001 (SilentStepStick TMC5160 10-35V V1.5),StepStick_socket,"az motor driver on two 1 x 8 socket strips; 10 to 35 V, up to 3 A r.m.s. with a heat sink and moving air; set here to 2.0 A"
+DRV2,1,SilentStepStick TMC5160,Watterott,201899-001 (SilentStepStick TMC5160 10-35V V1.5),StepStick_socket,"alt motor driver on two 1 x 8 socket strips; 10 to 35 V, up to 3 A r.m.s. with a heat sink and moving air; set here to 2.0 A"
+DRV3,1,SilentStepStick TMC5160,Watterott,201899-001 (SilentStepStick TMC5160 10-35V V1.5),StepStick_socket,fine-stage x driver (P3-TUB-3) on two 1 x 8 socket strips; SPI positioning mode (SD_MODE link to GND); current set over SPI to the actuator's rating [HUMAN: actuator]
+DRV4,1,SilentStepStick TMC5160,Watterott,201899-001 (SilentStepStick TMC5160 10-35V V1.5),StepStick_socket,fine-stage y driver (P3-TUB-3) on two 1 x 8 socket strips; SPI positioning mode (SD_MODE link to GND); current set over SPI to the actuator's rating [HUMAN: actuator]
+F1,1,T 8 A,Schurter,0031.8201,Fuseholder_5x20_PCB,"5 x 20 mm fuse holder OGN, pins 22.5 mm apart; fuse 8 A time-lag"
+F2 F3,2,0.5 A,Bourns,MF-NSMF050/16X-2,1206,"resettable fuse in the encoder's 5 V, 16 V type; 0.75 ohm at most, so the encoder keeps more than the 4.5 V it needs"
+F4,1,0.5 A,Bourns,MF-NSMF050/16X-2,1206,"rev J P3-ELE-3f: resettable fuse in the 3.3 V that leaves the board (GPS, weather probe, tube lead, wired handset): a short in a lead no longer pulls down the logic rail"
+F5,1,1.1 A,Bourns,MF-NSMF110-2,1206,resettable fuse
+J1,1,24 V in,Phoenix Contact,1755736,Terminal_1x02_P5.08,"MSTBVA 2,5/2-G-5,08 top-entry header; from the slip ring"
+J2,1,power switch,Phoenix Contact,1803442,Terminal_1x04_P3.81,"MCV 1,5/4-G-3,81; to the sealed latching switch on the enclosure (EAO 82-6151.2114, red 24 V ring; rev J P3-ELE-2, was the white .2154): closing SW to GND switches the board on; rev L P5-PRD-2: coding position 1 of the MC 1,5 4-way family (profile in the header, key in the plug)"
+J3,1,az motor,Phoenix Contact,1755752,Terminal_1x04_P5.08,"MSTBVA 2,5/4-G-5,08; the two motor phases, in the order of the driver's pins: 1B 1A 2A 2B; rev L P5-PRD-2: coding position 1 of the MSTB 2,5 4-way family (profile in the header, key in the plug)"
+J4,1,alt motor,Phoenix Contact,1755752,Terminal_1x04_P5.08,"MSTBVA 2,5/4-G-5,08; the two motor phases, in the order of the driver's pins: 1B 1A 2A 2B; rev L P5-PRD-2: coding position 2 of the MSTB 2,5 4-way family (profile in the header, key in the plug)"
+J5,1,az encoder,Phoenix Contact,1803468,Terminal_1x06_P3.81,"MCV 1,5/6-G-3,81; BiSS-C encoder: supply, clock pair, data pair; rev L P5-PRD-2: coding position 1 of the MC 1,5 6-way family (profile in the header, key in the plug)"
+J6,1,alt encoder,Phoenix Contact,1803468,Terminal_1x06_P3.81,"MCV 1,5/6-G-3,81; BiSS-C encoder: supply, clock pair, data pair; rev L P5-PRD-2: coding position 2 of the MC 1,5 6-way family (profile in the header, key in the plug)"
+J8,1,GPS,,,Header_1x05_P2.54,"1 x 5 header for a u-blox MAX-M10S module board: supply, serial, time pulse"
+J9,1,weather sensor,,,Header_1x04_P2.54,"1 x 4 header for a BME280 probe (temperature, humidity, pressure: for refraction and dew point); rev J P3-ELE-1: the probe is mounted OUTSIDE the box, shaded from the sky, so that it reads ambient air, not the box's warm air"
+J11,1,tube,Phoenix Contact,1803484,Terminal_1x08_P3.81,"MCV 1,5/8-G-3,81; to the tube: fans, M2 heaters (2 x 2 W, rev J), DS18B20 sensors on the one-wire bus (primary mirrors, one on the back of each M2 (P3-ELE-1), four on the structure for the fine stage (P3-TUB-3))"
+J12,1,accessory 12 V,Phoenix Contact,1803426,Terminal_1x02_P3.81,"switched 12 V, 1 A, on the M12 accessory socket; own regulator from rev J (P3-ELE-7); rev L P5-PRD-2: coding position 1 of the MC 1,5 2-way family (profile in the header, key in the plug, [HUMAN: confirm the maker offers coding on 2-way MC 1,5; else J15 changes pitch])"
+J13,1,handset (wired),Phoenix Contact,1803468,Terminal_1x06_P3.81,"the four ST4 lines, with 3.3 V and ground (kept: whether the handset is wired or wireless is open [HUMAN], R6.1); rev L P5-PRD-2: coding position 3 of the MC 1,5 6-way family (profile in the header, key in the plug)"
+J14,1,cradle 5 V,Phoenix Contact,1803426,Terminal_1x02_P3.81,"charging contacts of the handset cradle; rev L P5-PRD-2: coding position 2 of the MC 1,5 2-way family (profile in the header, key in the plug, [HUMAN: confirm the maker offers coding on 2-way MC 1,5; else J15 changes pitch])"
+J15,1,Program button,Phoenix Contact,1803426,Terminal_1x02_P3.81,"MC 1,5/2-G-3,81; rev J P3-FW-4: to the recessed Program push-button on the box wall (IP67 button [HUMAN part]); rev L P5-PRD-2: coding position 3 of the MC 1,5 2-way family (profile in the header, key in the plug, [HUMAN: confirm the maker offers coding on 2-way MC 1,5; else J15 changes pitch])"
+J16,1,eyepiece heaters,Phoenix Contact,1803442,Terminal_1x04_P3.81,"MCV 1,5/4-G-3,81; rev J (P3-DET-2, OI-ELE-1): the two eyepiece heater straps, 1.5 W each at 12 V (96 ohm); rev L P5-PRD-2: coding position 2 of the MC 1,5 4-way family (profile in the header, key in the plug)"
+J17,1,fine stage x,Phoenix Contact,1803468,Terminal_1x06_P3.81,"MCV 1,5/6-G-3,81; rev J P3-TUB-3: fine-stage x actuator (two phases) and its home switch to GND, via the tube lead; rev L P5-PRD-2: coding position 4 of the MC 1,5 6-way family (profile in the header, key in the plug)"
+J18,1,fine stage y,Phoenix Contact,1803468,Terminal_1x06_P3.81,"MCV 1,5/6-G-3,81; rev J P3-TUB-3: fine-stage y actuator (two phases) and its home switch to GND, via the tube lead; rev L P5-PRD-2: coding position 5 of the MC 1,5 6-way family (profile in the header, key in the plug)"
+J19,1,to Teensy Program pad,,,Header_1x02_P2.54,1 x 2 header; lead to the Teensy 4.1 Program and GND pads [HUMAN H-FM-5: pad location]
+J20,1,anvil switch,Phoenix Contact,"MCV 1,5/3-G-3,81 [HUMAN: Phoenix order no.]",Terminal_1x03_P3.81,"rev L D-029: docking-anvil switch (Sw_AnvilPresent, normally open, closed = anvil fitted) on lead Cbl_AnvilSwitch; pin 1 switch, pin 2 GND, pin 3 not connected; the only 3-way header on the board, so no other plug fits it (P5-PRD-2)"
+MOD1,1,GB16-MCU1 (RT1062 industrial),GB-16 custom (Teensy 4.1 pin-compatible),GB16-MCU1 [HUMAN: custom module to be built; MIMXRT1062CVJ5B + PJRC MKL02Z32VFG4 bootloader chip + W25Q64JV..IM flash],Teensy41_socket,"Stage 4 D-014 (P4-ELE-1): on two 1 x 24 socket strips, Teensy 4.1 outline and edge pin-out; processor MIMXRT1062CVJ5B (NXP IMXRT1060IEC Rev 4: Tj -40 to +105 C, 528 MHz max, 12 x 12 mm 0.8 mm MAPBGA196 like the DVJ6B), every module part rated -40 C or below; firmware built with F_CPU 528 MHz; 3.3 V logic, pins not 5 V tolerant; no VUSB-VIN link on the module. Prototype: a Teensy 4.1 (DEV-16996) fits the same sockets, with the box heater and start-up interlock (D-014 A)"
+MOD2,1,ESP32-DevKitC-32UE,Espressif,ESP32-DevKitC-32UE,ESP32_DevKitC_V4_socket,on two 1 x 19 socket strips; external antenna on its U.FL socket; runs the OnStep Smart Web Server
+Q1,1,SUD50P06-15,Vishay,SUD50P06-15-GE3,TO-252_DPAK,"P-channel 60 V, 15 mOhm; one of two back to back (sources joined, gates joined): blocks a reversed supply"
+Q2,1,SUD50P06-15,Vishay,SUD50P06-15-GE3,TO-252_DPAK,"P-channel 60 V, 15 mOhm; one of two back to back (sources joined, gates joined): switches the board on and off"
+Q3,1,AO3400A,Alpha & Omega,AO3400A,SOT-23-3,low-side switch: fan
+Q4,1,AO3400A,Alpha & Omega,AO3400A,SOT-23-3,low-side switch: dew1
+Q5,1,AO3400A,Alpha & Omega,AO3400A,SOT-23-3,low-side switch: dew2
+Q6,1,AO3400A,Alpha & Omega,AO3400A,SOT-23-3,low-side switch: aux4
+Q7,1,AO3400A,Alpha & Omega,AO3400A,SOT-23-3,low-side switch: dew3
+Q8,1,AO3400A,Alpha & Omega,AO3400A,SOT-23-3,low-side switch: dew4
+Q9,1,2N7002,Nexperia,"2N7002,215",SOT-23-3,"status light, first stage"
+Q10,1,2N7002,Nexperia,"2N7002,215",SOT-23-3,"status light: on when the firmware pulls its status pin low, as OnStepX does"
+Q11,1,2N7002,Nexperia,"2N7002,215",SOT-23-3,buzzer
+R1,1,100k,,,0805,holds the two transistors off until the switch is closed
+R2,1,22k,,,0805,
+R3 R8,2,120R,,,0805,terminates the data pair
+R4 R6 R9 R11,4,"0R, not fitted",,,0805,"link, left open from Stage 4 (D-017, P4-FW-1): the ESP32 no longer reads the encoder"
+R5 R7 R10 R12,4,0R,,,0805,"link, fitted from Stage 4 (D-017, P4-FW-1): the mount computer reads the encoder (BiSS-C) and closes the tracking loop"
+R13 R14,2,10k,,,0805,the driver stays disabled while the Teensy is in reset
+R15,1,10k,,,0805,keeps the shared data-out line defined while no driver is selected
+R16 R17,2,4k7,,,0805,
+R18 R20 R22 R24 R26 R28 R34,7,100R,,,0805,
+R19 R21 R23 R25 R27 R29,6,100k,,,0805,output off while the Teensy is in reset
+R30,1,4k7,,,0805,one-wire pull-up
+R31 R41 R44,3,10k,,,0805,
+R32,1,100R,,,0805,in series with the 24 V light ring of the switch
+R33,1,100k,,,0805,"rev J P3-ELE-2: pulled up, so that with the Teensy in reset the light is off; the firmware dims it by PWM on pin 23"
+R35,1,100k,,,0805,
+R36 R37 R38 R39,4,220R,,,0805,series protection
+R40,1,100R,,,0805,series resistor between the button lead and the Teensy's Program pin
+R42 R45,2,1k,,,0805,
+R43 R46,2,10k,,,0805,REFR (the DIR pin in positioning mode) held inactive
+R47,1,10k,,,0805,both fine-stage drivers stay disabled while the Teensy is in reset
+R48,1,10k,,,0805,ANVIL_OK pull-up: an open switch or lead reads 'anvil not fitted'
+R49,1,1k,,,0805,"series resistor, anvil-switch lead"
+TP1,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +24V_IN; probe for station 1 (FX-16)"
+TP2,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +24V_F; probe for station 1 (FX-16)"
+TP3,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +24V; probe for station 1 (FX-16)"
+TP4,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +5V; probe for station 1 (FX-16)"
+TP5,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +5V_AUX; probe for station 1 (FX-16)"
+TP6,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +12V_FAN; probe for station 1 (FX-16)"
+TP7,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +12V_AUX; probe for station 1 (FX-16)"
+TP8,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +12V_ACC; probe for station 1 (FX-16)"
+TP9,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +3V3; probe for station 1 (FX-16)"
+TP10,1,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, +3V3_EXT; probe for station 1 (FX-16)"
+TP11 TP12,2,test point,,,TestPoint_Pad_D1.5,"rev L P5-PRD-3: bare pad, GND; probe for station 1 (FX-16)"
+U1,1,5 V 1.5 A,Murata,OKI-78SR-5/1.5-W36-C,SIP-3_OKI-78SR,"switching regulator module, 7 to 36 V in: logic"
+U2,1,5 V 1.5 A,Murata,OKI-78SR-5/1.5-W36-C,SIP-3_OKI-78SR,"switching regulator module, 7 to 36 V in: handset charger"
+U3,1,12 V 2 A,Traco Power,TSR 2-24120,SIP-3_TSR-1,"switching regulator module, 15 to 36 V in, 2 A, -40 to +85 C; pins as TSR 1: fans"
+U4,1,12 V 1 A,Traco Power,TSR 1-24120,SIP-3_TSR-1,"switching regulator module, 15 to 36 V in; same pins: RECOM R-78K12-1.0: dew heaters (two M2, two eyepiece straps)"
+U5,1,LD1117S33,STMicroelectronics,LD1117S33CTR,SOT-223,"C version, junction -40 to +125 C (rev J P3-ELE-4; ST DocID2572 Rev 38 table 26 order code, read 2026-12-15); 3.3 V for the drivers' logic, transceivers, GPS and sensors"
+U6,1,SN65HVD30,Texas Instruments,SN65HVD30DR,SOIC-8,"RS-422 driver and receiver for the az encoder (BiSS-C: clock out, data in)"
+U7,1,SN65HVD30,Texas Instruments,SN65HVD30DR,SOIC-8,"RS-422 driver and receiver for the alt encoder (BiSS-C: clock out, data in)"
+U8,1,12 V 1 A,Traco Power,TSR 1-24120,SIP-3_TSR-1,"switching regulator module, 15 to 36 V in; same pins: RECOM R-78K12-1.0: accessory socket (rev J, P3-ELE-7)"
+,2,"socket strip 1 x 24, 2.54 mm",,,,"for MOD1 (GB16-MCU1, Teensy 4.1 outline)"
+,2,"socket strip 1 x 19, 2.54 mm",,,,for the ESP32 board
+,8,"socket strip 1 x 8, 2.54 mm",,,,for the four driver modules
+,4,heat sink 14 x 14 x 10 mm with thermal tape,,,,one on each driver
+,1,"fuse 5 x 20 mm, 8 A time-lag, ceramic, rated for DC (SPT 5x20)",Schurter,0001.2513,,in F1
+,1,"plug MSTB 2,5/2-ST-5,08",Phoenix Contact,1757019,,for J1
+,2,"plug MSTB 2,5/4-ST-5,08",Phoenix Contact,1757035,,for J3 and J4
+,3,"plug MC 1,5/2-ST-3,81",Phoenix Contact,1803578,,"for J12, J14 and J15"
+,2,"plug MC 1,5/4-ST-3,81",Phoenix Contact,1803594,,for J2 and J16
+,5,"plug MC 1,5/6-ST-3,81",Phoenix Contact,1803617,,"for J5, J6, J13, J17 and J18"
+,1,"plug MC 1,5/8-ST-3,81",Phoenix Contact,1803633,,for J11
+,1,"GPS module board with u-blox MAX-M10S and U.FL socket, without LEDs (rev J, P3-ELE-2)",,,,on J8
+,1,"BME280 sensor board without LED, on a shielded lead (rev J, P3-ELE-1/-2)",,,,"on J9; mounted OUTSIDE the enclosure, shaded from the sky (was: in the vent); lead length and place set by the CAD/harness [HUMAN]"
+,1,"recessed push-button, normally open, IP67, panel mount 12 mm (rev J, P3-FW-4)",,,,on J15; box wall beside the M12 service socket [HUMAN part]
+,1,"lead, two wires, 0.14 mm2, 100 mm, with a 1 x 2 socket housing",,,,"J19 to the Teensy's Program and GND pads, soldered at the Teensy [HUMAN H-FM-5]"
+,4,"standoff M3 x 8 mm, brass, and screw M3 x 6",,,,board to enclosure
+,1,"plug MC 1,5/3-ST-3,81",Phoenix Contact,[HUMAN order no.],,"for J20, anvil switch (rev L, D-029)"
+,12,"coding profile (header) and coding key (plug) for MC 1,5 and MSTB 2,5, one distinct position per header within a family (rev L P5-PRD-2)",Phoenix Contact,[HUMAN order no.],,J2 J3 J4 J5 J6 J12 J13 J14 J15 J16 J17 J18; positions in each part's note

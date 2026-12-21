@@ -1,0 +1,1 @@
+R=$(pwd -W); MSYS_NO_PATHCONV=1 QT_QPA_PLATFORM=offscreen GB_ARGS="in=$R/$1 out=$R/$2 mods=$3" timeout 900 "$LOCALAPPDATA/Programs/FreeCAD 26.3/bin/freecad.exe" "$R/apply_fc_gui.py" >/dev/null 2>&1; cat apply_fc.log

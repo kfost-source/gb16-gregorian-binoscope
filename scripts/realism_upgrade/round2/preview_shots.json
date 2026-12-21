@@ -1,0 +1,10 @@
+[{"name":"1_fork_left","focus":["Fork_Arm_L","Fork_Arm_R","Fork_CrossBeam"],"dir":[1,-0.8,0.3],"margin":0.92,"fill":1.5},
+{"name":"2_fork_right","focus":["Fork_Arm_L","Fork_Arm_R","Fork_CrossBeam"],"dir":[-1,-0.8,0.3],"margin":0.92,"fill":1.5},
+{"name":"3_alt_motor","focus":["Alt_Drive_Motor*"],"dir":[-1,0.6,0.5],"margin":1.5,"fill":2,"hide":["Alt_DriveCover"]},
+{"name":"4_az_motor","focus":["Az_Drive_Motor*"],"dir":[-0.8,-1,0.8],"margin":1.5,"fill":2,"hide":["Az_DriveCover","Az_GuardDeck*"]},
+{"name":"5_front","focus":["Front_Bridge"],"dir":[0.3,-1,1],"margin":0.8,"fill":2},
+{"name":"6_dampers_behind","focus":["TMD_Front_X","TMD_Front_Y"],"dir":[0.1,0.35,0.7],"margin":0.9,"fill":6},
+{"name":"7_quick_disconnect","focus":["Alt_BearingCover_L","Alt_QD_Plug"],"dir":[1,0.6,0.3],"margin":1.05,"fill":1.5},
+{"name":"8_rear_cover","focus":["Housing_Bulkhead"],"dir":[0.35,0.9,0.12],"margin":0.75,"fill":1.2,"lens":50,"hide":["*Floor*"]},
+{"name":"9_eyepiece_window","focus":["Eyepiece_Body_L","Eyepiece_Body_R","IPD_Scale"],"dir":[0.3,0.9,0.35],"margin":2.0,"fill":1.2},
+{"name":"10_cover_off","focus":["Housing_Bulkhead"],"dir":[0.35,0.9,0.12],"margin":0.75,"fill":1.5,"lens":50,"hide":["*Floor*","Rear_Cover","Rear_Cover_Trim*","Rear_Cover_Knob*","Rear_Cover_Gasket","Lbl_Cover*","Lbl_Rear_Cover*"]}]

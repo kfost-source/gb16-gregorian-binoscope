@@ -1,0 +1,17 @@
+router: 4571 track segments, 12830 mm; 578 vias; tracks taken up and relaid 75 times; connections not made: 0
+  +5V: one connection narrowed to 0.25 mm
+  FSX_M2B: one connection narrowed to 0.4 mm
+  +5V: one connection narrowed to 0.4 mm
+  AUX4_OUT: one connection narrowed to 0.25 mm
+  +24V: one connection narrowed to 0.4 mm
+  DEW1_OUT: one connection narrowed to 0.4 mm
+  +12V_AUX: one connection narrowed to 0.25 mm
+  FSX_M1A: one connection narrowed to 0.4 mm
+  +24V: one connection narrowed to 0.25 mm
+  DEW1_OUT: one connection narrowed to 0.25 mm
+  FSX_M2A: one connection narrowed to 0.4 mm
+  +24V: one connection narrowed to 0.25 mm
+  FSY_M2A: one connection narrowed to 0.25 mm
+  +12V_ACC: one connection narrowed to 0.25 mm
+  FSY_M1A: one connection narrowed to 0.25 mm
+  FSY_M2A: one connection narrowed to 0.25 mm

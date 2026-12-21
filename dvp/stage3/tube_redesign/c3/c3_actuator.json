@@ -1,0 +1,21 @@
+{
+ "carriage_x_per_um": {
+  "V": -1.622082884692196e-20,
+  "H": -0.34377467707769266
+ },
+ "carriage_y_per_um": {
+  "V": 0.1315568733802379,
+  "H": 0.0
+ },
+ "m1_ry_per_arcsec_left": {
+  "V": 1.0877682308563357e-11,
+  "H": 17.61079269117743,
+  "per": "as"
+ },
+ "stroke_x_um_revH": 470.6571216222345,
+ "stroke_x_um_C2": 126.53637076988383,
+ "stroke_y_um": 110.2184905085936,
+ "resolution_x_um_for_0.25_arcmin": 0.727220521665999,
+ "resolution_y_um_for_0.25_arcmin": 1.9003188018723034,
+ "m1_tilt_resolution_um_at_166mm_for_0.25_arcmin": 0.011428034772723472
+}

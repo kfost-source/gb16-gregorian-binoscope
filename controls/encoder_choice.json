@@ -1,0 +1,8 @@
+{
+ "name": "Celera Motion IncOder Midi Ultra INC-3H-100, inductive, absolute, 20 bit",
+ "bits": {"alt": 20, "az": 20},
+ "accuracy_arcsec": {"alt": 40.0, "az": 40.0},
+ "fine_arcsec": {"alt": 3.0, "az": 3.0},
+ "fine_period_deg": {"alt": 1.0, "az": 1.0},
+ "noise_arcsec": {"alt": 0.6, "az": 0.6}
+}

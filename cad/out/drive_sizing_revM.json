@@ -1,0 +1,108 @@
+{
+ "rev": "M",
+ "load_Nm": {
+  "altitude": {
+   "friction": 0.5406054410035188,
+   "imbalance": 4.701020220015095,
+   "wind": 10.584,
+   "acceleration": 0.6635194601187859,
+   "total": 16.489145121137398
+  },
+  "azimuth": {
+   "friction": 1.6743157381468334,
+   "imbalance": 6.622929840754654,
+   "wind": 8.82,
+   "acceleration": 1.5522365715349693,
+   "total": 18.66948215043646
+  }
+ },
+ "clutch_alt": {
+  "force_N": 1100.6289308176101,
+  "spring_deflection_mm": 0.3415409273535688,
+  "knob_travel_mm": 1.3661637094142751,
+  "knob_turns": 0.9107758062761834,
+  "knob_torque_Nm": 2.9548247977027415,
+  "stop_torque_unshimmed_Nm": 42.699672398370055,
+  "stop_free_travel_mm": 1.75,
+  "shim_nominal_mm": 0.35000000000000003,
+  "stop_torque_Nm": 35.71377384788878,
+  "window_Nm": [
+   34.8,
+   36.2
+  ],
+  "facing_pressure_MPa": 0.12711940119707574
+ },
+ "clutch_az": {
+  "force_N": 1565.6565656565658,
+  "knob_torque_Nm": 1.7689456716875454,
+  "shoe_pressure_MPa": 6.291679879018382
+ },
+ "worm": {
+  "lead_angle_deg": 2.862405226111748,
+  "eta_run": 0.36842750698561233,
+  "eta_start": 0.24940355140468734,
+  "self_locking": true,
+  "axes": {
+   "altitude": {
+    "teeth": 110,
+    "pitch_diameter_mm": 165.0,
+    "tooth_load_N": 424.24242424242425,
+    "allowed_N": 659.172397768196,
+    "factor": 1.5537635090250335,
+    "worm_axial_N": 424.24242424242425
+   },
+   "azimuth": {
+    "teeth": 170,
+    "pitch_diameter_mm": 255.0,
+    "tooth_load_N": 243.13725490196077,
+    "allowed_N": 672.4102292123877,
+    "factor": 2.765558200792885,
+    "worm_axial_N": 243.13725490196077
+   }
+  }
+ },
+ "motor": {
+  "altitude": {
+   "ratio": 330.0,
+   "torque_design_Nm": 0.14127356999308432,
+   "torque_clutch_run_Nm": 0.29986848398947696,
+   "torque_clutch_start_Nm": 0.4429760416704379,
+   "usable_low_speed_Nm": 0.9999999999999998,
+   "usable_at_slew_Nm": 0.9999999999999998,
+   "factor_clutch": 2.2574584310001407,
+   "factor_clutch_at_slew": 3.3347952632297697,
+   "factor_design": 7.078464854034284,
+   "rpm_at_slew": 110.0,
+   "max_slew_rpm": 340,
+   "max_slew_deg_s": 6.181818181818182,
+   "belt_pull_N": 55.661910995238266
+  },
+  "azimuth": {
+   "ratio": 510.0,
+   "torque_design_Nm": 0.10349963428994921,
+   "torque_clutch_run_Nm": 0.1718574000679187,
+   "torque_clutch_start_Nm": 0.25387366421784757,
+   "usable_low_speed_Nm": 0.9999999999999998,
+   "usable_at_slew_Nm": 0.9999999999999998,
+   "factor_clutch": 3.9389670570237065,
+   "factor_clutch_at_slew": 5.818777658714702,
+   "factor_design": 9.661869888337462,
+   "rpm_at_slew": 170.0,
+   "max_slew_rpm": 390,
+   "max_slew_deg_s": 4.588235294117647,
+   "belt_pull_N": 31.900355713237392
+  }
+ },
+ "resolution": {
+  "altitude": {
+   "microstep_arcsec": 0.07670454545454546,
+   "motor_rpm_at_sidereal": 0.22916666666666666
+  },
+  "azimuth": {
+   "microstep_arcsec": 0.04963235294117647,
+   "motor_rpm_at_sidereal": 0.35416666666666663
+  },
+  "axis_encoder_arcsec": 1.2359619140625
+ },
+ "ok": true
+}

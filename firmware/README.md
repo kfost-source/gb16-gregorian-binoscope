@@ -1,0 +1,174 @@
+# GB-16 firmware: the IncOder driver and the settings for the controller board
+
+The controller runs two open-source programs by Howard Dutton, both under GPL-3.0-or-later:
+
+| Program | Runs on | Does |
+|---|---|---|
+| OnStepX | Teensy 4.1 (MOD1) | pointing model, go-to, tracking, step generation, the command set planetarium programs speak |
+| OnStep Smart Web Server (SWS) | ESP32 module (MOD2) | Wi-Fi, web page, and reading the two axis encoders |
+
+Neither knows the Celera Motion IncOder. This folder adds it.
+
+**Status: written and checked by model, not compiled and not run.** There is no C++ compiler and no copy of the two
+programs on this machine. What was checked, and how, is in the last section.
+
+## What is here
+
+| File | What it is |
+|---|---|
+| `incoder/IncOder.h`, `IncOder.cpp` | the driver: class `IncOderBis3`, a sub-class of the firmware's own BiSS-C reader |
+| `apply_incoder.py` | puts the driver into a checked-out copy of both programs and makes the seven small changes that register it |
+| `config/SmartWebServer.Config.gb16.h` | the settings of the Smart Web Server for this board |
+| `config/OnStepX.Config.gb16.h` | the settings of OnStepX for this board and these gears |
+| `test/biss_model.py` | bit-level model of the encoder's frame and of the driver's logic, with 19 checks |
+| `test/test_apply.py` | 18 checks of `apply_incoder.py` on stand-ins for the firmware files |
+| `GPL_COMPLIANCE.md` | what shipping this firmware in a product obliges you to do |
+| `config/partitions_gb16.csv` | rev J: ESP32 flash layout, two OTA slots, otadata, factory NVS "fctry" (P3-FW-5/-6) |
+| `fixture/gen_unit_credentials.py` | rev J: per-unit credentials and factory-NVS input, written at the programming station (P3-FW-6) |
+
+## The encoder's frame
+
+From the maker's product guide (IncOder Midi Ultra, revision 4.11.10, section 5.8, option BIS3):
+
+| | |
+|---|---|
+| Line | RS-422, one clock pair to the encoder, one data pair back; unidirectional BiSS-C, one encoder per line |
+| Clock | 600 kHz to 2 MHz. The firmware's default is 4 MHz, so `BISSC_CLOCK_RATE_KHZ 1000` must be set; the driver refuses to compile otherwise |
+| Frame | Ack for 12 clock cycles, Start, CDS, then 30 bits: D21 to D0, nE, nW, CRC5 to CRC0 |
+| Position | always a 22-bit field, most significant bit first. The 20-bit encoder sets the last two bits to 0, so it moves in steps of 4 counts (1.24″) |
+| nE, nW | nE = 1 means the position is valid; nW is always 1 |
+| CRC | 6 bits over the 24 bits before it, polynomial 0x43, start value 0, sent inverted |
+| Scale | 4,194,304 counts a turn = 11,650.844444 counts a degree |
+| Freshness | the encoder measures every 0.14 ms by itself when it is read more slowly than that; a frame returns the latest finished measurement |
+
+The firmware's BiSS-C reader already handles Ack, Start, CDS, a position field of 8 to 31 bits, the two status bits and a
+6-bit CRC. The driver therefore only sets the field to 22 bits with no turn counter, keeps both status bits active-low,
+and supplies the CRC routine for a 24-bit message.
+
+Not stated by the maker and to be found on the first article: which wire of each pair is the positive one (pair colours:
+data green/black, clock blue/black, supply red/black). If no frame is read, swap the two wires of a pair in the plug, or
+use the firmware's `HIGH_SLO`/`LOW_SLO` and `HIGH_MA`/`LOW_MA` settings.
+
+## Installing it
+
+1. Get both programs at the versions the script was written against: OnStepX 10.30b (commit `7a73235f`) and
+   SmartWebServer 2.11d (commit `8954eb74`), both of 13 December 2026.
+2. `python apply_incoder.py --onstepx <folder> --sws <folder> --check` lists what would change;
+   without `--check` it makes the changes. If a line it expects has moved in a later version it stops and writes nothing.
+3. Copy the lines of `config/*.gb16.h` into each program's `Config.h`.
+4. Build and load: OnStepX for "Teensy 4.1", the Smart Web Server for "ESP32 Dev Module", with the Arduino IDE or
+   `arduino-cli`, as each program's own instructions describe.
+
+The changes the script makes, for doing them by hand:
+
+| File | Change |
+|---|---|
+| `src/lib/encoder/bissc/` (both) | add `IncOder.h`, `IncOder.cpp` |
+| `src/lib/Constants.h` (both) | `#define INCODER_BIS3 13`, `ENC_LAST` 12 → 13 |
+| `src/lib/encoder/EncoderBase.h` (both) | define `HAS_INCODER_BIS3` when an axis uses it; add it to the `HAS_BISS_C` line |
+| `src/lib/encoder/Encoder.h` (both) | `#include "bissc/IncOder.h"` |
+| OnStepX `src/telescope/mount/Mount.axis.cpp` | `#elif AXISn_ENCODER == INCODER_BIS3` creating `IncOderBis3 encAxisn(...)`, for axis 1 and 2 |
+| OnStepX `src/Config.defaults.h` | add it to the two lists of absolute encoders |
+| SWS `src/libApp/encoders/Encoders.h` | add it to the two lists of absolute encoders |
+| SWS `src/libApp/encoders/Encoders.cpp` | the include, and the `#elif` for axis 1 and 2 |
+
+## How the encoders act on the mount
+
+**As the board is fitted**, the ESP32 reads both encoders four times a second, asks OnStepX where it thinks the axes
+are, and when either differs by more than `AXISn_ENCODER_DIFF_LIMIT_TO` it sends OnStepX the encoder angles
+(command `:SX44`). OnStepX takes them as where the tube points and tracks on from there: the coordinates are
+corrected, the tube is not moved. During a go-to the correction is applied just before the end, so the go-to finishes
+on the encoder's reading. This gives:
+
+- the mount knows where it points from the moment it is switched on, with no homing;
+- a hand push or a slipped clutch does not lose the alignment: the next go-to lands, and one go-to brings the object back;
+- go-to accuracy that does not depend on the gears;
+- tracking as smooth as the microstepping, with the worm's periodic error left in it (about ±10″ a worm turn).
+
+**The other way.** OnStepX itself can close a position loop on an absolute encoder, but only on an axis whose driver
+is one of its "servo" types, and then the Teensy must read the encoder. The board has two links for each encoder port
+for this (fitted: ESP32; the open pair beside them: Teensy pins 26/27 and 32/12), and the settings are sketched at the
+end of `config/OnStepX.Config.gb16.h`. This would also take the worm's periodic error out of the tracking and turn the
+tube back by itself after a push (`controls/gb16_sim.py` shows both ways). It is untried, and a closed loop on a
+1.24″ encoder has to be tuned so that it does not hunt. The same driver serves both ways.
+
+## What was checked
+
+| Check | Result |
+|---|---|
+| `test/biss_model.py`: the driver's CRC table and routine against a bit-by-bit CRC, and that against the firmware's existing 26-bit routine; 50,000 frames from a model encoder read back; every single, double and short burst error caught; error bit, dead line, scale | 19 of 19 |
+| `test/test_apply.py`: the script finds and changes the expected lines, keeps line endings, changes nothing twice, refuses a tree it does not recognise | 18 of 18 |
+| Compiled for Teensy 4.1 and ESP32 | **not done**: no toolchain here |
+| `apply_incoder.py` run on the real trees | **not done**: the trees are not on this machine; the stand-ins hold the lines as read from the two repositories on 14 December 2026 |
+| Read a real encoder | **not done** |
+| The settings files | option names taken from the two `Config.h` files as read on 14 December 2026; values from the gear ratios and the board; not run |
+
+## Design revision J (Stage 3, 2026-12-15)
+
+What changed in the settings, and what the GB-16 forks of the two programs must add.  The `GB16_...` lines in
+`config/*.gb16.h` are **fork settings, not upstream options**: the code behind them is still to be written, compiled and
+run (no toolchain on this machine, H-FM-1).  Their behaviour is fixed by the reference implementations named below,
+which are tested on the PC.  Record: `dvp/stage3/integration/revJ_elec/README.md`.
+
+| ID | What | Where | Reference / test |
+|---|---|---|---|
+| P3-ELE-1, P3-DET-2 | M2 heaters (2 x 2 W) in closed loop: M2 held at max(ambient, dew point + 1 K) from its DS18B20 and the BME280, now outside the box; two eyepiece straps (1.5 W) on new outputs 9 and 22, scheduled on the dew-point margin | OnStepX `FEATURE2..6`, `GB16_DEW_*` | `controls/gb16_dew.py`, `controls/test_revj.py` |
+| P3-ELE-2 | status light off in reset (board), dimmed by PWM on pin 23 | board; OnStepX `STATUS_LED` + fork PWM floor [TEST luminance] | - |
+| P3-ELE-6 | limit and home inputs gone: `LIMIT_SENSE`, `AXISn_SENSE_HOME` off | OnStepX | option names [HUMAN confirm] |
+| P3-FW-1 | stall/slip detector, 20 ms poll, 200″ slewing / 10″ tracking, 150″ backlash mask, both drivers off on a trip | SWS `ENCODER_POLLING_RATE_MS 20`, `GB16_STALL_*` (way A; way B waits for D-FM-3) | `dvp/stage3/firmware_motion/stall_detector.py` |
+| P3-FW-3 | 3-star alignment offered and prompted first | `GB16_ALIGN_STARS_DEFAULT 3` | - |
+| P3-FW-4 | Teensy Program line to a button on the box (board J15/J19) | board | `update_recovery_model.py` (100 %) |
+| P3-FW-5 | signed OTA (arduino-esp32 >= 3.3.8, ECDSA P-256) with app rollback; no secure boot, no flash encryption (GPL §6) | SWS `GB16_OTA_*`, `partitions_gb16.csv` | rollback in the prebuilt bootloader [HUMAN] |
+| P3-FW-6 | per-unit credentials from the factory NVS; no compiled-in or empty password; no open AP; reset restores the label credentials. Command ports unchanged (D-FM-2) | SWS `GB16_CREDENTIALS_*`; `fixture/gen_unit_credentials.py` | `--selftest` |
+| P3-FW-7 | worm backlash <= 30″ and PE <= ±10″ to the gear RFQ [ASSUME targets]; per-unit backlash and a 64-point PE table from the factory record | `GB16_BACKLASH_*`, `GB16_PE_TABLE_*` | fixture station 2 |
+| P3-FW-9 | altitude soft limits 0..90° stay 5° inside the new hard stops at −5°/95° | OnStepX `AXIS2_LIMIT_*` (unchanged values) | - |
+| P3-TUB-3 | fine stage under the right eyepiece carriage: DRV3/DRV4 in TMC5160 positioning mode, table (altitude × structure temperature) → x/y, dead band, stroke limits, hold while slewing | `GB16_FS_*` | `controls/gb16_finestage.py`, `controls/test_revj.py` |
+
+Not changed, on purpose: the encoder loop on the Teensy (P3-FW-2, decision D-FM-3), the 2°/s slew cap (P3-FW-8b,
+D-FM-4), the command-port authentication (D-FM-2).
+
+### Fine stage: factory calibration (P3-TUB-3, OI-TR-4)
+
+1. Instrument on the end-of-line alignment fixture (station 2) in a temperature chamber; stage homed on its switches and
+   set to zero; table cleared.
+2. At each soak temperature (−10, 0, 10, 20, 30 °C; soak until the four structure sensors agree within 0.5 K [ASSUME]),
+   step the tube through 0 to 90° altitude in 10° steps and record the right image's vergence error H and V against the
+   left (arcmin) with the fixture's camera, together with the four structure temperatures.
+3. `gb16_finestage.calibrate()` turns the points into the 10 × 9 table (x = H / 0.344 µm, y = −V / 0.132 µm, least-squares
+   bilinear surface); it is written to the factory record (int16, 0.1 µm).
+4. Verify with the correction on, at points between the nodes (for example 45° and 15 °C, 75° and 5 °C): the residual
+   must be within the REQ-AL-002/003 limits.  If the left-right shell difference explains the residual, fit
+   `GB16_FS_GRAD_*`; if it does not, the stage drifts or repeats badly: [TEST] calibration repeatability (OI-TR-4).
+5. In the field the owner can store one trim offset per axis (both eyes on a star); a reset to defaults keeps the table.
+
+## Design revision L (Stage 5, 2026-12-16)
+
+Record, evidence and before → after: `dvp/stage5/revL/elec/README.md`. Host tests (49, the C executed by the validated
+interpreter): `dvp/stage5/revL/elec/fw_tests` (the 29 Stage 4 tests re-pointed at `firmware/`, a check that they did read `firmware/`, and 19 new ones).
+Not compiled for a target (no toolchain, H-FM-1); every OnStepX name in the glue is still H-020.
+
+| Item | What | Files |
+|---|---|---|
+| D-029 | docking-anvil interlock: input ANVIL_OK on Teensy pin 2 (board J20 pin 1, active low, pull-up on the board), debounced 5 × 10 ms, starts "not fitted"; while not fitted the altitude axis does not move (go-to, park, tracking and handset rates in altitude held at 0), azimuth is free; message "Anvil not fitted: altitude locked" | `gb16/gb16_safety.c`, glue, `OnStepX.Config.gb16.h` |
+| P5-SAF-3 | Sun exclusion 15° (target and path; 1 Hz stop while tracking); per-power-cycle filter confirmation; no valid time → go-to refused; J2000 input precessed to the equinox of date first | `gb16/gb16_sun.c` (the Stage 5 safety copy plus its include), `gb16_safety.c`, glue |
+| P5-ENV-5 / P5-SAF-3b | park: altitude 0°, azimuth toward the celestial pole (north / south), path checked against the Sun | `gb16_safety.c`, config |
+| P5-SAF-8 | a slew started from any command channel (app, web page, computer) starts after a 2 s buzzer; wired-handset buttons at once; a stop cancels it | `gb16_safety.c`, glue |
+| P4-INT-61 | power-switch ring: night level (Sun below −6° or no time) default the lowest step, 0 = off allowed | `gb16_safety.c`, config |
+| P5-SAF-15b / P4-INT-62 | fine-stage drivers enabled only for a move (off at "position reached" or after 3 s); `GB16_FS_IHOLD_MA 0` written into IHOLD_IRUN | `gb16_safety.c`, `gb16_finestage.c`, glue, config |
+| D-030 | azimuth clutch 31 N·m noted in the config | config |
+
+## Design revision M (Stage 6, 2026-12-17)
+
+Record, evidence and before → after: `dvp/stage6/revM/elec/README.md`. Host tests (70, the C executed by the validated
+interpreter): `dvp/stage6/revM/elec/fw_tests` (the 29 Stage 4 tests re-pointed at `firmware/` + a check that they did, the 19 rev L
+tests re-pointed with the park lines updated, 12 rev M tests, 9 event-log tests). Not compiled for a target (no toolchain,
+H-FM-1); every OnStepX/SWS name in the glue is still H-020. The controller board stays P1 rev L hardware (OI-072).
+
+| Item | What | Files |
+|---|---|---|
+| D-031 / P6-DEC-1 | slew cap 2.0°/s on both axes from every source: `GB16_SLEW_RATE_MAX_DEGS 2.0`, `gb16_slew_rate_limit`, glue hook `gb16SlewRateFilter` (H-020; fallback `SLEW_RATE_BASE_DESIRED 1.0` if OnStepX has no single rate setter) | `gb16_misc.c`, `gb16_core.h`, glue, config |
+| D-036 / P6-DEC-2 | column permit: `gb16_column_permit` (no slew running or pending); output `GB16_COLUMN_INHIBIT_PIN -1` = not fitted until the next board | `gb16_misc.c`, `gb16_core.h`, glue, config |
+| P6-DEC-6 / OI-073 | fine-stage drivers on a software SPI (SCK 13, SDI 41, SDO 34, CS 30/31; mode 3, 40 bits): `gb16_swspi_tmc_write`; no `SPI.h`, pin 12 (altitude encoder) no longer claimed | `gb16_misc.c`, glue |
+| P6-DEC-6 | park altitude 0.0 → 1.0° (config and core default) | config, `gb16_core.h` |
+| P6-CX-6 | event log: partition `evlog` (data, 0x40, 0x3E0000, 0x10000), ring of 32-byte records with sequence number and CRC, sector erase on entry, power-cut safe; JSON export on the Service page on request only | `gb16_evlog.c`, `gb16_core.h`, `gb16_sws_glue.cpp`, `SmartWebServer.Config.gb16.h`, `partitions_gb16.csv` |
+| D-033 | handset: wired industrial pendant on J13 (ST4 lines), no battery: cradle J14 unused | config comments |

@@ -1,0 +1,6101 @@
+{
+ "rev": "M",
+ "alt_deg": 38.0,
+ "h_axis": 1500.0,
+ "mass": {
+  "ota_g": 91981.97078608871,
+  "ota_cg": [
+   0.2765300183063577,
+   11.027483693698995,
+   240.46825881498717
+  ],
+  "trunnion_y": 11.1,
+  "trunnion_z": 240.7,
+  "carriage_g": 1434.3810031944809,
+  "carriage_cg": [
+   34.81399765498549,
+   44.08063291590817,
+   -204.3896168006805
+  ],
+  "fixed_module_g": 2538.876561918211,
+  "ota_budget_g": {
+   "Housing": 25435.735632796113,
+   "Baffle": 904.1458626290469,
+   "Tube": 10019.496605451179,
+   "Front_Bridge": 3555.6540418962445,
+   "Dampers": 5035.378047596372,
+   "Fans": 452.8839727586392,
+   "M1_Cell": 24102.540143224996,
+   "M2_Assembly": 4582.1161029293,
+   "Bridge": 3879.598890380673,
+   "IPD_Slide": 225.03260016333635,
+   "M3_Stage": 804.2690836684231,
+   "Carriage": 1371.6011255495662,
+   "Fine_Stage_R": 809.2155980904022,
+   "Eyepieces": 510.0,
+   "Handles": 3133.266326323459,
+   "Tube_Wiring": 464.87266723711423,
+   "Finder": 182.29297088802102,
+   "Labels": 7.759710000000087,
+   "Trunnions": 6506.111404506027
+  },
+  "mount_rotating_g": 62484.51907104707,
+  "mount_fixed_g": 94706.3422850226,
+  "total_g": 249172.83214215838,
+  "cg_height_mm": 976.7765782944178,
+  "cg_offset_worst_mm": 160.13943793100466,
+  "tipping_radius_mm": 460.0,
+  "tip_angle_deg": 17.06595832983703,
+  "az_moment_Nm": 379.4851938931535,
+  "mount_budget_g": {
+   "Fork": 36002.68269515879,
+   "Alt_Drive": 9730.678664537716,
+   "Alt_Encoder": 1335.1594027492206,
+   "Azimuth": 18636.164981366648,
+   "Pier": 28889.144768326656,
+   "Az_Drive": 7548.825049044673,
+   "Az_Axis": 2455.2579993062236,
+   "Controller": 1493.792628977268,
+   "Cables": 520.1826672496491,
+   "Supply": 3195.4111968255106,
+   "Base": 47380.23854252725,
+   "Labels": 3.3227599999999753
+  },
+  "allowance_not_modelled_kg": 0.666
+ },
+ "leads": {
+  "count": 40,
+  "hits_tube": [],
+  "hits_mount": []
+ },
+ "interference": {
+  "65.0": [],
+  "54.0": [],
+  "76.0": [],
+  "mount": [],
+  "ota_mount": {
+   "0.0": [],
+   "38.0": [],
+   "90.0": []
+  }
+ },
+ "beam": {
+  "65.0": [],
+  "54.0": [],
+  "76.0": []
+ },
+ "beam_near": {
+  "65.0": [
+   [
+    "M2-M3 L",
+    "Baffle_Primary_L",
+    3.12
+   ],
+   [
+    "M3-M4 L",
+    "M6_Mirror_L",
+    3.13
+   ],
+   [
+    "M4-M5 L",
+    "Carriage_Body_L",
+    3.67
+   ],
+   [
+    "M5-M6 L",
+    "M4_Mirror_L",
+    3.9
+   ],
+   [
+    "M6-focus L",
+    "Focuser_Drawtube_L",
+    1.42
+   ],
+   [
+    "M2-M3 R",
+    "Baffle_Primary_R",
+    3.12
+   ],
+   [
+    "M3-M4 R",
+    "M6_Mirror_R",
+    3.13
+   ],
+   [
+    "M4-M5 R",
+    "Carriage_Body_R",
+    3.67
+   ],
+   [
+    "M5-M6 R",
+    "M4_Mirror_R",
+    3.9
+   ],
+   [
+    "M6-focus R",
+    "Focuser_Drawtube_R",
+    1.42
+   ]
+  ],
+  "54.0": [
+   [
+    "M2-M3 L",
+    "Baffle_Primary_L",
+    2.94
+   ],
+   [
+    "M3-M4 L",
+    "M6_Mirror_L",
+    3.13
+   ],
+   [
+    "M4-M5 L",
+    "Carriage_Body_L",
+    3.67
+   ],
+   [
+    "M5-M6 L",
+    "M4_Mirror_L",
+    3.9
+   ],
+   [
+    "M6-focus L",
+    "Focuser_Drawtube_L",
+    1.25
+   ],
+   [
+    "M2-M3 R",
+    "Baffle_Primary_R",
+    2.94
+   ],
+   [
+    "M3-M4 R",
+    "M6_Mirror_R",
+    3.13
+   ],
+   [
+    "M4-M5 R",
+    "Carriage_Body_R",
+    3.67
+   ],
+   [
+    "M5-M6 R",
+    "M4_Mirror_R",
+    3.9
+   ],
+   [
+    "M6-focus R",
+    "Focuser_Drawtube_R",
+    1.25
+   ]
+  ],
+  "76.0": [
+   [
+    "M2-M3 L",
+    "Baffle_Primary_L",
+    3.29
+   ],
+   [
+    "M3-M4 L",
+    "M6_Mirror_L",
+    3.13
+   ],
+   [
+    "M4-M5 L",
+    "Carriage_Body_L",
+    3.67
+   ],
+   [
+    "M5-M6 L",
+    "M4_Mirror_L",
+    3.9
+   ],
+   [
+    "M6-focus L",
+    "Focuser_Drawtube_L",
+    1.59
+   ],
+   [
+    "M2-M3 R",
+    "Baffle_Primary_R",
+    3.29
+   ],
+   [
+    "M3-M4 R",
+    "M6_Mirror_R",
+    3.13
+   ],
+   [
+    "M4-M5 R",
+    "Carriage_Body_R",
+    3.67
+   ],
+   [
+    "M5-M6 R",
+    "M4_Mirror_R",
+    3.9
+   ],
+   [
+    "M6-focus R",
+    "Focuser_Drawtube_R",
+    1.59
+   ]
+  ]
+ },
+ "trunnion_in_bearing_mm": [
+  2.4245343728310703e-16,
+  2.4245343728310703e-16
+ ],
+ "drive_fit": {
+  "alt_plate_area_mm2": 41482.50750161443,
+  "alt_plate_overhang_mm2": 0.0,
+  "alt_plate_overhang_at": [],
+  "alt_centre_distance_mm": 97.49999999999991,
+  "az_centre_distance_mm": 142.50000000000017,
+  "clearance": {
+   "Alt_WormWheel | Alt_Drive_WormBlock": 2.0,
+   "Alt_WormWheel | Alt_DriveCover": 7.5,
+   "Alt_ClutchPlate | Alt_Drive_WormBlock": 14.5,
+   "Alt_DriveHub | Alt_DrivePlate": 4.0,
+   "Alt_ClutchSleeve | Alt_DriveCover": 1.0,
+   "Alt_ClutchKnob | Alt_DriveCover": 3.0,
+   "Alt_ClutchKnob | Alt_ClutchSleeve": 5.0,
+   "Alt_ClutchSpring_1 | Alt_ClutchKnob": 1.0,
+   "Alt_DriveCover | Fork_Arm_R": 0.5,
+   "Alt_ClutchKnob | Alt_SlowMotionHandwheel": 70.82,
+   "Alt_Drive_Belt | Alt_DriveCover": 12.68,
+   "Alt_Drive_Motor | Alt_DriveCover": 5.4,
+   "Alt_Drive_Motor | Alt_DrivePlate": 1.4,
+   "Alt_Enc_Rotor | Alt_Enc_Stator": 1.1,
+   "Alt_Enc_Rotor | Alt_BearingCover_L": 4.0,
+   "Alt_Enc_CableBlock | Alt_BearingCover_L": 4.59,
+   "Alt_EncoderHub | Alt_BearingCover_L": 6.4,
+   "Trunnion_Spacer_L | Alt_BearingCover_L": 2.0,
+   "Alt_Bearing_R | Alt_DrivePlate": 2.0,
+   "Trunnion_Sleeve_L | Fork_Arm_L": 1.0,
+   "Az_WormWheel | Az_FixedBase": 4.0,
+   "Az_WheelDisc | Pier_TopFlange": 13.0,
+   "Az_WheelDisc | Az_Drive_WormBlock": 1.5,
+   "Az_WormWheel | Az_Drive_WormBlock": 2.0,
+   "Az_Drive_Pulley_Worm | Az_FixedBase": 2.14,
+   "Az_Drive_WormBlock | Az_FixedBase": 1.0,
+   "Az_Drive_Belt | Az_DriveCover": 12.68,
+   "Az_Drive_Motor | Az_DriveCover": 5.4,
+   "Az_DriveTube | Az_Bearing_Inner": 2.5,
+   "Az_DriveTube | Fork_CrossBeam": 0.3,
+   "Az_ClutchKnob | Az_ScaleRing": 6.0,
+   "Az_ClutchShoe | Az_TubeBush_1": 2.1,
+   "Az_ClutchShoe | Az_TubeBush_2": 1.1,
+   "Az_Enc_Rotor | Az_Enc_Stator": 1.1,
+   "Az_Standpipe | Az_Enc_Stator": 5.4,
+   "Az_Standpipe | Az_Enc_Seat": 3.0,
+   "Az_Standpipe | Az_WheelDisc": 5.0,
+   "Az_Standpipe | Az_DriveTube": 11.0,
+   "Az_EncoderHub | Az_Enc_Stator": 6.62,
+   "Az_SlipRing_Body | Az_Standpipe": 1.95,
+   "Az_SlipRing_Rotor | Az_Hatch": 23.22,
+   "Az_Enc_Rotor | Fork_CrossBeam": 28.9,
+   "Az_Enc_Stator | Fork_CrossBeam": 18.0,
+   "Ctl_Lid | Az_DriveCover": 92.55,
+   "Ctl_Box | Az_RotatingHousing": 23.6,
+   "Ctl_Antenna | Fork_Arm_L": 57.52,
+   "Ctl_Modules | Ctl_Lid": 15.91,
+   "Ctl_Connectors | Ctl_Lid": 11.91,
+   "Ctl_PowerSwitch | Ctl_PCB": 7.94,
+   "Ctl_Conn_USB | Ctl_Components": 8.85,
+   "Ctl_Conn_Aux | Ctl_Connectors": 11.11,
+   "Base_Caster_Wheel_1 | Base_CasterPad_1": 9.58,
+   "Base_Caster_Fork_1 | Base_LevellingFoot_Pad_1": 134.54,
+   "Az_Enc_CableBlock | Az_Enc_Seat": 1.5,
+   "Az_SlipRing_Dog | Az_Hatch": 26.0,
+   "Ctl_PowerSwitch | Ctl_Box": 0.0,
+   "Ctl_PowerSwitch | Ctl_Components": 16.51,
+   "Tube_Conn_Socket | Fork_Arm_L": 5.5,
+   "Tube_Conn_Plug | Fork_Arm_L": 5.5,
+   "Pwr_Supply | Pier_AccessoryTray": 63.0,
+   "Pwr_Supply | Base_HubCollar": 20.0,
+   "Pwr_Supply | Pier_LiftColumn_Outer": 9.0,
+   "Pwr_Plug | Pier_AccessoryTray": 87.04,
+   "Pwr_SupplyBracket | Pier_TrayClamp": 41.0
+  },
+  "az_sweep_clearance": [
+   2.909999999999968,
+   "Ctl_Lid",
+   "Az_GuardDeck",
+   220.0
+  ],
+  "az_sweep_pairs": 33,
+  "az_axis_sweep_clearance": [
+   1.1704699910719487,
+   "Az_Enc_Stator",
+   "Scr_Az_Enc_Rotor_2",
+   150.0
+  ],
+  "az_axis_sweep_pairs": 160,
+  "tube_low": [
+   985.18938130031,
+   "Eyepiece_EyeCup_R",
+   90.0
+  ],
+  "lift_out": {
+   "removed": [
+    "Fork_BearingCap_",
+    "Scr_BearingCap_",
+    "Alt_DriveCover",
+    "Scr_AltDriveCover",
+    "Alt_BearingCover_L",
+    "Scr_AltCover_L",
+    "Scr_AltCupTail",
+    "Alt_Enc_Stator",
+    "Alt_Enc_CableBlock",
+    "Scr_Alt_Enc_Stator",
+    "Dowel_Alt_Enc_Stator",
+    "Alt_ClutchKnob",
+    "Alt_ClutchSpring",
+    "Alt_ClutchWasher",
+    "Alt_ClutchThrustBearing",
+    "Scr_AltDrivePlate_1",
+    "Scr_AltDrivePlate_2"
+   ],
+   "steps_mm": [
+    2,
+    5,
+    10,
+    20,
+    35,
+    50,
+    70,
+    100,
+    140,
+    180,
+    220,
+    260
+   ],
+   "hits": []
+  }
+ },
+ "fasteners": {
+  "definitions": 577,
+  "findings": [],
+  "rows": [
+   {
+    "name": "Scr_Bulkhead_01",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_02",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_03",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_04",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_05",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_06",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_07",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_08",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_09",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_10",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_11",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_12",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_13",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_14",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_15",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_16",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_17",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_18",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_19",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Bulkhead_20",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_01",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_02",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_03",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_04",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_05",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_06",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_07",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_08",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_09",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_10",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_11",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_12",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_13",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_14",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_15",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_16",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_17",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_18",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_19",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontPlate_20",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.45,
+    "engaged": 7.55,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Baffle_1",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Baffle_2",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Baffle_3",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Baffle_4",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Baffle_5",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Baffle_6",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_01",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_02",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_03",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_04",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_05",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_06",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_07",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_08",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_09",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_10",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_11",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_12",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_13",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_14",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_15",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_16",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeFlange_17",
+    "designation": "ISO 4762 - M4 x 20 - A2-70",
+    "grip": 12.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_FrontBridge_1",
+    "designation": "ISO 4762 - M5 x 30 - A2-70",
+    "grip": 19.5,
+    "engaged": 10.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_FrontBridge_2",
+    "designation": "ISO 4762 - M5 x 30 - A2-70",
+    "grip": 19.5,
+    "engaged": 10.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_FrontBridge_3",
+    "designation": "ISO 4762 - M5 x 30 - A2-70",
+    "grip": 19.5,
+    "engaged": 10.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_FrontBridge_4",
+    "designation": "ISO 4762 - M5 x 30 - A2-70",
+    "grip": 19.5,
+    "engaged": 10.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_FrontBridge_5",
+    "designation": "ISO 4762 - M5 x 30 - A2-70",
+    "grip": 19.5,
+    "engaged": 10.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_FrontBridge_6",
+    "designation": "ISO 4762 - M5 x 30 - A2-70",
+    "grip": 19.5,
+    "engaged": 10.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TMD_Rear_X_1",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TMD_Rear_X_2",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TMD_Rear_Y_1",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TMD_Rear_Y_2",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TMD_Front_X_1",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TMD_Front_X_2",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TMD_Front_Y_1",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TMD_Front_Y_2",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_Fan_1_1",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 26.6,
+    "engaged": 8.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Fan_1_2",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 26.6,
+    "engaged": 8.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Fan_1_3",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 26.6,
+    "engaged": 8.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Fan_1_4",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 26.6,
+    "engaged": 8.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Fan_2_1",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 26.6,
+    "engaged": 8.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Fan_2_2",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 26.6,
+    "engaged": 8.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Fan_2_3",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 26.6,
+    "engaged": 8.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Fan_2_4",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 26.6,
+    "engaged": 8.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CellBase_A1",
+    "designation": "ISO 4762 - M8 x 25 - A2-70",
+    "grip": 14.6,
+    "engaged": 10.4,
+    "ok": true,
+    "findings": [],
+    "need": 8.0
+   },
+   {
+    "name": "Scr_CellBase_B",
+    "designation": "ISO 4762 - M8 x 25 - A2-70",
+    "grip": 14.6,
+    "engaged": 10.4,
+    "ok": true,
+    "findings": [],
+    "need": 8.0
+   },
+   {
+    "name": "Scr_CellBase_A2",
+    "designation": "ISO 4762 - M8 x 25 - A2-70",
+    "grip": 14.6,
+    "engaged": 10.4,
+    "ok": true,
+    "findings": [],
+    "need": 8.0
+   },
+   {
+    "name": "Scr_JetPlate_1",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 1.5,
+    "engaged": 6.5,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_JetPlate_2",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 1.5,
+    "engaged": 6.5,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_JetPlate_3",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 1.5,
+    "engaged": 6.5,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_JetPlate_4",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 1.5,
+    "engaged": 6.5,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_JetPlate_5",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 1.5,
+    "engaged": 6.5,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_JetPlate_6",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 1.5,
+    "engaged": 6.5,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_JetPlate_7",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 1.5,
+    "engaged": 6.5,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_JetPlate_8",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 1.5,
+    "engaged": 6.5,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CellKnob_1",
+    "designation": "ISO 4027 - M4 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_CellKnob_2",
+    "designation": "ISO 4027 - M4 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_CellKnob_3",
+    "designation": "ISO 4027 - M4 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_EdgePost_1",
+    "designation": "ISO 4762 - M6 x 25 - A2-70",
+    "grip": 12.0,
+    "engaged": 13.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_SafetyClip_1",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 3.0,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_EdgePost_2",
+    "designation": "ISO 4762 - M6 x 25 - A2-70",
+    "grip": 12.0,
+    "engaged": 13.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_SafetyClip_2",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 3.0,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_EdgePost_3",
+    "designation": "ISO 4762 - M6 x 25 - A2-70",
+    "grip": 12.0,
+    "engaged": 13.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_SafetyClip_3",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 3.0,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_EdgePost_4",
+    "designation": "ISO 4762 - M6 x 25 - A2-70",
+    "grip": 12.0,
+    "engaged": 13.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_SafetyClip_4",
+    "designation": "ISO 4762 - M4 x 12 - A2-70",
+    "grip": 3.0,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_M2Cell_1",
+    "designation": "ISO 10642 - M3 x 8 - A2-70",
+    "grip": 2.0,
+    "engaged": 5.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_M2Cell_2",
+    "designation": "ISO 10642 - M3 x 8 - A2-70",
+    "grip": 2.0,
+    "engaged": 5.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_M2Cell_3",
+    "designation": "ISO 10642 - M3 x 8 - A2-70",
+    "grip": 2.0,
+    "engaged": 5.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_M2Cell_4",
+    "designation": "ISO 10642 - M3 x 8 - A2-70",
+    "grip": 2.0,
+    "engaged": 5.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_M2Cell_5",
+    "designation": "ISO 10642 - M3 x 8 - A2-70",
+    "grip": 2.0,
+    "engaged": 5.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_M2Cell_6",
+    "designation": "ISO 10642 - M3 x 8 - A2-70",
+    "grip": 2.0,
+    "engaged": 5.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "M2_PullBolt",
+    "designation": "ISO 4762 - M6 x 25 - A2-70",
+    "grip": 18.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "M2_TransportScrew_1",
+    "designation": "ISO 4026 - M3 x 16 - A2-70",
+    "grip": 0.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M2_TransportScrew_2",
+    "designation": "ISO 4026 - M3 x 16 - A2-70",
+    "grip": 0.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_M2Stage_1",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 8.0,
+    "engaged": 4.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_M2Stage_2",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 8.0,
+    "engaged": 4.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_M2Stage_3",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 8.0,
+    "engaged": 4.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "M2_PinchScrew",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 9.6,
+    "engaged": 6.4,
+    "ok": true,
+    "findings": [],
+    "need": 3.6
+   },
+   {
+    "name": "M2_KeyScrew",
+    "designation": "ISO 4028 - M4 x 8 - A2-70",
+    "grip": 0.0,
+    "engaged": 5.76,
+    "ok": true,
+    "findings": [],
+    "need": 3.6
+   },
+   {
+    "name": "Spider_Stud_1",
+    "designation": "ISO 4026 - M5 x 25 - A2-70",
+    "grip": 0.0,
+    "engaged": 5.9,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Spider_Stud_2",
+    "designation": "ISO 4026 - M5 x 25 - A2-70",
+    "grip": 0.0,
+    "engaged": 5.9,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Spider_Stud_3",
+    "designation": "ISO 4026 - M5 x 25 - A2-70",
+    "grip": 0.0,
+    "engaged": 5.9,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Spider_Stud_4",
+    "designation": "ISO 4026 - M5 x 25 - A2-70",
+    "grip": 0.0,
+    "engaged": 5.9,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BridgeJoint_01",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_02",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_03",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_04",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_05",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_06",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_07",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_08",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_09",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_10",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_11",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_12",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_13",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_14",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_15",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BridgeJoint_16",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.6,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_01",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_02",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_03",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_04",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_05",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_06",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_07",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_08",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_09",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_10",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_11",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_12",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_13",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_14",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_15",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_16",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_17",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_18",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_19",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_20",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_21",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_22",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_23",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_24",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_25",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_26",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_27",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_28",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_29",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 10.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_30",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 10.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_31",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 10.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_32",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 10.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_33",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 10.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlate_34",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 10.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_BackPlateRib_Top_1",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Top_2",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Top_3",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Top_4",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Top_5",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Top_6",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Top_7",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Bottom_1",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Bottom_2",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Bottom_3",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Bottom_4",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Bottom_5",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_BackPlateRib_Bottom_6",
+    "designation": "ISO 10642 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_RailFitted_Top_01",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Top_02",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Top_03",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_Rail_Top_04",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 3.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Rail_Top_05",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 3.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Rail_Top_06",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 3.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Rail_Top_07",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 3.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_RailFitted_Top_08",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Top_09",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Top_10",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Bottom_01",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Bottom_02",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Bottom_03",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_Rail_Bottom_04",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 3.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Rail_Bottom_05",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 3.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Rail_Bottom_06",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 3.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Rail_Bottom_07",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 3.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_RailFitted_Bottom_08",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Bottom_09",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_RailFitted_Bottom_10",
+    "designation": "Fitted screw M3, 4.0 mm ground shank m6, 8 mm shank + 3 mm thread, hardened stainless 1.4125, custom (rev J, P3-STR-21)",
+    "grip": 8.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_PinionBlock_1",
+    "designation": "ISO 10642 - M3 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_PinionBlock_2",
+    "designation": "ISO 10642 - M3 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_LowerBearingPlate_1",
+    "designation": "ISO 10642 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_LowerBearingPlate_2",
+    "designation": "ISO 10642 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_IPDKnob",
+    "designation": "ISO 4027 - M3 x 8 - A2-70",
+    "grip": 0.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M3_PullBolt",
+    "designation": "ISO 4762 - M6 x 45 - A2-70",
+    "grip": 29.6,
+    "engaged": 15.4,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_GuideBlock_1_1",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_1_2",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_1_3",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_1_4",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_2_1",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_2_2",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_2_3",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_2_4",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_3_1",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_3_2",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_3_3",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_3_4",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_4_1",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_4_2",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_4_3",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_GuideBlock_4_4",
+    "designation": "ISO 4762 - M3 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_Body_1",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 4.0,
+    "engaged": 12.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Body_2",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 4.0,
+    "engaged": 12.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Body_3",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 4.0,
+    "engaged": 9.54,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Body_4",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 4.0,
+    "engaged": 9.54,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_StageLock_X_1_L",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageLock_X_2_L",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageLock_Y_1_L",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageLock_Y_2_L",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageLug_X_R",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageLug_Y_R",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageBracket_X_1_R",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageBracket_X_2_R",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageBracket_Y_1_R",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_StageBracket_Y_2_R",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_M4Bracket_1",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_M4Bracket_2",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "M4_Push_1",
+    "designation": "ISO 4026 - M3 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M4_Push_2",
+    "designation": "ISO 4026 - M3 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M4_Push_3",
+    "designation": "ISO 4026 - M3 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M4_Pull",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 8.0,
+    "engaged": 4.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_M6Cover_1",
+    "designation": "ISO 4762 - M2 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_M6Cover_2",
+    "designation": "ISO 4762 - M2 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_M6Cover_3",
+    "designation": "ISO 4762 - M2 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_M6Cover_4",
+    "designation": "ISO 4762 - M2 x 8 - A2-70",
+    "grip": 5.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M6_Push_1",
+    "designation": "ISO 4026 - M3 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M6_Push_2",
+    "designation": "ISO 4026 - M3 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M6_Push_3",
+    "designation": "ISO 4026 - M3 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "M6_Pull",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 8.5,
+    "engaged": 3.5,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_Focuser_1",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Focuser_2",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Focuser_3",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Focuser_4",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Rack_L_1",
+    "designation": "ISO 4762 - M2.5 x 12 - A2-70",
+    "grip": 7.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Rack_L_2",
+    "designation": "ISO 4762 - M2.5 x 12 - A2-70",
+    "grip": 7.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Rack_R_1",
+    "designation": "ISO 4762 - M2.5 x 12 - A2-70",
+    "grip": 7.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Rack_R_2",
+    "designation": "ISO 4762 - M2.5 x 12 - A2-70",
+    "grip": 7.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Shutter_1",
+    "designation": "ISO 4762 - M2 x 5 - A2-70",
+    "grip": 1.5,
+    "engaged": 3.5,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_Shutter_2",
+    "designation": "ISO 4762 - M2 x 5 - A2-70",
+    "grip": 1.5,
+    "engaged": 3.5,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_Handle_1",
+    "designation": "ISO 7380-1 - M5 x 20 - A2-70",
+    "grip": 8.68,
+    "engaged": 8.09,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_Handle_2",
+    "designation": "ISO 7380-1 - M5 x 20 - A2-70",
+    "grip": 8.17,
+    "engaged": 8.03,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_Handle_3",
+    "designation": "ISO 7380-1 - M5 x 20 - A2-70",
+    "grip": 8.17,
+    "engaged": 8.03,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_Handle_4",
+    "designation": "ISO 7380-1 - M5 x 20 - A2-70",
+    "grip": 8.68,
+    "engaged": 8.09,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_Handle_5",
+    "designation": "ISO 7380-1 - M5 x 20 - A2-70",
+    "grip": 8.17,
+    "engaged": 8.03,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_Handle_6",
+    "designation": "ISO 7380-1 - M5 x 20 - A2-70",
+    "grip": 8.17,
+    "engaged": 8.03,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_TubeJunction_1",
+    "designation": "ISO 4762 - M4 x 40 - A2-70",
+    "grip": 31.0,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TubeJunction_2",
+    "designation": "ISO 4762 - M4 x 40 - A2-70",
+    "grip": 31.0,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Finder_1",
+    "designation": "ISO 4762 - M4 x 10 - A2-70",
+    "grip": 5.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 3.6
+   },
+   {
+    "name": "Scr_Finder_2",
+    "designation": "ISO 4762 - M4 x 10 - A2-70",
+    "grip": 5.5,
+    "engaged": 4.5,
+    "ok": true,
+    "findings": [],
+    "need": 3.6
+   },
+   {
+    "name": "Scr_TrunnionShaft_1",
+    "designation": "ISO 4027 - M6 x 12 - A2-70",
+    "grip": 0.0,
+    "engaged": 11.06,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TrunnionShaft_2",
+    "designation": "ISO 4027 - M6 x 12 - A2-70",
+    "grip": 0.0,
+    "engaged": 11.06,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TrunnionShaft_3",
+    "designation": "ISO 4027 - M6 x 12 - A2-70",
+    "grip": 0.0,
+    "engaged": 11.06,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Trunnion_1",
+    "designation": "ISO 4762 - M8 x 40 - A2-70",
+    "grip": 26.68,
+    "engaged": 13.02,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Trunnion_2",
+    "designation": "ISO 4762 - M8 x 35 - A2-70",
+    "grip": 19.17,
+    "engaged": 12.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Trunnion_3",
+    "designation": "ISO 4762 - M8 x 30 - A2-70",
+    "grip": 16.94,
+    "engaged": 12.1,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Trunnion_4",
+    "designation": "ISO 4762 - M8 x 35 - A2-70",
+    "grip": 21.14,
+    "engaged": 12.6,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Trunnion_5",
+    "designation": "ISO 4762 - M8 x 35 - A2-70",
+    "grip": 21.14,
+    "engaged": 12.6,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Trunnion_6",
+    "designation": "ISO 4762 - M8 x 30 - A2-70",
+    "grip": 16.94,
+    "engaged": 12.1,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Trunnion_7",
+    "designation": "ISO 4762 - M8 x 35 - A2-70",
+    "grip": 19.17,
+    "engaged": 12.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Trunnion_8",
+    "designation": "ISO 4762 - M8 x 40 - A2-70",
+    "grip": 26.68,
+    "engaged": 13.02,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_TrunnionStopDog_1",
+    "designation": "ISO 4762 - M4 x 25 - 12.9",
+    "grip": 15.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_TrunnionStopDog_2",
+    "designation": "ISO 4762 - M4 x 25 - 12.9",
+    "grip": 15.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AltHub_1",
+    "designation": "ISO 4762 - M5 x 25 - A2-70",
+    "grip": 13.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltHub_2",
+    "designation": "ISO 4762 - M5 x 25 - A2-70",
+    "grip": 13.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltHub_3",
+    "designation": "ISO 4762 - M5 x 25 - A2-70",
+    "grip": 13.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltHub_4",
+    "designation": "ISO 4762 - M5 x 25 - A2-70",
+    "grip": 13.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltEncoderHub_1",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltEncoderHub_2",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltEncoderHub_3",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltEncoderHub_4",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Alt_Enc_Rotor_1",
+    "designation": "ISO 4762 - M2.5 x 8 - A2-70",
+    "grip": 3.1,
+    "engaged": 4.9,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Alt_Enc_Rotor_2",
+    "designation": "ISO 4762 - M2.5 x 8 - A2-70",
+    "grip": 3.1,
+    "engaged": 4.9,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Alt_Enc_Rotor_3",
+    "designation": "ISO 4762 - M2.5 x 8 - A2-70",
+    "grip": 3.1,
+    "engaged": 4.9,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Alt_Enc_Rotor_4",
+    "designation": "ISO 4762 - M2.5 x 8 - A2-70",
+    "grip": 3.1,
+    "engaged": 4.9,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_BearingCap_L1",
+    "designation": "ISO 4762 - M10 x 60 - 8.8",
+    "grip": 45.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BearingCap_L2",
+    "designation": "ISO 4762 - M10 x 60 - 8.8",
+    "grip": 45.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BearingCap_R1",
+    "designation": "ISO 4762 - M10 x 60 - 8.8",
+    "grip": 45.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BearingCap_R2",
+    "designation": "ISO 4762 - M10 x 60 - 8.8",
+    "grip": 45.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_AltDrivePlate_1",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltDrivePlate_2",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltDrivePlate_3",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltDrivePlate_4",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltDrivePlate_5",
+    "designation": "ISO 4762 - M5 x 16 - A2-70",
+    "grip": 4.5,
+    "engaged": 11.5,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltDrivePlate_6",
+    "designation": "ISO 10642 - M6 x 25 - A2-70",
+    "grip": 10.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_AltDrivePlate_7",
+    "designation": "ISO 10642 - M6 x 25 - A2-70",
+    "grip": 10.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_AltDrivePlate_8",
+    "designation": "ISO 10642 - M6 x 25 - A2-70",
+    "grip": 10.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_AltDrivePlate_9",
+    "designation": "ISO 10642 - M6 x 25 - A2-70",
+    "grip": 10.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_Alt_Drive_Block_1",
+    "designation": "ISO 7379 - 6 x 50.5 - M5 - 12.9",
+    "grip": 50.5,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Alt_Drive_Block_2",
+    "designation": "ISO 7379 - 6 x 50.5 - M5 - 12.9",
+    "grip": 50.5,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Alt_Drive_Block_3",
+    "designation": "ISO 7379 - 6 x 10 - M5 - 12.9",
+    "grip": 10.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Alt_Drive_PreloadBracket_1",
+    "designation": "ISO 4762 - M5 x 40 - A2-70",
+    "grip": 34.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Alt_Drive_PreloadBracket_2",
+    "designation": "ISO 4762 - M5 x 40 - A2-70",
+    "grip": 34.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Alt_Drive_Cap_11",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Alt_Drive_Cap_12",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Alt_Drive_Cap_21",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Alt_Drive_Cap_22",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Alt_Drive_PulleyWorm",
+    "designation": "ISO 4027 - M4 x 6 - A2-70",
+    "grip": 0.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_Alt_Drive_PulleyMotor",
+    "designation": "ISO 4027 - M3 x 3 - A2-70",
+    "grip": 0.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_Alt_Drive_Motor_1",
+    "designation": "ISO 4762 - M5 x 20 - A2-70",
+    "grip": 20.0,
+    "engaged": null,
+    "ok": true,
+    "findings": []
+   },
+   {
+    "name": "Scr_Alt_Drive_Motor_2",
+    "designation": "ISO 4762 - M5 x 20 - A2-70",
+    "grip": 20.0,
+    "engaged": null,
+    "ok": true,
+    "findings": []
+   },
+   {
+    "name": "Scr_Alt_Drive_Motor_3",
+    "designation": "ISO 4762 - M5 x 20 - A2-70",
+    "grip": 20.0,
+    "engaged": null,
+    "ok": true,
+    "findings": []
+   },
+   {
+    "name": "Scr_Alt_Drive_Motor_4",
+    "designation": "ISO 4762 - M5 x 20 - A2-70",
+    "grip": 20.0,
+    "engaged": null,
+    "ok": true,
+    "findings": []
+   },
+   {
+    "name": "Scr_AltDriveCover_1",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltDriveCover_2",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltDriveCover_3",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltDriveCover_4",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltDriveCover_5",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltDriveCover_6",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AltHandwheel",
+    "designation": "ISO 4027 - M4 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_AltCover_L1",
+    "designation": "ISO 4762 - M5 x 60 - A2-70",
+    "grip": 49.0,
+    "engaged": 11.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltCover_L2",
+    "designation": "ISO 4762 - M5 x 60 - A2-70",
+    "grip": 49.0,
+    "engaged": 11.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltCover_L3",
+    "designation": "ISO 4762 - M5 x 60 - A2-70",
+    "grip": 49.0,
+    "engaged": 11.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltCover_L4",
+    "designation": "ISO 4762 - M5 x 60 - A2-70",
+    "grip": 49.0,
+    "engaged": 11.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltCover_L5",
+    "designation": "ISO 4762 - M5 x 60 - A2-70",
+    "grip": 49.0,
+    "engaged": 11.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltCover_L6",
+    "designation": "ISO 4762 - M5 x 60 - A2-70",
+    "grip": 49.0,
+    "engaged": 11.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AltCupTail",
+    "designation": "ISO 4762 - M4 x 16 - A2-70",
+    "grip": 7.5,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Alt_Enc_Stator_1",
+    "designation": "ISO 4762 - M2.5 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Alt_Enc_Stator_2",
+    "designation": "ISO 4762 - M2.5 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Alt_Enc_Stator_3",
+    "designation": "ISO 4762 - M2.5 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Alt_Enc_Stator_4",
+    "designation": "ISO 4762 - M2.5 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_DockAnvil_R1",
+    "designation": "ISO 4762 - M6 x 20 - 12.9",
+    "grip": 8.0,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_DockAnvil_R2",
+    "designation": "ISO 4762 - M6 x 20 - 12.9",
+    "grip": 8.0,
+    "engaged": 9.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AltStop_L21",
+    "designation": "ISO 4762 - M6 x 30 - 12.9",
+    "grip": 13.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_AltStop_L22",
+    "designation": "ISO 4762 - M6 x 30 - 12.9",
+    "grip": 13.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_AltStop_R21",
+    "designation": "ISO 4762 - M6 x 30 - 12.9",
+    "grip": 13.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_AltStop_R22",
+    "designation": "ISO 4762 - M6 x 30 - 12.9",
+    "grip": 13.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_StopGuard_L1",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 2.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_StopGuard_L2",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 2.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_StopGuard_L3",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 2.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_StopGuard_R1",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 2.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_StopGuard_R2",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 2.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_StopGuard_R3",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 2.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_ArmToBeam_L1",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_L2",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_L3",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_L4",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_L5",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_L6",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_R1",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_R2",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_R3",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_R4",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_R5",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_ArmToBeam_R6",
+    "designation": "ISO 4762 - M10 x 80 - 8.8",
+    "grip": 62.0,
+    "engaged": 18.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_HandsetCradle_1",
+    "designation": "ISO 7380-1 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_HandsetCradle_2",
+    "designation": "ISO 7380-1 - M4 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzOuter_01",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_01",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_02",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_02",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_03",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_03",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_04",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_04",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_05",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_05",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_06",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_06",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_07",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_07",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_08",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_08",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_09",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_09",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_10",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_10",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_11",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_11",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzOuter_12",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 19.5,
+    "engaged": 15.5,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzInner_12",
+    "designation": "ISO 4762 - M8 x 45 - 8.8",
+    "grip": 28.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_BeamToAzimuth_1",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BeamToAzimuth_2",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BeamToAzimuth_3",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BeamToAzimuth_4",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BeamToAzimuth_5",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BeamToAzimuth_6",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BeamToAzimuth_7",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_BeamToAzimuth_8",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_PierFlange_1",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 21.6,
+    "engaged": 13.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_PierFlange_2",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 21.6,
+    "engaged": 13.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_PierFlange_3",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 21.6,
+    "engaged": 13.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_PierFlange_4",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 21.6,
+    "engaged": 13.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_PierFlange_5",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 21.6,
+    "engaged": 13.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_PierFlange_6",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 21.6,
+    "engaged": 13.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_PierFlange_7",
+    "designation": "ISO 4762 - M8 x 35 - 8.8",
+    "grip": 21.6,
+    "engaged": 13.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_AzDisc_1",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzDisc_2",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzDisc_3",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzDisc_4",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzDisc_5",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzDisc_6",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzWheel_1",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_AzWheel_2",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_AzWheel_3",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_AzWheel_4",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_AzWheel_5",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_AzWheel_6",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 6.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_AzClutchShoe_2",
+    "designation": "ISO 4026 - M10 x 75 - A2-70",
+    "grip": 0.0,
+    "engaged": 23.0,
+    "ok": true,
+    "findings": [],
+    "need": 10.0
+   },
+   {
+    "name": "Scr_Az_Drive_Block_1",
+    "designation": "ISO 7379 - 6 x 50.5 - M5 - 12.9",
+    "grip": 50.5,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Az_Drive_Block_2",
+    "designation": "ISO 7379 - 6 x 50.5 - M5 - 12.9",
+    "grip": 50.5,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Az_Drive_Block_3",
+    "designation": "ISO 7379 - 6 x 10 - M5 - 12.9",
+    "grip": 10.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Az_Drive_PreloadBracket_1",
+    "designation": "ISO 4762 - M5 x 40 - A2-70",
+    "grip": 34.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Az_Drive_PreloadBracket_2",
+    "designation": "ISO 4762 - M5 x 40 - A2-70",
+    "grip": 34.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 5.0
+   },
+   {
+    "name": "Scr_Az_Drive_Cap_11",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Az_Drive_Cap_12",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Az_Drive_Cap_21",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Az_Drive_Cap_22",
+    "designation": "ISO 4762 - M3 x 10 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Az_Drive_PulleyWorm",
+    "designation": "ISO 4027 - M4 x 6 - A2-70",
+    "grip": 0.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_Az_Drive_PulleyMotor",
+    "designation": "ISO 4027 - M3 x 3 - A2-70",
+    "grip": 0.0,
+    "engaged": 3.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_Az_Drive_Motor_1",
+    "designation": "ISO 4762 - M5 x 20 - A2-70",
+    "grip": 20.0,
+    "engaged": null,
+    "ok": true,
+    "findings": []
+   },
+   {
+    "name": "Scr_Az_Drive_Motor_2",
+    "designation": "ISO 4762 - M5 x 20 - A2-70",
+    "grip": 20.0,
+    "engaged": null,
+    "ok": true,
+    "findings": []
+   },
+   {
+    "name": "Scr_Az_Drive_Motor_3",
+    "designation": "ISO 4762 - M5 x 20 - A2-70",
+    "grip": 20.0,
+    "engaged": null,
+    "ok": true,
+    "findings": []
+   },
+   {
+    "name": "Scr_Az_Drive_Motor_4",
+    "designation": "ISO 4762 - M5 x 20 - A2-70",
+    "grip": 20.0,
+    "engaged": null,
+    "ok": true,
+    "findings": []
+   },
+   {
+    "name": "Scr_AzDriveCover_1",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzDriveCover_2",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzDriveCover_3",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzDriveCover_4",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzDriveCover_5",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzDriveCover_6",
+    "designation": "ISO 7380-1 - M3 x 8 - A2-70",
+    "grip": 2.2,
+    "engaged": 5.8,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzHandwheel",
+    "designation": "ISO 4027 - M4 x 10 - A2-70",
+    "grip": 0.0,
+    "engaged": 10.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_AzGuardDeck_1",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 1.5,
+    "engaged": 8.49,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzGuardDeck_2",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 1.5,
+    "engaged": 8.49,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzGuardDeck_3",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 1.5,
+    "engaged": 8.49,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzGuardDeck_4",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 1.5,
+    "engaged": 8.49,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzGuardDeck_5",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 1.5,
+    "engaged": 8.49,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzGuardDeck_6",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 1.5,
+    "engaged": 8.49,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzStandpipe_1",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzStandpipe_2",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzStandpipe_3",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzStandpipe_4",
+    "designation": "ISO 10642 - M5 x 16 - A2-70",
+    "grip": 8.0,
+    "engaged": 8.0,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_AzEncSeat_1",
+    "designation": "ISO 10642 - M4 x 25 - A2-70",
+    "grip": 18.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzEncSeat_2",
+    "designation": "ISO 10642 - M4 x 25 - A2-70",
+    "grip": 18.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzEncSeat_4",
+    "designation": "ISO 10642 - M4 x 25 - A2-70",
+    "grip": 18.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzEncSeat_5",
+    "designation": "ISO 10642 - M4 x 25 - A2-70",
+    "grip": 18.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Az_Enc_Stator_1",
+    "designation": "ISO 4762 - M2.5 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Az_Enc_Stator_2",
+    "designation": "ISO 4762 - M2.5 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Az_Enc_Stator_3",
+    "designation": "ISO 4762 - M2.5 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_Az_Enc_Stator_4",
+    "designation": "ISO 4762 - M2.5 x 10 - A2-70",
+    "grip": 5.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.75
+   },
+   {
+    "name": "Scr_AzEncHub_1",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 3.3,
+    "engaged": 8.7,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzEncHub_2",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 3.3,
+    "engaged": 8.7,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzEncHub_3",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 3.3,
+    "engaged": 8.7,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_Az_Enc_Rotor_1",
+    "designation": "ISO 4762 - M2.5 x 8 - A2-70",
+    "grip": 3.1,
+    "engaged": 4.9,
+    "ok": true,
+    "findings": [],
+    "need": 2.25
+   },
+   {
+    "name": "Scr_Az_Enc_Rotor_2",
+    "designation": "ISO 4762 - M2.5 x 8 - A2-70",
+    "grip": 3.1,
+    "engaged": 4.9,
+    "ok": true,
+    "findings": [],
+    "need": 2.25
+   },
+   {
+    "name": "Scr_Az_Enc_Rotor_3",
+    "designation": "ISO 4762 - M2.5 x 8 - A2-70",
+    "grip": 3.1,
+    "engaged": 4.9,
+    "ok": true,
+    "findings": [],
+    "need": 2.25
+   },
+   {
+    "name": "Scr_Az_Enc_Rotor_4",
+    "designation": "ISO 4762 - M2.5 x 8 - A2-70",
+    "grip": 3.1,
+    "engaged": 4.9,
+    "ok": true,
+    "findings": [],
+    "need": 2.25
+   },
+   {
+    "name": "Scr_AzSlipRing_1",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 2.36,
+    "engaged": 5.64,
+    "ok": true,
+    "findings": [],
+    "need": 3.6
+   },
+   {
+    "name": "Scr_AzSlipRing_2",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 2.36,
+    "engaged": 5.64,
+    "ok": true,
+    "findings": [],
+    "need": 3.6
+   },
+   {
+    "name": "Scr_AzSlipRing_3",
+    "designation": "ISO 7380-1 - M4 x 8 - A2-70",
+    "grip": 2.36,
+    "engaged": 5.64,
+    "ok": true,
+    "findings": [],
+    "need": 3.6
+   },
+   {
+    "name": "Scr_AzSlipRingDog",
+    "designation": "ISO 4027 - M3 x 4 - A2-70",
+    "grip": 0.0,
+    "engaged": 4.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.0
+   },
+   {
+    "name": "Scr_AzHatch_1",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzHatch_2",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzHatch_3",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzHatch_4",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzHatch_5",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzHatch_6",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 4.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_AzSlipRingPin",
+    "designation": "ISO 10642 - M4 x 10 - A2-70",
+    "grip": 3.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 3.6
+   },
+   {
+    "name": "Scr_AzJunction_1",
+    "designation": "ISO 4762 - M3 x 25 - A2-70",
+    "grip": 20.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_AzJunction_2",
+    "designation": "ISO 4762 - M3 x 25 - A2-70",
+    "grip": 20.0,
+    "engaged": 5.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_CtlLid_1",
+    "designation": "ISO 10642 - M4 x 20 - A2-70",
+    "grip": 5.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CtlLid_2",
+    "designation": "ISO 10642 - M4 x 20 - A2-70",
+    "grip": 5.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CtlLid_3",
+    "designation": "ISO 10642 - M4 x 20 - A2-70",
+    "grip": 5.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CtlLid_4",
+    "designation": "ISO 10642 - M4 x 20 - A2-70",
+    "grip": 5.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CtlLid_5",
+    "designation": "ISO 10642 - M4 x 20 - A2-70",
+    "grip": 5.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CtlLid_6",
+    "designation": "ISO 10642 - M4 x 20 - A2-70",
+    "grip": 5.0,
+    "engaged": 15.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CtlBox_1",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.89,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CtlBox_2",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 4.59,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_CtlBox_3",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 4.59,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_CtlBox_4",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 4.89,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_CtlBox_5",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 4.59,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_CtlBox_6",
+    "designation": "ISO 4762 - M3 x 12 - A2-70",
+    "grip": 4.59,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 4.5
+   },
+   {
+    "name": "Scr_CtlStandoff_1",
+    "designation": "ISO 10642 - M3 x 10 - A2-70",
+    "grip": 5.58,
+    "engaged": 4.42,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_CtlPCB_1",
+    "designation": "ISO 7380-1 - M3 x 6 - A2-70",
+    "grip": 1.6,
+    "engaged": 4.4,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_CtlStandoff_2",
+    "designation": "ISO 10642 - M3 x 10 - A2-70",
+    "grip": 5.58,
+    "engaged": 4.42,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_CtlPCB_2",
+    "designation": "ISO 7380-1 - M3 x 6 - A2-70",
+    "grip": 1.6,
+    "engaged": 4.4,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_CtlStandoff_3",
+    "designation": "ISO 10642 - M3 x 10 - A2-70",
+    "grip": 5.58,
+    "engaged": 4.42,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_CtlPCB_3",
+    "designation": "ISO 7380-1 - M3 x 6 - A2-70",
+    "grip": 1.6,
+    "engaged": 4.4,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_CtlStandoff_4",
+    "designation": "ISO 10642 - M3 x 10 - A2-70",
+    "grip": 5.58,
+    "engaged": 4.42,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_CtlPCB_4",
+    "designation": "ISO 7380-1 - M3 x 6 - A2-70",
+    "grip": 1.6,
+    "engaged": 4.4,
+    "ok": true,
+    "findings": [],
+    "need": 2.7
+   },
+   {
+    "name": "Scr_ColumnCollar_1",
+    "designation": "ISO 4027 - M4 x 5 - A2-70",
+    "grip": 0.0,
+    "engaged": 4.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_ColumnCollar_2",
+    "designation": "ISO 4027 - M4 x 5 - A2-70",
+    "grip": 0.0,
+    "engaged": 4.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_ColumnCollar_3",
+    "designation": "ISO 4027 - M4 x 5 - A2-70",
+    "grip": 0.0,
+    "engaged": 4.99,
+    "ok": true,
+    "findings": [],
+    "need": 4.0
+   },
+   {
+    "name": "Scr_TrayClamp",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 9.9,
+    "engaged": 10.1,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_Tray_1",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Tray_2",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Tray_3",
+    "designation": "ISO 10642 - M4 x 12 - A2-70",
+    "grip": 5.0,
+    "engaged": 7.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LiftControl_1",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 23.5,
+    "engaged": 11.49,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LiftControl_2",
+    "designation": "ISO 4762 - M4 x 35 - A2-70",
+    "grip": 25.07,
+    "engaged": 10.04,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_SupplyBracket_1",
+    "designation": "ISO 10642 - M5 x 20 - A2-70",
+    "grip": 9.0,
+    "engaged": 10.99,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_SupplyBracket_2",
+    "designation": "ISO 10642 - M5 x 20 - A2-70",
+    "grip": 9.0,
+    "engaged": 10.99,
+    "ok": true,
+    "findings": [],
+    "need": 7.5
+   },
+   {
+    "name": "Scr_Supply_1",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 3.0,
+    "engaged": 6.43,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Supply_2",
+    "designation": "ISO 7380-1 - M4 x 10 - A2-70",
+    "grip": 3.0,
+    "engaged": 6.43,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_ColumnLock_1",
+    "designation": "ISO 4027 - M8 x 30 - 45H",
+    "grip": 0.0,
+    "engaged": 29.83,
+    "ok": true,
+    "findings": [],
+    "need": 8.0
+   },
+   {
+    "name": "Scr_ColumnLock_2",
+    "designation": "ISO 4027 - M8 x 30 - 45H",
+    "grip": 0.0,
+    "engaged": 29.84,
+    "ok": true,
+    "findings": [],
+    "need": 8.0
+   },
+   {
+    "name": "Scr_ColumnLock_3",
+    "designation": "ISO 4027 - M8 x 30 - 45H",
+    "grip": 0.0,
+    "engaged": 29.83,
+    "ok": true,
+    "findings": [],
+    "need": 8.0
+   },
+   {
+    "name": "Scr_HubCollar_1",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 8.0,
+    "engaged": 12.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_HubCollar_2",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 8.0,
+    "engaged": 12.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_HubCollar_3",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 8.0,
+    "engaged": 12.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_HubCollar_4",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 8.0,
+    "engaged": 12.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_HubCollar_5",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 8.0,
+    "engaged": 12.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_HubCollar_6",
+    "designation": "ISO 4762 - M6 x 20 - A2-70",
+    "grip": 8.0,
+    "engaged": 12.0,
+    "ok": true,
+    "findings": [],
+    "need": 9.0
+   },
+   {
+    "name": "Scr_Leg_1_1",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_1_2",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_1_3",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_1_4",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_1_5",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_1_6",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_1_7",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_1_8",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_LegEndCap_1_1",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_1_2",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_1_3",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_1_4",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Caster_1_1",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_1_2",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_1_3",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_1_4",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Leg_2_1",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_2_2",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_2_3",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_2_4",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_2_5",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_2_6",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_2_7",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_2_8",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_LegEndCap_2_1",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_2_2",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_2_3",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_2_4",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Caster_2_1",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_2_2",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_2_3",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_2_4",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Leg_3_1",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_3_2",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_3_3",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_3_4",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_3_5",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_3_6",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_3_7",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_Leg_3_8",
+    "designation": "ISO 4762 - M8 x 25 - 8.8",
+    "grip": 7.6,
+    "engaged": 17.4,
+    "ok": true,
+    "findings": [],
+    "need": 12.0
+   },
+   {
+    "name": "Scr_LegEndCap_3_1",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_3_2",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_3_3",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_LegEndCap_3_4",
+    "designation": "ISO 7380-1 - M4 x 12 - A2-70",
+    "grip": 6.0,
+    "engaged": 6.0,
+    "ok": true,
+    "findings": [],
+    "need": 6.0
+   },
+   {
+    "name": "Scr_Caster_3_1",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_3_2",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_3_3",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   },
+   {
+    "name": "Scr_Caster_3_4",
+    "designation": "ISO 4762 - M10 x 25 - 8.8",
+    "grip": 8.0,
+    "engaged": 17.0,
+    "ok": true,
+    "findings": [],
+    "need": 15.0
+   }
+  ]
+ },
+ "joints": {
+  "count": 2608,
+  "findings": [],
+  "components": 1,
+  "loose": [],
+  "kinds": {
+   "bearing": 21,
+   "bonded": 105,
+   "bought": 36,
+   "clamped": 219,
+   "fitted": 69,
+   "gear": 4,
+   "pressed": 150,
+   "screwed": 1137,
+   "seated": 151,
+   "slide": 11,
+   "spring": 54,
+   "thread": 638,
+   "welded": 13
+  }
+ },
+ "clearance": {
+  "Carriage_Body_L | Carriage_Body_R": [
+   4.0,
+   15.0,
+   26.0
+  ],
+  "M4_Bracket_L | M4_Bracket_R": [
+   3.09,
+   14.09,
+   25.09
+  ],
+  "M4_Cell_L | M4_Cell_R": [
+   3.0,
+   14.0,
+   25.0
+  ],
+  "M4_Mirror_L | M4_Mirror_R": [
+   4.5,
+   15.5,
+   26.5
+  ],
+  "IPD_CarriagePlate_L | IPD_CarriagePlate_R": [
+   2.0,
+   13.0,
+   24.0
+  ],
+  "IPD_GuideBlock_1_L | IPD_GuideBlock_1_R": [
+   1.1,
+   12.1,
+   23.1
+  ],
+  "Eyepiece_Body_L | Eyepiece_Body_R": [
+   8.0,
+   19.0,
+   30.0
+  ],
+  "Focuser_Ring_L | Focuser_Ring_R": [
+   2.0,
+   13.0,
+   24.0
+  ],
+  "IPD_Rack_L | Carriage_Body_R": [
+   1.0,
+   1.0,
+   3.16
+  ],
+  "IPD_Rack_R | Carriage_Body_L": [
+   1.0,
+   1.0,
+   3.16
+  ],
+  "Carriage_Body_L | Optics_BackPlate": [
+   2.24,
+   2.24,
+   2.24
+  ],
+  "Carriage_Body_L | Bridge_Box": [
+   8.0,
+   8.0,
+   3.0
+  ],
+  "M5_AdjScrew_Vertical_L | IPD_Rail_Bottom": [
+   1.96,
+   1.96,
+   1.96
+  ],
+  "M5_AdjScrew_Vertical_L | IPD_GuideBlock_2_L": [
+   6.55,
+   6.55,
+   6.55
+  ],
+  "M5_AdjScrew_Vertical_L | IPD_GuideBlock_4_L": [
+   4.55,
+   4.55,
+   4.55
+  ],
+  "M5_AdjScrew_Vertical_L | Optics_BackPlate": [
+   3.5,
+   3.5,
+   3.5
+  ],
+  "M5_AdjCap_Vertical_L | IPD_Rail_Bottom": [
+   7.22,
+   7.22,
+   7.3
+  ],
+  "M5_AdjCap_Horizontal_L | IPD_GuideBlock_1_L": [
+   40.52,
+   40.52,
+   40.52
+  ],
+  "Nut_M5_AdjScrew_Horizontal_L | Scr_GuideBlock_1_1_L": [
+   49.13,
+   49.13,
+   49.13
+  ],
+  "Nut_M5_AdjScrew_Vertical_L | Scr_GuideBlock_2_1_L": [
+   11.25,
+   11.25,
+   11.25
+  ],
+  "M3_MergeKnob_Horizontal_L | Scr_BackPlate_28": [
+   17.08,
+   17.08,
+   17.08
+  ],
+  "M3_MergeKnob_Vertical_L | M3_PullBolt_L": [
+   9.83,
+   9.83,
+   9.83
+  ],
+  "M3_MergeKnob_Vertical_L | Nut_M3_PivotScrew_L": [
+   20.24,
+   20.24,
+   20.24
+  ],
+  "M3_Stalk_L | Scr_BackPlate_23": [
+   9.97,
+   9.97,
+   9.97
+  ],
+  "M3_Stalk_L | Scr_BackPlate_24": [
+   9.97,
+   9.97,
+   9.97
+  ],
+  "Optics_BackPlate_Rib_Top | Carriage_Body_L": [
+   1.04,
+   1.04,
+   1.04
+  ],
+  "Optics_BackPlate_Rib_Top | IPD_Shutter_L": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "Optics_BackPlate_Rib_Top | IPD_CarriagePlate_L": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Optics_BackPlate_Rib_Top | IPD_GuideBlock_1_L": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Optics_BackPlate_Rib_Top | IPD_Pointer_L": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "IPD_Scale | IPD_Pointer_L": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "Optics_BackPlate_Rib_Bottom | IPD_Knob": [
+   8.0,
+   8.0,
+   8.0
+  ],
+  "Optics_BackPlate_Rib_Bottom | IPD_LowerBearingPlate": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Optics_BackPlate_Rib_Bottom | IPD_CarriagePlate_L": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Scr_BackPlate_33 | IPD_Rack_L": [
+   19.48,
+   14.31,
+   9.47
+  ],
+  "Scr_BackPlate_32 | IPD_Rack_R": [
+   19.48,
+   14.31,
+   9.47
+  ],
+  "Scr_BackPlate_33 | Scr_Rack_L_2": [
+   20.34,
+   15.19,
+   10.01
+  ],
+  "Focuser_ClampPlunger_L | Focuser_Ring_L": [
+   6.25,
+   11.75,
+   17.25
+  ],
+  "Focuser_ClampPlunger_L | Eyepiece_Body_L": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "Focuser_ClampLever_L | Focuser_Ring_L": [
+   20.74,
+   22.83,
+   25.93
+  ],
+  "Cell_EdgePlunger_1_L | Fan_Frame_1_L": [
+   129.04,
+   129.04,
+   129.04
+  ],
+  "Nut_Cell_EdgePlunger_1_L | Tube_L": [
+   445.44,
+   445.44,
+   445.44
+  ],
+  "M2_Cell_L | M2_Mirror_L": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "IPD_Rack_L | IPD_PinionBlock": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Scr_Rack_L_1 | IPD_PinionBlock": [
+   1.75,
+   7.25,
+   12.75
+  ],
+  "IPD_Rack_L | Optics_BackPlate": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "IPD_Rack_L | Bridge_Box": [
+   9.0,
+   8.56,
+   3.16
+  ],
+  "IPD_Rack_R | IPD_Rack_L": [
+   12.0,
+   12.0,
+   12.0
+  ],
+  "M4_Cell_L | Carriage_Body_L": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "M4_Mirror_L | Carriage_Body_L": [
+   4.5,
+   4.5,
+   4.5
+  ],
+  "M6_Mirror_L | M4_Bracket_L": [
+   9.71,
+   9.71,
+   9.71
+  ],
+  "IPD_Shutter_L | Bridge_Box": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "Carriage_Body_L | IPD_PinionBlock": [
+   8.0,
+   8.0,
+   8.94
+  ],
+  "M3_Stalk_L | Carriage_Body_L": [
+   151.0,
+   145.5,
+   140.0
+  ],
+  "M3_Stalk_L | Bridge_Box": [
+   6.33,
+   6.33,
+   6.33
+  ],
+  "IPD_CarriagePlate_L | IPD_Rail_Top": [
+   3.5,
+   3.5,
+   3.5
+  ],
+  "IPD_Knob | Bridge_Box": [
+   5.2,
+   5.2,
+   5.2
+  ],
+  "Bridge_Box | Cell_Knob_1_L": [
+   10.7,
+   10.7,
+   10.7
+  ],
+  "Bridge_Box | Cell_Knob_2_L": [
+   12.37,
+   12.37,
+   12.37
+  ],
+  "Bridge_Box | Cell_Knob_3_L": [
+   9.37,
+   9.37,
+   9.37
+  ],
+  "Bridge_Box | Cell_LockRing_3_L": [
+   11.35,
+   11.35,
+   11.35
+  ],
+  "Scr_BridgeJoint_16 | Cell_Knob_1_L": [
+   14.8,
+   14.8,
+   14.8
+  ],
+  "Dowel_BridgeJoint_2 | Cell_Knob_1_L": [
+   28.35,
+   28.35,
+   28.35
+  ],
+  "Fan_Frame_1_L | Cell_Knob_2_L": [
+   9.84,
+   9.84,
+   9.84
+  ],
+  "Fan_Frame_1_L | Bridge_Box": [
+   50.0,
+   50.0,
+   50.0
+  ],
+  "Scr_EdgePost_1_L | Fan_Frame_1_L": [
+   109.86,
+   109.86,
+   109.86
+  ],
+  "Trunnion_Saddle_L | Lift_Handle_Doubler_L": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Trunnion_Saddle_L | M1_Mirror_L": [
+   154.82,
+   154.82,
+   154.82
+  ],
+  "Lift_Handle_Doubler_L | Cell_EdgePost_1_L": [
+   24.14,
+   24.14,
+   24.14
+  ],
+  "Spider_Nut_1_L | Housing_FrontPlate": [
+   669.61,
+   669.61,
+   669.61
+  ],
+  "M1_Mirror_L | Cell_SafetyClip_1_L": [
+   1.6,
+   1.6,
+   1.6
+  ],
+  "M2_Shroud_L | Spider_Vane_1_L": [
+   57.1,
+   57.1,
+   57.1
+  ]
+ },
+ "travel": {
+  "ipd_min_stop": 54.0,
+  "ipd_max_stop": 76.5,
+  "rack_margin_mm": 10.0,
+  "pin_overlap_at_stops_mm3": [
+   0.0,
+   0.0
+  ],
+  "knob_deg_full_travel": 105.04226244065093
+ },
+ "focus": [
+  {
+   "ipd": 54.0,
+   "inward_of_image": 0.0,
+   "travel": -5.5,
+   "shoulder": 30.0,
+   "d_m6": 9.53,
+   "d_beam": 13.06,
+   "within_focuser": true
+  },
+  {
+   "ipd": 54.0,
+   "inward_of_image": 3.0,
+   "travel": -8.5,
+   "shoulder": 27.0,
+   "d_m6": 6.82,
+   "d_beam": 10.07,
+   "within_focuser": true
+  },
+  {
+   "ipd": 54.0,
+   "inward_of_image": 5.0,
+   "travel": -10.5,
+   "shoulder": 25.0,
+   "d_m6": 5.14,
+   "d_beam": 8.07,
+   "within_focuser": false
+  },
+  {
+   "ipd": 54.0,
+   "inward_of_image": 8.0,
+   "travel": -13.5,
+   "shoulder": 22.0,
+   "d_m6": 2.7,
+   "d_beam": 5.09,
+   "within_focuser": false
+  },
+  {
+   "ipd": 65.0,
+   "inward_of_image": 0.0,
+   "travel": 0.0,
+   "shoulder": 35.5,
+   "d_m6": 14.8,
+   "d_beam": 18.56,
+   "within_focuser": true
+  },
+  {
+   "ipd": 65.0,
+   "inward_of_image": 3.0,
+   "travel": -3.0,
+   "shoulder": 32.5,
+   "d_m6": 11.9,
+   "d_beam": 15.56,
+   "within_focuser": true
+  },
+  {
+   "ipd": 65.0,
+   "inward_of_image": 5.0,
+   "travel": -5.0,
+   "shoulder": 30.5,
+   "d_m6": 10.0,
+   "d_beam": 13.56,
+   "within_focuser": true
+  },
+  {
+   "ipd": 65.0,
+   "inward_of_image": 8.0,
+   "travel": -8.0,
+   "shoulder": 27.5,
+   "d_m6": 7.25,
+   "d_beam": 10.57,
+   "within_focuser": true
+  },
+  {
+   "ipd": 76.0,
+   "inward_of_image": 0.0,
+   "travel": 5.5,
+   "shoulder": 41.0,
+   "d_m6": 20.19,
+   "d_beam": 24.06,
+   "within_focuser": true
+  },
+  {
+   "ipd": 76.0,
+   "inward_of_image": 3.0,
+   "travel": 2.5,
+   "shoulder": 38.0,
+   "d_m6": 17.24,
+   "d_beam": 21.06,
+   "within_focuser": true
+  },
+  {
+   "ipd": 76.0,
+   "inward_of_image": 5.0,
+   "travel": 0.5,
+   "shoulder": 36.0,
+   "d_m6": 15.28,
+   "d_beam": 19.06,
+   "within_focuser": true
+  },
+  {
+   "ipd": 76.0,
+   "inward_of_image": 8.0,
+   "travel": -2.5,
+   "shoulder": 33.0,
+   "d_m6": 12.38,
+   "d_beam": 16.06,
+   "within_focuser": true
+  }
+ ],
+ "curved": {
+  "m2_outside_shadow_mm3": 0.6933002192130776,
+  "clip_inner_radius": 203.79999999999998,
+  "m2_spacing_travel": 5.0
+ },
+ "joint": {
+  "mass_g": 7130.501699761998,
+  "cg": [
+   -0.24462257106381607,
+   13.369143509664227,
+   -182.31816312231751
+  ],
+  "arm_mm": 94.31816312231751,
+  "bolts": 16,
+  "dowel_base_mm": 618.0,
+  "flange": [
+   18.0,
+   8.0
+  ],
+  "bolt_row_y": 59.0,
+  "has_joint": true
+ },
+ "drive": {
+  "I_alt_kgm2": 19.00843234480269,
+  "I_az_kgm2": 44.46830217740522,
+  "eyepiece_arm_mm": 479.20695412997907,
+  "eyepiece_g": 255.0,
+  "tube_g": 91981.97078608871,
+  "turning_g": 154466.48985713578
+ }
+}

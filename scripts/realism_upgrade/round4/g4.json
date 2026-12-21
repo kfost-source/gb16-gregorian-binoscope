@@ -1,0 +1,5 @@
+[{"name":"r4_board","focus":["Ctl_PCB"],"dir":[0.35,-0.55,-1],"margin":0.9,"hide":["Ctl_Lid","Ctl_LidGasket","Scr_CtlLid*"]},
+{"name":"r4_board_close","focus":["Ctl_Mod_Board_ESP32","Ctl_Mod_Heatsinks"],"dir":[0.3,-0.3,-1],"margin":0.8,"hide":["Ctl_Lid","Ctl_LidGasket","Scr_CtlLid*"]},
+{"name":"r4_probe","focus":["Ctl_WeatherShield_*","Ctl_WeatherProbe*"],"dir":[0.6,-1,-0.25],"margin":1.5},
+{"name":"r4_probe_inside","focus":["Ctl_WeatherShield_*","Ctl_WeatherProbe*"],"dir":[0.7,-1,-0.25],"margin":1.6,"hide":["Ctl_WeatherShield_Plates","Ctl_WeatherShield_Cap"]},
+{"name":"r4_context","focus":["Ctl_Box","Ctl_WeatherShield_*"],"dir":[0.4,-1,-0.45],"margin":1.3}]

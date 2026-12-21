@@ -1,0 +1,198 @@
+[
+ {
+  "name": "01_az_drive",
+  "focus": [
+   "Az_Drive_Worm",
+   "Az_Drive_Pulley_*"
+  ],
+  "dir": [
+   0.7,
+   -1,
+   0.8
+  ],
+  "margin": 0.75,
+  "fill": 5.25,
+  "hide": [
+   "Az_DriveCover",
+   "Az_GuardDeck*",
+   "Az_Drive_WormBlock",
+   "Az_Drive_Bearing*"
+  ]
+ },
+ {
+  "name": "02_alt_drive",
+  "focus": [
+   "Alt_Drive_Worm",
+   "Alt_Drive_Pulley_*"
+  ],
+  "dir": [
+   -1,
+   0.3,
+   0.5
+  ],
+  "margin": 0.9,
+  "fill": 5.25,
+  "hide": [
+   "Alt_DriveCover",
+   "Alt_Drive_WormBlock",
+   "Alt_Drive_Bearing*"
+  ]
+ },
+ {
+  "name": "03_guard_deck",
+  "focus": [
+   "Az_GuardDeck"
+  ],
+  "dir": [
+   0.5,
+   -1,
+   0.55
+  ],
+  "margin": 0.95,
+  "fill": 5.25
+ },
+ {
+  "name": "04_caster",
+  "focus": [
+   "Base_CasterPad_1",
+   "Base_Caster_Wheel_1",
+   "Base_LevellingFoot_Pad_1"
+  ],
+  "dir": [
+   1,
+   -0.6,
+   0.35
+  ],
+  "margin": 1.0,
+  "fill": 5.25
+ },
+ {
+  "name": "05_foot",
+  "focus": [
+   "Base_LevellingFoot_Pad_2",
+   "Base_LevellingFoot_Rod_2"
+  ],
+  "dir": [
+   1,
+   0.4,
+   0.25
+  ],
+  "margin": 0.6,
+  "shift": [
+   0,
+   0,
+   -0.12
+  ],
+  "fill": 5.25
+ },
+ {
+  "name": "06_hub_cap",
+  "focus": [
+   "Base_HubCap"
+  ],
+  "dir": [
+   0.3,
+   -0.5,
+   -1
+  ],
+  "margin": 1.6,
+  "hide": [
+   "*Floor*"
+  ],
+  "fill": 5.25
+ },
+ {
+  "name": "07_handset",
+  "focus": [
+   "Fork_Handset",
+   "Fork_HandsetCradle"
+  ],
+  "dir": [
+   -0.4,
+   1,
+   0.3
+  ],
+  "margin": 1.25,
+  "fill": 3.5
+ },
+ {
+  "name": "08_label_pier",
+  "focus": [
+   "Lbl_L7_Pier"
+  ],
+  "dir": [
+   0.25,
+   -1,
+   0.15
+  ],
+  "margin": 2.2,
+  "fill": 5.25
+ },
+ {
+  "name": "09_labels_rear",
+  "focus": [
+   "Lbl_L1_L",
+   "Lbl_L1_R"
+  ],
+  "dir": [
+   0,
+   0.6,
+   -1
+  ],
+  "margin": 1.0,
+  "fill": 5.25
+ },
+ {
+  "name": "10_labels_tube",
+  "focus": [
+   "Lbl_L5_R",
+   "Lbl_L4_R"
+  ],
+  "dir": [
+   -1,
+   0.3,
+   0.4
+  ],
+  "margin": 1.3,
+  "fill": 3.5
+ },
+ {
+  "name": "11_label_crush",
+  "focus": [
+   "Lbl_L8"
+  ],
+  "dir": [
+   0.3,
+   -1,
+   0.4
+  ],
+  "margin": 2.5,
+  "fill": 3.5
+ },
+ {
+  "name": "12_label_pinch",
+  "focus": [
+   "Lbl_L9_L"
+  ],
+  "dir": [
+   -1,
+   -0.3,
+   0.4
+  ],
+  "margin": 2.5,
+  "fill": 3.5
+ },
+ {
+  "name": "13_label_dock",
+  "focus": [
+   "Lbl_L17"
+  ],
+  "dir": [
+   0.3,
+   -1,
+   0.6
+  ],
+  "margin": 2.5,
+  "fill": 3.5
+ }
+]

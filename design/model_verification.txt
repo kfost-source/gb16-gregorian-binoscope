@@ -1,0 +1,26 @@
+GB-16 MODEL VERIFICATION -- optical rays cast through the as-modelled geometry
+======================================================================================
+1200 rays per bundle over the clear annulus; legs: sky->M1, M1->M2, M2->M3, M3->M4, M4->M5, M5->M6, M6->focal plane
+
+Telescope L  on-axis  : 1193/1200 rays reach the focal plane ( 99.4 %), 7 on spider vanes (0.58 %), max mirror-hit deviation 0.007 mm
+Telescope L  field +x : 1191/1200 rays reach the focal plane ( 99.2 %), 7 on spider vanes (0.58 %), max mirror-hit deviation 0.007 mm
+        blocked:    2  expected: secondary shadow shifts with field angle (area is regained on the opposite side)
+Telescope L  field -x : 1190/1200 rays reach the focal plane ( 99.2 %), 6 on spider vanes (0.50 %), max mirror-hit deviation 0.007 mm
+        blocked:    4  expected: secondary shadow shifts with field angle (area is regained on the opposite side)
+Telescope L  field +y : 1193/1200 rays reach the focal plane ( 99.4 %), 5 on spider vanes (0.42 %), max mirror-hit deviation 0.007 mm
+        blocked:    2  expected: secondary shadow shifts with field angle (area is regained on the opposite side)
+Telescope L  field -y : 1189/1200 rays reach the focal plane ( 99.1 %), 8 on spider vanes (0.67 %), max mirror-hit deviation 0.007 mm
+        blocked:    3  expected: secondary shadow shifts with field angle (area is regained on the opposite side)
+Telescope R  on-axis  : 1193/1200 rays reach the focal plane ( 99.4 %), 7 on spider vanes (0.58 %), max mirror-hit deviation 0.007 mm
+Telescope R  field +x : 1191/1200 rays reach the focal plane ( 99.2 %), 7 on spider vanes (0.58 %), max mirror-hit deviation 0.007 mm
+        blocked:    2  expected: secondary shadow shifts with field angle (area is regained on the opposite side)
+Telescope R  field -x : 1190/1200 rays reach the focal plane ( 99.2 %), 6 on spider vanes (0.50 %), max mirror-hit deviation 0.007 mm
+        blocked:    4  expected: secondary shadow shifts with field angle (area is regained on the opposite side)
+Telescope R  field +y : 1193/1200 rays reach the focal plane ( 99.4 %), 5 on spider vanes (0.42 %), max mirror-hit deviation 0.007 mm
+        blocked:    2  expected: secondary shadow shifts with field angle (area is regained on the opposite side)
+Telescope R  field -y : 1189/1200 rays reach the focal plane ( 99.1 %), 8 on spider vanes (0.67 %), max mirror-hit deviation 0.007 mm
+        blocked:    3  expected: secondary shadow shifts with field angle (area is regained on the opposite side)
+
+Worst on-axis throughput of the clear annulus : 99.4 %  (losses are the 1.2 mm spider vanes)
+Worst field-edge throughput (13.5 mm off axis) : 99.1 %
+Unexpected obstructions or mis-hits            : 0   -> PASS
