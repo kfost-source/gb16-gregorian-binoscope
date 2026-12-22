@@ -1,0 +1,22 @@
+GO-TO ERROR, arcmin, first night, with faults the engine does not know about
+case                                   95 % after 4  after 6 after 10 screen, 6 inside it in 17.6  in 8.2  right star gave up
+as assumed                                     1.03     0.40     0.24      0.68     99.7%  100.0%  100.0%    100/100        0
+stops 20 arcsec to either side                 2.00     1.10     0.94      1.24     91.0%  100.0%  100.0%    100/100        0
+stops 60 arcsec to either side                 7.63     2.91     2.44      3.19     94.2%   99.7%   99.0%    100/100        0
+unknown bending 30 arcsec                      1.33     0.78     0.56      0.80     94.8%  100.0%  100.0%    100/100        0
+unknown bending 90 arcsec                      3.02     2.13     1.78      2.09     88.4%  100.0%  100.0%    100/100        0
+mount creeps 5 arcsec a minute                 1.06     0.55     0.71      0.70     99.0%  100.0%  100.0%    100/100        0
+mount creeps 20 arcsec a minute                1.92     1.84     2.65      1.38     79.8%  100.0%  100.0%    100/100        0
+mirrors shift 60 arcsec midway                 1.47     1.12     0.91      0.82     76.5%  100.0%  100.0%    100/100        0
+mirrors shift 240 arcsec midway                4.84     3.91     3.05      3.02     70.9%  100.0%   97.7%    100/100        0
+encoder errors doubled                         1.53     0.68     0.39      0.78     97.3%  100.0%  100.0%    100/100        0
+encoder errors x4                              3.16     1.98     1.14      2.16     94.5%  100.0%  100.0%    100/100        0
+unsteady taps, 0.5 s spread                    1.76     0.92     0.62      1.18     97.5%  100.0%  100.0%    100/100        0
+one side tapped 0.5 s later                    1.01     0.61     0.52      0.67     97.8%  100.0%  100.0%    100/100        0
+phone clock 60 s off                           1.02     0.42     0.25      0.67     99.6%  100.0%  100.0%     99/100        1
+phone clock 10 min off                       120.25    66.96     0.36      0.86     88.3%   78.1%   77.5%     13/100       87
+position 1 degree off                          2.76     0.43     0.25      0.71     99.8%  100.0%  100.0%     90/100       10
+naked-eye answer 6 degrees off                 0.91     0.39     0.25      0.68     99.8%  100.0%  100.0%    100/100        0
+wrong group named half the time                0.94     0.38     0.25      0.67     99.8%  100.0%  100.0%    100/100        0
+rough night: all at a moderate size            2.62     1.62     1.39      1.71     89.6%  100.0%  100.0%    100/100        0
+bad night: all large                           9.29     4.10     3.47      3.74     90.1%   99.6%   95.0%     99/100        1

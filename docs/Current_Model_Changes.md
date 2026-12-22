@@ -22,7 +22,7 @@ are not in this repository.
 ### Finder
 
 There is no finder on the telescope. The go-to is aligned by asking the observer which group of stars is in view, then
-refining with stars in the main eyepiece (in development, not published here yet). That process is designed, programmed and tested in
+refining with stars in the main eyepiece ([Star_Alignment.md](Star_Alignment.md)). That process is designed, programmed and tested in
 simulation only; it is not yet compiled for the controllers. No hardware part replaces the finder. Label L18 (the finder's
 Sun warning) and the red-dot rivet nuts are gone with it.
 

@@ -25,6 +25,7 @@ programs on this machine. What was checked, and how, is in the last section.
 | `GPL_COMPLIANCE.md` | what shipping this firmware in a product obliges you to do |
 | `config/partitions_gb16.csv` | rev J: ESP32 flash layout, two OTA slots, otadata, factory NVS "fctry" (P3-FW-5/-6) |
 | `fixture/gen_unit_credentials.py` | rev J: per-unit credentials and factory-NVS input, written at the programming station (P3-FW-6) |
+| `star_align/`, `gb16/gb16_align*` | star alignment in place of a finder: phone page and telescope side; not yet switched on in `config/` (see `docs/Star_Alignment.md`) |
 
 ## The encoder's frame
 

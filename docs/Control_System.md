@@ -35,7 +35,7 @@ designed and checked, and what is not yet built or tested.
   brings the object back in 8.0 s at the 2°/s slew cap of revision M (6.7 s at the former 4°/s; section 8).
 - **Not done:** no board has been built, and the firmware has not been compiled or run; section 11.
 - **Alignment without a finder (December 2026).** The telescope has no finder. The go-to is aligned by asking the observer
-  which group of stars is in view, then refined with stars in the main eyepiece (in development, not published here yet; simulated only).
+  which group of stars is in view, then refined with stars in the main eyepiece ([Star_Alignment.md](Star_Alignment.md); simulated only).
   In the current model the Remote Slew box holds the routed board with its modules, plugs and harness, and the weather probe
   sits in a louvred radiation shield (`docs/Current_Model_Changes.md`).
 

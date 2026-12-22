@@ -24,7 +24,7 @@ eyepieces set at 45°.
 | Mount | alt-azimuth fork, worm drives with slipping clutches, absolute encoder on each axis |
 | Controller | own board (KiCad), OnStepX and Smart Web Server with an added encoder driver |
 | Mass | 258.6 kg calculated from the drawn parts, 8.6 kg over the 250 kg limit |
-| Finder | none; the go-to is to be aligned on star groups the observer names (software in development, simulated only) |
+| Finder | none; the go-to is to be aligned on star groups the observer names (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
 
 ## How it works
 

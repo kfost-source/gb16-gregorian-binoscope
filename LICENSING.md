@@ -13,6 +13,9 @@ these licences:
 None of the first three requires you to publish your own changes. The firmware is different because its encoder driver is derived from
 OnStepX and the OnStep Smart Web Server by Howard Dutton, which are GPL-licensed.
 
+The star positions in `firmware/star_align/` come from the Hipparcos catalogue (new reduction, van Leeuwen 2007; ESA) and the star letters from
+VizieR catalogue IV/27A. They remain under their providers' terms.
+
 Everything is provided as is, without warranty. The design has not been built or certified.
 
 Product and company names in the parts lists belong to their owners. Mentioning them does not imply any endorsement, and these licences do

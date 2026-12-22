@@ -190,7 +190,7 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
 - Size: 950 mm wide (1150 mm over the trunnion shafts, 1280 mm with the altitude clutch on the right
   trunnion and the encoder hub on the left), 480 mm high, 1425 mm from eyecups to front.
 - Finder: **none in the current model.** The go-to is aligned by asking the observer which stars are in view
-  (in development, not published here yet); the finder was removed in December 2026 (`docs/Current_Model_Changes.md`).
+  ([Star_Alignment.md](Star_Alignment.md)); the finder was removed in December 2026 (`docs/Current_Model_Changes.md`).
   Revision M had (P6-CX-1) a unit-power red-dot finder in a dovetail shoe on the top centre of the housing,
   with a cap and Sun warning L18; the trunnion axis follows the new centre of gravity (`docs/Assembly_Model.md`, section 3).
   Up to revision L no finder was fitted.

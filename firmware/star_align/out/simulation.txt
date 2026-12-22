@@ -1,0 +1,31 @@
+GO-TO ERROR, arcmin, 40 random targets a telescope between 15 and 80 degrees altitude (field of the 40, 32 and 24 mm eyepieces 17.6, of the 10 mm 8.2 arcmin across)
+alignment            telescopes    rms   50 %   95 %   99 %  worst  in 17.6  in 8.2  screen says 95 %    time
+present 2                   400   0.89   0.72   1.57   2.07   3.80   100.0%  100.0%
+present 3                   400   0.69   0.56   1.21   1.57   2.09   100.0%  100.0%
+edge 1                      400  13.06   9.03  25.43  33.25  43.30    48.6%   20.3%             25.00   2.5 min
+edge 2                      400   5.65   2.36  12.57  19.88  27.96    88.7%   67.4%             13.14   3.2 min
+edge 3                      400   1.51   0.73   2.84   5.76  12.62    99.8%   97.8%              3.26   4.2 min
+edge 4                      400   0.49   0.31   0.96   1.51   3.75   100.0%  100.0%              1.27   5.8 min
+edge 5                      400   0.29   0.21   0.56   0.76   1.37   100.0%  100.0%              0.87   7.1 min
+edge 6                      400   0.21   0.15   0.40   0.55   0.95   100.0%  100.0%              0.67   8.3 min
+edge 7                      400   0.17   0.13   0.31   0.43   0.87   100.0%  100.0%              0.56   9.8 min
+edge 8                      400   0.16   0.12   0.29   0.39   0.87   100.0%  100.0%              0.50  10.9 min
+edge 9                      400   0.14   0.11   0.26   0.35   0.61   100.0%  100.0%              0.45  12.0 min
+edge 10                     400   0.13   0.10   0.24   0.33   0.56   100.0%  100.0%              0.43  13.0 min
+edge+learned 1              132   9.51   5.60  19.95  30.52  37.11    70.7%   40.5%             18.44   2.1 min
+edge+learned 2              132   1.16   0.46   2.13   5.01   7.50   100.0%   98.4%              4.12   2.8 min
+edge+learned 3              132   0.22   0.16   0.40   0.61   1.20   100.0%  100.0%              0.99   4.8 min
+edge+learned 4              132   0.16   0.13   0.29   0.38   0.56   100.0%  100.0%              0.71   6.0 min
+edge+learned 5              132   0.15   0.12   0.26   0.35   0.57   100.0%  100.0%              0.59   7.4 min
+eye 1                       132  14.32   9.64  27.32  40.25  49.17    45.1%   18.7%             24.61   2.3 min
+eye 2                       132   8.52   4.53  18.43  26.29  42.16    76.7%   45.9%             16.78   2.6 min
+eye 3                       132   4.38   1.90   9.80  16.65  27.45    93.6%   79.4%              6.93   3.2 min
+eye 4                       132   1.73   0.88   3.37   5.55  13.40    99.6%   97.3%              2.82   4.3 min
+eye 5                       132   0.80   0.56   1.43   2.53   5.02   100.0%   99.8%              1.76   5.3 min
+eye 6                       132   0.59   0.47   1.07   1.40   1.89   100.0%  100.0%              1.46   6.1 min
+eye 7                       132   0.53   0.43   0.92   1.21   1.71   100.0%  100.0%              1.30   7.0 min
+eye 8                       132   0.48   0.38   0.87   1.13   1.72   100.0%  100.0%              1.19   7.7 min
+star: {"firstOk": 397, "idOk": 400, "nights": 400, "wrongFirst": 16, "overruled": 7, "sweeps": 433, "missed": 33, "notseen": 13, "ms": 18162, "surprise>14": 0, "added": 3600, "sweep_s_median": 38, "sweep_s_95": 154, "fails": {}}
+learn: {"firstOk": 525, "idOk": 528, "nights": 528, "wrongFirst": 21, "overruled": 9, "sweeps": 560, "missed": 32, "notseen": 13, "ms": 12565, "surprise>14": 0, "added": 2508, "sweep_s_median": 22, "sweep_s_95": 143, "fails": {}}
+eye: {"firstOk": 130, "idOk": 132, "nights": 132, "wrongFirst": 4, "overruled": 4, "sweeps": 136, "missed": 4, "notseen": 6, "ms": 4531, "surprise>14": 0, "added": 924, "sweep_s_median": 29, "sweep_s_95": 130, "fails": {}}
+present: {"firstOk": 0, "idOk": 0, "nights": 0, "wrongFirst": 0, "overruled": 0, "sweeps": 0, "missed": 0, "notseen": 0, "ms": 282, "surprise>14": 0, "added": 0, "sweep_s_median": 0, "sweep_s_95": 0, "fails": {}}

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre>
+<script src="../catalog.js"></script><script src="../engine.js"></script><script src="golden.js"></script><script>
+const S=StarAlign,{AS,D2R,AM}=S,L=[];let bad=0;const ok=(n,c,x)=>{L.push((c?"PASS  ":"FAIL  ")+n+(x===undefined?"":"  ["+x+"]"));if(!c)bad++;};
+window.onerror=(m,u,l)=>{L.push("FAIL "+m+" line "+l);document.getElementById("out").textContent=L.join("\n");};
+let w=0;for(const g of GOLDEN.sky){const[r,d,jd,lat,lon,p,t,az,alt]=g,a=S.apparent(r,d,jd,0,0),q=S.horizontal(a[0],a[1],jd,{lat,lon,pressure:p,temp:t});w=Math.max(w,S.separation(q,[az,alt])/AS);}
+ok("sky positions equal the Python kernel, worst arcsec",w<0.01,w.toExponential(1));
+w=0;let w2=0;for(const[p,ea,ee,x,y,z]of GOLDEN.mount){const q=p.concat([0,0,0,0,0,0,0]),v=S.pointing(q,ea,ee);w=Math.max(w,Math.hypot(v[0]-x,v[1]-y,v[2]-z)/AS);
+ const h=q.slice();for(let j=7;j<14;j++)h[j]=(j%3-1)*20*AS;const e=S.toEncoders(h,...S.azalt(S.pointing(h,ea,ee)));w2=Math.max(w2,Math.hypot(S.wrap(e[0]-ea)*Math.cos(ee),e[1]-ee)/AS);}
+ok("mount model equals the Python kernel, worst arcsec",w<1e-3,w.toExponential(1));ok("encoders are the inverse of pointing, all 14 terms",w2<1e-3,w2.toExponential(1));
+// JPL Horizons, astrometric J2000, geocentric, 2026-Dec-26, 2029-Dec-30, 2036-Nov-03, 0h UT
+const HZ={Venus:[[225.75385,-13.81947],[291.41825,-19.31119],[187.91154,-1.61079]],Mars:[[161.40325,11.18562],[315.52407,-18.12148],[205.40064,-9.89902]],Jupiter:[[148.91898,13.57793],[227.63394,-16.72294],[84.63896,22.74160]],Saturn:[[8.10279,.79666],[46.25365,14.95456],[153.43608,12.32309]]};
+for(const n in HZ){w=0;[2461400.5,2462500.5,2465000.5].forEach((jd,i)=>{const p=S.planetJ2000(n,jd);w=Math.max(w,S.separation(p,HZ[n][i].map(v=>v*D2R))/AM);});ok(n+" against JPL Horizons, worst arcmin",w<15,w.toFixed(1));}
+// identification with no hint at all
+const site={lat:40*D2R,lon:-105*D2R,pressure:840,temp:5},ms=Date.UTC(2027,2,15,4),cat=GB16_CATALOG,sky=S.skyNow(cat,ms,site),pr=S.priorFor(null);
+const real=[2.1,500*AS,-450*AS,380*AS,50*AS,-80*AS,20*AS,20*AS,-15*AS,5*AS,5*AS,10*AS,0,0];
+const up=cat.targets.filter(t=>sky[t][1]>25*D2R&&sky[t][1]<70*D2R),mk=t=>{const e=S.toEncoders(real,...sky[t]);return{ea:e[0],ee:e[1],ms,sigma:10*AS};};
+let hit=0,n=0;for(let i=0;i+2<up.length;i+=1){const ids=[up[i],up[i+1],up[i+2]],r=S.identify(cat,ids.map(mk),site,pr,null)[0];n++;if(ids.every((t,k)=>t===r.ids[k]))hit++;}
+ok("three stars are recognised from the encoders alone, no group named",hit===n,hit+" of "+n);
+// fit recovers the pointing, and learn/priorFor carry it over a move
+let used=[],obs=[];for(const t of up.slice(0,10)){obs.push({...mk(t),az:sky[t][0],alt:sky[t][1]});}
+let f=S.fit(obs,pr);w=0;for(const t of up){const e=S.toEncoders(f.p,...sky[t]),C=S.skyCov(f,...e),r=S.separation(S.azalt(S.pointing(real,...e)),sky[t]);w=Math.max(w,r/Math.sqrt(C[0][0]+C[1][1]));}
+ok("after ten stars every go-to error is inside three times the uncertainty the engine states",w<3,w.toFixed(2)+" times");
+const L2=S.learn(f),p2=S.priorFor(L2);ok("an instrument record survives the round trip",p2.mean.every((v,j)=>[0,2,3].includes(j)||Math.abs(v-f.p[j])<1e-15)&&!!S.fit(obs,p2).cov);
+// centring: reaction time and an off-centre chord drop out
+const R=8.8*AM,lat=0.35*60*AS,cx=1.3*AM,cy=-0.7*AM,ch=Math.sqrt(R*R-(2*AM)**2);const c=S.centre({left:cx-ch-lat,right:cx+ch+lat,up:cy+ch+lat,down:cy-ch-lat},2*R);
+ok("edge timing finds the centre in spite of reaction time",c.ok&&Math.hypot(c.x-cx,c.y-cy)<1e-12);
+ok("a missed press is refused",!S.centre({left:-R,right:R/3,up:R,down:-R},2*R).ok);
+// expected() is honest about an empty model
+{const good=S.solve(obs,pr),bad=S.solve(obs.map((o,i)=>({...o,alt:o.alt+(i%2?1:-1)*90*S.AS,az:o.az+(i%3-1)*110*S.AS/Math.cos(o.alt)})),pr);ok("stars that disagree make the stated accuracy worse",S.expected(good).p95<0.8&&S.expected(bad).p95>2,S.expected(good).p95.toFixed(2)+" and "+S.expected(bad).p95.toFixed(2)+" arcmin");}
+ok("one star is reported as not good enough",S.expected(S.fit(obs.slice(0,1),pr)).p95>8,S.expected(S.fit(obs.slice(0,1),pr)).p95.toFixed(1)+" arcmin");
+ok("every group can be drawn and has a centre",cat.groups.every(g=>S.groupCentre(g,sky).every(isFinite)));
+L.push((bad?"RESULT FAIL ":"RESULT: all pass ")+(L.length-bad)+" of "+L.length);document.getElementById("out").textContent=L.join("\n");
+</script>

@@ -1,0 +1,1726 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-22T05:04:29 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-22T05:04:29	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=IV%2F27A%2Fcatalog&-out=HIP%2CFl%2CBayer%2CCst%2CVmag&Vmag=%3C5.1&-out.max=3000	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_4027
+#Name: IV/27A
+#Title: HD-DM-GC-HR-HIP-Bayer-Flamsteed Cross Index (Kostjuk, 2002)
+#INFO	ivoid=ivo://cds.vizier/iv/27a	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/iv/27a	    IVOID of underlying data collection
+#INFO	creator=Kostjuk N.D.	    First author or institution
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/IV/27A	    Dataset landing page
+#INFO	publication_date=2020-07-01	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	IV_27A_catalog:
+#Name: IV/27A/catalog
+#Title: HD-DM-GC-HR-HIP-Bayer-Flamsteed Cross Index
+#Column	HIP	(I6)	[1/120416]? Hipparcos Catalog <I/196> number if one exists, otherwise blank	[ucd=meta.id]
+#Column	Fl	(I3)	? Flamsteed number (G1)	[ucd=meta.id]
+#Column	Bayer	(a5)	Bayer designation (G1)	[ucd=meta.id]
+#Column	Cst	(A3)	Constellation abbreviation (G1)	[ucd=meta.id.part]
+#Column	Vmag	(F5.2)	[-1.44/13.4]? Visual magnitude (2)	[ucd=phot.mag;em.opt.V]
+HIP	Fl	Bayer	Cst	Vmag
+ 	 	 	 	mag
+------	---	-----	---	-----
+   443	 33	     	Psc	 4.61
+   677	 21	alf  	And	 2.07
+   746	 11	bet  	Cas	 2.28
+   765	   	eps  	Phe	 3.88
+   841	 22	     	And	 5.01
+   910	  6	     	Cet	 4.89
+  1067	 88	gam  	Peg	 2.83
+  1168	 89	chi  	Peg	 4.79
+  1170	  7	     	Cet	 4.44
+  1366	 24	the  	And	 4.61
+  1473	 25	sig  	And	 4.51
+  1562	  8	iot  	Cet	 3.56
+  1599	   	zet  	Tuc	 4.23
+  2021	   	bet  	Hyi	 2.82
+  2081	   	alf  	Phe	 2.40
+  2072	   	kap  	Phe	 3.93
+  2219	 47	TV   	Psc	 5.01
+  2210	   	eta  	Scl	 4.86
+  2505	 14	lam  	Cas	 4.74
+  2472	   	lam01	Phe	 4.76
+  2484	   	bet01	Tuc	 4.36
+  2487	   	bet02	Tuc	 4.53
+  2599	 15	kap  	Cas	 4.17
+  2578	   	bet03	Tuc	 5.07
+  2920	 17	zet  	Cas	 3.69
+  2912	 29	pi.  	And	 4.34
+  3031	 30	eps  	And	 4.34
+  3092	 31	del  	And	 3.27
+  3179	 18	alf  	Cas	 2.24
+  3300	 19	ksi  	Cas	 4.80
+  3245	   	mu.  	Phe	 4.59
+  3414	 20	pi.  	Cas	 4.95
+  3419	 16	bet  	Cet	 2.04
+  3405	   	eta  	Phe	 4.36
+  3504	 22	omi  	Cas	 4.48
+  3455	 17	phi01	Cet	 4.77
+  3693	 34	zet  	And	 4.08
+  3821	 24	eta  	Cas	 3.46
+  3801	 25	nu.  	Cas	 4.90
+  3786	 63	del  	Psc	 4.44
+  3810	 64	     	Psc	 5.07
+  3881	 35	nu.  	And	 4.53
+  3781	   	lam  	Hyi	 5.09
+  4147	 20	     	Cet	 4.78
+  4292	 26	ups01	Cas	 4.83
+  4427	 27	gam  	Cas	 2.15
+  4422	 28	ups02	Cas	 4.62
+  4436	 37	mu.  	And	 3.86
+  4463	 38	eta  	And	 4.40
+  4577	   	alf  	Scl	 4.30
+  5372	  2	     	UMi	 4.24
+  4906	 71	eps  	Psc	 4.27
+  5165	   	bet  	Phe	 3.32
+  5317	 41	     	And	 5.04
+  5364	 31	eta  	Cet	 3.46
+  5434	 42	phi  	And	 4.26
+  5447	 43	bet  	And	 2.07
+  5348	   	zet  	Phe	 3.94
+  5542	 33	the  	Cas	 4.34
+  5571	 84	chi  	Psc	 4.66
+  5586	 83	tau  	Psc	 4.51
+  5742	 85	phi  	Psc	 4.67
+  5862	   	nu.  	Phe	 4.97
+  5896	   	kap  	Tuc	 4.25
+  6242	 34	phi  	Cas	 4.95
+  6193	 90	ups  	Psc	 4.74
+  6411	 46	ksi  	And	 4.87
+  6692	 36	psi  	Cas	 4.72
+  6537	 45	the  	Cet	 3.60
+  6686	 37	del  	Cas	 2.66
+  6670	 46	     	Cet	 4.90
+  6813	 48	ome  	And	 4.83
+ 11767	  1	alf  	UMi	 1.97
+  6867	   	gam  	Phe	 3.41
+  7007	 98	mu.  	Psc	 4.84
+  7097	 99	eta  	Psc	 3.62
+  7083	   	del  	Phe	 3.93
+  7294	 39	chi  	Cas	 4.68
+  7513	 50	ups  	And	 4.10
+  7607	 51	     	And	 3.59
+  7719	 52	chi  	And	 5.01
+  7588	   	alf  	Eri	 0.45
+  7818	 53	tau  	And	 4.96
+  7884	106	nu.  	Psc	 4.45
+  8068	   	phi  	Per	 4.01
+  8102	 52	tau  	Cet	 3.49
+  8198	110	omi  	Psc	 4.26
+  8241	   	q02  	Eri	 5.04
+  8497	 53	chi  	Cet	 4.66
+  8645	 55	zet  	Cet	 3.74
+  8886	 45	eps  	Cas	 3.35
+  8796	  2	alf  	Tri	 3.42
+  8832	  5	gam01	Ari	 3.88
+      	  5	gam02	Ari	 4.83
+  9009	 46	ome  	Cas	 4.97
+  8833	111	ksi  	Psc	 4.61
+  8903	  6	bet  	Ari	 2.64
+  8837	   	psi  	Phe	 4.39
+  9110	  8	iot  	Ari	 5.09
+  9061	 56	     	Cet	 4.92
+  9007	   	chi  	Eri	 3.69
+  9153	  9	lam  	Ari	 4.79
+  8928	   	eta02	Hyi	 4.68
+  9480	 48	A    	Cas	 4.49
+  9598	 50	     	Cas	 3.95
+  9347	 59	ups  	Cet	 3.99
+  9505	  4	g    	Per	 4.99
+  9236	   	alf  	Hyi	 2.86
+  9487	113	alf  	Psc	 3.82
+      	113	alf  	Psc	 4.33
+  9640	 57	gam01	And	 2.10
+      	 57	gam02	And	 4.84
+  9677	   	nu.  	For	 4.68
+  9836	 12	kap  	Ari	 5.03
+  9884	 13	alf  	Ari	 2.01
+  9977	 58	     	And	 4.78
+ 10064	  4	bet  	Tri	 3.00
+ 10053	 14	     	Ari	 4.98
+ 10280	  6	     	Tri	 4.94
+ 10340	 60	b    	And	 4.84
+ 10324	 65	ksi01	Cet	 4.36
+ 10644	  8	del  	Tri	 4.84
+ 10670	  9	gam  	Tri	 4.03
+ 10602	   	phi  	Eri	 3.56
+ 11313	 65	     	And	 4.73
+ 11001	   	del  	Hyi	 4.08
+ 11569	   	iot  	Cas	 4.46
+ 11345	 72	rho  	Cet	 4.88
+ 11484	 73	ksi02	Cet	 4.30
+ 11407	   	kap  	Eri	 4.24
+ 11783	 76	sig  	Cet	 4.74
+ 11918	   	ome  	For	 4.96
+ 12093	 78	nu.  	Cet	 4.87
+ 12387	 82	del  	Cet	 4.08
+ 12390	 83	eps  	Cet	 4.83
+ 12623	 12	     	Per	 4.91
+ 12413	   	s    	Eri	 4.74
+ 12486	   	iot  	Eri	 4.11
+ 12777	 13	the  	Per	 4.10
+ 12719	 35	     	Ari	 4.65
+ 12706	 86	gam  	Cet	 3.47
+ 12394	   	eps  	Hyi	 4.12
+ 12770	 89	pi.  	Cet	 4.24
+ 12828	 87	mu.  	Cet	 4.27
+ 12843	  1	tau01	Eri	 4.47
+ 13061	 39	     	Ari	 4.52
+ 13268	 15	eta  	Per	 3.77
+ 12876	   	zet  	Hyi	 4.83
+ 13209	 41	c    	Ari	 3.61
+ 13254	 16	     	Per	 4.22
+ 13147	   	bet  	For	 4.45
+ 13328	 17	     	Per	 4.56
+ 13288	  2	tau02	Eri	 4.76
+ 13531	 18	tau  	Per	 3.93
+      	 18	tau  	Per	 4.00
+ 13244	   	nu.  	Hyi	 4.76
+ 13701	  3	eta  	Eri	 3.89
+ 13879	 22	pi.  	Per	 4.68
+ 13905	 24	     	Per	 4.94
+ 13914	 48	eps  	Ari	 4.63
+      	 48	eps  	Ari	 4.63
+ 13954	 91	lam  	Cet	 4.71
+ 13847	   	the01	Eri	 2.88
+      	   	the02	Eri	 4.35
+ 13884	   	bet  	Hor	 4.98
+ 14135	 92	alf  	Cet	 2.54
+ 14328	 23	gam  	Per	 2.91
+      	 23	gam  	Per	 3.00
+ 14382	   	k    	Per	 4.77
+ 14146	 11	tau03	Eri	 4.08
+ 14354	 25	rho  	Per	 3.32
+ 14576	 26	bet  	Per	 2.09
+ 14632	   	iot  	Per	 4.05
+ 14668	 27	kap  	Per	 3.79
+ 14817	 28	ome  	Per	 4.61
+ 14838	 57	del  	Ari	 4.35
+ 14954	 94	     	Cet	 5.07
+ 14879	   	alf  	For	 3.80
+ 15110	 58	zet  	Ari	 4.87
+ 15197	 13	zet  	Eri	 4.80
+ 15444	 31	     	Per	 5.05
+ 15382	 15	     	Eri	 4.86
+ 15457	 96	kap  	Cet	 4.84
+ 15648	 32	l    	Per	 4.96
+ 15474	 16	tau04	Eri	 3.70
+ 15510	 82	e    	Eri	 4.26
+ 15863	 33	alf  	Per	 1.79
+ 15900	  1	omi  	Tau	 3.61
+ 16083	  2	ksi  	Tau	 3.73
+ 16244	 34	     	Per	 4.67
+ 16335	 35	sig  	Per	 4.36
+ 16369	  5	f    	Tau	 4.14
+ 16341	 17	v    	Eri	 4.74
+ 16245	   	kap  	Ret	 4.71
+ 16537	 18	eps  	Eri	 3.72
+ 16826	 37	psi  	Per	 4.32
+ 16611	 19	tau05	Eri	 4.26
+ 16852	 10	     	Tau	 4.29
+ 16870	   	y    	Eri	 4.57
+ 17358	 39	del  	Per	 3.01
+ 17313	 40	o    	Per	 4.97
+ 17448	 38	omi  	Per	 3.84
+ 17304	   	del  	For	 4.99
+ 17529	 41	nu.  	Per	 3.77
+ 17378	 23	del  	Eri	 3.52
+ 17499	 17	     	Tau	 3.72
+ 17351	   	h    	Eri	 4.59
+ 17531	 19	q    	Tau	 4.30
+ 17959	   	gam  	Cam	 4.59
+ 17573	 20	     	Tau	 3.87
+ 17608	 23	     	Tau	 4.14
+ 17593	 26	pi.  	Eri	 4.43
+ 17702	 25	eta  	Tau	 2.85
+ 17651	 27	tau06	Eri	 4.22
+ 17771	 30	e    	Tau	 5.08
+ 17440	   	bet  	Ret	 3.84
+ 17847	 27	     	Tau	 3.62
+ 17851	 28	     	Tau	 5.05
+ 17797	   	f    	Eri	 4.30
+      	   	f    	Eri	 4.73
+ 17874	   	g    	Eri	 4.17
+ 18246	 44	zet  	Per	 2.84
+ 17678	   	gam  	Hyi	 3.26
+      	 32	w    	Eri	 4.79
+ 18216	 33	tau08	Eri	 4.64
+ 18532	 45	eps  	Per	 2.90
+ 18614	 46	ksi  	Per	 3.98
+ 18543	 34	gam  	Eri	 2.97
+ 18724	 35	lam  	Tau	 3.41
+ 18673	 36	tau09	Eri	 4.62
+ 18597	   	del  	Ret	 4.56
+ 18907	 38	nu.  	Tau	 3.91
+ 19038	 37	A01  	Tau	 4.36
+ 19167	 47	lam  	Per	 4.25
+ 18744	   	gam  	Ret	 4.48
+ 18772	   	iot  	Ret	 4.97
+ 19343	 48	c    	Per	 3.96
+ 19587	 38	omi01	Eri	 4.04
+ 19515	   	del  	Hor	 4.93
+ 19812	 51	mu.  	Per	 4.12
+ 19811	 52	f    	Per	 4.67
+ 19740	 47	     	Tau	 4.84
+ 19777	 39	A    	Eri	 4.87
+ 19860	 49	mu.  	Tau	 4.27
+ 20070	   	b    	Per	 4.60
+ 19849	 40	omi02	Eri	 4.43
+ 19747	   	alf  	Hor	 3.85
+ 19990	 50	ome  	Tau	 4.93
+ 19780	   	alf  	Ret	 3.33
+ 19893	   	gam  	Dor	 4.26
+ 20252	 54	     	Per	 4.93
+ 20205	 54	gam  	Tau	 3.65
+ 20042	 41	ups04	Eri	 3.55
+ 20250	 52	phi  	Tau	 4.97
+ 20354	 53	d    	Per	 4.80
+ 19921	   	eps  	Ret	 4.44
+ 20455	 61	del  	Tau	 3.77
+ 20542	 64	     	Tau	 4.80
+ 20635	 65	kap  	Tau	 4.21
+ 20648	 68	     	Tau	 4.30
+ 20711	 69	ups  	Tau	 4.28
+ 20535	 43	d    	Eri	 3.97
+ 20713	 71	     	Tau	 4.48
+ 20732	 73	pi.  	Tau	 4.69
+ 20877	 75	     	Tau	 4.96
+ 20889	 74	eps  	Tau	 3.53
+ 20885	 77	the01	Tau	 3.84
+ 20894	 78	the02	Tau	 3.40
+ 20901	 79	b    	Tau	 5.02
+ 21139	 45	     	Eri	 4.91
+ 21060	   	del  	Cae	 5.07
+ 21273	 86	rho  	Tau	 4.65
+ 21248	 50	ups01	Eri	 4.49
+ 21476	 58	e    	Per	 4.25
+ 21421	 87	alf  	Tau	 0.87
+ 21402	 88	d    	Tau	 4.25
+ 21444	 48	nu.  	Eri	 3.93
+ 21393	 52	ups02	Eri	 3.81
+ 21281	   	alf  	Dor	 3.30
+ 21727	  3	     	Cam	 5.07
+ 21589	 90	c01  	Tau	 4.27
+ 21673	 91	sig01	Tau	 5.08
+ 21683	 92	sig02	Tau	 4.67
+ 21594	 53	l    	Eri	 3.86
+ 21763	 54	     	Eri	 4.32
+ 21881	 94	tau  	Tau	 4.27
+ 21770	   	alf  	Cae	 4.44
+ 21861	   	bet  	Cae	 5.04
+ 22109	 57	mu.  	Eri	 4.01
+ 22453	  1	     	Aur	 4.89
+ 22783	  9	alf  	Cam	 4.26
+ 22449	  1	pi.03	Ori	 3.19
+ 22509	  2	pi.02	Ori	 4.35
+ 22565	 97	i    	Tau	 5.08
+ 22479	 60	     	Eri	 5.03
+ 22678	  2	     	Aur	 4.79
+ 22549	  3	pi.04	Ori	 3.68
+ 22667	  4	omi01	Ori	 4.71
+ 22701	 61	ome  	Eri	 4.36
+ 22797	  8	pi.05	Ori	 3.71
+ 23040	  7	     	Cam	 4.43
+ 22845	  7	pi.01	Ori	 4.64
+ 23015	  3	iot  	Aur	 2.69
+ 22957	  9	omi02	Ori	 4.06
+ 23179	  4	     	Aur	 4.93
+ 23123	 10	pi.06	Ori	 4.47
+ 23522	 10	bet  	Cam	 4.03
+ 23416	  7	eps  	Aur	 3.03
+ 23231	 64	S    	Eri	 4.78
+ 23453	  8	zet  	Aur	 3.69
+ 23364	 65	psi  	Eri	 4.80
+ 23497	102	iot  	Tau	 4.62
+ 23783	  9	     	Aur	 4.98
+ 23607	 11	     	Ori	 4.65
+ 23767	 10	eta  	Aur	 3.18
+ 23595	   	gam  	Cae	 4.55
+ 23685	  2	eps  	Lep	 3.19
+ 23835	104	m    	Tau	 4.91
+ 23649	   	eta02	Pic	 5.05
+ 23875	 67	bet  	Eri	 2.78
+ 23693	   	zet  	Dor	 4.71
+ 24010	 15	     	Ori	 4.81
+ 23972	 69	lam  	Eri	 4.25
+ 24340	 11	mu.  	Aur	 4.82
+ 24244	  3	iot  	Lep	 4.45
+ 24331	 17	rho  	Ori	 4.46
+ 24305	  5	mu.  	Lep	 3.29
+ 24327	  4	kap  	Lep	 4.36
+ 24504	 14	     	Aur	 5.01
+ 24608	 13	alf  	Aur	 0.08
+ 24436	 19	bet  	Ori	 0.18
+ 24727	 16	     	Aur	 4.54
+ 24813	 15	lam  	Aur	 4.69
+ 24674	 20	tau  	Ori	 3.59
+ 24822	109	n    	Tau	 4.96
+ 24879	 19	     	Aur	 5.05
+ 24659	   	omi  	Col	 4.81
+ 24372	   	the  	Dor	 4.81
+ 24845	  6	lam  	Lep	 4.29
+ 25044	 22	o    	Ori	 4.72
+ 25142	 23	m    	Ori	 4.99
+ 25292	 21	sig  	Aur	 5.02
+ 25278	111	     	Tau	 5.00
+ 25247	 29	e    	Ori	 4.13
+ 25282	 27	p    	Ori	 5.07
+ 25281	 28	eta  	Ori	 3.35
+ 25302	 25	     	Ori	 4.89
+ 25336	 24	gam  	Ori	 1.64
+ 25428	112	bet  	Tau	 1.65
+ 25541	 24	phi  	Aur	 5.08
+ 25539	114	o    	Tau	 4.88
+ 25473	 30	psi  	Ori	 4.59
+ 25606	  9	bet  	Lep	 2.81
+ 25737	 31	     	Ori	 4.71
+ 25813	 32	A    	Ori	 4.20
+ 25984	 25	chi  	Aur	 4.71
+ 25945	119	CE   	Tau	 4.32
+ 25930	 34	del  	Ori	 2.25
+ 25923	 36	ups  	Ori	 4.62
+ 25859	   	eps  	Col	 3.86
+ 25985	 11	alf  	Lep	 2.58
+ 26176	 37	phi01	Ori	 4.39
+ 26207	 39	lam  	Ori	 3.39
+ 26237	 42	c    	Ori	 4.58
+ 26220	 41	the01	Ori	 4.98
+ 26235	 43	the02	Ori	 4.98
+ 26241	 44	iot  	Ori	 2.75
+ 26311	 46	eps  	Ori	 1.69
+ 26366	 40	phi02	Ori	 4.09
+ 26451	123	zet  	Tau	 2.97
+ 26069	   	bet  	Dor	 3.76
+ 26549	 48	sig  	Ori	 3.77
+ 26594	 47	ome  	Ori	 4.50
+ 26563	 49	d    	Ori	 4.77
+ 26777	126	     	Tau	 4.84
+ 26727	 50	zet  	Ori	 1.74
+      	 50	zet  	Ori	 4.21
+ 26634	   	alf  	Col	 2.65
+ 26885	 51	b    	Ori	 4.90
+ 27072	 13	gam  	Lep	 3.59
+ 27483	 29	tau  	Aur	 4.51
+ 27288	 14	zet  	Lep	 3.55
+ 27468	132	     	Tau	 4.88
+ 27366	 53	kap  	Ori	 2.07
+ 27511	134	     	Tau	 4.89
+ 27639	 31	ups  	Aur	 4.72
+ 27673	 32	nu.  	Aur	 3.97
+ 27100	   	del  	Dor	 4.34
+ 27321	   	bet  	Pic	 3.85
+ 27949	 30	ksi  	Aur	 4.96
+ 27830	136	     	Tau	 4.56
+ 27654	 15	del  	Lep	 3.76
+ 27750	 56	     	Ori	 4.76
+ 27628	   	bet  	Col	 3.12
+ 27530	   	gam  	Pic	 4.50
+ 27913	 54	chi01	Ori	 4.39
+ 27810	   	lam  	Col	 4.88
+ 27989	 58	alf  	Ori	 0.45
+ 28358	 33	del  	Aur	 3.72
+ 28237	139	     	Tau	 4.81
+ 28103	 16	eta  	Lep	 3.71
+ 28010	   	ksi  	Col	 4.97
+ 28360	 34	bet  	Aur	 1.90
+ 28404	 35	pi.  	Aur	 4.30
+ 28380	 37	the  	Aur	 2.65
+ 27890	 36	     	Dor	 4.65
+ 28199	   	gam  	Col	 4.36
+ 28325	  2	     	Mon	 5.04
+ 28328	   	eta  	Col	 3.96
+ 28614	 61	mu.  	Ori	 4.12
+ 28574	  3	     	Mon	 4.92
+ 28734	  1	     	Gem	 4.16
+ 28716	 62	chi02	Ori	 4.64
+ 28816	 17	     	Lep	 4.92
+ 28910	 18	the  	Lep	 4.67
+ 29038	 67	nu.  	Ori	 4.42
+ 29034	   	the  	Col	 5.00
+ 29434	 69	f01  	Ori	 4.95
+ 29426	 70	ksi  	Ori	 4.45
+ 29276	   	del  	Pic	 4.72
+ 29919	  1	     	Lyn	 5.01
+ 29655	  7	eta  	Gem	 3.31
+ 29696	 44	kap  	Aur	 4.32
+ 29134	   	nu.  	Dor	 5.06
+ 29651	  5	gam  	Mon	 3.99
+ 30060	  2	     	Lyn	 4.44
+ 29800	 74	k    	Ori	 5.04
+ 29353	   	eta02	Dor	 5.01
+ 29807	   	kap  	Col	 4.37
+ 29271	   	alf  	Men	 5.08
+ 30122	  1	zet  	CMa	 3.02
+ 30343	 13	mu.  	Gem	 2.87
+ 30520	 46	psi01	Aur	 4.92
+ 30324	  2	bet  	CMa	 1.98
+ 30277	   	del  	Col	 3.85
+ 30419	  8	eps  	Mon	 4.39
+ 30438	   	alf  	Car	-0.62
+ 30883	 18	nu.  	Gem	 4.13
+ 30772	 10	     	Mon	 5.06
+ 30867	 11	bet  	Mon	 3.76
+ 30788	   	lam  	CMa	 4.47
+ 31216	 13	     	Mon	 4.47
+ 31125	  4	ksi01	CMa	 4.34
+ 31416	  5	ksi02	CMa	 4.54
+ 31681	 24	gam  	Gem	 1.93
+ 31832	 50	psi02	Aur	 4.80
+ 31592	  7	nu.02	CMa	 3.95
+ 31407	   	N    	Car	 4.35
+ 31700	  8	nu.03	CMa	 4.42
+ 31685	   	nu.  	Pup	 3.17
+ 31978	 15	S    	Mon	 4.66
+ 32173	 55	psi04	Aur	 5.04
+ 31765	   	Y    	Pup	 5.05
+ 32438	 12	     	Lyn	 4.86
+ 32246	 27	eps  	Gem	 3.06
+ 32249	 30	     	Gem	 4.49
+ 32362	 31	ksi  	Gem	 3.35
+ 32349	  9	alf  	CMa	-1.44
+ 32533	 17	     	Mon	 4.77
+ 32578	 18	     	Mon	 4.48
+ 32844	 58	psi07	Aur	 4.99
+ 32759	 13	kap  	CMa	 3.50
+ 33018	 34	the  	Gem	 3.60
+ 32607	   	alf  	Pic	 3.24
+ 32768	   	tau  	Pup	 2.94
+ 32761	   	A    	Car	 4.41
+ 33449	 15	     	Lyn	 4.35
+ 33202	 38	e    	Gem	 4.73
+ 33092	 15	     	CMa	 4.82
+ 33160	 14	the  	CMa	 4.08
+ 33152	 16	omi01	CMa	 3.89
+ 33485	 16	     	Lyn	 4.90
+ 33302	 19	pi.  	CMa	 4.66
+ 33345	 18	mu.  	CMa	 5.00
+ 33347	 20	iot  	CMa	 4.36
+ 33579	 21	eps  	CMa	 1.50
+ 33558	   	t    	Pup	 5.07
+ 33856	 22	sig  	CMa	 3.49
+ 33971	 19	     	Mon	 4.99
+ 34088	 43	zet  	Gem	 4.01
+ 33977	 24	omi02	CMa	 3.02
+ 34045	 23	gam  	CMa	 4.11
+ 34059	   	H    	Pup	 4.92
+ 34444	 25	del  	CMa	 1.83
+ 34752	 63	     	Aur	 4.91
+ 34693	 46	tau  	Gem	 4.41
+ 34622	 20	     	Mon	 4.91
+ 34495	   	A    	Pup	 4.83
+ 34769	 22	del  	Mon	 4.15
+ 34909	 51	     	Gem	 5.07
+ 34481	   	gam02	Vol	 3.78
+ 34834	   	I    	Pup	 4.49
+ 36547	   	VZ   	Cam	 4.92
+ 34981	 27	     	CMa	 4.42
+ 34899	   	L01  	Pup	 4.87
+ 34922	   	L02  	Pup	 4.42
+ 35037	 28	ome  	CMa	 4.01
+ 35350	 54	lam  	Gem	 3.58
+ 35210	145	     	CMa	 4.83
+ 35264	   	pi.  	Pup	 2.71
+ 35550	 55	del  	Gem	 3.50
+ 35412	 29	UW   	CMa	 4.88
+ 35415	 30	tau  	CMa	 4.37
+ 35363	   	v01  	Pup	 4.65
+ 35699	 56	     	Gem	 5.09
+ 35228	   	del  	Vol	 3.97
+ 35846	 57	A    	Gem	 5.04
+ 36145	 21	     	Lyn	 4.61
+ 36046	 60	iot  	Gem	 3.78
+ 35904	 31	eta  	CMa	 2.45
+ 36041	  2	eps  	CMi	 4.99
+ 36188	  3	bet  	CMi	 2.89
+ 36366	 62	rho  	Gem	 4.16
+ 36284	  4	gam  	CMi	 4.33
+ 36393	 64	     	Gem	 5.07
+ 36429	 65	b    	Gem	 5.01
+ 36425	  6	     	CMi	 4.55
+ 36377	   	sig  	Pup	 3.25
+      	 66	alf  	Gem	 2.88
+ 36850	 66	alf  	Gem	 1.98
+ 36962	 69	ups  	Gem	 4.06
+ 36817	   	n    	Pup	 5.06
+ 36917	   	p    	Pup	 4.65
+ 37265	 71	omi  	Gem	 4.89
+ 36942	   	Q    	Car	 4.93
+ 37096	   	f    	Pup	 4.53
+ 37300	 74	f    	Gem	 5.04
+ 37279	 10	alf  	CMi	 0.40
+ 37173	   	m    	Pup	 4.69
+ 37609	 24	     	Lyn	 4.93
+ 37229	   	kap01	Pup	 3.80
+      	   	kap02	Pup	 4.62
+ 37379	140	     	Pup	 4.98
+ 37297	   	d01  	Pup	 4.84
+ 37447	 26	alf  	Mon	 3.94
+ 37629	 75	sig  	Gem	 4.23
+ 37740	 77	kap  	Gem	 3.57
+ 37826	 78	bet  	Gem	 1.16
+ 37648	  1	     	Pup	 4.63
+ 37677	  3	l    	Pup	 3.94
+ 37908	 81	g    	Gem	 4.89
+ 37891	  4	     	Pup	 5.03
+ 37819	   	c    	Pup	 3.62
+ 37504	   	zet  	Vol	 3.93
+ 38070	   	omi  	Pup	 4.40
+ 38170	  7	ksi  	Pup	 3.34
+ 38089	   	Q    	Pup	 4.69
+ 38164	   	P    	Pup	 4.10
+ 38538	 83	phi  	Gem	 4.97
+ 38423	212	     	Pup	 5.01
+ 38414	   	a    	Pup	 3.71
+ 38455	   	b    	Pup	 4.49
+ 38518	   	J    	Pup	 4.22
+ 38835	 11	j    	Pup	 4.20
+ 38901	   	chi  	Pup	 4.76
+ 38872	   	N    	Pup	 5.08
+ 38827	   	chi  	Car	 3.46
+ 39079	 27	     	Mon	 4.93
+ 39023	 12	     	Pup	 5.09
+ 38957	   	V    	Pup	 4.47
+ 39211	 28	     	Mon	 4.69
+ 39311	   	G    	CMi	 4.39
+ 39424	   	chi  	Gem	 4.94
+ 39138	   	D    	Car	 4.81
+ 39429	   	zet  	Pup	 2.21
+ 39847	 27	     	Lyn	 4.78
+ 39757	 15	rho  	Pup	 2.83
+ 39863	 29	zet  	Mon	 4.36
+ 39906	 16	     	Pup	 4.40
+      	   	gam01	Vel	 4.27
+ 39953	   	gam02	Vel	 1.75
+ 40084	 19	     	Pup	 4.72
+ 39903	   	B    	Car	 4.74
+ 39794	   	eps  	Vol	 4.35
+ 40091	   	h01  	Pup	 4.44
+ 40259	 20	     	Pup	 4.99
+ 40274	   	r    	Pup	 4.78
+ 40326	   	h02  	Pup	 4.42
+ 40526	 17	bet  	Cnc	 3.53
+ 40706	   	q    	Pup	 4.44
+ 41075	 31	     	Lyn	 4.25
+ 40945	   	w    	Pup	 4.83
+ 41039	   	B    	Vel	 4.79
+ 41037	   	eps  	Car	 1.86
+ 41307	   	C    	Hya	 3.91
+ 40702	   	alf  	Cha	 4.05
+ 41704	  1	omi  	UMa	 3.35
+ 40888	   	the  	Cha	 4.34
+ 41312	   	bet  	Vol	 3.77
+ 41483	   	F    	Vel	 5.08
+ 42527	  4	pi.02	UMa	 4.59
+ 42088	   	C    	Vel	 5.01
+ 42313	  4	del  	Hya	 4.14
+ 42134	   	e02  	Car	 4.84
+ 42402	  5	sig  	Hya	 4.45
+ 42312	   	e    	Vel	 4.11
+ 42509	  6	a    	Hya	 4.98
+ 42483	   	zet  	Pyx	 4.86
+ 42515	   	bet  	Pyx	 3.97
+ 42662	  9	     	Hya	 4.87
+ 42570	   	b    	Vel	 3.77
+ 42536	   	omi  	Vel	 3.60
+ 42806	 43	gam  	Cnc	 4.66
+ 42624	   	n    	Vel	 4.74
+ 42799	  7	eta  	Hya	 4.30
+ 42568	   	d    	Car	 4.31
+ 42835	   	F    	Hya	 4.63
+ 42911	 47	del  	Cnc	 3.94
+ 42828	   	alf  	Pyx	 3.68
+ 43103	 48	iot  	Cnc	 4.03
+ 42884	   	d    	Vel	 4.05
+ 43109	 11	eps  	Hya	 3.38
+ 43067	 12	D    	Hya	 4.32
+ 42913	   	del  	Vel	 1.93
+ 43023	   	a    	Vel	 3.87
+ 43234	 13	rho  	Hya	 4.35
+ 43105	   	f    	Car	 4.50
+ 43409	   	gam  	Pyx	 4.02
+ 43347	   	g    	Vel	 4.94
+ 43413	   	f    	Vel	 5.09
+ 43813	 16	zet  	Hya	 3.11
+ 43825	   	del  	Pyx	 4.87
+ 44127	  9	iot  	UMa	 3.12
+ 43783	   	c    	Car	 3.84
+ 44066	 65	alf  	Cnc	 4.26
+ 43878	   	H    	Vel	 4.68
+ 44390	  8	rho  	UMa	 4.74
+ 44248	 10	     	UMa	 3.96
+ 43937	   	b01  	Car	 4.93
+ 44191	   	w    	Vel	 4.45
+ 44471	 12	kap  	UMa	 3.57
+ 44659	 18	ome  	Hya	 4.99
+ 44511	   	c    	Vel	 3.75
+ 44382	   	alf  	Vol	 4.00
+ 45038	 13	sig02	UMa	 4.80
+ 44901	 15	f    	UMa	 4.46
+ 45075	 14	tau  	UMa	 4.67
+      	 14	tau  	UMa	 4.70
+ 44824	   	kap  	Pyx	 4.62
+ 44816	   	lam  	Vel	 2.23
+ 44626	   	E    	Car	 4.66
+ 44599	   	G    	Car	 4.47
+ 45080	   	a    	Car	 3.43
+ 45493	 18	e    	UMa	 4.80
+ 45101	   	i    	Car	 3.96
+ 45336	 22	the  	Hya	 3.89
+ 45439	   	l    	Vel	 4.92
+ 45448	   	k    	Vel	 4.63
+ 45238	   	bet  	Car	 1.67
+ 45688	 38	     	Lyn	 3.82
+ 45496	   	g    	Car	 4.34
+ 45556	   	iot  	Car	 2.21
+ 45860	 40	alf  	Lyn	 3.14
+ 45751	 26	     	Hya	 4.77
+ 45811	 27	P    	Hya	 4.80
+ 45902	   	the  	Pyx	 4.71
+ 45856	   	k    	Car	 4.79
+ 46146	  1	kap  	Leo	 4.47
+ 46026	   	lam  	Pyx	 4.71
+ 45941	   	kap  	Vel	 2.47
+ 46390	 30	alf  	Hya	 1.99
+ 46371	   	G    	Hya	 4.72
+ 46283	   	I    	Vel	 5.09
+ 46733	 23	h    	UMa	 3.65
+ 46509	 31	tau01	Hya	 4.59
+ 46515	   	eps  	Ant	 4.51
+ 46977	 24	d    	UMa	 4.54
+ 46750	  4	lam  	Leo	 4.32
+ 46853	 25	the  	UMa	 3.17
+ 46774	  6	h    	Leo	 5.07
+ 46771	  5	ksi  	Leo	 4.99
+ 46651	   	psi  	Vel	 3.60
+ 46776	 32	tau02	Hya	 4.54
+ 47006	 26	     	UMa	 4.47
+ 46952	 10	     	LMi	 4.54
+ 46701	   	N    	Vel	 3.16
+ 46950	   	L    	Vel	 5.01
+ 46974	   	h    	Car	 4.08
+ 47205	 10	     	Leo	 5.00
+ 47310	  2	     	Sex	 4.68
+ 47175	   	M    	Vel	 4.34
+ 47431	 35	iot  	Hya	 3.90
+ 47452	 38	kap  	Hya	 5.07
+ 47508	 14	omi  	Leo	 3.52
+      	 14	omi  	Leo	 3.70
+ 47391	   	m    	Car	 4.51
+ 47522	   	I    	Hya	 4.76
+ 46928	   	zet  	Cha	 5.07
+ 47965	 44	     	Lyn	 5.09
+ 47758	   	the  	Ant	 4.78
+ 47908	 17	eps  	Leo	 2.97
+ 48113	 15	     	LMi	 5.08
+ 47854	   	l    	Car	 3.69
+ 48319	 29	ups  	UMa	 3.78
+ 48002	   	ups  	Car	 2.92
+ 48402	 30	phi  	UMa	 4.55
+ 48224	   	u    	Vel	 5.09
+ 48356	 39	ups01	Hya	 4.11
+ 48455	 24	mu.  	Leo	 3.88
+ 48437	  8	gam  	Sex	 5.07
+ 48374	   	m    	Vel	 4.58
+ 48774	   	phi  	Vel	 3.52
+ 49029	 29	pi.  	Leo	 4.68
+ 49402	 40	ups02	Hya	 4.60
+ 49593	 21	     	LMi	 4.49
+ 49583	 30	eta  	Leo	 3.48
+ 49637	 31	A    	Leo	 4.39
+ 49641	 15	alf  	Sex	 4.48
+ 49669	 32	alf  	Leo	 1.36
+ 49712	   	Q    	Vel	 4.85
+ 49841	 41	lam  	Hya	 3.61
+ 50191	   	q    	Vel	 3.85
+ 50372	 33	lam  	UMa	 3.45
+ 50335	 36	zet  	Leo	 3.43
+ 50099	   	ome  	Car	 3.29
+ 50371	   	q    	Car	 3.39
+ 50564	 40	     	Leo	 4.78
+ 50583	 41	gam01	Leo	 2.01
+      	 41	gam02	Leo	 3.80
+ 50801	 34	mu.  	UMa	 3.06
+ 50676	   	J    	Vel	 4.50
+ 50799	   	r    	Vel	 4.82
+ 50847	   	L    	Car	 4.97
+ 51056	 30	     	LMi	 4.72
+ 51069	 42	mu.  	Hya	 3.83
+ 51233	 31	bet  	LMi	 4.20
+ 50954	   	I    	Car	 3.99
+ 51172	   	alf  	Ant	 4.28
+ 51192	   	P    	Car	 4.65
+ 51459	 36	     	UMa	 4.82
+ 51232	   	s    	Car	 3.81
+ 51437	 30	bet  	Sex	 5.08
+ 51624	 47	rho  	Leo	 3.84
+ 51523	   	Y    	Vel	 4.89
+ 51438	   	K    	Car	 4.72
+ 51576	   	p    	Car	 3.30
+ 51635	   	t    	Vel	 5.02
+ 51718	 44	     	Hya	 5.08
+ 51775	 48	     	Leo	 5.07
+ 51849	   	r    	Car	 4.45
+ 52009	   	U    	Hya	 4.89
+ 51912	   	t01  	Car	 5.08
+ 52098	 37	     	LMi	 4.68
+ 51986	   	p    	Vel	 3.84
+ 52085	   	phi  	Hya	 4.91
+ 51839	   	gam  	Cha	 4.11
+ 52102	   	t02  	Car	 4.69
+ 52154	   	x    	Vel	 4.29
+ 52457	 41	     	LMi	 5.08
+ 52419	   	the  	Car	 2.74
+ 52468	   	w    	Car	 4.58
+ 52727	   	mu.  	Vel	 2.69
+ 52943	   	nu.  	Hya	 3.11
+ 52633	   	del02	Cha	 4.45
+ 53229	 46	     	LMi	 3.79
+ 53295	 45	ome  	UMa	 4.66
+ 53253	   	u    	Car	 3.78
+ 53426	 46	     	UMa	 5.02
+ 53417	 54	     	Leo	 4.30
+ 53502	   	iot  	Ant	 4.60
+ 53721	 47	     	UMa	 5.03
+ 53740	  7	alf  	Crt	 4.08
+ 53838	 49	     	UMa	 5.06
+ 53807	 58	d    	Leo	 4.84
+ 53773	   	i    	Vel	 4.37
+ 53824	 59	c    	Leo	 4.98
+ 53910	 48	bet  	UMa	 2.34
+ 53907	 61	p02  	Leo	 4.73
+ 53954	 60	b    	Leo	 4.42
+ 54061	 50	alf  	UMa	 1.81
+ 54182	 63	chi  	Leo	 4.62
+ 54204	   	chi01	Hya	 4.92
+ 54301	   	z    	Car	 4.62
+ 54539	 52	psi  	UMa	 3.00
+ 54463	   	x    	Car	 3.93
+ 54682	 11	bet  	Crt	 4.46
+ 54751	   	y    	Car	 4.59
+ 54872	 68	del  	Leo	 2.56
+ 54879	 70	the  	Leo	 3.33
+ 54951	 72	     	Leo	 4.56
+ 55084	 74	phi  	Leo	 4.45
+ 55203	 53	ksi  	UMa	 3.79
+      	 53	ksi  	UMa	 4.41
+ 55219	 54	nu.  	UMa	 3.49
+ 55266	 55	     	UMa	 4.76
+ 55282	 12	del  	Crt	 3.56
+ 55434	 77	sig  	Leo	 4.05
+ 55425	   	pi.  	Cen	 3.90
+ 55560	 56	     	UMa	 4.99
+ 55598	 13	lam  	Crt	 5.08
+ 55642	 78	iot  	Leo	 4.00
+ 55687	 14	eps  	Crt	 4.81
+ 55705	 15	gam  	Crt	 4.06
+ 55945	 84	tau  	Leo	 4.95
+ 56127	 87	e    	Leo	 4.77
+ 56211	  1	lam  	Dra	 3.82
+ 56243	   	omi01	Cen	 5.07
+ 56280	 17	     	Crt	 4.93
+ 56343	   	ksi  	Hya	 3.54
+ 56480	   	A    	Cen	 4.62
+ 56561	   	lam  	Cen	 3.11
+ 56633	 21	the  	Crt	 4.70
+ 56647	 91	ups  	Leo	 4.30
+ 56922	   	omi  	Hya	 4.70
+ 57283	 27	zet  	Crt	 4.71
+ 57328	  2	ksi  	Vir	 4.84
+ 57380	  3	nu.  	Vir	 4.04
+ 57399	 63	chi  	UMa	 3.69
+ 57363	   	lam  	Mus	 3.63
+ 57565	 93	     	Leo	 4.50
+ 57581	   	mu.  	Mus	 4.75
+ 57632	 94	bet  	Leo	 2.14
+ 57669	   	j    	Cen	 4.30
+ 57757	  5	bet  	Vir	 3.59
+ 57803	   	B    	Cen	 4.47
+ 57936	   	bet  	Hya	 4.29
+ 58001	 64	gam  	UMa	 2.41
+ 58484	   	eps  	Cha	 4.88
+ 58590	  8	pi.  	Vir	 4.65
+ 58758	   	the01	Cru	 4.32
+ 58867	   	the02	Cru	 4.72
+ 58905	   	kap  	Cha	 5.04
+ 58948	  9	omi  	Vir	 4.12
+ 59072	   	eta  	Cru	 4.14
+ 59196	   	del  	Cen	 2.58
+ 59199	  1	alf  	Crv	 4.02
+ 59316	  2	eps  	Crv	 3.02
+ 59449	   	rho  	Cen	 3.97
+ 59747	   	del  	Cru	 2.79
+ 59774	 69	del  	UMa	 3.32
+ 59803	  4	gam  	Crv	 2.58
+ 59819	  6	     	Com	 5.09
+ 59847	  7	     	Com	 4.93
+ 59929	   	eps  	Mus	 4.06
+ 60000	   	bet  	Cha	 4.24
+ 60009	   	zet  	Cru	 4.06
+ 60059	   	F    	Cen	 5.01
+ 60129	 15	eta  	Vir	 3.89
+ 60172	 16	c    	Vir	 4.97
+ 60202	 11	     	Com	 4.72
+ 60260	   	eps  	Cru	 3.59
+ 60351	 12	     	Com	 4.78
+ 60485	  5	     	CVn	 4.76
+ 60646	  6	     	CVn	 5.01
+ 60718	   	alf01	Cru	 0.77
+      	   	alf02	Cru	 1.73
+      	256	     	Cru	 4.86
+ 60710	   	G    	Cen	 4.82
+ 60697	 14	     	Com	 4.92
+ 60742	 15	gam  	Com	 4.35
+ 60746	 16	     	Com	 4.98
+ 60823	   	sig  	Cen	 3.91
+ 60965	  7	del  	Crv	 2.94
+ 61084	   	gam  	Cru	 1.59
+ 60998	  4	     	Dra	 5.01
+ 61199	   	gam  	Mus	 3.84
+ 61174	  8	eta  	Crv	 4.30
+ 61317	  8	bet  	CVn	 4.24
+ 61359	  9	bet  	Crv	 2.65
+ 61281	  5	kap  	Dra	 3.85
+ 61394	 23	     	Com	 4.80
+ 61418	 24	     	Com	 5.03
+ 61384	  6	     	Dra	 4.95
+ 61585	   	alf  	Mus	 2.69
+ 61622	   	tau  	Cen	 3.85
+ 61740	 26	chi  	Vir	 4.66
+ 61789	   	l    	Cen	 4.63
+ 61932	   	gam  	Cen	 2.20
+ 61966	 39	     	Cru	 4.91
+ 61941	 29	gam  	Vir	 2.74
+      	 29	gam  	Vir	 3.68
+ 61960	 30	rho  	Vir	 4.88
+ 62012	   	w    	Cen	 4.66
+ 62268	   	iot  	Cru	 4.69
+ 62322	   	bet  	Mus	 3.04
+ 62434	   	bet  	Cru	 1.25
+ 62683	   	p    	Cen	 4.90
+ 62763	 31	     	Com	 4.93
+ 62867	   	e    	Cen	 4.33
+ 62896	   	n    	Cen	 4.25
+ 62886	 35	     	Com	 4.89
+ 63007	   	lam  	Cru	 4.62
+ 63005	   	mu.02	Cru	 5.08
+ 63003	   	mu.01	Cru	 4.03
+ 62985	 40	psi  	Vir	 4.77
+ 62956	 77	eps  	UMa	 1.76
+ 63090	 43	del  	Vir	 3.39
+ 63125	 12	alf02	CVn	 2.89
+ 63355	 36	     	Com	 4.76
+ 63613	   	del  	Mus	 3.61
+ 63462	 37	     	Com	 4.88
+ 63503	 78	     	UMa	 4.93
+ 63608	 47	eps  	Vir	 2.85
+ 63724	   	ksi01	Cen	 4.83
+ 63945	   	f    	Cen	 4.71
+ 64004	   	ksi02	Cen	 4.27
+ 64022	 41	     	Com	 4.80
+ 64166	 45	psi  	Hya	 4.94
+ 64238	 51	the  	Vir	 4.38
+ 64241	 42	alf  	Com	 4.32
+ 64407	 53	     	Vir	 5.04
+ 64394	 43	bet  	Com	 4.23
+ 64661	   	eta  	Mus	 4.79
+ 64852	 60	sig  	Vir	 4.78
+ 64844	 20	     	CVn	 4.72
+ 64924	 61	     	Vir	 4.74
+ 64962	 46	gam  	Hya	 2.99
+ 65109	   	iot  	Cen	 2.75
+ 65271	   	J    	Cen	 4.52
+ 65387	   	m    	Cen	 4.52
+ 65468	   	iot01	Mus	 5.04
+ 65378	 79	zet  	UMa	 2.23
+      	 79	zet  	UMa	 3.95
+ 65474	 67	alf  	Vir	 0.98
+ 65477	 80	g    	UMa	 3.99
+ 65639	 69	     	Vir	 4.76
+ 65810	   	K    	Cen	 5.04
+ 65721	 70	     	Vir	 4.97
+ 65936	   	d    	Cen	 3.90
+ 66006	 74	l    	Vir	 4.68
+ 66200	 78	o    	Vir	 4.92
+ 66249	 79	zet  	Vir	 3.38
+ 66234	 24	     	CVn	 4.68
+ 66458	 25	     	CVn	 4.82
+ 66657	   	eps  	Cen	 2.29
+ 66821	   	Q    	Cen	 4.99
+ 66803	 82	m    	Vir	 5.03
+ 66738	 83	     	UMa	 4.63
+ 67153	  1	i    	Cen	 4.23
+ 67234	   	M    	Cen	 4.64
+ 67275	  4	tau  	Boo	 4.50
+ 67464	   	nu.  	Cen	 3.41
+ 67301	 85	eta  	UMa	 1.85
+ 67457	  2	g    	Cen	 4.19
+ 67472	   	mu.  	Cen	 3.47
+ 67494	 89	     	Vir	 4.96
+ 67459	  5	ups  	Boo	 4.05
+ 67480	  6	e    	Boo	 4.92
+ 67669	  3	k    	Cen	 4.32
+ 67786	  4	h    	Cen	 4.75
+ 67627	 10	i    	Dra	 4.58
+ 68002	   	zet  	Cen	 2.55
+ 67927	  8	eta  	Boo	 2.68
+ 68103	  9	     	Boo	 5.02
+ 68245	   	phi  	Cen	 3.83
+ 68282	   	ups01	Cen	 3.87
+ 68523	   	ups02	Cen	 4.34
+ 68520	 93	tau  	Vir	 4.23
+ 68702	   	bet  	Cen	 0.61
+ 68862	   	chi  	Cen	 4.36
+ 68895	 49	pi.  	Hya	 3.25
+ 68933	  5	the  	Cen	 2.06
+ 68756	 11	alf  	Dra	 3.67
+ 69896	   	eta  	Aps	 4.89
+ 69226	 12	d    	Boo	 4.82
+ 69415	 50	     	Hya	 5.07
+ 69427	 98	kap  	Vir	 4.18
+ 69112	  4	     	UMi	 4.80
+ 69483	 17	kap02	Boo	 4.53
+ 70248	   	eps  	Aps	 5.06
+ 69701	 99	iot  	Vir	 4.07
+ 70638	   	del  	Oct	 4.31
+ 69673	 16	alf  	Boo	-0.05
+ 69713	 21	iot  	Boo	 4.75
+ 69732	 19	lam  	Boo	 4.18
+ 69996	   	iot  	Lup	 3.55
+ 70069	   	v    	Cen	 4.30
+ 69974	100	lam  	Vir	 4.52
+ 69879	   	A    	Boo	 4.80
+ 70090	   	psi  	Cen	 4.05
+ 70027	 20	     	Boo	 4.84
+ 70300	   	a    	Cen	 4.41
+ 70306	 51	k    	Hya	 4.78
+ 70574	   	tau01	Lup	 4.56
+ 70576	   	tau02	Lup	 4.33
+ 70497	 23	the  	Boo	 4.04
+ 70753	 52	l    	Hya	 4.97
+ 70755	105	phi  	Vir	 4.81
+ 71121	   	sig  	Lup	 4.44
+ 71053	 25	rho  	Boo	 3.57
+ 70692	  5	     	UMi	 4.25
+ 71075	 27	gam  	Boo	 3.04
+ 71352	   	eta  	Cen	 2.33
+ 71284	 28	sig  	Boo	 4.47
+ 71536	   	rho  	Lup	 4.05
+ 71683	   	alf  	Cen	-0.01
+ 71681	   	alf  	Cen	 1.35
+ 71908	   	alf  	Cir	 3.18
+ 71860	   	alf  	Lup	 2.30
+ 72370	   	alf  	Aps	 3.83
+ 71865	   	b    	Cen	 4.01
+ 71762	 29	pi.01	Boo	 4.49
+ 71795	 30	zet  	Boo	 3.78
+      	 30	zet  	Boo	 4.43
+ 71832	 31	     	Boo	 4.86
+ 72010	   	c01  	Cen	 4.06
+ 71957	107	mu.  	Vir	 3.87
+ 72104	   	c02  	Cen	 4.92
+ 71995	 34	W    	Boo	 4.80
+ 72125	 35	omi  	Boo	 4.60
+ 72105	 36	eps  	Boo	 2.35
+      	 36	eps  	Boo	 2.70
+ 72220	109	     	Vir	 3.73
+ 72571	 58	E    	Hya	 4.42
+ 72683	   	omi  	Lup	 4.32
+ 72622	  9	alf02	Lib	 2.75
+ 72631	 11	     	Lib	 4.93
+ 72659	 37	ksi  	Boo	 4.54
+ 73129	   	the  	Cir	 5.08
+ 72607	  7	bet  	UMi	 2.07
+ 73165	 16	     	Lib	 4.47
+ 73273	   	bet  	Lup	 2.68
+ 73334	   	kap  	Cen	 3.13
+ 73473	 19	del  	Lib	 4.91
+ 73199	   	RR   	UMi	 4.63
+ 73568	 41	ome  	Boo	 4.80
+ 73620	110	     	Vir	 4.39
+ 73555	 42	bet  	Boo	 3.49
+ 73714	 20	sig  	Lib	 3.25
+ 73807	   	pi.  	Lup	 3.91
+      	   	pi.  	Lup	 4.82
+ 73745	 43	psi  	Boo	 4.52
+ 73695	 44	i    	Boo	 4.83
+ 74117	   	lam  	Lup	 4.07
+ 73996	 45	c    	Boo	 4.93
+ 74376	   	kap01	Lup	 3.88
+ 74395	   	zet  	Lup	 3.41
+ 74449	   	e    	Lup	 4.83
+ 74392	 24	iot  	Lib	 4.54
+ 74604	  1	i    	Lup	 4.91
+ 74778	   	del  	Cir	 5.04
+ 74837	   	eps  	Cir	 4.85
+ 74824	   	bet  	Cir	 4.07
+ 74946	   	gam  	TrA	 2.87
+ 74666	 49	del  	Boo	 3.46
+ 74911	   	mu.  	Lup	 4.27
+ 74785	 27	bet  	Lib	 2.61
+ 74857	  2	f    	Lup	 4.35
+ 74975	  5	     	Ser	 5.04
+ 75141	   	del  	Lup	 3.22
+ 75206	   	nu.01	Lup	 4.99
+ 75323	   	gam  	Cir	 4.48
+ 75177	   	phi01	Lup	 3.57
+ 75264	   	eps  	Lup	 3.37
+ 75304	   	phi02	Lup	 4.54
+ 74793	 11	     	UMi	 5.02
+ 75379	 31	eps  	Lib	 4.92
+ 75501	   	k    	Lup	 4.60
+ 75312	  2	eta  	CrB	 4.99
+ 75411	 51	mu.01	Boo	 4.31
+ 75097	 13	gam  	UMi	 3.00
+ 75458	 12	iot  	Dra	 3.29
+ 75695	  3	bet  	CrB	 3.66
+ 75973	 52	nu.01	Boo	 5.04
+ 76440	   	eps  	TrA	 4.11
+ 76041	 53	nu.02	Boo	 4.98
+ 76297	   	gam  	Lup	 2.80
+ 76219	 37	     	Lib	 4.61
+ 76127	  4	the  	CrB	 4.14
+ 76371	   	d    	Lup	 4.55
+ 76333	 38	gam  	Lib	 3.91
+ 76276	 13	del  	Ser	 3.80
+      	 13	del  	Ser	 3.80
+ 76267	  5	alf  	CrB	 2.22
+ 76470	 39	ups  	Lib	 3.60
+ 76552	   	ome  	Lup	 4.34
+ 76600	 40	tau  	Lib	 3.66
+ 76705	  3	psi01	Lup	 4.66
+ 76742	 42	     	Lib	 4.97
+ 76829	   	g    	Lup	 4.64
+ 76008	 15	the  	UMi	 5.00
+ 76669	  7	zet02	CrB	 5.07
+ 76880	 43	kap  	Lib	 4.75
+ 76945	  4	psi02	Lup	 4.75
+ 76852	 21	iot  	Ser	 4.51
+ 76952	  8	gam  	CrB	 3.81
+ 77070	 24	alf  	Ser	 2.63
+ 77233	 28	bet  	Ser	 3.65
+ 77257	 27	lam  	Ser	 4.42
+ 77450	 35	kap  	Ser	 4.09
+ 77516	 32	mu.  	Ser	 3.54
+ 77634	  5	chi  	Lup	 3.97
+ 77635	  1	b    	Sco	 4.63
+ 77512	 10	del  	CrB	 4.59
+ 77622	 37	eps  	Ser	 3.71
+ 77660	 36	b    	Ser	 5.09
+ 77952	   	bet  	TrA	 2.83
+ 77661	 38	rho  	Ser	 4.74
+ 77655	 11	kap  	CrB	 4.79
+ 77811	 45	lam  	Lib	 5.04
+ 77055	 16	zet  	UMi	 4.29
+ 77840	  2	A    	Sco	 4.59
+ 77853	 46	the  	Lib	 4.13
+ 77760	  1	chi  	Her	 4.60
+ 78104	  5	rho  	Sco	 3.87
+ 78072	 41	gam  	Ser	 3.85
+ 78207	 48	     	Lib	 4.95
+ 78265	  6	pi.  	Sco	 2.89
+ 78159	 13	eps  	CrB	 4.14
+ 78384	   	eta  	Lup	 3.42
+ 78401	  7	del  	Sco	 2.29
+      	   	T    	CrB	 2.00
+ 78662	   	iot01	Nor	 4.63
+ 78639	   	eta  	Nor	 4.65
+ 78493	 14	iot  	CrB	 4.98
+ 78554	 44	pi.  	Ser	 4.82
+ 78727	   	ksi  	Sco	 4.16
+      	   	ksi  	Sco	 4.77
+ 78914	   	del  	Nor	 4.73
+ 78592	  6	ups  	Her	 4.72
+ 78820	  8	bet01	Sco	 2.56
+ 78821	  8	bet02	Sco	 4.90
+ 78527	 13	the  	Dra	 4.01
+ 78918	   	the  	Lup	 4.22
+ 78933	  9	ome01	Sco	 3.93
+ 78990	 10	ome02	Sco	 4.31
+ 79043	  7	kap  	Her	 5.00
+ 79119	 16	tau  	CrB	 4.73
+ 80047	   	del01	Aps	 4.68
+ 79101	 11	phi  	Her	 4.23
+ 79509	   	kap  	Nor	 4.95
+ 79404	 13	c02  	Sco	 4.58
+ 79374	 14	nu.  	Sco	 4.00
+ 79664	   	del  	TrA	 3.86
+ 79375	 15	psi  	Sco	 4.93
+ 79593	  1	del  	Oph	 2.73
+ 79790	   	gam01	Nor	 4.97
+ 79881	   	d    	Sco	 4.80
+ 80000	   	gam02	Nor	 4.01
+ 79882	  2	eps  	Oph	 3.23
+ 80079	 19	omi  	Sco	 4.55
+ 80112	 20	sig  	Sco	 2.90
+ 79992	 22	tau  	Her	 3.91
+ 80179	 50	sig  	Ser	 4.82
+ 80170	 20	gam  	Her	 3.74
+ 80686	   	zet  	TrA	 4.90
+ 81065	   	gam  	Aps	 3.86
+ 80181	 19	ksi  	CrB	 4.86
+ 80343	  4	psi  	Oph	 4.48
+ 80473	  5	rho  	Oph	 4.57
+ 80582	   	eps  	Nor	 4.46
+ 79822	 21	eta  	UMi	 4.95
+ 80463	 24	ome  	Her	 4.57
+ 80569	  7	chi  	Oph	 4.22
+ 80628	  3	ups  	Oph	 4.62
+ 80331	 14	eta  	Dra	 2.73
+ 80763	 21	alf  	Sco	 1.06
+ 80815	 22	i    	Sco	 4.79
+ 80911	   	N    	Sco	 4.24
+ 80704	 30	g    	Her	 4.83
+ 80894	  8	phi  	Oph	 4.29
+ 80816	 27	bet  	Her	 2.78
+ 80883	 10	lam  	Oph	 3.82
+ 80975	  9	ome  	Oph	 4.45
+ 81122	   	mu.  	Nor	 4.86
+ 81008	 29	h    	Her	 4.84
+ 80650	 15	A    	Dra	 4.94
+ 81852	   	bet  	Aps	 4.23
+ 81266	 23	tau  	Sco	 2.82
+ 81304	   	H    	Sco	 4.18
+ 81126	 35	sig  	Her	 4.20
+ 81377	 13	zet  	Oph	 2.54
+ 81292	 17	     	Dra	 5.07
+ 81724	 24	     	Sco	 4.91
+ 81497	 42	     	Her	 4.86
+ 81693	 40	zet  	Her	 2.81
+ 82273	   	alf  	TrA	 1.91
+ 81833	 44	eta  	Her	 3.48
+ 81660	 18	g    	Dra	 4.84
+ 82363	   	eta  	Ara	 3.77
+ 82396	 26	eps  	Sco	 2.29
+ 82369	 20	     	Oph	 4.64
+ 82514	   	mu.01	Sco	 3.00
+ 82545	   	mu.02	Sco	 3.56
+ 82321	 52	     	Her	 4.82
+ 82671	   	zet01	Sco	 4.70
+ 82504	 51	     	Her	 5.03
+ 82729	   	zet02	Sco	 3.62
+ 82673	 25	iot  	Oph	 4.39
+ 83081	   	zet  	Ara	 3.12
+ 83153	   	eps01	Ara	 4.06
+ 83000	 27	kap  	Oph	 3.19
+ 82860	 19	h    	Dra	 4.88
+ 83262	 30	     	Oph	 4.82
+ 82080	 22	eps  	UMi	 4.21
+ 83207	 58	eps  	Her	 3.92
+ 83574	   	k    	Sco	 4.83
+ 83430	 32	     	Oph	 4.97
+ 83613	 60	     	Her	 4.89
+ 83608	 21	mu.  	Dra	 4.91
+ 84012	 35	eta  	Oph	 2.43
+ 84143	   	eta  	Sco	 3.32
+ 83895	 22	zet  	Dra	 3.17
+ 84405	 36	A    	Oph	 4.33
+      	 36	A    	Oph	 5.07
+ 84345	 64	alf01	Her	 2.78
+ 84379	 65	del  	Her	 3.12
+ 84514	 41	     	Oph	 4.72
+ 84969	   	zet  	Aps	 4.76
+ 84380	 67	pi.  	Her	 3.16
+ 84573	 68	u    	Her	 4.80
+ 84671	   	e    	Oph	 5.03
+ 84606	 69	e    	Her	 4.64
+ 84893	 40	ksi  	Oph	 4.39
+ 84880	 53	nu.  	Ser	 4.32
+ 84970	 42	the  	Oph	 3.27
+ 85258	   	bet  	Ara	 2.84
+ 85267	   	gam  	Ara	 3.31
+      	 75	rho  	Her	 4.52
+ 85340	 44	b    	Oph	 4.16
+ 85423	 45	d    	Oph	 4.28
+ 85365	 47	     	Oph	 4.53
+ 85355	 49	sig  	Oph	 4.34
+ 85727	   	del  	Ara	 3.60
+ 85696	 34	ups  	Sco	 2.70
+ 85792	   	alf  	Ara	 2.84
+ 85755	 51	c    	Oph	 4.78
+ 85693	 76	lam  	Her	 4.41
+ 85927	 35	lam  	Sco	 1.62
+ 85670	 23	bet  	Dra	 2.79
+ 86092	   	sig  	Ara	 4.56
+ 86170	   	Q    	Sco	 4.26
+ 86228	   	the  	Sco	 1.86
+ 85819	 24	nu.01	Dra	 4.89
+ 85829	 25	nu.02	Dra	 4.86
+ 86032	 55	alf  	Oph	 2.08
+ 86263	 55	ksi  	Ser	 3.54
+ 85805	 27	f    	Dra	 5.07
+ 86284	 57	mu.  	Oph	 4.58
+ 86486	   	lam  	Ara	 4.76
+ 86670	   	kap  	Sco	 2.39
+ 86565	 56	omi  	Ser	 4.24
+ 86929	   	eta  	Pav	 3.61
+ 86414	 85	iot  	Her	 3.82
+ 86736	 58	     	Oph	 4.86
+ 86201	 28	ome  	Dra	 4.77
+ 86742	 60	bet  	Oph	 2.76
+ 87073	   	iot01	Sco	 2.99
+ 87072	  3	X    	Sgr	 4.53
+ 86974	 86	mu.  	Her	 3.42
+ 87108	 62	gam  	Oph	 3.75
+ 87261	   	G    	Sco	 3.19
+ 87294	   	iot02	Sco	 4.78
+ 86614	 31	psi  	Dra	 4.57
+ 87194	 87	     	Her	 5.09
+ 87212	 30	     	Dra	 5.02
+ 87585	 32	ksi  	Dra	 3.73
+ 87808	 91	the  	Her	 3.86
+ 88048	 64	nu.  	Oph	 3.32
+ 88116	  4	     	Sgr	 4.74
+ 87234	 35	     	Dra	 5.02
+ 87933	 92	ksi  	Her	 3.70
+ 87833	 33	gam  	Dra	 2.24
+ 87998	 94	nu.  	Her	 4.41
+ 88175	 57	zet  	Ser	 4.62
+ 88149	 66	     	Oph	 4.79
+ 88128	 93	     	Her	 4.67
+ 88192	 67	     	Oph	 3.93
+ 88290	 68	     	Oph	 4.42
+      	 95	     	Her	 4.96
+ 88567	   	W    	Sgr	 4.66
+ 88714	   	the  	Ara	 3.65
+ 88866	   	pi.  	Pav	 4.33
+ 88635	 10	gam  	Sgr	 2.98
+ 88601	 70	p    	Oph	 4.03
+ 88657	 98	     	Her	 4.96
+ 88765	 71	     	Oph	 4.64
+ 88771	 72	     	Oph	 3.71
+ 88745	 99	b    	Her	 5.05
+ 88794	103	omi  	Her	 3.84
+ 89112	   	eps  	Tel	 4.52
+ 88886	102	     	Her	 4.37
+ 85822	 23	del  	UMi	 4.35
+ 89153	 11	     	Sgr	 4.96
+ 89341	 13	mu.  	Sgr	 3.84
+ 89172	104	A    	Her	 4.96
+ 89642	   	eta  	Sgr	 3.10
+ 89348	 36	     	Dra	 4.99
+ 90098	   	ksi  	Pav	 4.35
+ 89931	 19	del  	Sgr	 2.72
+ 89918	 74	     	Oph	 4.85
+ 89861	106	     	Her	 4.92
+ 89962	 58	eta  	Ser	 3.23
+ 89826	  1	kap  	Lyr	 4.33
+ 90185	 20	eps  	Sgr	 1.79
+ 90135	   	zet  	Sct	 4.66
+ 90139	109	     	Her	 3.85
+ 90289	 21	     	Sgr	 4.81
+ 90422	   	alf  	Tel	 3.49
+ 90568	   	zet  	Tel	 4.10
+ 90496	 22	lam  	Sgr	 2.82
+ 90797	   	nu.  	Pav	 4.63
+ 89908	 43	phi  	Dra	 4.22
+ 90156	 39	b    	Dra	 4.98
+ 89937	 44	chi  	Dra	 3.55
+ 90595	   	gam  	Sct	 4.67
+ 90830	   	del01	Tel	 4.92
+ 90853	   	del02	Tel	 5.07
+ 90344	 42	     	Dra	 4.82
+ 90982	   	the  	CrA	 4.62
+ 91117	   	alf  	Sct	 3.85
+ 90905	 45	d    	Dra	 4.77
+ 91792	   	zet  	Pav	 4.01
+ 91262	  3	alf  	Lyr	 0.03
+ 91726	   	del  	Sct	 4.70
+ 91845	   	eps  	Sct	 4.88
+ 92041	 27	phi  	Sgr	 3.17
+ 91975	  4	     	Aql	 5.02
+ 91755	 46	c    	Dra	 5.03
+ 91919	  4	eps01	Lyr	 4.67
+ 91926	  5	eps02	Lyr	 4.59
+ 91971	  6	zet01	Lyr	 4.34
+ 92043	110	     	Her	 4.19
+ 92175	   	bet  	Sct	 4.22
+ 92161	111	     	Her	 4.34
+ 92609	   	lam  	Pav	 4.22
+ 92420	 10	bet  	Lyr	 3.52
+ 93015	   	kap  	Pav	 4.40
+ 92761	 32	nu.01	Sgr	 4.86
+ 92845	 35	nu.02	Sgr	 5.00
+ 92855	 34	sig  	Sgr	 2.05
+ 92512	 47	omi  	Dra	 4.63
+ 92818	113	     	Her	 4.57
+      	113	     	Her	 4.50
+ 93148	   	lam  	Tel	 4.85
+ 92791	 12	del02	Lyr	 4.22
+ 92946	 63	the01	Ser	 4.62
+ 92951	 63	the02	Ser	 4.98
+ 93057	 36	ksi01	Sgr	 5.02
+ 93026	   	eta  	Sct	 4.83
+ 93085	 37	ksi02	Sgr	 3.52
+ 93174	   	eps  	CrA	 4.83
+ 92862	 13	R    	Lyr	 4.08
+ 93244	 13	eps  	Aql	 4.02
+ 93194	 14	gam  	Lyr	 3.25
+ 92782	 52	ups  	Dra	 4.82
+ 93542	   	zet  	CrA	 4.74
+ 93279	 15	lam  	Lyr	 4.94
+ 93429	 12	i    	Aql	 4.02
+ 93506	 38	zet  	Sgr	 2.60
+ 93408	 16	     	Lyr	 5.00
+ 93683	 39	omi  	Sgr	 3.76
+ 93825	   	gam  	CrA	 4.23
+      	   	gam  	CrA	 4.99
+ 93864	 40	tau  	Sgr	 3.32
+ 93747	 17	zet  	Aql	 2.99
+ 93805	 16	lam  	Aql	 3.43
+ 94005	   	del  	CrA	 4.57
+ 93867	 18	     	Aql	 5.07
+ 94114	   	alf  	CrA	 4.11
+ 94160	   	bet  	CrA	 4.10
+ 94141	 41	pi.  	Sgr	 2.88
+ 94643	 42	psi  	Sgr	 4.86
+ 94481	 20	eta  	Lyr	 4.43
+ 94820	 43	d    	Sgr	 4.88
+ 94703	  1	     	Vul	 4.76
+ 94490	 54	     	Dra	 5.00
+ 94376	 57	del  	Dra	 3.07
+ 94713	 21	the  	Lyr	 4.35
+ 94779	  1	kap  	Cyg	 3.80
+ 95261	   	eta  	Tel	 5.03
+ 95066	 26	f    	Aql	 4.98
+ 95241	   	bet01	Sgr	 3.96
+ 95168	 44	rho01	Sgr	 3.92
+ 95176	 46	ups  	Sgr	 4.52
+ 95294	   	bet02	Sgr	 4.27
+ 95347	   	alf  	Sgr	 3.96
+ 94648	 60	tau  	Dra	 4.45
+ 95477	 47	chi01	Sgr	 5.02
+ 95081	 58	pi.  	Dra	 4.60
+ 95372	  2	     	Cyg	 4.99
+ 95501	 30	del  	Aql	 3.36
+ 95585	 32	nu.  	Aql	 4.64
+ 95771	  6	alf  	Vul	 4.44
+ 95937	 36	e    	Aql	 5.03
+ 95947	  6	bet01	Cyg	 3.05
+ 95853	 10	iot  	Cyg	 3.76
+ 96341	   	iot  	Tel	 4.88
+ 96052	  8	     	Cyg	 4.74
+ 96229	 38	mu.  	Aql	 4.45
+ 96275	  9	     	Vul	 5.00
+ 96465	 52	h02  	Sgr	 4.59
+ 96483	 39	kap  	Aql	 4.93
+ 96468	 41	iot  	Aql	 4.36
+ 96100	 61	sig  	Dra	 4.67
+ 96441	 13	the  	Cyg	 4.49
+ 96683	 12	phi  	Cyg	 4.68
+ 96757	  5	alf  	Sge	 4.39
+ 96837	  6	bet  	Sge	 4.39
+ 96950	 55	e02  	Sgr	 5.06
+ 97290	 56	f    	Sgr	 4.87
+ 97118	 15	     	Cyg	 4.89
+ 97278	 50	gam  	Aql	 2.72
+ 97165	 18	del  	Cyg	 2.86
+ 97295	 17	     	Cyg	 5.00
+ 97365	  7	del  	Sge	 3.68
+      	  7	del  	Sge	 3.80
+ 97496	  8	zet  	Sge	 5.01
+ 97649	 53	alf  	Aql	 0.76
+ 97679	 12	     	Vul	 4.90
+ 97804	 55	eta  	Aql	 3.87
+ 97635	 20	d    	Cyg	 5.03
+ 98032	   	iot  	Sgr	 4.12
+ 97433	 63	eps  	Dra	 3.84
+ 98495	   	eps  	Pav	 3.97
+ 97886	 13	     	Vul	 4.57
+ 97938	 59	ksi  	Aql	 4.71
+ 98066	 58	ome  	Sgr	 4.70
+ 98036	 60	bet  	Aql	 3.71
+ 98162	 59	b01  	Sgr	 4.54
+ 98068	 22	     	Cyg	 4.95
+ 98258	 61	g    	Sgr	 5.01
+ 98110	 21	eta  	Cyg	 3.89
+ 98353	 60	A    	Sgr	 4.84
+ 98055	 24	psi  	Cyg	 4.91
+ 98412	   	the01	Sgr	 4.37
+ 98337	 12	gam  	Sge	 3.51
+ 98688	 62	c    	Sgr	 4.43
+ 98543	 15	     	Vul	 4.66
+ 98571	 26	e    	Cyg	 5.06
+ 99240	   	del  	Pav	 3.55
+ 99120	   	ksi  	Tel	 4.93
+ 98920	 16	eta  	Sge	 5.09
+ 98702	 67	rho  	Dra	 4.51
+ 99080	 17	     	Vul	 5.08
+ 99303	 28	b02  	Cyg	 4.93
+ 99473	 65	the  	Aql	 3.24
+ 99742	 67	rho  	Aql	 4.94
+ 99639	 30	     	Cyg	 4.80
+ 99675	 31	omi01	Cyg	 3.80
+ 99770	 29	b03  	Cyg	 4.93
+ 99655	 33	     	Cyg	 4.28
+ 99874	 23	     	Vul	 4.50
+100027	  5	alf01	Cap	 4.30
+ 99255	  1	kap  	Cep	 4.38
+ 99848	 32	omi02	Cyg	 3.96
+100064	  6	alf02	Cap	 3.58
+100044	 34	P    	Cyg	 4.77
+100310	  8	nu.  	Cap	 4.77
+100345	  9	bet  	Cap	 3.05
+100751	   	alf  	Pav	 1.94
+100453	 37	gam  	Cyg	 2.23
+100587	 39	     	Cyg	 4.43
+100881	 10	pi.  	Cap	 5.08
+101027	 11	rho  	Cap	 4.77
+101101	 69	     	Aql	 4.91
+101076	 41	     	Cyg	 4.01
+101138	 45	ome01	Cyg	 4.94
+101612	   	phi01	Pav	 4.75
+101093	  2	the  	Cep	 4.21
+101421	  2	eps  	Del	 4.03
+101773	   	rho  	Pav	 4.86
+101474	 47	     	Cyg	 4.61
+101772	   	alf  	Ind	 3.11
+101589	  4	zet  	Del	 4.64
+101692	 70	     	Aql	 4.91
+101769	  6	bet  	Del	 3.64
+101847	 71	l    	Aql	 4.31
+101867	 29	     	Vul	 4.81
+101868	 28	     	Vul	 5.06
+101916	  7	kap  	Del	 5.07
+101958	  9	alf  	Del	 3.77
+102395	   	bet  	Pav	 3.42
+102333	   	eta  	Ind	 4.51
+102098	 50	alf  	Cyg	 1.25
+102281	 11	del  	Del	 4.43
+102485	 16	psi  	Cap	 4.13
+102388	 30	     	Vul	 4.92
+102453	 52	     	Cyg	 4.22
+102532	 12	gam02	Del	 4.27
+102488	 53	eps  	Cyg	 2.48
+102618	  2	eps  	Aqr	 3.78
+102624	  3	k    	Aqr	 4.43
+102790	   	zet  	Ind	 4.90
+102431	   	ups01	Cep	 4.52
+102571	   	T    	Cyg	 4.93
+102422	  3	eta  	Cep	 3.41
+102589	 54	lam  	Cyg	 4.53
+102831	   	alf  	Mic	 4.89
+102950	   	iot  	Ind	 5.06
+102724	 55	     	Cyg	 4.81
+102978	 18	ome  	Cap	 4.12
+102843	 56	     	Cyg	 5.06
+103227	   	bet  	Ind	 3.67
+103045	  6	mu.  	Aqr	 4.73
+103004	 31	     	Vul	 4.56
+103089	 57	     	Cyg	 4.80
+103200	 32	     	Vul	 5.03
+103413	 58	nu.  	Cyg	 3.94
+103738	   	gam  	Mic	 4.67
+103632	 59	f01  	Cyg	 4.74
+104019	 22	eta  	Cap	 4.82
+104139	 23	the  	Cap	 4.08
+104060	 62	ksi  	Cyg	 3.72
+104234	 24	A    	Cap	 4.49
+104194	 63	f02  	Cyg	 4.56
+104755	   	omi  	Pav	 5.06
+104459	 13	nu.  	Aqr	 4.50
+104521	  5	gam  	Equ	 4.70
+104732	 64	zet  	Cyg	 3.21
+104858	  7	del  	Equ	 4.47
+104887	 65	tau  	Cyg	 3.74
+104987	  8	alf  	Equ	 3.92
+105140	   	eps  	Mic	 4.71
+105319	   	the  	Ind	 4.39
+105102	 67	sig  	Cyg	 4.22
+105138	 66	ups  	Cyg	 4.41
+105382	   	the01	Mic	 4.80
+105186	 68	A    	Cyg	 5.04
+105199	  5	alf  	Cep	 2.45
+105515	 32	iot  	Cap	 4.28
+105502	  1	     	Peg	 4.08
+105858	   	gam  	Pav	 4.21
+105881	 34	zet  	Cap	 3.77
+106039	 36	b    	Cap	 4.50
+106140	  2	     	Peg	 4.52
+106278	 22	bet  	Aqr	 2.90
+106032	  8	bet  	Cep	 3.23
+106481	 73	rho  	Cyg	 3.98
+107089	   	nu.  	Oct	 3.73
+106551	 72	     	Cyg	 4.87
+106723	 39	eps  	Cap	 4.51
+106786	 23	ksi  	Aqr	 4.68
+106711	 74	     	Cyg	 5.04
+106985	 40	gam  	Cap	 3.69
+106801	  9	     	Cep	 4.76
+106999	 75	     	Cyg	 5.09
+107188	 43	kap  	Cap	 4.72
+107136	 80	pi.01	Cyg	 4.69
+107380	  9	iot  	PsA	 4.35
+107315	  8	eps  	Peg	 2.38
+107310	 78	mu.01	Cyg	 4.49
+107348	  9	     	Peg	 4.34
+107354	 10	kap  	Peg	 4.14
+107259	   	mu.  	Cep	 4.23
+107119	 11	     	Cep	 4.55
+107556	 49	del  	Cap	 2.85
+107608	 10	the  	PsA	 5.02
+107418	 10	nu.  	Cep	 4.25
+107533	 81	pi.02	Cyg	 4.23
+107763	 14	     	Peg	 5.07
+108036	 51	mu.  	Cap	 5.08
+108085	   	gam  	Gru	 3.00
+108022	 16	     	Peg	 5.09
+108431	   	del  	Ind	 4.40
+108870	   	eps  	Ind	 4.69
+108535	 16	     	Cep	 5.04
+108874	 31	omi  	Aqr	 4.74
+109111	   	lam  	Gru	 4.47
+109068	 22	nu.  	Peg	 4.86
+109074	 34	alf  	Aqr	 2.95
+108917	 17	ksi  	Cep	 4.26
+      	 17	ksi  	Cep	 4.30
+109139	 33	iot  	Aqr	 4.29
+109268	   	alf  	Gru	 1.73
+109017	 19	     	Cep	 5.07
+109176	 24	iot  	Peg	 3.77
+109285	 14	mu.  	PsA	 4.50
+109289	   	ups  	PsA	 4.99
+109422	 15	tau  	PsA	 4.94
+109427	 26	the  	Peg	 3.52
+109410	 29	pi.  	Peg	 4.28
+109492	 21	zet  	Cep	 3.39
+109400	 24	     	Cep	 4.79
+109556	 22	lam  	Cep	 5.05
+110256	   	eps  	Oct	 5.09
+109908	   	mu.01	Gru	 4.79
+109857	 23	eps  	Cep	 4.18
+109937	  1	     	Lac	 4.14
+110003	 43	the  	Aqr	 4.17
+110130	   	alf  	Tuc	 2.87
+110395	 48	gam  	Aqr	 3.86
+110386	 31	     	Peg	 4.82
+110371	 32	     	Peg	 4.78
+110351	  2	     	Lac	 4.55
+110538	  3	bet  	Lac	 4.42
+110672	 52	pi.  	Aqr	 4.80
+110838	   	del  	Tuc	 4.51
+110609	  4	     	Lac	 4.55
+110882	 35	     	Peg	 4.78
+110997	   	del01	Gru	 3.97
+110960	 55	zet01	Aqr	 3.65
+      	 55	zet02	Aqr	 4.42
+111043	   	del02	Gru	 4.12
+110991	 27	del  	Cep	 4.07
+111022	  5	     	Lac	 4.34
+111123	 57	sig  	Aqr	 4.82
+111188	 17	bet  	PsA	 4.29
+111104	  6	     	Lac	 4.52
+111310	   	nu.  	Tuc	 4.91
+111169	  7	alf  	Lac	 3.76
+111497	 62	eta  	Aqr	 4.04
+111710	 63	kap  	Aqr	 5.04
+111674	  9	     	Lac	 4.64
+111532	 31	     	Cep	 5.08
+111841	 10	     	Lac	 4.89
+111954	 18	eps  	PsA	 4.18
+112405	   	bet  	Oct	 4.13
+111944	 11	     	Lac	 4.50
+112029	 42	zet  	Peg	 3.41
+112122	   	bet  	Gru	 2.07
+112051	 43	omi  	Peg	 4.80
+112203	   	rho  	Gru	 4.84
+112211	 66	g    	Aqr	 4.68
+112158	 44	eta  	Peg	 2.93
+112374	   	eta  	Gru	 4.84
+112447	 46	ksi  	Peg	 4.20
+112440	 47	lam  	Peg	 3.97
+112623	   	eps  	Gru	 3.49
+112716	 71	tau02	Aqr	 4.05
+112748	 48	mu.  	Peg	 3.51
+112724	 32	iot  	Cep	 3.50
+112948	 22	gam  	PsA	 4.46
+112961	 73	lam  	Aqr	 3.73
+112917	 15	     	Lac	 4.95
+113136	 76	del  	Aqr	 3.27
+113186	 50	rho  	Peg	 4.91
+113246	 23	del  	PsA	 4.20
+113368	 24	alf  	PsA	 1.17
+113638	   	zet  	Gru	 4.11
+113726	  1	omi  	And	 3.62
+113788	  2	     	And	 5.09
+113889	  4	bet  	Psc	 4.48
+113881	 53	bet  	Peg	 2.44
+113919	  3	     	And	 4.64
+113963	 54	alf  	Peg	 2.49
+114131	   	the  	Gru	 4.28
+114119	 86	c01  	Aqr	 4.48
+114144	 55	     	Peg	 4.54
+114155	 56	     	Peg	 4.76
+114104	  1	     	Cas	 4.84
+114341	 88	c02  	Aqr	 3.68
+114347	 57	     	Peg	 5.05
+114375	 89	c03  	Aqr	 4.71
+114222	 33	pi.  	Cep	 4.41
+114421	   	iot  	Gru	 3.88
+114570	  7	     	And	 4.53
+114724	 90	phi  	Aqr	 4.22
+114855	 91	psi01	Aqr	 4.24
+114996	   	gam  	Tuc	 3.99
+114939	 92	chi  	Aqr	 4.93
+114971	  6	gam  	Psc	 3.70
+115033	 93	psi02	Aqr	 4.41
+115022	  8	     	And	 4.82
+115102	   	gam  	Scl	 4.41
+115115	 95	psi03	Aqr	 4.99
+115088	 34	omi  	Cep	 4.75
+115227	  7	b    	Psc	 5.05
+115250	 62	tau  	Peg	 4.58
+115438	 98	b01  	Aqr	 3.96
+115444	 66	     	Peg	 5.09
+115590	  4	     	Cas	 4.96
+115623	 68	ups  	Peg	 4.42
+115669	 99	b02  	Aqr	 4.38
+115738	  8	kap  	Psc	 4.95
+115830	 10	the  	Psc	 4.27
+115919	 70	     	Peg	 4.54
+115990	   	AR   	Cas	 4.89
+116231	   	bet  	Scl	 4.38
+116247	101	b03  	Aqr	 4.70
+116310	 72	     	Peg	 4.97
+116389	   	iot  	Phe	 4.69
+116584	 16	lam  	And	 3.81
+116631	 17	iot  	And	 4.29
+116758	102	ome01	Aqr	 4.97
+116771	 17	iot  	Psc	 4.13
+116727	 35	gam  	Cep	 3.21
+116805	 19	kap  	And	 4.15
+116901	104	A02  	Aqr	 4.82
+116928	 18	lam  	Psc	 4.49
+116971	105	ome02	Aqr	 4.49
+117020	 77	     	Peg	 5.09
+117073	 78	     	Peg	 4.93
+117221	 20	psi  	And	 4.97
+117245	 19	TX   	Psc	 4.95
+117301	  5	tau  	Cas	 4.88
+117452	   	del  	Scl	 4.59
+117718	 81	phi  	Peg	 5.06
+117863	  7	rho  	Cas	 4.51
+118121	   	eta  	Tuc	 5.00
+118131	 84	psi  	Peg	 4.63
+      	   	R    	Cas	 4.80
+118209	 27	     	Psc	 4.88
+118243	  8	sig  	Cas	 4.88
+118268	 28	ome  	Psc	 4.03
+118322	   	eps  	Tuc	 4.49
+   122	   	the  	Oct	 4.78
+   154	 30	     	Psc	 4.37
+   183	   	zet  	Scl	 5.04
+   301	  2	     	Cet	 4.55
+   355	  3	     	Cet	 4.99
+
