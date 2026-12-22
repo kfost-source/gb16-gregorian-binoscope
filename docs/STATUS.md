@@ -22,6 +22,15 @@ An internal review scored the design at revision M against 61 requirements: 15 p
 untested assumption), 6 unverified and 3 fail. The failures are the gap between the two focus rings (7 mm, 15 mm wanted), the predicted
 first-pass factory yield, and the predicted first-year service rate.
 
+## Known faults in the firmware
+
+Two faults in the stall detector, in `gb16Stall20ms()` of [gb16_onstepx_glue.cpp](../firmware/gb16/gb16_onstepx_glue.cpp), are not
+corrected yet. Do not rely on it to stop a blocked axis.
+
+- **A blocked first slew after power-up can go unnoticed for a long time.** The first encoder reading is compared with zero instead of
+  with a real earlier reading. In a computer test with the axis at 100°, the motors stopped after 50 s instead of 0.04 s.
+- **False stop at north.** If the azimuth reading jumps between 360° and 0°, the detector sees a blocked axis and switches the motors off.
+
 ## What is still needed before anyone builds one
 
 - Firmware compiled and run on the real boards.
