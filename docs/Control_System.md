@@ -585,6 +585,29 @@ exactly what is loaded, on a medium in the box or by a written offer valid three
 for the owner to load a changed build, which the two USB ports give as long as no lock is set.
 `firmware/GPL_COMPLIANCE.md` sets this out. It is an engineer's reading, to be confirmed by counsel.
 
+### Motor stops after revision M (December 2026, tested on a PC only)
+
+The star-alignment work found that the released rev M stall detector switched the motors off when the azimuth reading
+passed between 360° and 0°, and could miss a blocked first slew after power-up. Both are corrected in `firmware/gb16/`,
+with three related faults (a push by hand left in the detector's total, the tracking correction refused after a 2°/s
+slew, and the correction still trimming a stopped axis). Limits, windows and thresholds are unchanged. The behaviour the
+observer sees is now:
+
+- **Resume after an obstruction.** When the stall detector trips, the motors stay off and every go-to is refused until
+  the observer presses **"The way is clear: motors on"** on the alignment page (command `:XAR#`). Pressing it moves
+  nothing: the telescope stays where it is until the next go-to. It is refused while an encoder does not answer. Before,
+  only switching the telescope off and on cleared a trip. It needs `GB16_STAR_ALIGN ON`, or a handset key wired to the
+  same function.
+- **Encoder failure.** If an axis encoder gives no good reading for 0.1 s, a go-to or a sweep stops with the motors
+  still holding, and new go-tos are refused until the encoder answers again. Tracking goes on without the encoder
+  correction, as before.
+- **Stop.** A Stop button is always at the top of the alignment page; it ends a go-to, a sweep and tracking.
+
+This is tested on a PC only (`firmware/test/test_motor_faults.py`, the released and corrected code side by side). There
+is still no loadable firmware: some hardware functions, among them `gb16ReadAxisEncoder`, are not written. The board
+tests to run before the motors are powered are at the end of `firmware/README.md`; the alignment page is described in
+`docs/Star_Alignment.md`.
+
 ## 10. Casters
 
 Unchanged from revision F: Blickle LH-ALTH 100K-3-FI (order no. 634170), wheel 100 × 40 mm with a

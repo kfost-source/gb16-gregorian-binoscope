@@ -268,16 +268,34 @@ async function askSite(practice, st) {
   $("form").innerHTML = '<div class="row"><label>Latitude, south is minus<input id="lat" inputmode="text"></label><label>Longitude, west is minus<input id="lon" inputmode="text"></label></div>'; $("lat").value = a.toFixed(1); $("lon").value = b.toFixed(1);
   for (;;) { await choose([["Start", 1, true]]); const x = parseFloat($("lat").value), y = parseFloat($("lon").value); if (Math.abs(x) <= 89 && Math.abs(y) <= 180) { $("form").hidden = true; return { lat: x * D2R, lon: y * D2R, pressure: (s && s.pressure) || 1010, temp: s && s.temp !== undefined ? s.temp : 10 }; } $("tx").textContent = "Latitude runs from -89 to 89, longitude from -180 to 180."; }
 }
+/* the Stop button.  The telescope is told first; then nothing that was going on may move it again: every later call of it fails */
+let halted = false;
+async function halt() {
+  const m = mount, late = () => Promise.reject(new Error("stopped")); halted = true; $("stop").hidden = true; let ok = true;
+  try { const p = m.halt(); for (const k of ["status", "model", "track", "offset", "stop", "save"]) m[k] = late; await p; } catch (e) { ok = false; }
+  drawer = null; cv.onpointerdown = null; show(ok ? "Stopped" : "The telescope did not answer", ok ? "Nothing moves now." : "Use the power switch on the telescope if it is still moving.");
+  if (!ok) { await choose([["Try to stop again", 1, true]]); return halt(); }
+  await choose([["Start again", 1, true]]); location.reload();
+}
+/* the telescope has switched its motors off because an axis did not follow */
+async function blocked() {
+  drawer = null; $("stop").hidden = true;
+  for (let why = "";;) {
+    show("The motors switched themselves off", why + "Something was in the telescope's way, or the tube was pushed while it was moving. Look at the telescope and clear the way. Then switch the motors on again. Nothing moves until the next go-to.");
+    await choose([["The way is clear: motors on", 1, true]]);
+    try { await mount.resume(); show("The motors are on", "The alignment is kept."); await choose([["Continue", 1, true]]); location.reload(); return; } catch (e) { why = "They did not come on: " + e.message + ". "; }
+  }
+}
 async function main() {
   let st = null;
-  if (/^http/.test(location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(location.hostname)) { const m = new HttpMount(); try { st = await m.status(); mount = m; } catch (e) { mount = null; } }
+  if (/^http/.test(location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(location.hostname)) { const m = new HttpMount(); try { st = await m.status(); mount = m; } catch (e) { if (e.told) { mount = m; throw e; } mount = null; } }
   if (!mount) {
     show("Find out exactly where the telescope points", "You say which group of stars it is looking at; the telescope does the rest. No telescope is connected, so this is practice with a simulated one.", true);
     const q = await choose([["Practise", 1, true], ["Practise without the voice", 0]]); voice = !!q; site = await askSite(true);
     let ms = Date.now(); for (let k = 0; k < 96 && S.sunPosition(S.jdFromMs(ms), site)[1] > -14 * D2R; k++) ms += 9e5;       // tonight, once it is dark
     mount = new SimMount(site, ms); if (trace.speed) mount.speed = trace.speed;
   } else site = await askSite(false, st);
-  trace.mount = mount; $("where").textContent = mount.real ? "telescope connected" : "practice telescope";
+  $("stop").hidden = false; $("stop").onclick = halt; trace.mount = mount; $("where").textContent = mount.real ? "telescope connected" : "practice telescope";
   for (;;) {
     const rec = await recall(); let o = null, prior = S.priorFor(rec && rec.unit);
     if (rec && !trace.moved) { show("Has the telescope been moved since last time?", "If it stands exactly where it stood, one star is enough."); if (!await choose([["No, it has not moved", 0, true], ["Yes, or I am not sure", 1]])) { const c = await checkOnly(rec); if (c) { o = c; prior = c.prior; } else { show("It has moved after all", "Then we start with the sky."); await choose([["Continue", 1, true]]); } } }
@@ -286,5 +304,5 @@ async function main() {
   }
 }
 window.starAlignTest = trace;                                              // tests/test_page.html drives the page through this
-frame(); main().catch((e) => { drawer = null; show("Something went wrong", String(e.message || e) + " Reload the page to start again."); trace.error = String(e.stack || e); });
+frame(); main().catch((e) => { if (halted) return; if (e.told && /motors are off/.test(e.message)) { trace.blocked = true; return blocked(); } drawer = null; show("Something went wrong", String(e.message || e) + " Reload the page to start again."); trace.error = String(e.stack || e); });
 }

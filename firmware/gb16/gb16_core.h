@@ -70,8 +70,19 @@ typedef struct {
     int32_t tripped;
 } gb16_stall_t;
 
+/* after rev M: the readings behind the detector.  See the end of gb16_stall.c */
+typedef struct { gb16_stall_t d; float last_cmd, last_enc; int32_t have_last, was_slewing, missed; } gb16_stallpoll_t;
+#define GB16_ST_MISSED_MAX      5        /* polls in a row without a good reading, 0.1 s: a fast move is stopped */
+typedef struct { double raw; int32_t turns, have; } gb16_turn_t;
+
 void gb16_st_init(gb16_stall_t *s);
 int32_t gb16_st_update(gb16_stall_t *s, float d_cmd, float d_enc, int32_t slewing);
+void gb16_sp_init(gb16_stallpoll_t *q);
+int32_t gb16_sp_poll(gb16_stallpoll_t *q, float cmd_as, float enc_as, int32_t slewing);   /* positions, not differences */
+int32_t gb16_sp_missed(gb16_stallpoll_t *q, int32_t fast);     /* no good reading at this poll; 1 = stop the move */
+void gb16_turn_init(gb16_turn_t *u);
+double gb16_turn_unwrap(gb16_turn_t *u, double deg);     /* absolute reading, deg -> continuous angle, deg */
+double gb16_turn_nearest(double target_as, double ref_as);  /* the same direction, in the turn nearest to ref */
 
 /* ------------------------------------------------------------------------------------------------ P3-ELE-1 dew control */
 #define GB16_DEW_MARGIN_K        1.0f

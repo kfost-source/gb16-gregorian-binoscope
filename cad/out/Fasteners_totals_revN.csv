@@ -50,9 +50,9 @@ ISO 4762 - M4 x 20 - A2-70,34
 ISO 4762 - M4 x 25 - 12.9,4
 ISO 4762 - M4 x 35 - A2-70,18
 ISO 4762 - M4 x 40 - A2-70,2
-"ISO 4762 - M5 - A2-70, length to suit the balance bar",4
+"ISO 4762 - M5 - A2-70, length to suit the balance bar",2
 ISO 4762 - M5 x 16 - A2-70,17
-ISO 4762 - M5 x 20 - A2-70,8
+ISO 4762 - M5 x 20 - A2-70,10
 ISO 4762 - M5 x 25 - A2-70,4
 ISO 4762 - M5 x 30 - A2-70,12
 ISO 4762 - M5 x 40 - A2-70,4
@@ -81,6 +81,9 @@ ISO 7093-1 - 6 - A2,2
 ISO 7379 - 4 x 8 - M3 - 12.9,12
 ISO 7379 - 6 x 10 - M5 - 12.9,2
 ISO 7379 - 6 x 50.5 - M5 - 12.9,4
+ISO 7380 - M2.5 x 12 - A2-70,4
+"ISO 7380 - M2.5 x 16 - A2-70 (Raspberry Pi 5 into the bracket, not drawn)",4
+"ISO 7380 - M3 x 8 - A2-70 (converter box into the bracket, not drawn)",2
 "ISO 7380 - M4 x 8 - A2-70 (dew hood handles, not drawn)",4
 ISO 7380-1 - M3 x 6 - A2-70,4
 ISO 7380-1 - M3 x 8 - A2-70,12

@@ -57,6 +57,9 @@ float gb16_tl_step(gb16_trackloop_t *t, float target_as, int32_t stall_trip, int
     int32_t healthy = (t->bad < GB16_TL_N_BAD) && (t->nacc > 0) && !stall_trip;
     float meas = 0.0f;
     float u_out;
+    /* after rev M: when readings are refused for this long the axis really has moved (a slew at 2 deg/s is 72 arcsec a reading, over
+     * GB16_TL_GLITCH_AS, or a push by hand).  Compare with a new reading from now on; before, all later ones were refused for good. */
+    if (t->bad >= GB16_TL_N_BAD) t->have_last = 0;
     if (t->nacc > 0) meas = t->acc / (float)t->nacc;
     t->acc = 0.0f;
     t->nacc = 0;

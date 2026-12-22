@@ -69,3 +69,68 @@ int32_t gb16_st_update(gb16_stall_t *s, float d_cmd, float d_enc, int32_t slewin
     }
     return 0;
 }
+
+/* ---- after rev M: from positions to differences ------------------------------------------------------------------------
+ * Up to rev M the glue subtracted consecutive readings itself.  Three faults came from that:
+ *   - an azimuth reading that jumps between 360 and 0 deg looked like a blocked axis: motors off at north;
+ *   - the first difference after power-up was the whole absolute reading (nothing to subtract from yet).  It went into the running
+ *     total 'cum', and a blocked first slew was not noticed until the motor had been commanded that far;
+ *   - a push by hand went into 'cum' in the same way: a missed block or a false stop at the next slew.
+ * gb16_sp_poll() has no difference before the second reading, and starts the running total afresh at the start of each slew.
+ */
+void gb16_sp_init(gb16_stallpoll_t *q)
+{
+    gb16_st_init(&q->d);
+    q->last_cmd = 0.0f;
+    q->last_enc = 0.0f;
+    q->have_last = 0;
+    q->was_slewing = 0;
+    q->missed = 0;
+}
+
+/* without readings a blocked axis cannot be noticed.  While tracking the correction loop opens and tracking goes on, as before; a move
+ * faster than tracking is stopped.  The count runs on at rest, so that a new move can be refused. */
+int32_t gb16_sp_missed(gb16_stallpoll_t *q, int32_t fast)
+{
+    if (q->missed < GB16_ST_MISSED_MAX) q->missed += 1;
+    return fast && q->missed >= GB16_ST_MISSED_MAX;
+}
+
+int32_t gb16_sp_poll(gb16_stallpoll_t *q, float cmd_as, float enc_as, int32_t slewing)
+{
+    int32_t trip = 0;
+    q->missed = 0;
+    if (slewing && !q->was_slewing) q->d.cum = 0.0f;
+    q->was_slewing = slewing;
+    if (q->have_last) trip = gb16_st_update(&q->d, cmd_as - q->last_cmd, enc_as - q->last_enc, slewing);
+    q->last_cmd = cmd_as;
+    q->last_enc = enc_as;
+    q->have_last = 1;
+    return trip;
+}
+
+/* The IncOder gives an angle within one turn.  The result runs on past 360 deg and below 0; a reading that already does so is
+ * passed on unchanged.  Good while the axis moves less than half a turn between two readings (10 ms apart). */
+void gb16_turn_init(gb16_turn_t *u)
+{
+    u->raw = 0.0;
+    u->turns = 0;
+    u->have = 0;
+}
+
+double gb16_turn_unwrap(gb16_turn_t *u, double deg)
+{
+    if (u->have && deg - u->raw > 180.0) u->turns -= 1;
+    if (u->have && deg - u->raw < -180.0) u->turns += 1;
+    u->raw = deg;
+    u->have = 1;
+    return deg + 360.0 * (double)u->turns;
+}
+
+double gb16_turn_nearest(double target_as, double ref_as)
+{
+    int32_t i;
+    for (i = 0; i < 100 && target_as - ref_as > 648000.0; i++) target_as -= 1296000.0;
+    for (i = 0; i < 100 && target_as - ref_as < -648000.0; i++) target_as += 1296000.0;
+    return target_as;
+}

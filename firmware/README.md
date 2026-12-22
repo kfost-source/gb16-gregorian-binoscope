@@ -173,3 +173,58 @@ H-FM-1); every OnStepX/SWS name in the glue is still H-020. The controller board
 | P6-DEC-6 | park altitude 0.0 → 1.0° (config and core default) | config, `gb16_core.h` |
 | P6-CX-6 | event log: partition `evlog` (data, 0x40, 0x3E0000, 0x10000), ring of 32-byte records with sequence number and CRC, sector erase on entry, power-cut safe; JSON export on the Service page on request only | `gb16_evlog.c`, `gb16_core.h`, `gb16_sws_glue.cpp`, `SmartWebServer.Config.gb16.h`, `partitions_gb16.csv` |
 | D-033 | handset: wired industrial pendant on J13 (ST4 lines), no battery: cradle J14 unused | config comments |
+
+## After revision M: motor-stop faults corrected (21 December 2026)
+
+**Result: the two motor faults found in the released rev M firmware are corrected in this folder, with three more that were found beside them.
+There is now also a Resume button and a stop when an encoder fails. Tested on a PC only. Do not power the motors from this firmware before the board tests below are done.**
+
+| Fault in rev M | What happened (PC test of the released code) | Now |
+|---|---|---|
+| Turning through north | the azimuth reading jumps between 360° and 0°, the stall detector saw a blocked axis and switched the motors off, slewing or tracking | the reading is made continuous; no stop |
+| Blocked first move after power-up | the first reading was compared with zero; a blocked slew from 200° azimuth ran for 100 s before the stop | stopped after 0.03 s |
+| After a push by hand | the push stayed in the detector's running total: a blocked slew after a 20° push was not stopped within 60 s | the total starts afresh with each slew; 0.03 s |
+| Tracking correction after a full-speed slew | at 2°/s the axis moves 72″ between two readings, over the 60″ limit for a false reading, so all later readings were refused and the correction stayed off | on again after the slew |
+| After a stop | the tracking correction kept its last trim and went on turning the stopped axis by about 0.5″ a second (seen while testing the corrected code; the released code has the same loop) | every stop clears it |
+
+**New: Resume.** After an obstruction the motors stay off and every go-to is refused, until the user presses "The way is clear: motors on" on the
+alignment page (command `:XAR#`, function `gb16ResumeRequest`). Nothing moves until the next go-to. It is refused while an encoder does not
+answer. Before, only switching the telescope off and on helped. It needs `GB16_STAR_ALIGN ON`, or a handset key wired to the same function.
+
+**New: stop when an encoder fails.** After 0.1 s without a good reading, a go-to or a sweep is stopped, with the motors still holding, and new
+go-tos are refused until the encoder answers. Tracking goes on without the correction, as before.
+
+Files: `gb16/gb16_stall.c` and `gb16_core.h` (`gb16_sp_poll`, `gb16_turn_unwrap`, `gb16_turn_nearest`), `gb16_trackloop.c` (one line),
+`gb16_onstepx_glue.cpp` (`gb16AxisAngle`: every axis reading goes through it; `gb16StopAll`: every stop). Limits, windows and thresholds are unchanged.
+
+`gb16ReadAxisEncoder`, which hands over the encoder's angle on the Teensy, **is still not written**. It may now return 0 to 360° or a
+continuous angle; both are tested. It must return false on a CRC error, the encoder's error bit or a timeout.
+
+| Check on the PC | Result |
+|---|---|
+| `python firmware/test/test_motor_faults.py`: the released and the corrected C code side by side | 15 of 15 |
+| `python firmware/star_align/tests/test_stops.py`: the glue itself on a simulated mount | 18 of 18 |
+| `python firmware/star_align/tests/test_chain.py buttons`: Stop and Resume pressed on the real page | 8 of 8, twice |
+| Existing rev M tests (internal records, not in this repository), encoder and installer tests | 70 of 70, 19 of 19, 18 of 18 |
+
+### Needed before the motors are powered
+
+1. **Write the missing hardware functions** (declared at the top of `star_align/tests/host/host.cpp`; `gb16ReadAxisEncoder`,
+   `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers` first). `gb16MountIsSlewing` must be true for every move faster than
+   tracking, the handset's too. With tracking off, `gb16AxisTargetEncoderArcsec` must return the axis' present
+   reading. Then build for the Teensy. There is no loadable firmware until then.
+2. **Motor power off, board on.** Turn each axis by hand. Azimuth twice through north both ways: the angle must run on without a jump. Altitude
+   through its range. Unplug each encoder: the reading must be reported as bad.
+3. **Check directions.** A positive motor command and a rising encoder angle must be the same way on both axes, at the same scale. If one is
+   reversed, the detector stops every move.
+4. **Motors on, tube balanced, nobody near, power switch in reach.** Lowest speed first: a short move each way, the stop button, then through north.
+5. **Blocked axis**, with a soft stop at low speed: first move after power-up, after a push by hand, and in the middle of a move. The motors must
+   switch off each time, stay off, and come on with Resume without moving. Then the same at 2°/s.
+   Then unplug an encoder during a slow go-to: it must stop.
+6. Track for 10 minutes after a 2°/s slew and confirm that the correction is on (status light).
+
+### Still open
+
+- A push backwards by hand while tracking still stops the motors, because the detector cannot tell a hand from an obstacle. Resume now switches
+  them on again.
+- The risk assessment does not yet describe Resume or the encoder stop.

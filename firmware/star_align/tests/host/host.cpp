@@ -9,7 +9,7 @@
 #define GB16_STAR_ALIGN ON
 // ---- to be provided for the real board
 float gb16AxisCommandedArcsec(int axis); float gb16AxisTargetEncoderArcsec(int axis); void gb16AxisSetRateOffset(int axis, float arcsecPerS); void gb16AxisSetBaseRate(int axis, float arcsecPerS);
-bool gb16MountIsSlewing(); void gb16DisableBothMountDrivers(); void gb16StopGotoAndTracking(); void gb16StopAxis2(); void gb16CancelGotoIfAltitude(); void gb16StartGoto(double raDeg, double decDeg); void gb16StartPark();
+bool gb16MountIsSlewing(); void gb16DisableBothMountDrivers(); void gb16EnableBothMountDrivers(); void gb16StopGotoAndTracking(); void gb16StopAxis2(); void gb16CancelGotoIfAltitude(); void gb16StartGoto(double raDeg, double decDeg); void gb16StartPark();
 void gb16Buzz(); void gb16BuzzerOn(bool on); void gb16Report(const char *text); double gb16AltitudeDeg(); double gb16AzimuthDeg(); void gb16TargetAltAz(double raDeg, double decDeg, int j2000, double *alt, double *az);
 bool gb16TimeValid(); double gb16JulianDateUT(); double gb16Latitude(); double gb16LongitudeEast(); float gb16PressureHpa(); float gb16TemperatureC(); bool gb16ReadAxisEncoder(int axis, double *degrees);
 bool gb16Weather(float *t, float *rh); bool gb16OneWire(int id, float *t); void gb16SetHeaterDuty(int feature, float duty); bool gb16StructureTemps(float *t, float *gx, float *gy, float *gz); bool gb16FsPositionReached();
@@ -29,22 +29,22 @@ static struct { uint32_t period, next; void (*f)(); } T[16]; static int nT = 0; 
 uint8_t Tasks::add(uint32_t p, uint32_t, bool, uint8_t, void (*f)(), const char *) { T[nT] = {p, p, f}; nT++; return 1; } Tasks tasks;
 static uint64_t rs = 1; static double rnd() { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return (rs >> 11) / 9007199254740992.0; }
 static double gauss(double s) { return s * sqrt(-2 * log(1 - rnd())) * cos(2 * M_PI * rnd()); }
-static struct { double jd0, lat, lon, pr, tc, c[2], base[2], trim[2], cmd[2], phase[2][3], slewTo[2], slip; bool slewing, on, locked; int stops, buzz, refused; char report[120]; char nv[256]; size_t nvn; } M;
+static struct { double jd0, lat, lon, pr, tc, c[2], base[2], trim[2], cmd[2], phase[2][3], slewTo[2], slip; bool slewing, on, locked, dead[2]; int stops, buzz, refused; char report[120]; char nv[256]; size_t nvn; } M;
 static double encErr(int a, double t) { return (32 * sin(t + M.phase[a][0]) + 8 * sin(2 * t + M.phase[a][1]) + 3 * sin(360 * t + M.phase[a][2])) * AS; }
-// H-020: gb16ReadAxisEncoder must return a CONTINUOUS angle.  With the encoder's own 0..360 reading (WRAPPED 1) the stall detector and the
-// tracking loop see a jump of 360 degrees where azimuth passes zero, and the motors are switched off as if blocked.
+// The azimuth encoder reads 0..360 (WRAPPED 1), as the IncOder does; a continuous reading (WRAPPED 0) must work as well.  gb16AxisAngle in the glue
+// makes it continuous; up to rev M the jump at zero switched the motors off as if blocked.
 #ifndef WRAPPED
-#define WRAPPED 0
+#define WRAPPED 1
 #endif
 static double enc(int a) { double lsb = 2 * M_PI / 1048576, r = floor((M.c[a] + encErr(a, M.c[a]) + gauss(0.6 * AS)) / lsb + .5) * lsb; return a == 0 && WRAPPED ? r - 2 * M_PI * floor(r / (2 * M_PI)) : r; }
-bool gb16ReadAxisEncoder(int axis, double *d) { *d = enc(axis - 1) * RAD_TO_DEG; return true; }
+bool gb16ReadAxisEncoder(int axis, double *d) { if (M.dead[axis - 1]) return false; *d = enc(axis - 1) * RAD_TO_DEG; return true; }
 bool gb16TimeValid() { return true; } double gb16JulianDateUT() { return M.jd0 + now_ms / 86400000.0; } double gb16Latitude() { return M.lat; } double gb16LongitudeEast() { return M.lon; }
 float gb16PressureHpa() { return (float)M.pr; } float gb16TemperatureC() { return (float)M.tc; } bool gb16MountIsSlewing() { return M.slewing; }
 void gb16AxisSetBaseRate(int a, float r) { M.base[a - 1] = r * AS; } void gb16AxisSetRateOffset(int a, float r) { M.trim[a - 1] = r * AS; }
 float gb16AxisCommandedArcsec(int a) { return (float)(M.cmd[a - 1] / AS); }
 float gb16AxisTargetEncoderArcsec(int a) { float v; if (gb16AlignTargetArcsec(a, &v)) return v; double d; gb16ReadAxisEncoder(a, &d); return (float)(d * 3600); }
 void gb16StopGotoAndTracking() { M.slewing = false; M.base[0] = M.base[1] = M.trim[0] = M.trim[1] = 0; M.stops++; gb16AlignEnd(); }
-void gb16DisableBothMountDrivers() { M.on = false; } void gb16StopAxis2() { M.base[1] = 0; } void gb16CancelGotoIfAltitude() { M.slewing = false; } void gb16StartPark() {}
+void gb16DisableBothMountDrivers() { M.on = false; } void gb16EnableBothMountDrivers() { M.on = true; } void gb16StopAxis2() { M.base[1] = 0; } void gb16CancelGotoIfAltitude() { M.slewing = false; } void gb16StartPark() {}
 void gb16Buzz() { M.buzz++; } void gb16BuzzerOn(bool) {} void gb16Report(const char *t) { snprintf(M.report, sizeof M.report, "%s", t); }
 // where OnStepX believes it points: through the hook it will have in Transform
 double gb16AltitudeDeg() { double z = enc(0), a = enc(1); gb16MountToObserved(&z, &a); return a * RAD_TO_DEG; }
@@ -70,7 +70,7 @@ void h_restart(double days) { char nv[256]; size_t n = M.nvn; memcpy(nv, M.nv, s
 void h_run(int ms) {                                                            // 5 ms at a time
   for (int t = 0; t < ms; t += 5) {
     now_ms += 5;
-    if (M.slewing) { double v = 2 * DEG_TO_RAD * .005, d0 = M.slewTo[0] - M.c[0], d1 = M.slewTo[1] - M.c[1], b = fmax(fabs(d0), fabs(d1)), f = b > v ? v / b : 1; if (M.on) { M.c[0] += d0 * f; M.c[1] += d1 * f; M.cmd[0] += d0 * f; M.cmd[1] += d1 * f; } if (f == 1) M.slewing = false; }
+    if (M.slewing) { double v = 2 * DEG_TO_RAD * .005, d0 = M.slewTo[0] - M.c[0], d1 = M.slewTo[1] - M.c[1], b = fmax(fabs(d0), fabs(d1)), f = b > v ? v / b : 1; if (M.on) { M.c[0] += d0 * f * (1 - M.slip); M.c[1] += d1 * f * (1 - M.slip); M.cmd[0] += d0 * f; M.cmd[1] += d1 * f; } if (f == 1) M.slewing = false; }
     else for (int a = 0; a < 2; a++) { double d = (M.base[a] + M.trim[a]) * .005; M.cmd[a] += d; if (M.on) M.c[a] += d * (1 - M.slip); }
     for (int i = 0; i < nT; i++) if ((int32_t)(now_ms - T[i].next) >= 0) { T[i].next += T[i].period; T[i].f(); }
   } }
@@ -82,6 +82,7 @@ int h_frame(const char *in, char *out) {
 void h_state(double *v) { v[0] = M.c[0]; v[1] = M.c[1]; v[2] = M.slewing ? 0 : (M.base[0] + M.trim[0]); v[3] = M.slewing ? 0 : (M.base[1] + M.trim[1]); v[4] = M.jd0 + now_ms / 86400000.0; v[5] = M.stops; v[6] = M.slewing; v[7] = tl[0].state + tl[1].state; }
 const char *h_report() { return M.report; }
 void h_stop() { gb16StopRequest(); gb16StopGotoAndTracking(); }
+void h_dead(int axis, int dead) { M.dead[axis - 1] = dead != 0; }
 void h_drive(float r) { gb16AxisSetBaseRate(1, r); }
 void h_fault(double slip, int locked) { M.slip = slip; M.locked = locked != 0; }
 }

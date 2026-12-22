@@ -1,0 +1,71 @@
+/* gb16_stall.c -- P3-FW-1 stall / slip / obstruction detector, per axis, every GB16_ST_POLL_S (20 ms), in the OnStepX axis
+ * task (way B: the mount computer reads the encoders, D-017).  Port of dvp/stage3/firmware_motion/stall_detector.py
+ * (Detector), with the sliding window held in a ring buffer instead of a Python list.
+ * Requirement after D-015: REQ-EL-004 'stall detection within 1 s or before 10 arcsec of blocked travel'.
+ * On a trip the glue disables BOTH mount drivers (EN high) at once, stops go-to and tracking, sounds the buzzer, sets
+ * the light pattern GB16_LED_PAT_FAULT and reports "obstruction" to the handset and web page.  The worm self-locks.
+ */
+#include "gb16_core.h"
+
+void gb16_st_init(gb16_stall_t *s)
+{
+    int32_t i;
+    for (i = 0; i < GB16_ST_HIST; i++) {
+        s->hc[i] = 0.0f;
+        s->he[i] = 0.0f;
+    }
+    s->head = 0;
+    s->n = 0;
+    s->since_rev = 0.0f;
+    s->last_dir = 0;
+    s->cum = 0.0f;
+    s->tripped = 0;
+}
+
+int32_t gb16_st_update(gb16_stall_t *s, float d_cmd, float d_enc, int32_t slewing)
+{
+    int32_t direction = (d_cmd > 0.0f) - (d_cmd < 0.0f);
+    int32_t sgn, nwin, i, k;
+    float rate, win, sc, se;
+    if (direction != 0 && s->last_dir != 0 && direction != s->last_dir) {
+        s->since_rev = 0.0f;
+        s->cum = 0.0f;
+        s->n = 0;
+    }
+    if (direction != 0) s->last_dir = direction;
+    sgn = (s->last_dir != 0) ? s->last_dir : 1;
+    s->since_rev += fabsf(d_cmd);
+    s->cum += (d_cmd - d_enc) * (float)sgn;
+    s->hc[s->head] = d_cmd;
+    s->he[s->head] = d_enc;
+    s->head = (s->head + 1) % GB16_ST_HIST;
+    if (s->n < GB16_ST_HIST) s->n += 1;
+    rate = fabsf(d_cmd) / GB16_ST_POLL_S;
+    if (rate > 0.0f) {
+        win = 1.5f * GB16_ST_TRACK_AS / rate;
+        if (win < GB16_ST_WINDOW_S) win = GB16_ST_WINDOW_S;
+    } else {
+        win = GB16_ST_MAX_WINDOW_S;
+    }
+    if (win > GB16_ST_MAX_WINDOW_S) win = GB16_ST_MAX_WINDOW_S;
+    nwin = (int32_t)(win / GB16_ST_POLL_S + 0.5f);
+    if (nwin < 1) nwin = 1;
+    if (s->n > nwin) s->n = nwin;                   /* drop the oldest entries beyond the window */
+    if (slewing) {
+        if (s->cum > GB16_ST_SLEW_AS) s->tripped = 1;
+        return s->cum > GB16_ST_SLEW_AS;
+    }
+    if (s->since_rev < GB16_ST_BACKLASH_MASK) return 0;
+    sc = 0.0f;
+    se = 0.0f;
+    for (i = 0; i < s->n; i++) {
+        k = (s->head - 1 - i + GB16_ST_HIST) % GB16_ST_HIST;
+        sc += s->hc[k];
+        se += s->he[k];
+    }
+    if ((sc - se) * (float)sgn > GB16_ST_TRACK_AS) {
+        s->tripped = 1;
+        return 1;
+    }
+    return 0;
+}

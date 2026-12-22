@@ -2,7 +2,7 @@
 
 page (headless Chrome, HttpMount) -> HTTP on this PC with delays and lost packets -> the checks of gb16_align_sws_glue.cpp ->
 OnStepX's frame rules (79 characters, no spaces) -> gb16_align_onstepx_glue.cpp, gb16_onstepx_glue.cpp and gb16_align.c, compiled here
-with g++ -> a simulated mount with hidden errors.  A robot plays the observer.  Night 1 is a first alignment; night 2 the telescope is
+with g++ -> a simulated mount with hidden errors.  "buttons" instead of seeds tests Stop and Resume.  A robot plays the observer.  Night 1 is a first alignment; night 2 the telescope is
 switched on again, unmoved.  Four seeds at a time.  Needs gcc/g++ (GPL) and Chrome or Chromium."""
 import ctypes as C, http.server, json, math, os, random, shutil, subprocess, sys, tempfile, threading, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -21,12 +21,12 @@ SITES = [(40, -105), (52, 5), (-34, 151), (35, 139)]
 class Telescope:
     def __init__(self, seed):
         dll = os.path.join(W, f"host{seed}.dll"); shutil.copy(os.path.join(W, "host.dll"), dll); self.h = h = C.CDLL(dll); r = self.r = random.Random(seed)
-        h.h_init.argtypes = [C.c_int] + [C.c_double] * 5; h.h_push.argtypes = [C.c_double] * 2; h.h_report.restype = C.c_void_p; h.h_restart.argtypes = [C.c_double]; h.h_frame.argtypes = [C.c_char_p, C.c_char_p]
+        h.h_fault.argtypes = [C.c_double, C.c_int]; h.h_init.argtypes = [C.c_int] + [C.c_double] * 5; h.h_push.argtypes = [C.c_double] * 2; h.h_report.restype = C.c_void_p; h.h_restart.argtypes = [C.c_double]; h.h_frame.argtypes = [C.c_char_p, C.c_char_p]
         lat, lon = SITES[seed % 4]; self.site = [lat, lon]; g = lambda s: r.gauss(0, s) * AS
         self.truth = [r.uniform(-3.1, 3.1), g(600), g(500), g(500), g(60), g(90), g(30)] + [0] * 7
         # near local midnight; the season follows the seed
         ms = 1798761600000 + seed * 37 % 360 * 864e5 + ((24 - lon / 15) % 24 + r.uniform(-1.5, 1.5)) * 36e5
-        h.h_init(seed, ms / 864e5 + 2440587.5, lat, lon, r.uniform(0, 6), 45 * D); self.t = 0; self.rec = b""; self.n = self.lost = self.longest = self.worst = 0; self.lock = threading.Lock(); self.visit = 1
+        h.h_init(seed, ms / 864e5 + 2440587.5, lat, lon, r.uniform(0, 6), 45 * D); self.t = 0; self.rec = b""; self.n = self.lost = self.longest = self.worst = 0; self.lock = threading.Lock(); self.visit = 1; self.special = ""
         self.ph = (C.c_double * 6)(); h.h_phase(self.ph)
     def go(self, t):
         d = int(t - self.t); d -= d % 5
@@ -49,8 +49,9 @@ class Q(http.server.BaseHTTPRequestHandler):
             if "t" in q: m.go(float(q["t"]))
             w = "/".join(p[1:])
             if w == "": m.t = 0; return self.out(200, page)
-            if w == "setup": return self.out(200, json.dumps(dict(truth=m.truth, ph=list(m.ph), visit=m.visit, state=m.state(), site=m.site)).encode())
+            if w == "setup": return self.out(200, json.dumps(dict(truth=m.truth, ph=list(m.ph), visit=m.visit, special=m.special, state=m.state(), site=m.site)).encode())
             if w == "truth": return self.out(200, b"", m.state())
+            if w == "fault": m.h.h_fault(float(q["slip"]), 0); return self.out(200, b"", m.state())
             if w == "push": m.h.h_push(float(q["a"]), float(q["e"])); return self.out(200, b"", m.state())
             if w == "done": m.result = json.loads(body); return self.out(204)
             if w == "gb16/align/record":
@@ -82,6 +83,11 @@ def run(seed):
     ok = not a.get("error") and not b.get("error") and a["p95"] < 1.0 and b["p95"] < 1.0 and len(b["stars"]) == 1 and m.longest <= 79 and m.worst <= 78
     f = lambda r: r.get("error") or f"{len(r['stars'])} stars in {r['min']:.0f} min, screen {r['says']:.2f}', true 95 % {r['p95']:.2f}', a go-to landed {r['landed']:.2f}' off"
     return f"{'PASS' if ok else 'FAIL'} seed {seed}: night 1: {f(a)}; night 2: {f(b) if b else '-'}; stops {m.state()['stops']:.0f} {C.string_at(m.h.h_report()).decode()!r}; {m.n} commands, {m.lost} lost, longest {m.longest}, longest answer {m.worst}" + ("" if ok else "\n   " + " | ".join(a.get("log", [])[-12:]) + " || " + " | ".join(b.get("log", [])[-8:]) + "\n   edges " + str(a.get("edges")) + str(a.get("st")))
+def special(a):                                                            # the Stop button, and Resume after an obstruction, on the real page
+    seed, what = a; m = T[seed] = Telescope(seed); m.special = what; r = visit(m, seed); return f"{'PASS' if r.get('ok') else 'FAIL'} {what}, seed {seed}: {r.get('said') or r.get('error')}"
 sys.stdout.reconfigure(encoding="utf8")
+if sys.argv[1:] == ["buttons"]:
+    with ThreadPoolExecutor(4) as ex: out = list(ex.map(special, [(1, "stop in a go-to"), (2, "stop in a sweep"), (3, "stop in an edge run"), (4, "resume"), (5, "stop in a go-to"), (6, "stop in a sweep"), (7, "stop in an edge run"), (8, "resume")]))
+    print("\n".join(out)); n = sum(o.startswith("PASS") for o in out); print(f"RESULT {n} of {len(out)}"); sys.stdout.flush(); os._exit(n != len(out))
 with ThreadPoolExecutor(4) as ex: out = list(ex.map(run, map(int, sys.argv[1:] or range(1, 9))))
 print("\n".join(out)); n = sum(o.startswith("PASS") for o in out); print(f"RESULT {n} of {len(out)}"); sys.stdout.flush(); os._exit(n != len(out))

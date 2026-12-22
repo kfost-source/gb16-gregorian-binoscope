@@ -6,7 +6,8 @@
  *   model(p)            the 14 terms, used from now on for every go-to, also those of a planetarium app
  *   track(ra, dec)      go to an apparent place and follow it, offset 0
  *   offset(x, y, rate)  move to an offset from it (on the sky: x to the right, y up; rad), at a rate (rad/s)
- *   stop()              stop and stay
+ *   stop()              stop and stay on the star
+ *   halt(), resume()    stop everything; motors on again after an obstruction
  *   save(text), load()  the alignment record, kept in the telescope
  */
 "use strict";
@@ -15,9 +16,9 @@ class HttpMount {
   async cmd(c) {
     // a lost packet or a busy telescope is tried again: every command may safely arrive twice
     for (let n = 0; ; n++) {
-      let t = null, why = "the telescope does not answer";
+      let t = null, why = "the telescope does not answer"; if (this.halted && !/^[HR]$/.test(c)) throw new Error("stopped");      // a lost command must not be sent again after Stop
       try { const r = await fetch("/gb16/align?c=" + encodeURIComponent(c), { cache: "no-store" }); if (r.ok) t = await r.text(); else { why = "the telescope answered " + r.status; if (r.status < 500) n = 9; } } catch (e) { /* no connection */ }
-      if (t !== null) { if (t[0] === "E") throw new Error(t.slice(1)); if (t) return t; }
+      if (t !== null) { if (t[0] === "E") throw Object.assign(new Error(t.slice(1)), { told: true }); if (t) return t; }
       if (n >= 5) throw new Error(why); await new Promise((r) => setTimeout(r, 150 * (n + 1)));
     }
   }
@@ -34,6 +35,9 @@ class HttpMount {
   track(ra, dec) { return this.state(`T${this.int(StarAlign.mod(ra, StarAlign.TAU))},${this.int(dec)}`); }
   offset(x, y, rate) { return this.state(`O${this.int(x)},${this.int(y)},${this.int(rate)}`); }
   stop() { return this.state("X"); }
+  // twice: a command that was already on its way could arrive after the first
+  async halt() { this.halted = true; await this.cmd("H"); await new Promise((r) => setTimeout(r, 500)); return this.cmd("H"); }                                          // the Stop button: go-to, sweep and tracking all end
+  resume() { return this.cmd("R"); }                                       // motors on again after they switched themselves off
   async save(text) { const r = await fetch("/gb16/align/record", { method: "POST", body: text }); if (!r.ok) throw new Error("the record was not saved"); await this.cmd("W"); }
   async load() { const r = await fetch("/gb16/align/record", { cache: "no-store" }); return r.ok ? r.text() : ""; }
 }
@@ -80,6 +84,8 @@ class SimMount {
   async track(ra, dec) { this.run(); this.star = [ra, dec]; this.off = [0, 0]; this.to = [0, 0]; this.arrived = false; }
   async offset(x, y, rate) { this.run(); this.to = [x, y]; this.rate = rate; }
   async stop() { this.run(); this.to = this.off.slice(); }
+  async halt() { this.run(); this.star = null; }
+  async resume() {}
   async save(t) { this.record = t; }
   async load() { return this.record; }
   /* practice only: the observer pushes the tube by hand */

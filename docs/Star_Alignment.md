@@ -101,14 +101,11 @@ Checked against the public source of the two programs the telescope runs, OnStep
 | A go-to that ended a few minutes off was left to the slow correction, so edge timing failed | The rest of the way is driven at 4′/s before the page goes on |
 | The accuracy shown was too optimistic on a misbehaving mount (0.52′ shown, 3.6′ true) | The fit estimates the extra scatter; see the table above |
 | The saved record could exceed its size limit | Half the size |
+| The page had no Stop button, and its stop command did not end a go-to | Stop is always at the top of the page and ends go-to, sweep and tracking |
+| After an obstruction the motors could not be switched on again | The page says so and offers "The way is clear: motors on" |
 
-**Two faults in the released rev M firmware, `firmware/gb16/gb16_onstepx_glue.cpp`, not corrected there:**
-
-1. *False stop at north.* The stall detector subtracts two azimuth readings. If the reading jumps from 360° to 0°, it sees a blocked
-   axis and switches the motors off. Shown by `test_stops.py`. `gb16ReadAxisEncoder` must return an angle that runs on past 360°.
-2. *Blocked axis not noticed after power-up.* The detector's first reading is compared with zero. With the azimuth encoder at 100°, a
-   blocked first slew at 2°/s was stopped after 50 s instead of 0.04 s. Shown on `gb16_stall.c` alone, called as the released code
-   calls it. The previous reading must be set from the encoder before the first check.
+The recheck also found faults in the released rev M motor-stop code. They are corrected in `firmware/gb16`; what they were, how that was
+tested and what must be tested on the real board: `firmware/README.md`, "After revision M".
 
 ## Limits
 
@@ -117,8 +114,8 @@ Checked against the public source of the two programs the telescope runs, OnStep
 - Needs a phone or tablet: the wired handset has no display.
 - Needs the date, time and site. It needs the user to recognise at least one group, with clear sky there.
 - Planets are flagged when they could be mistaken for a star. The Moon is not handled.
-- The sweep moves the tube while the user is at the eyepiece. It keeps the 2°/s limit, warns for 2 s before a move, stops on the stop
-  button and stops after 5 s without contact. Every sweep is checked against the 15° Sun exclusion before it moves. **This use needs its own entry in the risk
+- The sweep moves the tube while the user is at the eyepiece. It keeps the 2°/s limit, warns for 2 s before a move, stops on the Stop
+  button at the top of the page or the handset's and stops after 5 s without contact. Every sweep is checked against the 15° Sun exclusion before it moves. **This use needs its own entry in the risk
   assessment before a first test with a person.**
 
 ## Putting it on the telescope
@@ -151,10 +148,11 @@ Scripts are in `firmware/star_align/tests/`.
 | `check_sky.py` | 877 star places against Astropy: worst 1.0″ without refraction, 8.2″ with it. The limit was first set at 6″ and raised to 10″, the centring accuracy, after refraction exceeded it |
 | `run_sim.py 100`, `run_stress.py 100` | the two tables above; full output in `firmware/star_align/out/` |
 | `test_page.py` | the finished page with a simulated observer and telescope: 12 of 12 nights |
-| `test_chain.py 1 2 … 12` | the finished page, over a slow link that loses about 2 % of messages, to the telescope's own C and C++ code on a simulated mount: 12 of 12, each with a second night. Go-to landed 0.05′ to 0.21′ off. One earlier run of four on the same code had two failures whose messages were not kept; 32 of 32 have passed since, 12 of them with the PC heavily loaded, and the cause is not known |
-| `test_stops.py` | 8 of 8: stop button, blocked axis, lost contact, altitude lock, Sun, north |
+| `test_chain.py 1 2 … 12` | the finished page, over a slow link that loses about 2 % of messages, to the telescope's own C and C++ code on a simulated mount: 12 of 12, each with a second night. Go-to landed 0.05′ to 0.21′ off. One earlier run of four on the same code had two failures whose messages were not kept; 56 of 56 have passed since, 12 of them with the PC heavily loaded, and the cause is not known |
+| `test_chain.py buttons` | 8 of 8, twice: Stop pressed on the real page in a go-to, a sweep and an edge run; Resume after a blocked axis |
+| `test_stops.py` | 18 of 18: stop, Resume, silent encoder, blocked axis, lost contact, altitude lock, Sun, north, first move after power-up, push by hand |
 | `test_align.c` | 46 of 46, telescope-side C code |
-| Existing rev M firmware tests | 61 of 61 |
+| Existing rev M firmware tests | 70 of 70 |
 
 The tools are GCC, Python, Astropy and cppcheck, all open source. The page tests ran in Google Chrome, which is not; Chromium should do the same job.
 

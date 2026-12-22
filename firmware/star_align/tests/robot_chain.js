@@ -24,8 +24,19 @@ const end=async()=>{if(ended)return;ended=true;clearInterval(iv);const r={log,ed
   for(let k=0;k<3;k++){const t=ups[Math.floor(RND()*ups.length)];await m.track(...cat._app[t]);for(let s=await m.status();s.moving;s=await m.status())await new Promise(f=>setTimeout(f,200));await new Promise(f=>setTimeout(f,20000));await m.status();const q=S.horizontal(...cat._app[t],jdNow(),site);r.landed=Math.max(r.landed,S.separation(q,at())/AM);}
  }catch(e){r.error=String(e.stack||e);}
  await wire("/done",{method:"POST",body:JSON.stringify(r)});};
+// Stop pressed in the middle of a movement; or the axis is blocked, and Resume
+let step=0,p0=null;const rate=()=>Math.hypot(...TRUTH.r)/AM,special=async ti=>{const q=set.special,say=(ok,said)=>{ended=true;clearInterval(iv);return wire("/done",{method:"POST",body:JSON.stringify({ok,said})});},pos=async()=>{await wire("/truth");return TRUTH.c.slice();},far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])/D2R*60,rest=t=>new Promise(f=>setTimeout(f,t));
+ if(step===0){const slew=/^(Going to|Checking|Next)/.test(ti)&&p0&&far(TRUTH.c,p0)>20&&!TRUTH.r[0];p0=p0||TRUTH.c.slice();
+  if(q==="stop in a go-to"?slew:q==="resume"?slew:q==="stop in a sweep"?ti.startsWith("Tap when a brilliant")&&rate()>20:/vanishes$/.test(ti)&&rate()>.8&&rate()<2){step=1;busy=1;
+   if(q!=="resume"){$("stop").click();await rest(1500);const a=await pos();await rest(20000);const b=await pos();await say($("ti").textContent==="Stopped"&&far(a,b)<.1,`"${$("ti").textContent}", moved ${far(a,b).toFixed(2)}' in the 20 s after`);}
+   else{await wire("/fault?slip=1");await rest(3000);const t1=$("ti").textContent;await wire("/fault?slip=0");const a=await pos();const g=go();if(!g){await say(false,t1+" / no button");return true;}g.click();await rest(1500);const t2=$("ti").textContent,m=new HttpMount(),b=await pos();let e="";try{await m.status();}catch(x){e=x.message;}
+    // and a go-to works again
+    const i=cat.targets.find(t=>{const k=S.skyNow(cat,TRUTH.ms,site)[t];return k[1]>30*D2R&&k[1]<60*D2R;});await m.track(...cat._app[i]);await rest(9000);const c=await pos();await say(t1==="The motors switched themselves off"&&t2==="The motors are on"&&!e&&far(a,b)<.1&&far(b,c)>60&&TRUTH.stops<3,`"${t1}", "${t2}" ${e}, moved ${far(a,b).toFixed(2)}' by itself, then a go-to ran ${(far(b,c)/60).toFixed(0)} deg`);}
+   return true;}}
+ return step>0;};
 // what the eye sees is always now: ask the simulated mount when the page has not done so for a tenth of a second
 const iv=setInterval(async()=>{if(busy||ended)return;if(performance.now()-TRUTH.t>90){busy=1;await wire("/truth");busy=0;if(ended)return;}const ti=$("ti").textContent;if(ti!==last){last=ti;log.push(ti);was=false;}if(T.error||performance.now()>2.4e6||log.length>90)return end();
+ if(set.special&&await special(ti))return;
  if(vis($("tap"))){const t=$("tap").textContent,b=seen();if(t==="I see it"){if(b&&b.d<.9*R&&cat.stars[b.i][4]<2.6)tap();}else if(b&&b.d<R)was=true;else if(was){was=false;tap();}return;}
  if(vis($("list"))){const b=[...$("list").children].find(b=>+b.dataset.g===G.i);if(!b){T.error="group not offered";return;}later(300,()=>b.click());return;}
  if(ti==="Tap where the tube points"){if(btn(1)){btn(1).click();return;}const p=at(),q=T.pr&&T.pr([p[0]+(RND()+RND()-1)*4*D2R,p[1]]);if(q){const r=$("cv").getBoundingClientRect();$("cv").onpointerdown({clientX:r.left+q[0],clientY:r.top+q[1]});}return;}

@@ -14,10 +14,12 @@ extern "C" {
 #if GB16_TRACK_LOOP == ON || GB16_STALL_DETECT == ON || GB16_FINE_STAGE == ON || GB16_DEW_CLOSED_LOOP == ON || GB16_ANVIL_INTERLOCK == ON || GB16_SUN_EXCLUSION == ON
 
 static gb16_trackloop_t tl[2];
-static gb16_stall_t st[2];
+static gb16_stallpoll_t st[2];                           // after rev M: keeps the last readings itself (gb16_stall.c, end)
+static gb16_turn_t turn[2];                             // after rev M: axis angles that run on past 360 deg
+static bool motorsOff = false;                         // after a stall stop, until gb16ResumeRequest
+static double encNow[2];                               // latest good reading, arcsec, continuous
 static gb16_fs_t fs;
 static gb16_dew_t dew[2];
-static float lastCmd[2], lastEnc[2];
 static int32_t ledLevel = GB16_RING_NIGHT_LEVEL, ledPattern = GB16_LED_PAT_OK;
 // rev L (dvp/stage5/revL/elec): D-029 anvil interlock, P5-SAF-3 Sun, P5-SAF-8 warning, P4-INT-61 ring, P5-SAF-15b fine-stage EN
 // rev M (dvp/stage6/revM/elec): D-031 slew cap (gb16SlewRateFilter), D-036 column permit (gb16Warn10ms), P6-DEC-6 software SPI
@@ -42,12 +44,30 @@ extern "C" void gb16_hal_tmc_write(int32_t drv, int32_t reg, int32_t value) {
   (void)gb16_swspi_tmc_write(cs, GB16_FS_SCK_PIN, GB16_FS_SDI_PIN, GB16_FS_SDO_PIN, reg, value);   // status byte: driver faults (H-4)
 }
 
-static bool readEncoder(int axis, float *arcsec) {     // H-020: OnStepX encoder object of the axis (IncOder BiSS-C)
-  extern bool gb16ReadAxisEncoder(int axis, double *degrees);   // provided by the IncOder patch (firmware/incoder)
+// H-020: gb16ReadAxisEncoder is STILL TO BE WRITTEN for the board: the angle of the OnStepX encoder object of the axis (IncOder BiSS-C,
+// firmware/incoder), false on CRC error, error bit or timeout.  It may return 0..360 or a continuous angle: everything here reads
+// the axes through gb16AxisAngle, which makes the angle continuous.  After rev M: before, a jump from 360 to 0 stopped the motors.
+bool gb16AxisAngle(int axis, double *degrees) {
+  extern bool gb16ReadAxisEncoder(int axis, double *degrees);
   double deg;
-  if (!gb16ReadAxisEncoder(axis, &deg)) return false;  // false on CRC error / timeout
+  if (!gb16ReadAxisEncoder(axis, &deg) || !isfinite(deg)) return false;
+  if (axis == 2 && deg > 180.0) deg -= 360.0;           // altitude a little below the horizon reads 359.x
+  *degrees = gb16_turn_unwrap(&turn[axis - 1], deg);
+  encNow[axis - 1] = *degrees * 3600.0;
+  return true;
+}
+static bool readEncoder(int axis, float *arcsec) {
+  double deg;
+  if (!gb16AxisAngle(axis, &deg)) return false;
   *arcsec = (float)(deg * 3600.0);
   return true;
+}
+
+// every stop goes through here.  After rev M: the tracking loop forgets the trim it had learned; before, it went on turning a stopped axis by
+// up to some 0.5 arcsec/s.  With tracking off gb16AxisTargetEncoderArcsec must return the axis' present reading (H-020).
+void gb16StopAll() {
+  gb16StopGotoAndTracking();
+  for (int a = 0; a < 2; a++) { gb16_tl_init(&tl[a], GB16_TRACK_LOOP == ON); gb16AxisSetRateOffset(a + 1, 0.0f); }
 }
 
 // ---- tasks ------------------------------------------------------------------------------------------------------------
@@ -59,18 +79,30 @@ static void gb16Read10ms() {                           // 100 Hz: encoder reads 
   }
 }
 
+#if GB16_STAR_ALIGN == ON
+bool gb16AlignMoving();                                // gb16_align_onstepx_glue.cpp: a sweep or offset of the alignment page is running
+#else
+static bool gb16AlignMoving() { return false; }
+#endif
+
 static void gb16Stall20ms() {                          // 50 Hz: stall / slip detector (D-015)
   for (int a = 0; a < 2; a++) {
     float enc, cmd = gb16AxisCommandedArcsec(a + 1);   // H-020: OnStepX axis position from its step count
-    if (!readEncoder(a + 1, &enc)) continue;
-    bool slewing = gb16MountIsSlewing();               // H-020
-    if (gb16_st_update(&st[a], cmd - lastCmd[a], enc - lastEnc[a], slewing ? 1 : 0)) {
+    bool slewing = gb16MountIsSlewing();               // H-020: must be true for every move faster than tracking, the handset's too
+    if (!readEncoder(a + 1, &enc)) {
+      if (gb16_sp_missed(&st[a], (slewing || gb16AlignMoving()) ? 1 : 0)) {   // after rev M: before, the move went on unwatched
+        gb16StopAll();                     // brakes; the drivers stay on
+        gb16Buzz(); gb16Report("Axis encoder not answering: stopped");
+      }
+      continue;
+    }
+    if (motorsOff) { gb16_sp_init(&st[a]); st[a].d.tripped = 1; continue; }   // nothing is driven: a push by hand is no fault
+    if (gb16_sp_poll(&st[a], cmd, enc, slewing ? 1 : 0)) {
       gb16DisableBothMountDrivers();                   // EN high on DRV1 and DRV2 at once (H-020: axis1.enable(false) ...)
-      gb16StopGotoAndTracking();
-      gb16Buzz(); ledPattern = GB16_LED_PAT_FAULT;
+      gb16StopAll();
+      motorsOff = true; gb16Buzz(); ledPattern = GB16_LED_PAT_FAULT;
       gb16Report("obstruction: drivers off");
     }
-    lastCmd[a] = cmd; lastEnc[a] = enc;
   }
 }
 
@@ -78,8 +110,8 @@ static void gb16Loop100ms() {                          // 10 Hz: tracking correc
   bool slewing = gb16MountIsSlewing();
   bool open = false;
   for (int a = 0; a < 2; a++) {
-    float target = gb16AxisTargetEncoderArcsec(a + 1); // H-020: pointing-model target of the axis in encoder coordinates
-    float u = gb16_tl_step(&tl[a], target, st[a].tripped, slewing ? 1 : 0);
+    float target = (float)gb16_turn_nearest(gb16AxisTargetEncoderArcsec(a + 1), encNow[a]);   // H-020: pointing-model target of the axis in encoder coordinates, any turn
+    float u = gb16_tl_step(&tl[a], target, st[a].d.tripped, slewing ? 1 : 0);
     gb16AxisSetRateOffset(a + 1, u);                   // H-020: added to the axis tracking rate, arcsec/s of axis
     if (tl[a].state == GB16_TL_OPEN && !slewing) open = true;
   }
@@ -122,11 +154,30 @@ extern "C" float gb16Axis2RateFilter(float rate) { return gb16_anvil_alt_rate(&a
 // so the user's range (half to twice the base) ends at 2.0 deg/s; the default slew then is 1 deg/s (default go-to times double).
 extern "C" double gb16SlewRateFilter(double degs) { return gb16_slew_rate_limit(degs); }
 
+// ---- after rev M: motors on again after a stall stop -------------------------------------------------------------------
+// Only by a deliberate press (Resume on a page; H-020: also a handset key if there is one free), after the user has looked at the telescope.
+// Nothing moves: the axes stand still until the next go-to.  0 = on; 1 = an encoder does not answer, motors stay off.
+bool gb16MotorsOff() { return motorsOff; }
+extern "C" void gb16StopRequest();
+extern "C" int gb16ResumeRequest() {
+  void gb16EnableBothMountDrivers();                   // STILL TO BE WRITTEN: EN low on DRV1 and DRV2, step rates zero (H-020)
+  double d;
+  if (!motorsOff) return 0;
+  if (!gb16AxisAngle(1, &d) || !gb16AxisAngle(2, &d)) { gb16Report("Axis encoder not answering: motors stay off"); return 1; }
+  gb16StopRequest(); gb16StopAll();        // whatever was asked for meanwhile is dropped
+  for (int a = 0; a < 2; a++) { gb16_sp_init(&st[a]); gb16_tl_init(&tl[a], GB16_TRACK_LOOP == ON); }
+  motorsOff = false; ledPattern = GB16_LED_PAT_OK;
+  gb16EnableBothMountDrivers(); gb16Report("Motors on");
+  return 0;
+}
+
 // ---- rev L: go-to / park entry point (H-020: OnStepX go-to request, LX200 :MS# / :hP# / Alpaca SlewTo..., before acceptance)
 // source: GB16_SRC_HANDSET for the wired handset's buttons, GB16_SRC_REMOTE for any command channel (Wi-Fi, web, USB/serial;
 // the Wi-Fi Smart Hand Controller arrives on a command channel too, so it gets the warning: safe side [H-020]).
 // Returns 0 when accepted (started now or after the warning), else a refusal shown to the user.
 extern "C" int gb16GotoRequest(double ra, double dec, int coordsJ2000, int isPark, int source) {
+  if (motorsOff) { gb16Buzz(); gb16Report("Motors off after an obstruction: press Resume"); return 3; }
+  if (st[0].missed >= GB16_ST_MISSED_MAX || st[1].missed >= GB16_ST_MISSED_MAX) { gb16Buzz(); gb16Report("Axis encoder not answering: go-to refused"); return 4; }
   double alt0 = gb16AltitudeDeg(), az0 = gb16AzimuthDeg(), alt1, az1;
   int ok;
   if (isPark) {
@@ -165,7 +216,7 @@ static void gb16Sun1s() {                              // 1 Hz: Sun stop while t
   bool tv = gb16TimeValid();
   double jd = gb16JulianDateUT(), lat = gb16Latitude(), lon = gb16LongitudeEast();
   if (tv && gb16_sun_track_check(jd, lat, lon, gb16AltitudeDeg(), gb16AzimuthDeg(), sunFilterConfirmed)) {
-    gb16StopGotoAndTracking(); gb16Buzz(); gb16Report("Sun within 15 deg: stopped");
+    gb16StopAll(); gb16Buzz(); gb16Report("Sun within 15 deg: stopped");
   }
   ledLevel = gb16_ring_level(ringDayLevel, ringNightLevel, tv ? 1 : 0, tv ? gb16_sun_alt_deg(jd, lat, lon) : 0.0);
 }
@@ -176,7 +227,7 @@ static void gb16FsEn100ms() {                          // P5-SAF-15b: fine-stage
 }
 
 void gb16Init() {
-  for (int a = 0; a < 2; a++) { gb16_tl_init(&tl[a], GB16_TRACK_LOOP == ON); gb16_st_init(&st[a]); gb16_dew_init(&dew[a]); }
+  for (int a = 0; a < 2; a++) { gb16_tl_init(&tl[a], GB16_TRACK_LOOP == ON); gb16_sp_init(&st[a]); gb16_turn_init(&turn[a]); encNow[a] = 0; gb16_dew_init(&dew[a]); }
   gb16_fs_init(&fs);
   fs.ustep_per_um[0] = GB16_FS_X_USTEP_PER_UM;         // 0.0 until the actuator is chosen: gb16_fs_update never moves
   fs.ustep_per_um[1] = GB16_FS_Y_USTEP_PER_UM;
@@ -193,7 +244,7 @@ void gb16Init() {
   for (int d = 3; d <= 4; d++)                         // rev L P4-INT-62: IRUN 500 mA, IHOLD 0, IHOLDDELAY 6 [HUMAN H-4: register map]
     gb16_hal_tmc_write(d, GB16_TMC_IHOLD_IRUN, gb16_tmc_ihold_irun(GB16_FS_IRUN_MA, GB16_FS_IHOLD_MA, GB16_FS_RSENSE_OHM, 6));
   pinMode(GB16_ANVIL_PIN, INPUT);                      // rev L D-029: the board has the pull-up (10k); no internal pull-up needed
-  gb16_anvil_init(&anvil); gb16_sw_init(&slewWarn); sunFilterConfirmed = 0;
+  gb16_anvil_init(&anvil); gb16_sw_init(&slewWarn); sunFilterConfirmed = 0; motorsOff = false;
   gb16LoadRingLevels(&ringDayLevel, &ringNightLevel);  // H-020: user settings, defaults GB16_RING_DAY/NIGHT_LEVEL
   { double pa, pz; gb16_park_altaz(gb16Latitude(), &pa, &pz); gb16SetParkAltAzIfUnset(pa, pz); }   // P5-SAF-3b, H-020
   tasks.add(10, 0, true, 2, gb16Read10ms, "gb16enc");  // H-020: OnStepX task API

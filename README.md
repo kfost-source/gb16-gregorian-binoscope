@@ -23,8 +23,8 @@ eyepieces set at 45°.
 | Eye spacing | 54 to 76 mm, one knob moves both eyepieces |
 | Mount | alt-azimuth fork, worm drives with slipping clutches, absolute encoder on each axis |
 | Controller | own board (KiCad), OnStepX and Smart Web Server with an added encoder driver |
-| Mass | 258.6 kg calculated from the drawn parts, 8.6 kg over the 250 kg limit |
-| Finder | none; the go-to is to be aligned on star groups the observer names (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
+| Weight | 157.3 kg for the telescope and fork mount, calculated. This leaves out the base assembly (100.9 kg), eyepieces, observing chair and battery. With the base it is 258.6 kg, over the 250 kg design limit |
+| Finding objects | no finder. A small camera on the tube is meant to work out the pointing from the stars (hardware designed, software not finished). The backup asks the observer which star group is in view (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
 
 ## How it works
 
@@ -44,7 +44,8 @@ in [verification/GB16_Optical_Verification.pdf](verification/GB16_Optical_Verifi
 |---|---|
 | ![Rear](renders/rear.jpg) | ![Front](renders/front.jpg) |
 | ![Eyepieces](renders/eyepieces.jpg) | ![Cutaway](renders/cutaway.jpg) |
-| ![Drives](renders/drives.jpg) | ![Pier and base](renders/pier_base.jpg) |
+| ![Pier and base](renders/pier_base.jpg) | ![Controller box and weather sensor](renders/controller.jpg) |
+| ![Plate-solving camera beside the left aperture](renders/camera.jpg) | ![Drives](renders/drives.jpg) |
 | ![Eyepiece tray under its dew hood](renders/tray.jpg) | ![Levelling feet on sloping ground, with the battery](renders/feet.jpg) |
 
 These are computer renders of the model in `model/`, set up at night on sloping grass. Soft lamps were added for the close-ups and sections.
@@ -58,7 +59,7 @@ These are computer renders of the model in `model/`, set up at night on sloping 
 | [`cad/`](cad/) | the FreeCAD scripts that generate the revision M instrument; its model, STEP file, parts list and fastener schedule are in `cad/out/`, with the current parts list and mass budget (`*_revN.csv`) |
 | [`drawings/`](drawings/) | ten interface drawings (PDF), revision M |
 | [`electronics/`](electronics/) | the controller board: circuit and router scripts, KiCad project, manufacturing files |
-| [`firmware/`](firmware/) | encoder driver and settings for OnStepX and the Smart Web Server |
+| [`firmware/`](firmware/) | encoder driver, motor protection, star alignment and settings for OnStepX and the Smart Web Server |
 | [`controls/`](controls/) | pointing kernel, its tests, and the go-to and tracking simulation |
 | [`design/`](design/) | generated data: prescription, mass properties, check results |
 | [`verification/`](verification/) | ray-trace verification report, figures and results |

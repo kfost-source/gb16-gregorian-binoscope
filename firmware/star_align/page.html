@@ -7,7 +7,7 @@
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center}
 header,main{width:100%;max-width:760px;padding:10px 16px}
-header{display:flex;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 h1{font-size:19px;margin:0;color:var(--hot)}#where{font-size:14px;color:var(--dim);text-align:right}
 main{flex:1;display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
 #view{position:relative}canvas{display:block;width:100%;border-radius:10px;background:#000;touch-action:none}
@@ -25,7 +25,7 @@ label{display:grid;gap:4px;font-size:15px}input{background:#000;border:1px solid
 #acc{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}#acc b{font-size:34px;line-height:1;color:var(--hot)}#acc i{height:10px;border-radius:5px;background:var(--panel);overflow:hidden}#acc i span{display:block;height:100%;background:var(--ink)}
 [hidden]{display:none!important}
 </style></head><body>
-<header><h1>Star align</h1><span id="where"></span></header>
+<header><h1>Star align</h1><span id="where"></span><button id="stop" class="go" hidden>Stop</button></header>
 <main>
 <div id="view" hidden><canvas id="cv"></canvas><p id="cap"></p></div>
 <h2 id="ti">Starting</h2><p id="tx"></p>

@@ -33,16 +33,18 @@ bool gb16MountToObserved(double *z, double *a) {
 // 1800 arcsec/s.  H-020, two places: (1) gb16AxisTargetEncoderArcsec returns gb16AlignTargetArcsec's value when that returns true;
 // (2) Mount::update(), called once a second, must leave the rates to gb16AxisSetBaseRate while gb16AlignActive() is true, or it
 // would put its own tracking rate back in the middle of a sweep (axis1/axis2.setSynchronizedFrequency).
+void gb16StopAll(); bool gb16MotorsOff(); extern "C" int gb16ResumeRequest(); extern "C" void gb16StopRequest();
 extern "C" int gb16GotoRequest(double ra, double dec, int coordsJ2000, int isPark, int source);                            // gb16_onstepx_glue.cpp
 bool gb16AlignActive() { return al.have_star && al.have_model && !al.want_goto && al.start_ms <= 0 && !gb16MountIsSlewing(); }
 bool gb16AlignTargetArcsec(int axis, float *arcsec) {
   gb16_al_site_t s = alSite(); double ea, ee;
   if (!gb16AlignActive() || !gb16_al_target(&al, gb16JulianDateUT(), &s, &ea, &ee)) return false;
   double deg = (axis == 1 ? ea : ee) * RAD_TO_DEG, now;
-  extern bool gb16ReadAxisEncoder(int axis, double *degrees);        // continuous (H-020): the azimuth target is taken in the turn the axis is in
-  if (axis == 1 && gb16ReadAxisEncoder(1, &now)) deg = now + remainder(deg - now, 360.0);
+  extern bool gb16AxisAngle(int axis, double *degrees);        // continuous: the azimuth target is taken in the turn the axis is in
+  if (axis == 1 && gb16AxisAngle(1, &now)) deg = now + remainder(deg - now, 360.0);
   *arcsec = (float)(deg * 3600.0); return true;
 }
+bool gb16AlignMoving() { return gb16AlignActive() && gb16_al_moving(&al); }
 static void gb16Align100ms() {
   bool slewing = gb16MountIsSlewing();
   if (al.want_goto) {
@@ -52,8 +54,8 @@ static void gb16Align100ms() {
   } else if (al.start_ms > 0) al.start_ms = slewing ? 0 : al.start_ms - 100;
   if (gb16AlignActive()) {
     gb16_al_site_t s = alSite(); double va, ve;
-    extern bool gb16ReadAxisEncoder(int axis, double *degrees); double ea, ee;
-    if (al.landing && gb16ReadAxisEncoder(1, &ea) && gb16ReadAxisEncoder(2, &ee)) gb16_al_land(&al, ea * DEG_TO_RAD, ee * DEG_TO_RAD, gb16JulianDateUT(), &s);
+    extern bool gb16AxisAngle(int axis, double *degrees); double ea, ee;
+    if (al.landing && gb16AxisAngle(1, &ea) && gb16AxisAngle(2, &ee)) gb16_al_land(&al, ea * DEG_TO_RAD, ee * DEG_TO_RAD, gb16JulianDateUT(), &s);
     if (gb16_al_rate(&al, gb16JulianDateUT(), &s, &va, &ve)) { gb16AxisSetBaseRate(1, (float)(va * RAD_TO_DEG * 3600.0)); gb16AxisSetBaseRate(2, (float)(ve * RAD_TO_DEG * 3600.0)); }
     bool hold = al.hold_ms > 0; gb16_al_tick(&al, 100);
     if (hold) gb16BuzzerOn(al.hold_ms > 0);               // the 1 Hz Sun check and the stall detector stay in force during sweeps
@@ -70,10 +72,15 @@ void gb16AlignEnd() {
 // H-020: command channel, reached from the ESP32 only: ":XA<command>#", answer up to '#'; the reply buffer of OnStepX holds 80
 void gb16AlignCommand(const char *cmd, char *reply, int n) {
   double ea = 0, ee = 0; gb16_al_site_t s = alSite();
-  extern bool gb16ReadAxisEncoder(int axis, double *degrees);
-  if (!gb16ReadAxisEncoder(1, &ea) || !gb16ReadAxisEncoder(2, &ee)) { snprintf(reply, n, "Ean axis encoder does not answer"); return; }
+  if (cmd[0] == 'H' && !cmd[1]) { gb16StopRequest(); gb16StopAll(); al.refused = 0; snprintf(reply, n, "K"); return; }     // Stop button: everything stands still
+  if (cmd[0] == 'R' && !cmd[1]) { int r = gb16ResumeRequest(); al.refused = 0; snprintf(reply, n, r ? "Ean axis encoder does not answer; the motors stay off" : "K"); return; }
+  if (gb16MotorsOff() && strchr("STOX", cmd[0])) { snprintf(reply, n, "Ethe motors are off: something was in the way"); return; }
+  extern bool gb16AxisAngle(int axis, double *degrees);
+  if (!gb16AxisAngle(1, &ea) || !gb16AxisAngle(2, &ee)) { snprintf(reply, n, "Ean axis encoder does not answer"); return; }
   if (!gb16TimeValid()) { snprintf(reply, n, "Ethe telescope has no date and time yet"); return; }
   gb16_al_command(&al, cmd, ea * DEG_TO_RAD, ee * DEG_TO_RAD, (gb16JulianDateUT() - 2440587.5) * 86400000.0, gb16MountIsSlewing() ? 0 : 1, &s, reply, n);
+  // stop also ends a go-to that is running or waiting for its 2 s warning, not only an offset; the page or the camera is told by the next answer
+  if (cmd[0] == 'X' && !cmd[1] && (al.want_goto || al.start_ms > 0 || gb16MountIsSlewing())) { gb16StopRequest(); gb16StopAll(); }
   // a sweep reaches up to 15 degrees from the star the go-to gate approved: check its whole path against the Sun before it moves
   double az0, alt0, az1, alt1;
   if (cmd[0] == 'O' && gb16_al_moving(&al) && gb16_al_path(&al, gb16JulianDateUT(), &s, &az0, &alt0, &az1, &alt1) &&

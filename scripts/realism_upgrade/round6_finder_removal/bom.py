@@ -48,6 +48,16 @@ for n, p in sorted(C.items()):
             key = bb + "|" + (std or m["std"]) + "|" + m["mat"]
             add(key, bb, m["asm"], m["kind"], m["mat"], std or m["std"], note or m["note"], g, bb)
         rows[key]["frames"].add(fr); continue
+    # ------------------------------------------------ plate-solving camera: bought products listed once each
+    PSCU = (("PSC_Camera_", "Raspberry Pi Global Shutter Camera", "Raspberry Pi Global Shutter Camera SC0926 (Sony IMX296LQR-C colour, 1456 x 1088, 3.45 um, C/CS mount, with C-CS adapter); open-source libcamera driver"),
+            ("PSC_Lens_", "Lens 25 mm f/1.4 C-mount", "Computar M2514-MP2, 25 mm f/1.4, 2/3 inch, C mount, focus and iris lock screws, 71.2 g"),
+            ("PSC_Pi_Case", "Raspberry Pi 5 case", "Raspberry Pi Case for Raspberry Pi 5 (official, black/grey, with fan); slot cut for the camera ribbon"),
+            ("PSC_Pi_", "Raspberry Pi 5 4 GB", "Raspberry Pi 5, 4 GB; runs ASTAP with the G05 star database"),
+            ("PSC_ConvBox_", "Converter box 50 x 35 x 20", "Hammond 1551G, black ABS, 50 x 35 x 20 mm, two holes drilled for the leads"))
+    hit = next((u for u in PSCU if n.startswith(u[0])), None)
+    if hit:
+        key = "unit:" + hit[1]
+        add(key, hit[1], "Plate_Solver", "bought unit", "-", hit[2], "", g, b, unit_qty=1); rows[key]["frames"].add(fr); continue
     # ------------------------------------------------ parts that are not in rev M
     if PRINT.search(n) or (g == 0 and not n.startswith(("Lbl_", "Label_", "Chair_Label", "Power_Label", "BF_Label", "TMD_", "Pwr_Supply_Label"))):
         skipped.append(n); continue
@@ -90,7 +100,7 @@ for n, p in sorted(C.items()):
         kind = "soft"
     elif re.search(r"Obj(Crown|Flint)|EyeLens|Prism_", n):
         kind = "optic"
-    elif std or re.search(r"(?i)spring|bush|pivot ball|guide rod|gland|receptacle|plug|contacts|insert, 24|band clamp|cable tie|bumper|knob, 35|rubber armour", note + " " + std):
+    elif std or re.search(r"(?i)spring|bush|pivot ball|guide rod|gland|receptacle|plug|contacts|insert, 24|band clamp|cable tie|bumper|knob, 35|rubber armour|Pololu|lens hood|cable clip|camera cable", note + " " + std):
         kind = "bought"
     else:
         kind = "part"
@@ -139,10 +149,13 @@ for fn, L, ex in (("BOM_revN.csv", ins, extra), ("BOM_Accessories_revN.csv", acc
 tot = collections.Counter({r["designation"]: int(r["quantity for one instrument"]) for r in csv.DictReader(open(D + "cad/out/Fasteners_totals_revM.csv", encoding="utf-8"))})
 tot["ISO 4762 - M4 x 10 - A2-70"] -= 2                      # red-dot finder screws (Scr_Finder_1/2), finder removed
 ADD = {"ISO 10642 - M4 x 10 - A2-70": ("Scr_WeatherShield", None), "ISO 10642 - M5 x 12 - A2-70": ("Scr_HubCap", None),
-       "ISO 4762 - M5 - A2-70, length to suit the balance bar": ("Scr_Balance_", None), "ISO 4762 - M3 x 25 - A2-70": ("Scr_IPD_KnobExtension", None)}
+       "ISO 4762 - M5 - A2-70, length to suit the balance bar": ("Scr_Balance_", None), "ISO 4762 - M3 x 25 - A2-70": ("Scr_IPD_KnobExtension", None),
+       "ISO 4762 - M5 x 20 - A2-70": ("Scr_PSC_Bracket", None), "ISO 7380 - M2.5 x 12 - A2-70": ("Scr_PSC_Camera", None)}
 for k, (pre, _) in ADD.items():
     tot[k] += sum(1 for n in C if n.startswith(pre))
 tot["ISO 7380 - M4 x 8 - A2-70 (dew hood handles, not drawn)"] += 4
+tot["ISO 7380 - M2.5 x 16 - A2-70 (Raspberry Pi 5 into the bracket, not drawn)"] += 4
+tot["ISO 7380 - M3 x 8 - A2-70 (converter box into the bracket, not drawn)"] += 2
 tot = {k: v for k, v in tot.items() if v}
 with open(os.path.join(OUT, "Fasteners_totals_revN.csv"), "w", encoding="utf-8", newline="") as fh:
     w = csv.writer(fh); w.writerow(["designation", "quantity for one instrument"])
@@ -169,3 +182,17 @@ with open(os.path.join(OUT, "Mass_Budget_revN.csv"), "w", encoding="utf-8", newl
 print("BOM lines instrument %d (+%d without solids), accessories %d; skipped prints %d" % (len(ins), len(extra), len(acc), len(skipped)))
 for k in ("telescope", "az", "base", "chair", "power"): print("%-10s revM %8.3f  now %8.3f  d %+7.3f" % (k, fM.get(k, 0), fm.get(k, 0), fm.get(k, 0) - fM.get(k, 0)))
 print("instrument revM %.3f now %.3f" % (sum(fM.values()), fm["telescope"] + fm["az"] + fm["base"]))
+# headline weight (the owner, 2026-12-22): the telescope and the fork mount it rides on, without the base assembly
+# (pier with its eyepiece tray, base, casters, feet, supply), the observing chair, the power station or any eyepiece
+eyep = am[("telescope", "Eyepieces")]
+tray = sum((p.get("Mass_kg") or 0) for n, p in C.items() if n.startswith("Tray_Eyepiece"))
+head = fm["telescope"] + fm["az"] - eyep
+with open(os.path.join(OUT, "Mass_Budget_revN.csv"), "a", encoding="utf-8", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow(["headline", "Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)", "", round(head, 3), ""])
+    w.writerow(["left out", "Base assembly: pier, eyepiece tray and its eyepieces, base, casters, feet, supply", "", round(fm["base"], 3), ""])
+    w.writerow(["left out", "  of which the eyepieces and dust caps in the tray", "", round(tray, 3), ""])
+    w.writerow(["left out", "Eyepieces in the two focusers", "", round(eyep, 3), ""])
+    w.writerow(["left out", "Observing chair", "", round(fm["chair"], 3), ""])
+    w.writerow(["left out", "Power station (battery)", "", round(fm["power"], 3), ""])
+print("headline %.3f kg (base %.3f, focuser eyepieces %.3f, tray eyepieces %.3f)" % (head, fm["base"], eyep, tray))

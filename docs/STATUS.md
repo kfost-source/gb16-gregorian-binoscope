@@ -14,7 +14,9 @@
 | Calculated tip-over angle | 11.3° |
 | Calculated mass | 249.84 kg against a limit of 250 kg |
 
-**The current model** adds 9.4 kg to revision M: 258.6 kg from the drawn parts, so it does **not** meet the 250 kg limit. Interference was
+**The current model** weighs 258.6 kg with its base, 9.5 kg more than revision M, so it does **not** meet the 250 kg limit as that was
+written. The weight now quoted, 157.3 kg, is the telescope and fork mount only: it leaves out the base assembly (100.9 kg), eyepieces,
+observing chair and battery. Interference was
 re-checked for the changed parts only. Drive sizing, wind and tip-over were not re-run
 ([Current_Model_Changes.md](Current_Model_Changes.md)).
 
@@ -22,19 +24,25 @@ An internal review scored the design at revision M against 61 requirements: 15 p
 untested assumption), 6 unverified and 3 fail. The failures are the gap between the two focus rings (7 mm, 15 mm wanted), the predicted
 first-pass factory yield, and the predicted first-year service rate.
 
-## Known faults in the firmware
+## Firmware: corrected faults and what is open
 
-The star alignment software ([Star_Alignment.md](Star_Alignment.md)) has been tested in simulation only. Two faults are known in it:
+**There is no loadable firmware yet.** Some hardware functions, among them the one that reads the axis encoders, are not written. Everything
+below was tested on a PC only.
 
-- **The alignment page has no Stop button on the screen.** Where the guide mentions a stop button, it does not mean one on the page.
-- **The stop command that such a button would send does not end a go-to**, whether it is already moving or still in its 2 s warning.
+Corrected in December 2026 (details in [firmware/README.md](../firmware/README.md)):
 
-Two older faults in the stall detector, in `gb16Stall20ms()` of [gb16_onstepx_glue.cpp](../firmware/gb16/gb16_onstepx_glue.cpp), are not
-corrected yet either. Do not rely on it to stop a blocked axis.
+- The stall detector stopped the motors when the azimuth reading passed between 360° and 0°.
+- After power-up, or after a push by hand, a blocked slew could go unnoticed for a long time.
+- The tracking correction stayed off after a full-speed slew, and could keep turning an axis slowly after a stop.
+- The alignment page had no Stop button, and its stop command did not end a go-to.
 
-- **A blocked first slew after power-up can go unnoticed for a long time.** The first encoder reading is compared with zero instead of
-  with a real earlier reading. In a computer test with the axis at 100°, the motors stopped after 50 s instead of 0.04 s.
-- **False stop at north.** If the azimuth reading jumps between 360° and 0°, the detector sees a blocked axis and switches the motors off.
+Still open:
+
+- A push backwards by hand while tracking stops the motors, because the detector cannot tell a hand from an obstacle. "The way is clear:
+  motors on" on the alignment page switches them on again.
+- The risk assessment does not cover star alignment, the motors-on button or the stop when an encoder fails.
+- The camera's software is not finished and is not in this repository.
+- The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.
 
 ## What is still needed before anyone builds one
 
@@ -42,7 +50,7 @@ corrected yet either. Do not rely on it to stop a blocked axis.
 - Mirror and eyepiece tolerances repeated with suppliers' real figures. The two sides must be bought as matched sets.
 - Load tests of the lifting handles, wind drag, clutch friction and pinch forces measured on hardware.
 - Tolerances and finishes on the made parts. The ten drawings cover the critical interfaces only.
-- About 9 kg taken out, or the weight limit changed.
+- About 9 kg taken out, or the weight limit rewritten to match the quoted weight.
 - The star alignment that replaces the finder, run on the real controllers.
 - Drawings, fastener schedule and the remaining documents brought up to the current model
   ([Current_Model_Changes.md](Current_Model_Changes.md), section 5).

@@ -88,3 +88,18 @@ duct come from `Backup Files/Superseded models/Before binocular finder/`. `txt_b
 `dump.py` + `bom.py` build `cad/out/BOM_revN.csv`, the accessories list, fastener totals and mass budget from the FreeCAD model.
 
 `cutfix.py` (Blender, `-- --save out.blend`) merges vertices closer than 0.1 mm in the re-made `Housing_Shell` and `Housing_Bulkhead` meshes; the shell still has 235 open edges, so its `Cutaway` boolean is set to Hole Tolerant (without it the cutaway left the housing closed). `cuttest.py` counts faces with `cutaway` off and on.
+
+## round7_plate_solver/
+
+The plate-solving camera on the left front ring (all `PSC_*` parts, assembly `Plate_Solver`): Raspberry Pi Global Shutter
+Camera, Computar M2514-MP2 25 mm lens with a rubber hood, Raspberry Pi 5 in its case, Pololu 24 V to 5 V converter in a
+Hammond box, one machined bracket, leads, clips and a cable gland in the housing front plate.
+
+- `mod_psc.py`: builds the parts as a gbx module (run with `GB_EXT=ext5 GB_MODEL=<model .FCStd> freecadcmd mod_psc.py` in
+  the gbx working folder), then rebalances the tube: removes the bottom balance bar and its two screws and thins the top
+  bar from the front (its counterbores kept), so the tube's moment about the altitude axis is zero along the tube.
+- `balance_check.py`: tube mass, centre of gravity against the altitude axis and the out-of-balance torque, from the FCStd.
+- `overlap_check.py`: exact overlap volumes for the pairs that the Blender sweep (`round6_finder_removal/sweep.py`) flags.
+- `txt_bl.py`, `README_GB16_new.txt`: the read-me text inside the .blend.
+- The parts list comes from `round6_finder_removal/bom.py`, which now lists the camera products as bought units and writes
+  the quoted weight (no base, chair, power station or eyepieces) at the end of `Mass_Budget_revN.csv`.

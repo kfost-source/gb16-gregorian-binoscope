@@ -1,7 +1,7 @@
 # Star align
 
-> **Tested in simulation only.** Never compiled for the telescope's controllers or used under a real sky. Known faults:
-> [docs/STATUS.md](../../docs/STATUS.md#known-faults-in-the-firmware).
+> **Tested in simulation only.** Never compiled for the telescope's controllers or used under a real sky. What is still open:
+> [docs/STATUS.md](../../docs/STATUS.md#firmware-corrected-faults-and-what-is-open).
 
 The phone page that finds where the telescope points by asking which group of stars it is pointing at. Design, accuracy, limits and
 installation: [docs/Star_Alignment.md](../../docs/Star_Alignment.md).

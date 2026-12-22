@@ -5,7 +5,7 @@
 | `GB16_Binocular_Telescope.blend` | Blender 5.3 or newer: night field, materials, cameras |
 | `GB16_Binocular_Telescope.FCStd` | FreeCAD 26.3 |
 
-Both hold the same 2,101 parts. They are newer than the revision M documents; see
+Both hold the same 2,136 parts. They are newer than the revision M documents; see
 [Current_Model_Changes.md](../docs/Current_Model_Changes.md). The files are stored with Git LFS.
 
 **In Blender** the file opens on the telescope at night on sloping grass, already in colour. The field exists only in Blender. In FreeCAD the
