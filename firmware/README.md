@@ -176,7 +176,7 @@ H-FM-1); every OnStepX/SWS name in the glue is still H-020. The controller board
 
 ## After revision M: motor-stop faults corrected (21 December 2026)
 
-**Result: the two motor faults found in the released rev M firmware are corrected in this folder, with three more that were found beside them.
+**Result: the two motor faults found in the released rev M firmware are corrected in this folder, with four more that were found beside them.
 There is now also a Resume button and a stop when an encoder fails. Tested on a PC only. Do not power the motors from this firmware before the board tests below are done.**
 
 | Fault in rev M | What happened (PC test of the released code) | Now |
@@ -185,6 +185,7 @@ There is now also a Resume button and a stop when an encoder fails. Tested on a 
 | Blocked first move after power-up | the first reading was compared with zero; a blocked slew from 200° azimuth ran for 100 s before the stop | stopped after 0.03 s |
 | After a push by hand | the push stayed in the detector's running total: a blocked slew after a 20° push was not stopped within 60 s | the total starts afresh with each slew; 0.03 s |
 | Tracking correction after a full-speed slew | at 2°/s the axis moves 72″ between two readings, over the 60″ limit for a false reading, so all later readings were refused and the correction stayed off | on again after the slew |
+| End of a fast move | the 10″ limit for tracking was applied to a second that still held up to 2° of slewing, where the encoder's own small error can reach 10″: about 1 false stop in 10,000 fast moves with the error assumed in the test | fast moves are judged as slews, and the tracking window starts empty; none in 300,000 |
 | After a stop | the tracking correction kept its last trim and went on turning the stopped axis by about 0.5″ a second (seen while testing the corrected code; the released code has the same loop) | every stop clears it |
 
 **New: Resume.** After an obstruction the motors stay off and every go-to is refused, until the user presses "The way is clear: motors on" on the
@@ -195,14 +196,15 @@ answer. Before, only switching the telescope off and on helped. It needs `GB16_S
 go-tos are refused until the encoder answers. Tracking goes on without the correction, as before.
 
 Files: `gb16/gb16_stall.c` and `gb16_core.h` (`gb16_sp_poll`, `gb16_turn_unwrap`, `gb16_turn_nearest`), `gb16_trackloop.c` (one line),
-`gb16_onstepx_glue.cpp` (`gb16AxisAngle`: every axis reading goes through it; `gb16StopAll`: every stop). Limits, windows and thresholds are unchanged.
+`gb16_onstepx_glue.cpp` (`gb16AxisAngle`: every axis reading goes through it; `gb16StopAll`: every stop). The limits (10″ tracking, 200″ slewing) are unchanged; from 250″/s a move now
+counts as a slew whatever started it.
 
 `gb16ReadAxisEncoder`, which hands over the encoder's angle on the Teensy, **is still not written**. It may now return 0 to 360° or a
 continuous angle; both are tested. It must return false on a CRC error, the encoder's error bit or a timeout.
 
 | Check on the PC | Result |
 |---|---|
-| `python firmware/test/test_motor_faults.py`: the released and the corrected C code side by side | 15 of 15 |
+| `python firmware/test/test_motor_faults.py`: the released and the corrected C code side by side | 21 of 21 |
 | `python firmware/star_align/tests/test_stops.py`: the glue itself on a simulated mount | 18 of 18 |
 | `python firmware/star_align/tests/test_chain.py buttons`: Stop and Resume pressed on the real page | 8 of 8, twice |
 | Existing rev M tests (internal records, not in this repository), encoder and installer tests | 70 of 70, 19 of 19, 18 of 18 |

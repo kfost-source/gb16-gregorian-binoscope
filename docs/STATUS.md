@@ -34,14 +34,14 @@ Corrected in December 2026 (details in [firmware/README.md](../firmware/README.m
 - The stall detector stopped the motors when the azimuth reading passed between 360° and 0°.
 - After power-up, or after a push by hand, a blocked slew could go unnoticed for a long time.
 - The tracking correction stayed off after a full-speed slew, and could keep turning an axis slowly after a stop.
+- At the end of a fast move, or in a fast sweep, the stall detector could take the encoder's own small error for a blocked axis: about 1 in
+  10,000 fast moves with the error assumed in the test. After the correction there were none in 300,000 simulated moves.
 - The alignment page had no Stop button, and its stop command did not end a go-to.
 
 Still open:
 
 - A push backwards by hand while tracking stops the motors, because the detector cannot tell a hand from an obstacle. "The way is clear:
   motors on" on the alignment page switches them on again.
-- In a simulation of 900 nights the motors were stopped once when nothing was blocked, as a full-speed go-to changed to its slow final
-  approach. Whether the firmware or the simulated mount causes this is being checked.
 - The risk assessment does not cover star alignment, the motors-on button or the stop when an encoder fails.
 - The camera's software is not finished and is not in this repository.
 - The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.

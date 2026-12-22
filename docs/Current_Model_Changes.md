@@ -161,7 +161,7 @@ right), and the azimuth axis carries it in its bearing.
 - `electronics/out/GB16_Controller_P1_board.json` does not match the routed board in `electronics/kicad/` (use the KiCad file).
 - Firmware: the two faults found in the released rev M file `firmware/gb16/gb16_onstepx_glue.cpp` (the stall detector
   stopped the motors when the azimuth reading passed between 360° and 0°, and could miss a blocked first slew after
-  power-up) are corrected in the source, with three related faults, a Resume button and a stop when an encoder fails
+  power-up) are corrected in the source, with four related faults, a Resume button and a stop when an encoder fails
   (`docs/Control_System.md`, section 9). Tested on a PC only: there is still no loadable firmware, because some hardware
   functions (among them `gb16ReadAxisEncoder`) are not written. Details in `firmware/README.md` and `docs/Star_Alignment.md`.
 - Risk entries still missing from the risk assessment: star alignment and go-to slewing while the observer's eye is at

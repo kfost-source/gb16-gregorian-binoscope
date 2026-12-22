@@ -589,8 +589,9 @@ for the owner to load a changed build, which the two USB ports give as long as n
 
 The star-alignment work found that the released rev M stall detector switched the motors off when the azimuth reading
 passed between 360° and 0°, and could miss a blocked first slew after power-up. Both are corrected in `firmware/gb16/`,
-with three related faults (a push by hand left in the detector's total, the tracking correction refused after a 2°/s
-slew, and the correction still trimming a stopped axis). Limits, windows and thresholds are unchanged. The behaviour the
+with four related faults (a push by hand left in the detector's total, the tracking correction refused after a 2°/s
+slew, the correction still trimming a stopped axis, and a rare
+false stop at the end of a fast move). The limits are unchanged; from 250″/s a move now counts as a slew. The behaviour the
 observer sees is now:
 
 - **Resume after an obstruction.** When the stall detector trips, the motors stay off and every go-to is refused until

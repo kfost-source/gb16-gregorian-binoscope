@@ -72,6 +72,8 @@ typedef struct {
 
 /* after rev M: the readings behind the detector.  See the end of gb16_stall.c */
 typedef struct { gb16_stall_t d; float last_cmd, last_enc; int32_t have_last, was_slewing, missed; } gb16_stallpoll_t;
+#define GB16_ST_FAST_AS         250.0f   /* arcsec/s, from here on judged as a slew also without 'slewing' (page sweeps); until below 200 */
+#define GB16_ST_FAST_OFF_AS     200.0f
 #define GB16_ST_MISSED_MAX      5        /* polls in a row without a good reading, 0.1 s: a fast move is stopped */
 typedef struct { double raw; int32_t turns, have; } gb16_turn_t;
 

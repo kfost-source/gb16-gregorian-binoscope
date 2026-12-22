@@ -77,6 +77,9 @@ int32_t gb16_st_update(gb16_stall_t *s, float d_cmd, float d_enc, int32_t slewin
  *     total 'cum', and a blocked first slew was not noticed until the motor had been commanded that far;
  *   - a push by hand went into 'cum' in the same way: a missed block or a false stop at the next slew.
  * gb16_sp_poll() has no difference before the second reading, and starts the running total afresh at the start of each slew.
+ *   - a fourth: the 10 arcsec limit for tracking was applied to a second that could still contain the end of a slew, or a fast sweep of the
+ *     alignment page.  Over the up to 2 deg moved in it, the encoder's own small error alone can add up to nearly 10 arcsec: a rare false
+ *     stop.  Now everything faster than GB16_ST_FAST_AS is judged as a slew (200 arcsec), and the tracking window starts empty after it.
  */
 void gb16_sp_init(gb16_stallpoll_t *q)
 {
@@ -100,7 +103,9 @@ int32_t gb16_sp_poll(gb16_stallpoll_t *q, float cmd_as, float enc_as, int32_t sl
 {
     int32_t trip = 0;
     q->missed = 0;
+    if (q->have_last && fabsf(cmd_as - q->last_cmd) > (q->was_slewing ? GB16_ST_FAST_OFF_AS : GB16_ST_FAST_AS) * GB16_ST_POLL_S) slewing = 1;
     if (slewing && !q->was_slewing) q->d.cum = 0.0f;
+    if (!slewing && q->was_slewing) q->d.n = 0;
     q->was_slewing = slewing;
     if (q->have_last) trip = gb16_st_update(&q->d, cmd_as - q->last_cmd, enc_as - q->last_enc, slewing);
     q->last_cmd = cmd_as;
