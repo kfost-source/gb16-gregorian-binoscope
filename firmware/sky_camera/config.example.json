@@ -1,0 +1,16 @@
+{
+  "telescope": "http://192.168.0.1",
+  "headers": {},
+  "port": 8080,
+  "folder": "/home/pi/sky",
+  "photo": "sky.png",
+  "take": ["rpicam-still", "-n", "--immediate", "--shutter", "300000", "--gain", "8", "--awbgains", "1,1", "-e", "png", "-o", "{photo}"],
+  "exposure_s": 0.3,
+  "width": 1456,
+  "height": 1088,
+  "arcsec_per_pixel": 28.46,
+  "field_height_deg": 8.6,
+  "astap": "astap_cli",
+  "database": "/opt/astap",
+  "database_name": "g05"
+}

@@ -43,7 +43,8 @@ Still open:
 - A push backwards by hand while tracking stops the motors, because the detector cannot tell a hand from an obstacle. "The way is clear:
   motors on" on the alignment page switches them on again.
 - The risk assessment does not cover star alignment, the motors-on button or the stop when an encoder fails.
-- The camera's software is not finished and is not in this repository.
+- The sky camera's software ([Sky_Camera.md](Sky_Camera.md)) is untested on real hardware: it has not run with a real camera, real photos, the
+  real star-matching program (ASTAP) or a Raspberry Pi.
 - The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.
 
 ## What is still needed before anyone builds one
@@ -53,7 +54,7 @@ Still open:
 - Load tests of the lifting handles, wind drag, clutch friction and pinch forces measured on hardware.
 - Tolerances and finishes on the made parts. The ten drawings cover the critical interfaces only.
 - About 9 kg taken out, or the weight limit rewritten to match the quoted weight.
-- The star alignment that replaces the finder, run on the real controllers.
+- The star alignment that replaces the finder, run on the real controllers, and the sky camera's software run with the real camera.
 - Drawings, fastener schedule and the remaining documents brought up to the current model
   ([Current_Model_Changes.md](Current_Model_Changes.md), section 5).
 

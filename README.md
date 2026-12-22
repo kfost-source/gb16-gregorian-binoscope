@@ -24,7 +24,7 @@ eyepieces set at 45°.
 | Mount | alt-azimuth fork, worm drives with slipping clutches, absolute encoder on each axis |
 | Controller | own board (KiCad), OnStepX and Smart Web Server with an added encoder driver |
 | Weight | 157.3 kg for the telescope and fork mount, calculated. This leaves out the base assembly (100.9 kg), eyepieces, observing chair and battery. With the base it is 258.6 kg, over the 250 kg design limit |
-| Finding objects | no finder. A small camera on the tube is meant to work out the pointing from the stars (hardware designed, software not finished). The backup asks the observer which star group is in view (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
+| Finding objects | no finder. A small camera on the tube is meant to work out the pointing from the stars (hardware designed, software tested in simulation only, never with a real camera: [Sky_Camera.md](docs/Sky_Camera.md)). The backup asks the observer which star group is in view (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
 
 ## How it works
 

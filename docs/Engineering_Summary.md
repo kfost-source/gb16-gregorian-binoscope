@@ -193,7 +193,7 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
   trunnion and the encoder hub on the left), 480 mm high, 1425 mm from eyecups to front.
 - Finder: **none for the eye in the current model.** A plate-solving camera on the side of the left front ring
   (Raspberry Pi Global Shutter Camera, Computar 25 mm f/1.4, Raspberry Pi 5 running ASTAP; 0.58 kg) is there to work out where the
-  telescope points from the stars it photographs. Its software is not finished. Asking the observer which stars are in view is the backup
+  telescope points from the stars it photographs. Its software has been tested in simulation only ([Sky_Camera.md](Sky_Camera.md)). Asking the observer which stars are in view is the backup
   (`docs/Star_Alignment.md`, `docs/Current_Model_Changes.md` section 1.1). The finder was removed in December 2026.
   Revision M had (P6-CX-1) a unit-power red-dot finder in a dovetail shoe on the top centre of the housing,
   with a cap and Sun warning L18; the trunnion axis follows the new centre of gravity (`docs/Assembly_Model.md`, section 3).

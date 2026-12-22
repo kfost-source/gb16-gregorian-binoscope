@@ -22,7 +22,8 @@ before each round are not in this repository.
 
 ### 1.1 Plate-solving camera (round 7)
 
-**The camera is in the model and the parts list; its software is not finished, so it does not work yet.** This is what it is for.
+**The camera is in the model and the parts list; its software ([Sky_Camera.md](Sky_Camera.md)) has been tested in
+simulation only, never with a real camera.** This is what it is for.
 
 There is no finder for the eye. A small camera fixed to the tube is to photograph the sky where the telescope points. The
 open-source solver ASTAP (G05 star database) is to match the stars and give the pointing, so the
@@ -155,8 +156,8 @@ right), and the azimuth axis carries it in its bearing.
   the observer's eye is at the eyepiece; label L18 and hazard H03's finder cap no longer apply.
 - Drive sizing and the gust and tip-over checks were not re-run for the new masses (+9.5 kg, mostly low on the base,
   which helps tip-over; +1.9 kg on the tube, inertia about 2 % higher).
-- The camera's software (ASTAP on the Pi 5, sending solutions to the go-to) is being written; it
-  is not in this repository and has not been tested with real pictures. The camera board's hole pattern and the Pi case's inside layout are assumed.
+- The camera's software (ASTAP on the Pi 5, sending solutions to the go-to) is in `firmware/sky_camera/`, described in
+  [Sky_Camera.md](Sky_Camera.md). It has been tested in simulation only, not with real pictures, ASTAP or a Raspberry Pi. The camera board's hole pattern and the Pi case's inside layout are assumed.
 - The dampers behind the front bridge need re-tuning for their new position (round 2).
 - `electronics/out/GB16_Controller_P1_board.json` does not match the routed board in `electronics/kicad/` (use the KiCad file).
 - Firmware: the two faults found in the released rev M file `firmware/gb16/gb16_onstepx_glue.cpp` (the stall detector
