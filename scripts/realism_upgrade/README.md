@@ -61,3 +61,29 @@ Board to box frame (AZ_Axis, mm), from KiCad coordinates kx, ky and height above
 Checks: `clash4.py` (`GB_SHARD=k/4`, export `ext5`), `diag2.py` (solid parts against the KiCad models), `pself.py` (probe),
 `cmp_fc5.py` + `cmp_bl.py`. Materials added to `fc_mat.py` and `bl_materials2.py`.
 
+
+## round5/
+
+`mod_dewcover.py` (gbx module, `GB_EXT=ext4`): rubber dust caps on the 10 tray eyepieces and the two-piece dew hood
+(`Pier_DewHood_A/B` with trim and handle). Applied with `run_fc.sh` and `apply_bl.py` like the other modules.
+`clash_dc.py` checks the new parts at the drawn height; `sweep.py` lowers the parts that ride on the lift column in 3 mm
+steps over the full 116 mm and checks them against the caps and hood (closest 1.55 mm); `pdown.py` lists the lowest
+moving parts by radius over the tray.
+`night.py` (Blender, `-- --save out.blend [--exposure 2.1]`) turns the Blender file into the night field: terrain
+(3.2 deg slope, undulation, tussocks, flat contact patches), levelling feet extended to the ground with the pads swivelled,
+chair and power station settled, mains cable draped, grass (geometry nodes), stones, trees, cabin, night-sky world, moonlight,
+Material Preview with scene world and lights, overlays off, cameras/studio/finder/cutaway controls hidden.
+`pics.py` renders the check pictures with EEVEE; `shot.py` opens the file in the Blender window and saves a screenshot.
+
+## round6_finder_removal/
+
+Takes the binocular finder out of the design and moves the altitude axis back to y = 11.1 mm in the tube frame (22 Dec 2026).
+`com.py` (freecadcmd) dumps each part's centre of mass in the tube frame; `an.py` finds the 97 parts that moved +4.3 mm with
+the trunnions in the finder step (plus `Alt_ClutchKnob` and `Cbl_Tube_Twist`), `bal.py` the balance with and without the finder.
+`diffs.py` and `shell.py` rebuild the housing shell: the pre-finder side walls round the trunnions, the top filled where the
+finder screws were. `trunk.py` lays the tube lead back down (keeping its path beside the heater lead) and restores the bulkhead
+cable hole. `rmfinder_fc.py` (freecad.exe, offscreen) and `rmfinder_bl.py` (Blender) apply it all; flanges, saddles and the cable
+duct come from `Backup Files/Superseded models/Before binocular finder/`. `txt_bl.py` writes `README_GB16_new.txt` into the
+.blend. Checks: `sweep.py` (Blender, tube against the mount from -5 to 95 deg) and `check_fc.py` (overlaps and balance).
+`dump.py` + `bom.py` build `cad/out/BOM_revN.csv`, the accessories list, fastener totals and mass budget from the FreeCAD model.
+

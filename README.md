@@ -23,7 +23,8 @@ eyepieces set at 45°.
 | Eye spacing | 54 to 76 mm, one knob moves both eyepieces |
 | Mount | alt-azimuth fork, worm drives with slipping clutches, absolute encoder on each axis |
 | Controller | own board (KiCad), OnStepX and Smart Web Server with an added encoder driver |
-| Mass | 249.8 kg at revision M; parts added since are not in this figure |
+| Mass | 258.6 kg calculated from the drawn parts, 8.6 kg over the 250 kg limit |
+| Finder | none; the go-to is to be aligned on star groups the observer names (software in development, simulated only) |
 
 ## How it works
 
@@ -46,9 +47,7 @@ in [verification/GB16_Optical_Verification.pdf](verification/GB16_Optical_Verifi
 | ![Drives](renders/drives.jpg) | ![Pier and base](renders/pier_base.jpg) |
 | ![Eyepiece tray under its dew hood](renders/tray.jpg) | ![Levelling feet on sloping ground, with the battery](renders/feet.jpg) |
 
-These are computer renders, taken at night on sloping grass. They are newer than the files in `model/`: they add the field, the dew hood
-over the eyepiece tray and the dust caps, and leave out the binocular finder, which is being removed from the design. The matching
-models will follow.
+These are computer renders of the model in `model/`, set up at night on sloping grass. Soft lamps were added for the close-ups and sections.
 
 ## What is in this repository
 
@@ -56,9 +55,8 @@ models will follow.
 |---|---|
 | [`model/`](model/) | the current Blender and FreeCAD models |
 | [`docs/`](docs/) | engineering documents; start with [Engineering_Summary.md](docs/Engineering_Summary.md) |
-| [`cad/`](cad/) | the FreeCAD scripts that generate the revision M instrument; its model, STEP file, parts list and fastener schedule are in `cad/out/` |
+| [`cad/`](cad/) | the FreeCAD scripts that generate the revision M instrument; its model, STEP file, parts list and fastener schedule are in `cad/out/`, with the current parts list and mass budget (`*_revN.csv`) |
 | [`drawings/`](drawings/) | ten interface drawings (PDF), revision M |
-| [`finder/`](finder/) | the 6×30 binocular finder: FreeCAD, STEP, renders, scripts |
 | [`electronics/`](electronics/) | the controller board: circuit and router scripts, KiCad project, manufacturing files |
 | [`firmware/`](firmware/) | encoder driver and settings for OnStepX and the Smart Web Server |
 | [`controls/`](controls/) | pointing kernel, its tests, and the go-to and tracking simulation |
@@ -71,9 +69,11 @@ models will follow.
 
 Two states of the design are here, and they differ:
 
-- **Revision M** (17 December 2026) is the last fully checked design. `cad/`, `drawings/`, `docs/`, `design/`, and the parts list describe it.
-- **The current model** in `model/` is newer, and the pictures above are newer still. [docs/CHANGES_SINCE_REV_M.md](docs/CHANGES_SINCE_REV_M.md) lists
-  the differences. The parts list, drawings and mass figures have not caught up yet.
+- **Revision M** (17 December 2026) is the last fully checked design. The CAD scripts, STEP file, drawings, check results and most of
+  the text in `docs/` describe it.
+- **The current model** (22 December 2026) is in `model/` and in the pictures above. [docs/Current_Model_Changes.md](docs/Current_Model_Changes.md)
+  lists what changed and what has not caught up. Its [parts list](cad/out/BOM_revN.csv) and [mass budget](cad/out/Mass_Budget_revN.csv) are
+  called rev N.
 
 ## Try it
 

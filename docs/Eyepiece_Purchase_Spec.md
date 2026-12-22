@@ -8,6 +8,9 @@ Basis and models: `dvp/stage3/optics/README.md` (R2.6, R2.7), `r26_r27_eyepiece_
 Every eyepiece supplied with GB-16 is bought to this specification. It is a purchase specification, not a
 supplier list. No supplier has been asked, and no supplier data has been received ([HUMAN], OI-002, OI-033).
 
+**Current model (December 2026):** the five pairs stored in the pier tray each get a push-on rubber dust cap over the eye cup,
+and the tray has a two-piece dew hood (`cad/out/BOM_revN.csv`, `docs/Current_Model_Changes.md`).
+
 ## 1. Pairs
 
 1. Eyepieces are bought as **pairs matched by the manufacturer** and supplied as pairs (D-010). The matching limits are REQ-AL-008:

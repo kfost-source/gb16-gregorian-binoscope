@@ -14,7 +14,11 @@
 | Calculated tip-over angle | 11.3° |
 | Calculated mass | 249.84 kg against a limit of 250 kg |
 
-An internal review scored the design against 61 requirements: 15 pass, 37 at risk (they pass on paper but rest on an estimate or an
+**The current model** adds 9.4 kg to revision M: 258.6 kg from the drawn parts, so it does **not** meet the 250 kg limit. Interference was
+re-checked for the changed parts only. Drive sizing, wind and tip-over were not re-run
+([Current_Model_Changes.md](Current_Model_Changes.md)).
+
+An internal review scored the design at revision M against 61 requirements: 15 pass, 37 at risk (they pass on paper but rest on an estimate or an
 untested assumption), 6 unverified and 3 fail. The failures are the gap between the two focus rings (7 mm, 15 mm wanted), the predicted
 first-pass factory yield, and the predicted first-year service rate.
 
@@ -24,8 +28,10 @@ first-pass factory yield, and the predicted first-year service rate.
 - Mirror and eyepiece tolerances repeated with suppliers' real figures. The two sides must be bought as matched sets.
 - Load tests of the lifting handles, wind drag, clutch friction and pinch forces measured on hardware.
 - Tolerances and finishes on the made parts. The ten drawings cover the critical interfaces only.
-- Drawings, parts list, mass budget and documents brought up to the current model
-  ([CHANGES_SINCE_REV_M.md](CHANGES_SINCE_REV_M.md)).
+- About 9 kg taken out, or the weight limit changed.
+- The star alignment that replaces the finder, run on the real controllers.
+- Drawings, fastener schedule and the remaining documents brought up to the current model
+  ([Current_Model_Changes.md](Current_Model_Changes.md), section 5).
 
 ## Reading the documents
 

@@ -5,6 +5,10 @@ Blender model are the same thing.
 
 ## Summary
 
+> **Current model:** the model pair in `model/` is revision M plus the changes listed in `docs/Current_Model_Changes.md`
+> (rear cover, eyepiece tray and dew hood, detailed electronics, accessories, **no finder**). Its parts list is
+> `cad/out/BOM_revN.csv`. This document describes revision M.
+
 - **One model.** The FreeCAD model holds the whole instrument: tube assembly, mount, pier and base,
   1,446 solids. The Blender model imports every one of them and builds nothing mechanical of its own.
   A check compares the two part by part. The 1,434 imported solids agree in shape within 0.001 mm and
@@ -317,7 +321,7 @@ guard deck, drive covers and vent meshes hemmed or rolled. Tube ends of the cart
 Changes, before → after and the checks are in `dvp/stage6/revM/cad/README.md` and `results.json`; the interface is
 `dvp/stage6/revM/INTERFACE_revM.md`. The ones that change how the instrument is put together and used:
 
-- **Finder (P6-CX-1).** A unit-power red-dot finder (`Finder_Sight`, 120 g [ASSUME], product [HUMAN]) clamps in a dovetail shoe
+- **Finder (P6-CX-1)** (removed from the current model, December 2026: `docs/Current_Model_Changes.md`). A unit-power red-dot finder (`Finder_Sight`, 120 g [ASSUME], product [HUMAN]) clamps in a dovetail shoe
   (`Finder_Shoe`) on the top centre of the housing shell, with two M4 screws into rivet nuts. It is added
   before the balance is taken, so the trunnion axis follows the new centre of gravity (option a, about +0.5 mm); there is no
   counterweight. Label L18 ("never point at the Sun, finder cap on in daylight", hazard H03) is on its side; the finder has a rubber cap (`Finder_Cap`).

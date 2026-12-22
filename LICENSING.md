@@ -5,7 +5,7 @@ these licences:
 
 | What | Licence | In short |
 |---|---|---|
-| **The design**: optics, mechanics, CAD and Blender models, drawings, parts lists, controller board, design and result data (`model/`, `cad/out/`, `drawings/`, `finder/` except its scripts, `electronics/` except its scripts, `design/`, `verification/`, `controls/out/`, `dvp/`) | [CERN-OHL-P-2.0](LICENSE) | keep the notices |
+| **The design**: optics, mechanics, CAD and Blender models, drawings, parts lists, controller board, design and result data (`model/`, `cad/out/`, `drawings/`, `electronics/` except its scripts, `design/`, `verification/`, `controls/out/`, `dvp/`) | [CERN-OHL-P-2.0](LICENSE) | keep the notices |
 | **Software**: every script and program outside `firmware/` (`*.py`, `*.ps1`, `*.sh`) | [MIT](LICENSES/MIT.txt) | keep the notice |
 | **Documents and pictures**: `docs/`, `renders/`, the README files and other images | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) | give credit |
 | **Firmware**: `firmware/` | [GPL-3.0-or-later](firmware/LICENSE) | share the source of what you distribute |

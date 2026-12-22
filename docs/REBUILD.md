@@ -16,5 +16,6 @@ matplotlib. Run everything from the top folder of the repository.
 `scripts/run.ps1 -Build` writes the plain revision M model over `model/GB16_Binocular_Telescope.blend`. Copy the current model somewhere
 else first.
 
-The scripts in `scripts/realism_upgrade/` and `finder/scripts/assembly/` turned the revision M model into the current one, step by step.
-They start from intermediate models that are not in this repository, so they are here as a record and will not run as they are.
+The scripts in `scripts/realism_upgrade/` turned the revision M model into the current one, step by step.
+They start from intermediate models that are not in this repository, so they are here as a record and will not run as they are. One step, adding a binocular
+finder that was later removed, is only in the Git history.

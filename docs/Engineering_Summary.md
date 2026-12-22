@@ -162,6 +162,10 @@ the bridge; a flap on each turret and a pleated seal between them keep the notch
 
 ## 6. Structure, mass and balance (computed from the CAD solids)
 
+**Current model (December 2026):** complete instrument 258.6 kg from the drawn parts, 8.6 kg over the 250 kg limit; tube with
+trunnions 98.7 kg; out of balance 0.36 N·m. The table below is the earlier breakdown; the current one, and where the extra mass
+comes from, is in `docs/Current_Model_Changes.md`, section 3.
+
 Every mass is volume times density of a CAD solid, or the catalogue mass of a bought part. Fasteners
 are counted in the sub-assembly they belong to.
 
@@ -185,7 +189,9 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
 
 - Size: 950 mm wide (1150 mm over the trunnion shafts, 1280 mm with the altitude clutch on the right
   trunnion and the encoder hub on the left), 480 mm high, 1425 mm from eyecups to front.
-- Finder: from revision M (P6-CX-1) a unit-power red-dot finder in a dovetail shoe on the top centre of the housing,
+- Finder: **none in the current model.** The go-to is aligned by asking the observer which stars are in view
+  (in development, not published here yet); the finder was removed in December 2026 (`docs/Current_Model_Changes.md`).
+  Revision M had (P6-CX-1) a unit-power red-dot finder in a dovetail shoe on the top centre of the housing,
   with a cap and Sun warning L18; the trunnion axis follows the new centre of gravity (`docs/Assembly_Model.md`, section 3).
   Up to revision L no finder was fitted.
 - **How the structure is joined.** Shell to bulkhead and to front plate: twenty radial M4 button screws

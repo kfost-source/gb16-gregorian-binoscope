@@ -238,4 +238,7 @@ The altitude clutch at Cd 2.0 and the wet altitude clutch stay below 1.5 (unchan
 Gust hold at 8 m/s (REQ-ME-003 Rev D), same gust method [CALC on ASSUME Cd]: altitude 1.98 (Cd 1.2) / 1.33 (Cd 2.0) dry,
 1.51 / 1.02 wet; azimuth 2.78 / 2.19. Need 1.5. The wet altitude hold at Cd 1.2 stays at 1.51 (≥ 1.5); altitude at Cd 2.0 and wet
 at Cd 2.0 stay below 1.5, unchanged by rev M (D-039: Cd 1.2 kept as the basis, drag and facing friction to be measured, H-038).
+After revision M the finder was removed again and the tube gained 1.8 kg; the trunnion axis is at y 11.1 mm and the residual
+imbalance is 0.36 N·m (`docs/Current_Model_Changes.md`, section 3). The sizing below was not re-run for that.
+
 The gust model does not add the finder's own wind area (about 34 × 70 mm, small against the tube) [EST].
