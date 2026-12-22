@@ -8,8 +8,8 @@
 
 static void alPage() { server.sendHeader("Content-Encoding", "gzip"); server.send_P(200, "text/html", (const char *)GB16_ALIGN_PAGE, GB16_ALIGN_PAGE_LEN); }
 static void alCmd() {
-  if (!gb16WebLoggedIn()) { server.send(403, "text/plain", ""); return; }                  // H-020: same login as the control pages
   String c = server.arg("c"); char out[82];
+  if (!(c == "H") && !gb16WebLoggedIn()) { server.send(403, "text/plain", ""); return; }   // H-020: same login as the control pages.  H, stop everything, is open to all
   if (c.length() == 0 || c.length() > 72 || c.indexOf(' ') >= 0 ||          // OnStepX: 79 characters a frame, spaces are dropped
       c.indexOf('#') >= 0 || c.indexOf(':') >= 0) { server.send(400, "text/plain", ""); return; }
   if (!gb16OnStepCommand((":XA" + c + "#").c_str(), out, sizeof out)) { server.send(504, "text/plain", ""); return; }        // H-020: onStep.command

@@ -102,6 +102,7 @@ Checked against the public source of the two programs the telescope runs, OnStep
 | The accuracy shown was too optimistic on a misbehaving mount (0.52′ shown, 3.6′ true) | The fit estimates the extra scatter; see the table above |
 | The saved record could exceed its size limit | Half the size |
 | The page had no Stop button, and its stop command did not end a go-to | Stop is always at the top of the page and ends go-to, sweep and tracking |
+| Without the telescope's login the page opened the practice telescope, and Stop was refused | It asks to log in; Stop works without the login |
 | After an obstruction the motors could not be switched on again | The page says so and offers "The way is clear: motors on" |
 
 The recheck also found faults in the released rev M motor-stop code. They are corrected in `firmware/gb16`; what they were, how that was
@@ -149,7 +150,7 @@ Scripts are in `firmware/star_align/tests/`.
 | `run_sim.py 100`, `run_stress.py 100` | the two tables above; full output in `firmware/star_align/out/` |
 | `test_page.py` | the finished page with a simulated observer and telescope: 12 of 12 nights |
 | `test_chain.py 1 2 … 12` | the finished page, over a slow link that loses about 2 % of messages, to the telescope's own C and C++ code on a simulated mount: 12 of 12, each with a second night. Go-to landed 0.05′ to 0.21′ off. One earlier run of four on the same code had two failures whose messages were not kept; 56 of 56 have passed since, 12 of them with the PC heavily loaded, and the cause is not known |
-| `test_chain.py buttons` | 8 of 8, twice: Stop pressed on the real page in a go-to, a sweep and an edge run; Resume after a blocked axis |
+| `test_chain.py buttons` | 10 of 10: Stop pressed on the real page in a go-to, a sweep and an edge run; Resume after a blocked axis; not logged in: no movement, but Stop works |
 | `test_stops.py` | 18 of 18: stop, Resume, silent encoder, blocked axis, lost contact, altitude lock, Sun, north, first move after power-up, push by hand |
 | `test_align.c` | 46 of 46, telescope-side C code |
 | Existing rev M firmware tests | 70 of 70 |

@@ -104,8 +104,27 @@ def checks(dll):
     import io; from PIL import Image, ImageDraw; im = Image.new("L", (W, HH), 8); dr = ImageDraw.Draw(im); rr = random.Random(1)
     for _ in range(300): x, y, z = rr.uniform(0, W), rr.uniform(0, HH), rr.expovariate(1.2); dr.ellipse((x - z, y - z, x + z, y + z), fill=255)
     f = io.BytesIO(); im.save(f, "PNG"); World.png = f.getvalue()
-    w = World(dll, 3); sky = Q.Sky(Q.Telescope(w.wire, w.sleep), w, Q.Bore([W / 2 + .5, HH / 2 + .5], PX)); app = Q.App(sky, ob); srv = Q.serve(app, 0); threading.Thread(target=srv.serve_forever, daemon=True).start(); u0 = f"http://127.0.0.1:{srv.server_port}/"
-    post = lambda q: urllib.request.urlopen(urllib.request.Request(u0 + "do?" + q, method="POST")).status; state = lambda: json.load(urllib.request.urlopen(u0 + "state"))
+    w = World(dll, 3); sky = Q.Sky(Q.Telescope(w.wire, w.sleep), w, Q.Bore([W / 2 + .5, HH / 2 + .5], PX)); app = Q.App(sky, ob); import secrets, urllib.error; PW = secrets.token_urlsafe(12); d = tempfile.mkdtemp(); guard = Q.Guard(os.path.join(d, "password.json")); srv = Q.serve(app, 0, guard); threading.Thread(target=srv.serve_forever, daemon=True).start(); u0 = f"http://127.0.0.1:{srv.server_port}/"
+    jar = [""]
+    def ask(path, data=None, cookie=None, **h):                                # -> status, body, headers
+        q = urllib.request.Request(u0 + path, data=data, headers={"Cookie": jar[0] if cookie is None else cookie, **h}, method="POST" if data is not None else "GET")
+        try:
+            with urllib.request.urlopen(q) as r: return r.status, r.read(), r.headers
+        except urllib.error.HTTPError as e: return e.code, e.read(), e.headers
+    post = lambda q: ask("do?" + q, b"")[0]; state = lambda: json.loads(ask("state")[1])
+    # the password
+    acts = ("start", "look", "goto&n=Vega", "calibrate&n=Vega", "nudge&n=8,0", "resume"); shut = lambda c="": [ask("do?a=" + a, b"", c)[0] for a in acts] + [ask(p, None, c)[0] for p in ("state", "names", "photo?1")]
+    ok("with no password set nothing works, and logging in with nothing neither", set(shut()) == {401} and ask("login", b"")[0] == 403 and json.loads(ask("state")[1])["ready"] is False)
+    why = []
+    for x in ("short", "aaaaaaaaaaaaaaaa", "MyPassword12345"):
+        try: guard.set(x); why.append("taken")
+        except Q.Trouble as e: why.append(str(e))
+    ok("weak passwords are refused", "taken" not in why and guard.read() is None, "; ".join(why)); guard.set(PW)
+    t0 = time.time(); a = ask("login", b"wrong-" + PW.encode())[0]; t1 = time.time() - t0; v0 = list(w.st()[:2]); b = shut("sky=" + secrets.token_urlsafe(32)); time.sleep(.3)
+    ok("a wrong password or a made-up login gives nothing, and nothing moves", a == 403 and t1 >= 1 and set(b) == {401} and list(w.st()[:2]) == v0, f"{t1:.1f} s for a wrong one")
+    c, _, h = ask("login", PW.encode()); ck = h.get("Set-Cookie", ""); jar[0] = ck.split(";")[0]; ok("the right one logs in", c == 204 and ask("state")[0] == 200 and "HttpOnly" in ck and "SameSite=Strict" in ck)
+    ok("another web page cannot use the login", ask("do?a=start", b"", **{"Sec-Fetch-Site": "cross-site"})[0] == 400)
+    ok("the password is not in its file nor in the page", PW not in open(guard.path).read() and PW.encode() not in ask("")[1])
     def wait(): 
         time.sleep(.2)
         while state()["busy"]: time.sleep(.05)
@@ -124,7 +143,7 @@ def checks(dll):
     x, y = off(); ok("the arrows bring it to the middle", math.hypot(x, y) < .6, f"{n} presses, {math.hypot(x, y):.2f}' off")
     post("a=calibrate&n=" + urllib.request.quote(star)); r = wait(); e = np.linalg.norm(sky.bore(alt) - w.at) * PX; ok("calibration on it finds the telescope's place in the photo", "Calibrated with 1 star." in r["text"] and e < 90, f"{e:.0f} arcsec off")
     v = w.st(); ms = (v[4] - 2440587.5) * 864e5; up = [n for n in ob.fixed if n[0] == "M" and P.altaz(*ob.place(n, ms, w.real), ms, w.real)[1] > 25 * D]; post("a=goto&n=" + urllib.request.quote(up[0])); r = wait(); ok("go-to by name puts the object in the eyepiece", r["text"].startswith("On ") and up[0] + " in the eyepiece" in r["view"], r["text"] + " | " + r["view"])
-    q = state(); b = sky.bore(P.altaz(*ob.place(up[0], ms, w.real), ms, w.real)[1]); ok("the page has the photo, with a ring where the eyepiece points", urllib.request.urlopen(u0 + "photo?1").read() == w.png and abs(q["ring"][0] - (b[0] - .5) / W) < 1e-3 and abs(q["ring"][1] - (b[1] - .5) / HH) < 1e-3, q["ring"])
+    q = state(); b = sky.bore(P.altaz(*ob.place(up[0], ms, w.real), ms, w.real)[1]); ok("the page has the photo, with a ring where the eyepiece points", ask("photo?1")[1] == w.png and abs(q["ring"][0] - (b[0] - .5) / W) < 1e-3 and abs(q["ring"][1] - (b[1] - .5) / HH) < 1e-3, q["ring"])
     if len(sys.argv) > 2: print("page at", u0, flush=True); time.sleep(float(sys.argv[2]))
     post("a=goto&n=Nowhere"); r = wait(); ok("an unknown name is refused", "no object" in r["text"].lower(), r["text"])
     try: sky.goto(*P.sun((w.st()[4] - 2440587.5) * 864e5)); r = "went"
@@ -137,7 +156,18 @@ def checks(dll):
     sky.tel.sleep = slow; v = w.st(); ms = (v[4] - 2440587.5) * 864e5; az = P.to_sky(w.p, v[0], v[1])[0]; ra, dec = P.from_altaz(az + 2.5, 45 * D, ms, w.real)
     try: sky.stop = False; sky.goto(ra, dec); r = "went on"
     except Q.Trouble as x: r = str(x)
-    c0 = w.st()[0]; real(5); ok("stop from the page ends a slew and nothing moves afterwards", r != "went on" and abs(w.st()[0] - c0) < 1e-4 and w.miss(ra, dec) > .1, r); srv.shutdown(); return bad
+    c0 = w.st()[0]; real(5); ok("stop from the page ends a slew and nothing moves afterwards", r != "went on" and abs(w.st()[0] - c0) < 1e-4 and w.miss(ra, dec) > .1, r)
+    # Stop by somebody who is not logged in, during a move
+    sky.tel.sleep = w.sleep; real_wire = sky.tel.wire; hit = []; v = w.st(); ms = (v[4] - 2440587.5) * 864e5; ra, dec = P.from_altaz(P.to_sky(w.p, v[0], v[1])[0] - 2.5, 45 * D, ms, w.real)
+    def wire(c):
+        r = real_wire(c)
+        if w.st()[6] and not hit: hit.append(ask("do?a=stop", b"", "")[0]); time.sleep(.3)
+        return r
+    sky.tel.wire = wire; sky.stop = sky.tel.halted = False
+    try: sky.goto(ra, dec); r = "went on"
+    except Q.Trouble as x: r = str(x)
+    time.sleep(.3); c0 = w.st()[0]; w.sleep(5); ok("Stop works without the password, during a move", hit == [202] and r != "went on" and abs(w.st()[0] - c0) < 1e-4 and w.miss(ra, dec) > .1, r)
+    guard.set(secrets.token_urlsafe(12)); ok("a new password ends every login", set(shut(jar[0])) == {401}); srv.shutdown(); return bad
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 24; d = tempfile.mkdtemp(); build(d); dll = os.path.join(d, "h.dll"); sys.stdout.reconfigure(encoding="utf8"); bad = checks(dll); T = [f"{'case':50s}{'50 %':>7s}{'95 %':>7s}{'worst':>7s}{'in 17.6':>9s}{'in 8.2':>8s}{'time':>7s}{'photos':>8s}{'start':>9s}{'failed':>8s}   (arcmin, s, min)"]
     with ProcessPoolExecutor(min(10, os.cpu_count() or 4)) as ex:

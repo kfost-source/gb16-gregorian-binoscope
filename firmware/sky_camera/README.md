@@ -6,7 +6,9 @@
 Takes a photo of the sky, has ASTAP match its stars, and so tells the telescope where it points. How to use it, how exact it is in
 simulation, setting up the Raspberry Pi and what must be proven first: [docs/Sky_Camera.md](../../docs/Sky_Camera.md).
 
-The page has no password: anyone on the telescope's Wi-Fi can move the telescope.
+The page has its own password, set on the Raspberry Pi with `python3 gb16_sky.py config.json password`. There is no default, and until one is
+set only Stop works. Never publish your `config.json` or `password.json`. Who can still move the telescope without it:
+[docs/Sky_Camera.md](../../docs/Sky_Camera.md#who-can-move-the-telescope).
 
 | File | What it is |
 |---|---|

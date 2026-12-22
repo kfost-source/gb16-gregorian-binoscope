@@ -45,6 +45,9 @@ Still open:
 - The risk assessment does not cover star alignment, the motors-on button or the stop when an encoder fails.
 - The sky camera's software ([Sky_Camera.md](Sky_Camera.md)) is untested on real hardware: it has not run with a real camera, real photos, the
   real star-matching program (ASTAP) or a Raspberry Pi.
+- The camera page has a password and the alignment page uses the telescope's web login, but planetarium apps connect without any login.
+  Anyone who knows the telescope's Wi-Fi passphrase can still move it that way.
+- The telescope's login function, and how the Raspberry Pi logs in to the telescope, are not written.
 - The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.
 
 ## What is still needed before anyone builds one

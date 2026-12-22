@@ -286,9 +286,15 @@ async function blocked() {
     try { await mount.resume(); show("The motors are on", "The alignment is kept."); await choose([["Continue", 1, true]]); location.reload(); return; } catch (e) { why = "They did not come on: " + e.message + ". "; }
   }
 }
+/* the telescope's own login, the same as for its other pages.  Stop works without it */
+async function login() {
+  trace.login = true; drawer = null; cv.onpointerdown = null; $("stop").hidden = false; $("stop").onclick = halt;
+  show("Log in to the telescope first", "Open the telescope's own page and log in with its web password. Then come back to this page.");
+  if (await choose([["Open the telescope's page", 1, true], ["I have logged in", 0]])) location.href = "/"; else location.reload();
+}
 async function main() {
   let st = null;
-  if (/^http/.test(location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(location.hostname)) { const m = new HttpMount(); try { st = await m.status(); mount = m; } catch (e) { if (e.told) { mount = m; throw e; } mount = null; } }
+  if (/^http/.test(location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(location.hostname)) { const m = new HttpMount(); try { st = await m.status(); mount = m; } catch (e) { if (e.told || e.login) { mount = m; throw e; } mount = null; } }
   if (!mount) {
     show("Find out exactly where the telescope points", "You say which group of stars it is looking at; the telescope does the rest. No telescope is connected, so this is practice with a simulated one.", true);
     const q = await choose([["Practise", 1, true], ["Practise without the voice", 0]]); voice = !!q; site = await askSite(true);
@@ -304,5 +310,5 @@ async function main() {
   }
 }
 window.starAlignTest = trace;                                              // tests/test_page.html drives the page through this
-frame(); main().catch((e) => { if (halted) return; if (e.told && /motors are off/.test(e.message)) { trace.blocked = true; return blocked(); } drawer = null; show("Something went wrong", String(e.message || e) + " Reload the page to start again."); trace.error = String(e.stack || e); });
+frame(); main().catch((e) => { if (halted) return; if (e.login) return login(); if (e.told && /motors are off/.test(e.message)) { trace.blocked = true; return blocked(); } drawer = null; show("Something went wrong", String(e.message || e) + " Reload the page to start again."); trace.error = String(e.stack || e); });
 }

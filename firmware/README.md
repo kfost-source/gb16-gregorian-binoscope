@@ -207,7 +207,7 @@ continuous angle; both are tested. It must return false on a CRC error, the enco
 |---|---|
 | `python firmware/test/test_motor_faults.py`: the released and the corrected C code side by side | 21 of 21 |
 | `python firmware/star_align/tests/test_stops.py`: the glue itself on a simulated mount | 18 of 18 |
-| `python firmware/star_align/tests/test_chain.py buttons`: Stop and Resume pressed on the real page | 8 of 8, twice |
+| `python firmware/star_align/tests/test_chain.py buttons`: Stop and Resume pressed on the real page | 10 of 10, with "not logged in" |
 | Existing rev M tests (internal records, not in this repository), encoder and installer tests | 70 of 70, 19 of 19, 18 of 18 |
 
 ### Needed before the motors are powered

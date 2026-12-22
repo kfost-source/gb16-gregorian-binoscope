@@ -62,6 +62,7 @@ class Q(http.server.BaseHTTPRequestHandler):
             if w == "gb16/align":
                 m.n += 1; c = q.get("c", "")
                 if not 0 < len(c) <= 72 or any(k in c for k in " #:"): return self.out(400)
+                if m.special.startswith("not logged in") and c != "H": return self.out(403, b"", m.state())
                 k = m.r.random()                                                    # 1 % lost on the way there, 1 % on the way back
                 if k < .01: m.lost += 1; return self.out(504, b"", m.state())
                 a = m.frame(c)
@@ -87,7 +88,7 @@ def special(a):                                                            # the
     seed, what = a; m = T[seed] = Telescope(seed); m.special = what; r = visit(m, seed); return f"{'PASS' if r.get('ok') else 'FAIL'} {what}, seed {seed}: {r.get('said') or r.get('error')}"
 sys.stdout.reconfigure(encoding="utf8")
 if sys.argv[1:] == ["buttons"]:
-    with ThreadPoolExecutor(4) as ex: out = list(ex.map(special, [(1, "stop in a go-to"), (2, "stop in a sweep"), (3, "stop in an edge run"), (4, "resume"), (5, "stop in a go-to"), (6, "stop in a sweep"), (7, "stop in an edge run"), (8, "resume")]))
+    with ThreadPoolExecutor(4) as ex: out = list(ex.map(special, [(1, "stop in a go-to"), (2, "stop in a sweep"), (3, "stop in an edge run"), (4, "resume"), (5, "stop in a go-to"), (6, "stop in a sweep"), (7, "stop in an edge run"), (8, "resume"), (9, "not logged in"), (10, "not logged in")]))
     print("\n".join(out)); n = sum(o.startswith("PASS") for o in out); print(f"RESULT {n} of {len(out)}"); sys.stdout.flush(); os._exit(n != len(out))
 with ThreadPoolExecutor(4) as ex: out = list(ex.map(run, map(int, sys.argv[1:] or range(1, 9))))
 print("\n".join(out)); n = sum(o.startswith("PASS") for o in out); print(f"RESULT {n} of {len(out)}"); sys.stdout.flush(); os._exit(n != len(out))

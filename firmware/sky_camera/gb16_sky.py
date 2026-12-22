@@ -1,6 +1,7 @@
 """gb16_sky.py -- the sky camera of the GB-16: takes a photo of the sky, finds where it is (ASTAP), and so tells the telescope where it points.
 
-    python3 gb16_sky.py config.json          serves a page on port 8080 for the phone
+    python3 gb16_sky.py config.json password     sets the password of the page; nothing but Stop works before
+    python3 gb16_sky.py config.json              serves a page on port 8080 for the phone
 
 What it does
   start      photographs the sky where the tube stands, then at five more places, and works out the pointing model.  No star has to be named.
@@ -10,7 +11,7 @@ What it does
              learns how the bracket bends.
 The motion itself is the telescope's: its Sun limit, altitude lock, warning and stop all stay in force (../gb16/gb16_align*).
 SPDX-License-Identifier: GPL-3.0-or-later"""
-import http.server, json, math, os, re, subprocess, sys, threading, time, urllib.parse, urllib.request
+import getpass, hashlib, hmac, http.cookies, http.server, json, math, os, re, secrets, subprocess, sys, threading, time, urllib.parse, urllib.request
 import erfa, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pointing as P
@@ -192,10 +193,12 @@ class Objects:
         a = [(P.sep((ra, dec), P.apparent(v[0], v[1], P.jd_of(ms))), k) for k, v in s.fixed.items() if abs(v[1] - dec) < .3] + [(P.sep((ra, dec), v), k) for k, v in s.moving(ms, site).items()]; return sorted(a)[:n]
 
 # ------------------------------------------------------------------------------------------------ page
-PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Sky camera</title><style>body{background:#000;color:#e33;font:18px system-ui;max-width:26em;margin:1em auto;padding:0 1em}button,input{font:inherit;color:#f55;background:#200;border:1px solid #a22;border-radius:8px;padding:.7em;width:100%;margin:.3em 0;box-sizing:border-box}#stop{background:#500;font-weight:bold}</style>
-<h1 style="font-size:1.2em">Sky camera</h1><p id=t role=status>...</p><p id=v></p><div id=f hidden style="position:relative;overflow:hidden"><img id=i alt="The last photo of the sky" style="width:100%;display:block"><span id=o style="position:absolute;border:2px solid #f33;border-radius:50%;aspect-ratio:1;transform:translate(-50%,-50%);box-sizing:content-box"></span></div><button id=stop>Stop</button><button data-a=start>Find out where the telescope points</button><button data-a=look>What is it pointing at?</button><input id=n list=l placeholder="Object" aria-label="Object"><datalist id=l></datalist><button data-a=goto>Go to this object</button><div style="display:flex;gap:.4em"><button data-a=nudge data-n="-1,0" aria-label="left">&larr;</button><button data-a=nudge data-n="1,0" aria-label="right">&rarr;</button><button data-a=nudge data-n="0,1" aria-label="up">&uarr;</button><button data-a=nudge data-n="0,-1" aria-label="down">&darr;</button><select id=m aria-label="Step" style="font:inherit;color:#f55;background:#200"><option value=8>8'</option><option value=2>2'</option><option value=.5>0.5'</option></select></div><button data-a=calibrate>This star is centred in the eyepiece now</button><button data-a=resume id=r hidden>The way is clear: motors on again</button>
+PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Sky camera</title><style>body{background:#000;color:#e33;font:18px system-ui;max-width:26em;margin:1em auto;padding:0 1em}button,input{font:inherit;color:#f55;background:#200;border:1px solid #a22;border-radius:8px;padding:.7em;width:100%;margin:.3em 0;box-sizing:border-box}#stop{background:#700;color:#fdd;font-weight:bold;position:sticky;top:.3em;z-index:2;min-height:3.6em}[hidden]{display:none!important}</style>
+<h1 style="font-size:1.2em">Sky camera</h1><button id=stop>Stop</button><p id=t role=status>...</p><form id=w hidden><input id=p type=password autocomplete=current-password placeholder="Password" aria-label="Password"><button>Log in</button><p id=e role=alert></p></form><div id=all hidden><p id=v></p><div id=f hidden style="position:relative;overflow:hidden"><img id=i alt="The last photo of the sky" style="width:100%;display:block"><span id=o style="position:absolute;border:2px solid #f33;border-radius:50%;aspect-ratio:1;transform:translate(-50%,-50%);box-sizing:content-box"></span></div><button data-a=start>Find out where the telescope points</button><button data-a=look>What is it pointing at?</button><input id=n list=l placeholder="Object" aria-label="Object"><datalist id=l></datalist><button data-a=goto>Go to this object</button><div style="display:flex;gap:.4em"><button data-a=nudge data-n="-1,0" aria-label="left">&larr;</button><button data-a=nudge data-n="1,0" aria-label="right">&rarr;</button><button data-a=nudge data-n="0,1" aria-label="up">&uarr;</button><button data-a=nudge data-n="0,-1" aria-label="down">&darr;</button><select id=m aria-label="Step" style="font:inherit;color:#f55;background:#200"><option value=8>8'</option><option value=2>2'</option><option value=.5>0.5'</option></select></div><button data-a=calibrate>This star is centred in the eyepiece now</button><button data-a=resume id=r hidden>The way is clear: motors on again</button></div>
 <script>const $=i=>document.getElementById(i),go=(a,n)=>fetch("do?a="+a+"&n="+encodeURIComponent(n||$("n").value),{method:"POST"});document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>go(b.dataset.a,b.dataset.n&&b.dataset.n.split(",").map(v=>v*$("m").value).join()));$("stop").onclick=()=>go("stop");
-fetch("names").then(r=>r.json()).then(q=>q.forEach(n=>{const o=document.createElement("option");o.value=n;$("l").append(o)}));setInterval(async()=>{try{const s=await(await fetch("state")).json();$("t").textContent=s.text;$("v").textContent=s.view;if(s.shots&&s.shots!==window.k){k=s.shots;$("f").hidden=false;$("i").src="photo?"+k;const o=$("o").style;o.left=s.ring[0]*100+"%";o.top=s.ring[1]*100+"%";o.width=s.ring[2]*100+"%"}$("r").hidden=!/motors/i.test(s.text)||/are on/.test(s.text);document.querySelectorAll("[data-a]").forEach(b=>b.disabled=s.busy)}catch(e){$("t").textContent="No connection to the camera"}},700)</script>"""
+let named=0,k=0;const names=()=>fetch("names").then(r=>r.ok?r.json():[]).then(q=>{if(q.length)named=1;q.forEach(n=>{const o=document.createElement("option");o.value=n;$("l").append(o)})});
+$("w").onsubmit=async e=>{e.preventDefault();$("e").textContent="";try{const r=await fetch("login",{method:"POST",body:$("p").value});$("p").value="";$("e").textContent=r.ok?"":r.status===429?"Try again in a moment":"That password is not right"}catch(x){$("e").textContent="No connection to the camera"}};
+setInterval(async()=>{try{const r=await fetch("state"),s=await r.json(),out=r.status===401;$("t").textContent=out&&!s.ready?"No password is set yet. Set one on the Raspberry Pi; see docs/Sky_Camera.md. Stop works.":s.text;$("w").hidden=!out||!s.ready;$("all").hidden=out;if(out)return;if(!named)names();$("v").textContent=s.view;if(s.shots&&s.shots!==k){k=s.shots;$("f").hidden=false;$("i").src="photo?"+k;const o=$("o").style;o.left=s.ring[0]*100+"%";o.top=s.ring[1]*100+"%";o.width=s.ring[2]*100+"%"}$("r").hidden=!/motors/i.test(s.text)||/are on/.test(s.text);document.querySelectorAll("[data-a]").forEach(b=>b.disabled=s.busy)}catch(e){$("t").textContent="No connection to the camera"}},700)</script>"""
 class App:
     def __init__(s, sky, objects): s.sky, s.ob, s.text, s.view, s.busy, s.lock, s.pic, s.ring, s.shots = sky, objects, "Ready", "", False, threading.Lock(), None, None, 0; sky.say = lambda t: setattr(s, "text", t)
     def look(s):
@@ -229,27 +232,73 @@ class App:
         except Trouble as e: s.text = "Stopped" if s.sky.stop else str(e)[:1].upper() + str(e)[1:]
         finally: s.busy = False
         return True
-def serve(app, port):
+class Guard:
+    """the password of the page.  Only a salted scrypt hash is kept, in password.json in the photo folder of this Pi.  There is no default"""
+    HOURS, SHORTEST = 12, 12
+    def __init__(s, path): s.path, s.open, s.one = path, {}, threading.Lock()
+    def read(s):
+        try:
+            with open(s.path) as f: r = json.load(f); return bytes.fromhex(r["salt"]), bytes.fromhex(r["hash"])
+        except (OSError, ValueError, KeyError, TypeError): return None
+    def hash(s, pw, salt): return hashlib.scrypt(pw.encode(), salt=salt, n=2 ** 14, r=8, p=1)
+    def set(s, pw):
+        if len(pw) < s.SHORTEST: raise Trouble(f"the password needs at least {s.SHORTEST} characters")
+        if len(set(pw)) < 5 or "password" in pw.lower(): raise Trouble("that password is too easy to guess")
+        salt = secrets.token_bytes(16); f = os.open(s.path + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(f, "w") as h: json.dump(dict(salt=salt.hex(), hash=s.hash(pw, salt).hex()), h)
+        os.replace(s.path + ".new", s.path)
+    def login(s, pw):
+        """-> a token for the cookie; None = wrong; False = another try is being checked.  One at a time and a second for a wrong one: guessing is slow"""
+        if not s.one.acquire(blocking=False): return False
+        try:
+            r = s.read()
+            if not r or not hmac.compare_digest(s.hash(pw, r[0]), r[1]): time.sleep(1); return None
+            now = time.monotonic(); s.open = {k: v for k, v in s.open.items() if v[0] > now}; t = secrets.token_urlsafe(32); s.open[t] = (now + s.HOURS * 3600, r[1]); return t
+        finally: s.one.release()
+    def ok(s, cookie):
+        try: c = http.cookies.SimpleCookie(cookie or "").get("sky")
+        except http.cookies.CookieError: return False
+        v = c and s.open.get(c.value); r = v and s.read(); return bool(r and v[0] > time.monotonic() and v[1] == r[1])   # a new password ends every login
+def serve(app, port, guard):
     class Q(http.server.BaseHTTPRequestHandler):
-        def out(s, code, b=b"", kind="application/json"): s.send_response(code); s.send_header("Content-Type", kind); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
+        timeout = 20
+        def out(s, code, b=b"", kind="application/json", cookie=None):
+            s.send_response(code)
+            if cookie: s.send_header("Set-Cookie", f"sky={cookie}; HttpOnly; SameSite=Strict; Path=/; Max-Age={guard.HOURS * 3600}")
+            s.send_header("Cache-Control", "no-store"); s.send_header("Content-Type", kind); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
         def do_GET(s):
             p = s.path.strip("/")
             if p == "": s.out(200, PAGE.encode(), "text/html; charset=utf-8")
+            elif not guard.ok(s.headers.get("Cookie")): s.out(401, json.dumps(dict(text=app.text, ready=guard.read() is not None)).encode())
             elif p == "state": s.out(200, json.dumps(dict(text=app.text, view=app.view, busy=app.busy, ring=app.ring, shots=app.shots)).encode())
             elif p == "names": s.out(200, json.dumps(sorted(app.ob.fixed) + ["Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]).encode())
             elif p.startswith("photo") and app.pic: s.out(200, app.pic, "image/png")
             else: s.out(404)
         def do_POST(s):
             u = urllib.parse.urlparse(s.path); q = dict(urllib.parse.parse_qsl(u.query)); a = q.get("a")
-            if u.path != "/do" or a not in ("start", "look", "goto", "calibrate", "stop", "resume", "nudge") or s.headers.get("Sec-Fetch-Site", "same-origin") not in ("same-origin", "none"): return s.out(400)
+            if s.headers.get("Sec-Fetch-Site", "same-origin") not in ("same-origin", "none"): return s.out(400)
+            if u.path == "/login":
+                try: n = int(s.headers.get("Content-Length", 0)); pw = s.rfile.read(n).decode() if 0 < n <= 1000 else ""
+                except ValueError: return s.out(400)
+                t = guard.login(pw); return s.out(204, cookie=t) if t else s.out(429 if t is False else 403)
+            if u.path != "/do" or a not in ("start", "look", "goto", "calibrate", "stop", "resume", "nudge"): return s.out(400)
+            if a != "stop" and not guard.ok(s.headers.get("Cookie")): return s.out(401)      # Stop is open to everybody
             threading.Thread(target=app.do, args=(a, q.get("n", "")), daemon=True).start(); s.out(202)
         def log_message(s, *a): pass
     return http.server.ThreadingHTTPServer(("", port), Q)
-def main(path):
-    c = json.load(open(path)); f = os.path.join(c["folder"], "record.json"); os.makedirs(c["folder"], exist_ok=True); rec = json.load(open(f)) if os.path.exists(f) else {}
+def main(path, what=""):
+    c = json.load(open(path)); f = os.path.join(c["folder"], "record.json"); os.makedirs(c["folder"], exist_ok=True); rec = json.load(open(f)) if os.path.exists(f) else {}; guard = Guard(os.path.join(c["folder"], "password.json"))
+    if what == "password":
+        a = getpass.getpass("New password for the camera page: ")
+        if a != getpass.getpass("Once more: "): sys.exit("The two were not the same. Nothing was changed.")
+        try: guard.set(a)
+        except Trouble as e: sys.exit(f"{str(e)[0].upper()}{str(e)[1:]}. Nothing was changed.")
+        return print("Set. Phones that were logged in have to log in again.")
+    if what: sys.exit(__doc__)
+    if not guard.read(): print("No password is set: only Stop works. Set one with: python3 gb16_sky.py", path, "password", flush=True)
     def save(r):
         with open(f + ".new", "w") as h: json.dump(r, h)
         os.replace(f + ".new", f)
     sky = Sky(Telescope(http_wire(c["telescope"], c.get("headers"))), Camera(c), Bore([c["width"] / 2 + .5, c["height"] / 2 + .5], c["arcsec_per_pixel"], rec.get("bore", ())), rec, save)
-    serve(App(sky, Objects()), c.get("port", 8080)).serve_forever()
-if __name__ == "__main__": main(sys.argv[1])
+    serve(App(sky, Objects()), c.get("port", 8080), guard).serve_forever()
+if __name__ == "__main__": main(*sys.argv[1:3])

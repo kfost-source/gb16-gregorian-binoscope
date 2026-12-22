@@ -4,3 +4,5 @@ __pycache__/
 *.FCBak
 *.kicad_prl
 ~$*
+firmware/sky_camera/config.json
+password.json

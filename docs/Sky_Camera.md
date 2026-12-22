@@ -11,7 +11,8 @@ to be named and nobody looks through a finder. If the camera cannot be used, the
 
 ## Using it
 
-The phone and the Raspberry Pi are on the telescope's Wi-Fi. Open `http://<address of the Pi>:8080`.
+The phone and the Raspberry Pi are on the telescope's Wi-Fi. Open `http://<address of the Pi>:8080` and log in with
+the camera page's password. A phone stays logged in for 12 hours. **Stop works without logging in.**
 
 1. **Find out where the telescope points.** It takes a photo, moves to five more places and takes one at each: about 3 minutes. Watch the tube.
 2. Choose an object and press **Go to this object**. It moves, takes a photo, corrects what is left and says how near it is.
@@ -54,7 +55,9 @@ telescope, a star centred by eye to 25″.
 1. Install ASTAP (command line version, `astap_cli`), its G05 database, and `python3-erfa` and `python3-numpy`.
 2. Copy `firmware/sky_camera` and `firmware/star_align/catalog.js`, keeping the folder structure.
 3. Copy `config.example.json` to `config.json` and set the telescope's address and the folders.
-4. Start `python3 gb16_sky.py config.json`.
+4. Set the password of the page: `python3 gb16_sky.py config.json password`. It asks for it twice; at least 12 characters. There is no default, and
+   until it is set only Stop works. The same command replaces a forgotten password and logs every phone out.
+5. Start `python3 gb16_sky.py config.json`.
 
 More objects: `objects.csv` next to the program, one a line: name, right ascension in hours, declination in degrees (J2000).
 
@@ -68,9 +71,21 @@ More objects: `objects.csv` next to the program, one a line: name, right ascensi
 4. How far the camera really moves against the telescope between low and high altitudes.
 
 Known limits: go-tos from the handset use what the photos taught the telescope but are not corrected by a photo, and their accuracy has not been
-simulated separately. The page has no password: anyone on the telescope's Wi-Fi can move it. Planets and the Moon are good to about 1′.
+simulated separately. Planets and the Moon are good to about 1′.
+
+## Who can move the telescope
+
+- **Camera page:** the password above. Only a salted hash of it is kept, on the Pi. A wrong try takes a second, one at a time.
+- **Star alignment page:** the telescope's own web login. Stop works without it.
+- **Anyone may stop.** Someone on the Wi-Fi could therefore interrupt an observation, but not start a movement from these pages.
+- **Planetarium apps are not covered.** They connect to the telescope directly, by a protocol that has no login, so anyone who knows the Wi-Fi
+  passphrase can still move the telescope with such an app. That passphrase is the real lock: give it only to people who may use the telescope.
+- The pages use plain HTTP, so on a shared network the password could be read in passing. On the telescope's own encrypted Wi-Fi an outsider cannot.
+
+The Pi itself also has to be logged in at the telescope (`headers` in `config.json`). How is still open, because the telescope's login function
+is one of those not yet written. Keep `config.json` and `password.json` out of any public copy.
 
 ## Checks
 
 `python firmware/sky_camera/tests/test_sky.py 100` (needs gcc, g++, numpy, pyerfa, astropy, pillow): all pass. It covers the sky arithmetic against Astropy, the page
-from calibration to go-to, stop during a move, refusal of the Sun, and the table above. The built-in object list was compared with SIMBAD.
+from calibration to go-to, the password, stop during a move with and without it, refusal of the Sun, and the table above. The built-in object list was compared with SIMBAD.

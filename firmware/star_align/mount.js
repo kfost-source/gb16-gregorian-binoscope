@@ -12,14 +12,14 @@
  */
 "use strict";
 class HttpMount {
-  constructor() { this.real = true; }
+  constructor() { this.real = true; this.locked = false; }
   async cmd(c) {
     // a lost packet or a busy telescope is tried again: every command may safely arrive twice
     for (let n = 0; ; n++) {
       let t = null, why = "the telescope does not answer"; if (this.halted && !/^[HR]$/.test(c)) throw new Error("stopped");      // a lost command must not be sent again after Stop
-      try { const r = await fetch("/gb16/align?c=" + encodeURIComponent(c), { cache: "no-store" }); if (r.ok) t = await r.text(); else { why = "the telescope answered " + r.status; if (r.status < 500) n = 9; } } catch (e) { /* no connection */ }
+      try { const r = await fetch("/gb16/align?c=" + encodeURIComponent(c), { cache: "no-store" }); if (r.ok) t = await r.text(); else { why = "the telescope answered " + r.status; if (r.status < 500) n = 9; if (r.status === 403) this.locked = true; } } catch (e) { /* no connection */ }
       if (t !== null) { if (t[0] === "E") throw Object.assign(new Error(t.slice(1)), { told: true }); if (t) return t; }
-      if (n >= 5) throw new Error(why); await new Promise((r) => setTimeout(r, 150 * (n + 1)));
+      if (n >= 5) throw Object.assign(new Error(why), { login: !!this.locked }); await new Promise((r) => setTimeout(r, 150 * (n + 1)));
     }
   }
   int(v) { return Math.round(v * 1e8); }                                   // the wire speaks whole numbers, 1e-8 rad
@@ -38,7 +38,7 @@ class HttpMount {
   // twice: a command that was already on its way could arrive after the first
   async halt() { this.halted = true; await this.cmd("H"); await new Promise((r) => setTimeout(r, 500)); return this.cmd("H"); }                                          // the Stop button: go-to, sweep and tracking all end
   resume() { return this.cmd("R"); }                                       // motors on again after they switched themselves off
-  async save(text) { const r = await fetch("/gb16/align/record", { method: "POST", body: text }); if (!r.ok) throw new Error("the record was not saved"); await this.cmd("W"); }
+  async save(text) { const r = await fetch("/gb16/align/record", { method: "POST", body: text }); if (r.status === 403) throw Object.assign(new Error("not logged in"), { login: true }); if (!r.ok) throw new Error("the record was not saved"); await this.cmd("W"); }
   async load() { const r = await fetch("/gb16/align/record", { cache: "no-store" }); return r.ok ? r.text() : ""; }
 }
 

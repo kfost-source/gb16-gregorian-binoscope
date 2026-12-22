@@ -26,6 +26,7 @@ const end=async()=>{if(ended)return;ended=true;clearInterval(iv);const r={log,ed
  await wire("/done",{method:"POST",body:JSON.stringify(r)});};
 // Stop pressed in the middle of a movement; or the axis is blocked, and Resume
 let step=0,p0=null;const rate=()=>Math.hypot(...TRUTH.r)/AM,special=async ti=>{const q=set.special,say=(ok,said)=>{ended=true;clearInterval(iv);return wire("/done",{method:"POST",body:JSON.stringify({ok,said})});},pos=async()=>{await wire("/truth");return TRUTH.c.slice();},far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])/D2R*60,rest=t=>new Promise(f=>setTimeout(f,t));
+ if(q==="not logged in"){if(step||!T.login)return true;step=1;busy=1;const t=ti,b=$("stop").hidden,m=new HttpMount();let e="";try{await m.track(1,.5);}catch(x){e=x.message;}$("stop").click();await rest(1500);const u=$("ti").textContent;await wire("/truth");await say(t==="Log in to the telescope first"&&!b&&!T.mount&&/403/.test(e)&&u==="Stopped"&&TRUTH.stops>0,`"${t}", go-to: ${e}; Stop: "${u}", stops ${TRUTH.stops}`);return true;}
  if(step===0){const slew=/^(Going to|Checking|Next)/.test(ti)&&p0&&far(TRUTH.c,p0)>20&&!TRUTH.r[0];p0=p0||TRUTH.c.slice();
   if(q==="stop in a go-to"?slew:q==="resume"?slew:q==="stop in a sweep"?ti.startsWith("Tap when a brilliant")&&rate()>20:/vanishes$/.test(ti)&&rate()>.8&&rate()<2){step=1;busy=1;
    if(q!=="resume"){$("stop").click();await rest(1500);const a=await pos();await rest(20000);const b=await pos();await say($("ti").textContent==="Stopped"&&far(a,b)<.1,`"${$("ti").textContent}", moved ${far(a,b).toFixed(2)}' in the 20 s after`);}
