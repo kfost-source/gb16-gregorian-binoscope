@@ -87,3 +87,4 @@ duct come from `Backup Files/Superseded models/Before binocular finder/`. `txt_b
 .blend. Checks: `sweep.py` (Blender, tube against the mount from -5 to 95 deg) and `check_fc.py` (overlaps and balance).
 `dump.py` + `bom.py` build `cad/out/BOM_revN.csv`, the accessories list, fastener totals and mass budget from the FreeCAD model.
 
+`cutfix.py` (Blender, `-- --save out.blend`) merges vertices closer than 0.1 mm in the re-made `Housing_Shell` and `Housing_Bulkhead` meshes; the shell still has 235 open edges, so its `Cutaway` boolean is set to Hole Tolerant (without it the cutaway left the housing closed). `cuttest.py` counts faces with `cutaway` off and on.
