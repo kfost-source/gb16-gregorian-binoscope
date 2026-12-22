@@ -29,7 +29,7 @@ The star alignment software ([Star_Alignment.md](Star_Alignment.md)) has been te
 - **The stop button on the alignment page does not end a go-to**, whether it is already moving or still in its 2 s warning. It does stop
   a sweep.
 
-Two faults are in the stall detector, in `gb16Stall20ms()` of [gb16_onstepx_glue.cpp](../firmware/gb16/gb16_onstepx_glue.cpp), are not
+Two older faults in the stall detector, in `gb16Stall20ms()` of [gb16_onstepx_glue.cpp](../firmware/gb16/gb16_onstepx_glue.cpp), are not
 corrected yet either. Do not rely on it to stop a blocked axis.
 
 - **A blocked first slew after power-up can go unnoticed for a long time.** The first encoder reading is compared with zero instead of
