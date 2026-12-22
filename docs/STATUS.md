@@ -40,6 +40,8 @@ Still open:
 
 - A push backwards by hand while tracking stops the motors, because the detector cannot tell a hand from an obstacle. "The way is clear:
   motors on" on the alignment page switches them on again.
+- In a simulation of 900 nights the motors were stopped once when nothing was blocked, as a full-speed go-to changed to its slow final
+  approach. Whether the firmware or the simulated mount causes this is being checked.
 - The risk assessment does not cover star alignment, the motors-on button or the stop when an encoder fails.
 - The camera's software is not finished and is not in this repository.
 - The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.
