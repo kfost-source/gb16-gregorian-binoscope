@@ -24,10 +24,10 @@ first-pass factory yield, and the predicted first-year service rate.
 
 ## Known faults in the firmware
 
-The star alignment software ([Star_Alignment.md](Star_Alignment.md)) has been tested in simulation only. One fault is known in it:
+The star alignment software ([Star_Alignment.md](Star_Alignment.md)) has been tested in simulation only. Two faults are known in it:
 
-- **The stop button on the alignment page does not end a go-to**, whether it is already moving or still in its 2 s warning. It does stop
-  a sweep.
+- **The alignment page has no Stop button on the screen.** Where the guide mentions a stop button, it does not mean one on the page.
+- **The stop command that such a button would send does not end a go-to**, whether it is already moving or still in its 2 s warning.
 
 Two older faults in the stall detector, in `gb16Stall20ms()` of [gb16_onstepx_glue.cpp](../firmware/gb16/gb16_onstepx_glue.cpp), are not
 corrected yet either. Do not rely on it to stop a blocked axis.
