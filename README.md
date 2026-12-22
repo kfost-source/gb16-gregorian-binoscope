@@ -43,6 +43,12 @@ in [verification/GB16_Optical_Verification.pdf](verification/GB16_Optical_Verifi
 |---|---|
 | ![Rear](renders/rear.jpg) | ![Front](renders/front.jpg) |
 | ![Eyepieces](renders/eyepieces.jpg) | ![Cutaway](renders/cutaway.jpg) |
+| ![Drives](renders/drives.jpg) | ![Pier and base](renders/pier_base.jpg) |
+| ![Eyepiece tray under its dew hood](renders/tray.jpg) | ![Levelling feet on sloping ground, with the battery](renders/feet.jpg) |
+
+These are computer renders, taken at night on sloping grass. They are newer than the files in `model/`: they add the field, the dew hood
+over the eyepiece tray and the dust caps, and leave out the binocular finder, which is being removed from the design. The matching
+models will follow.
 
 ## What is in this repository
 
@@ -66,7 +72,7 @@ in [verification/GB16_Optical_Verification.pdf](verification/GB16_Optical_Verifi
 Two states of the design are here, and they differ:
 
 - **Revision M** (17 December 2026) is the last fully checked design. `cad/`, `drawings/`, `docs/`, `design/`, and the parts list describe it.
-- **The current model** in `model/` and the pictures above are newer. [docs/CHANGES_SINCE_REV_M.md](docs/CHANGES_SINCE_REV_M.md) lists
+- **The current model** in `model/` is newer, and the pictures above are newer still. [docs/CHANGES_SINCE_REV_M.md](docs/CHANGES_SINCE_REV_M.md) lists
   the differences. The parts list, drawings and mass figures have not caught up yet.
 
 ## Try it
