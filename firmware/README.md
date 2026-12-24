@@ -207,7 +207,7 @@ continuous angle; both are tested. It must return false on a CRC error, the enco
 | Check on the PC | Result |
 |---|---|
 | `python firmware/test/test_motor_faults.py`: the released and the corrected C code side by side | 21 of 21 |
-| `python firmware/star_align/tests/test_stops.py`: the glue itself on a simulated mount | 18 of 18 |
+| `python firmware/star_align/tests/test_stops.py`: the glue itself on a simulated mount | 20 of 20 |
 | `python firmware/star_align/tests/test_chain.py buttons`: Stop and Resume pressed on the real page | 10 of 10, with "not logged in" |
 | Existing rev M tests (internal records, not in this repository), encoder and installer tests | 70 of 70, 19 of 19, 18 of 18 |
 
@@ -293,5 +293,39 @@ To check on real hardware:
 3. Stop from a phone stops the motors while the mount is moving, and with the serial wire pulled out the page says there is no answer.
 4. After a cold start and after a settings reset, `/net.htm` does not accept "password".
 
-Still open: the access point must be started by `gb16WifiStart` and not by the server's own start-up, which still uses "password" for the Wi-Fi itself.
-Wi-Fi settings changed on the network page are stored, but `gb16WifiStart` does not read them: it uses the label's password and its own store.
+## Wi-Fi without a default password (24 December 2026)
+
+**Result: the telescope's Wi-Fi never starts with "password", and settings changed on the network page are used at the next start. Tested on a PC
+against a stand-in for the Smart Web Server, not on a real radio.**
+
+- `gb16WifiStart()` now uses the web server's own store, which the network page changes. Its separate store is gone.
+- A default password, or one under 12 characters, is replaced by the one on the label. The maker's network name becomes the label's.
+- The telescope's own Wi-Fi is always on. Home Wi-Fi is joined only if it is switched on with a name and a proper password.
+- If the radio refuses the owner's settings, it starts with the label's for that time.
+- A missing or wrong factory record means no Wi-Fi at all.
+- The page refuses settings that would lock the owner out: switching the telescope's own Wi-Fi off, or an unusable channel or address.
+
+To install: in `setup()` of `SmartWebServer.ino`, replace `wifiManager.init();` by `gb16WifiStart();`. Nothing else in 2.11d starts the Wi-Fi. Keep
+`DEBUG` OFF: with it, 2.11d writes the Wi-Fi passwords to the serial port.
+
+Files: `gb16/gb16_sws_glue.cpp`, `gb16/gb16_network_sws_glue.cpp`, `config/SmartWebServer.Config.gb16.h`. Check: `python firmware/test/test_wifi.py`, all pass.
+
+To check on real hardware:
+
+1. A new board shows the label's network name and takes only the label's password.
+2. Name, password and home Wi-Fi changed on the page work after switching off and on.
+3. A board without a factory record shows no network and keeps running.
+4. Home Wi-Fi whose router uses the addresses 192.168.0.x: the telescope uses the same range and may need another on the page.
+
+Still open: an owner who changes the Wi-Fi password and forgets it has no way back in except over the ESP32's USB socket, with the lid off.
+
+## Warning buzzer during star alignment (24 December 2026)
+
+Two faults, found by reading and confirmed on the simulated mount, are corrected:
+
+- Only the first sweep on a star warned. Now every sweep that starts from rest, or out of a slow move, waits 2 s with the buzzer on.
+- The buzzer was switched off again within 10 ms by the go-to warning's own task, so the first warning sounded for 0.19 s of its 2 s. Now one task alone switches it.
+
+Moves at 0.1 degrees a second or slower still start without it, see [docs/Star_Alignment.md](../docs/Star_Alignment.md#limits). The camera page's arrows went from 8 to 5 arcminutes
+a second, to stay below that. Files: `gb16/gb16_align.c`, `gb16_align.h`, `gb16_align_onstepx_glue.cpp`, `gb16_onstepx_glue.cpp`, `sky_camera/gb16_sky.py`.
+Check: `python firmware/star_align/tests/test_stops.py`. On the real board: listen that the sound lasts 2 s, also at the second sweep.

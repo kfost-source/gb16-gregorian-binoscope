@@ -121,7 +121,9 @@ tested and what must be tested on the real board: `firmware/README.md`, "After r
 - Needs a phone or tablet: the wired handset has no display.
 - Needs the date, time and site. It needs the user to recognise at least one group, with clear sky there.
 - Planets are flagged when they could be mistaken for a star. The Moon is not handled.
-- The sweep moves the tube while the user is at the eyepiece. It keeps the 2°/s limit, warns for 2 s before a move, stops on the Stop
+- The sweep moves the tube while the user is at the eyepiece. It keeps the 2°/s limit. The buzzer sounds for 2 s before a go-to and before every sweep that
+  starts from rest. **Moves at 0.1°/s or slower start without the buzzer:** the arrows, the slow runs over the edges and the small corrections, 5′/s at
+  most. With 2 s before each press of an arrow, centring would not be practical. The times in the table above do not contain these waits: eight simulated first nights took 7 to 12 minutes with them, 7 to 10 before. The sweep stops on the Stop
   button at the top of the page or the handset's and stops after 5 s without contact. Every sweep is checked against the 15° Sun exclusion before it moves. **This use needs its own entry in the risk
   assessment before a first test with a person.**
 
@@ -157,8 +159,8 @@ Scripts are in `firmware/star_align/tests/`.
 | `test_page.py` | the finished page with a simulated observer and telescope: 12 of 12 nights |
 | `test_chain.py 1 2 … 12` | the finished page, over a slow link that loses about 2 % of messages, to the telescope's own C and C++ code on a simulated mount: 12 of 12, each with a second night. Go-to landed 0.04′ to 0.24′ off; a later run of 8 reached 0.32′. One earlier run of four on the same code had two failures whose messages were not kept; 56 of 56 have passed since, 12 of them with the PC heavily loaded, and the cause is not known |
 | `test_chain.py buttons` | 10 of 10: Stop pressed on the real page in a go-to, a sweep and an edge run; Resume after a blocked axis; not logged in: no movement, but Stop works |
-| `test_stops.py` | 18 of 18: stop, Resume, silent encoder, blocked axis, lost contact, altitude lock, Sun, north, first move after power-up, push by hand |
-| `test_align.c` | 46 of 46, telescope-side C code |
+| `test_stops.py` | 20 of 20: the buzzer before a sweep, stop, Resume, silent encoder, blocked axis, lost contact, altitude lock, Sun, north, first move after power-up, push by hand |
+| `test_align.c` | 50 of 50, telescope-side C code |
 | Existing rev M firmware tests | 70 of 70 |
 
 The tools are GCC, Python, Astropy and cppcheck, all open source. The page tests ran in Google Chrome, which is not; Chromium should do the same job.

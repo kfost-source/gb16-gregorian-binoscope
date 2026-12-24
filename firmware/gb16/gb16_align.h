@@ -7,7 +7,8 @@
 
 #define GB16_AL_TERMS 14          /* IA IE AN AE NPAE CA TF A1S A1C A2S A2C E1S E2S E2C, rad; meaning: star_align/engine.js */
 #define GB16_AL_START_MS 4000     /* an accepted go-to counts as moving for this long at most until the slew begins (2 s warning first) */
-#define GB16_AL_WARN_MS 2000      /* buzzer before a fast sweep (P5-SAF-8) */
+#define GB16_AL_WARN_MS 2000      /* buzzer before every sweep that starts from rest or from a slow move (P5-SAF-8) */
+#define GB16_AL_SLOW 0.001746     /* rad/s, 0.1 deg/s (1.7 mm/s one metre from the axis): slower moves, for centring and its corrections, start without it */
 #define GB16_AL_SILENT_MS 5000    /* a movement stops when the page has not been heard for this long */
 #define GB16_AL_OFFSET_MAX 0.27   /* rad, 15 deg: the widest sweep is 12 */
 #define GB16_AL_RATE_MAX 0.0349   /* rad/s, 2 deg/s (D-031) */
@@ -20,7 +21,7 @@ typedef struct {
     double p[GB16_AL_TERMS]; int32_t have_model;
     double ra, dec; int32_t have_star;                       /* apparent place of the star being followed */
     double off[2], to[2], rate, speed;                       /* offset from it on the sky, x right, y up */
-    int32_t warned, hold_ms, silent_ms;
+    int32_t fast, hold_ms, silent_ms;
     int32_t want_goto, want_save;                            /* requests to the glue; it clears them */
     int32_t start_ms;                                        /* > 0: go-to accepted, slew not begun yet; the glue sets and clears it */
     int32_t landing;                                         /* a go-to is under way: gb16_al_land when the slew is over */

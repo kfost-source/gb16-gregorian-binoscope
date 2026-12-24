@@ -68,8 +68,9 @@
 #define GB16_MIN_PASSWORD_LENGTH      12
 #define GB16_STA_DEFAULT              OFF       // D-016: station mode off by default (P4-ICD-OI-12)
 #define GB16_CMD_PORTS_AP_ONLY        ON        // D-016: command ports only on the AP interface while station mode is off
-#define STA_ENABLED                 false       // upstream option for the station default [HUMAN H-020: confirm the 2.11d name
-                                                // and that the fork's GB16_STA_DEFAULT overrides any stored setting at first boot]
+#define STA_ENABLED                 false       // upstream option for the station default (name read in 2.11d).  gb16WifiStart
+                                                // turns a stored station setting off unless it has a name and a proper password
+// DEBUG (Extended.config.h) must stay OFF in a release: otherwise 2.11d writes the Wi-Fi passwords to the serial port.
 
 // --- rev J, P3-FW-5: signed OTA with rollback --------------------------------------------------------------------------
 // * Build with arduino-esp32 3.3.8 or later and its signed-update support (Updater_Signing, ECDSA P-256 with SHA-256);

@@ -42,6 +42,10 @@ Corrected in December 2026 (details in [firmware/README.md](../firmware/README.m
   login page, opening the alignment page (not its commands) and Stop work.
 - The network page had the maker's default password, and one login there opened it for everybody. The telescope's own login now covers it, and
   weak new passwords are refused.
+- The Wi-Fi could start with the maker's "password", and settings changed on the network page did not reach the start-up. It now starts with the
+  password on the telescope's label or a proper one of the owner's, and uses the page's settings at the next start.
+- The buzzer before a star alignment sweep sounded for 0.19 s of its 2 s, and only before the first sweep on a star. Every sweep that starts from
+  rest, or out of a slow move, now sounds it for the full 2 s before the tube moves.
 
 Still open:
 
@@ -52,13 +56,15 @@ Still open:
   real star-matching program (ASTAP) or a Raspberry Pi.
 - Planetarium apps connect to the telescope without any login.
   Anyone who knows the telescope's Wi-Fi passphrase can still move it that way.
-- Nothing has been compiled for the ESP32 or the Teensy. That includes the login, the network page fix and the link that passes a web page's
-  commands to the mount computer; the link has not run over a real serial line.
+- Nothing has been compiled for the ESP32 or the Teensy. That includes the login, the network page, the Wi-Fi start-up, the buzzer and the
+  link that passes a web page's commands to the mount computer. The link has not run over a real serial line, the Wi-Fi has not run on a real
+  radio or with a real phone, and nobody has heard the buzzer on the real board.
+- **Do not count on the buzzer as a warning of every movement.** Moves at 0.1°/s or slower start without it, by choice: the arrows, the slow runs
+  over the edges and the small corrections.
 - About 25 hardware functions for the Teensy are not written. They are declared at the top of
   [host.cpp](../firmware/star_align/tests/host/host.cpp).
-- The Wi-Fi must be started by `gb16WifiStart`. The web server's own start-up would use the maker's "password" for the Wi-Fi itself.
-- Wi-Fi settings changed on the network page are stored but not used: `gb16WifiStart` does not read them. The settings password cannot be
-  changed yet.
+- An owner who changes the Wi-Fi password and forgets it can only get back in through the ESP32's USB socket, with the lid off.
+- The settings password cannot be changed yet.
 - The red-on-black alignment page has not been tried on a real phone or in the dark.
 - The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.
 

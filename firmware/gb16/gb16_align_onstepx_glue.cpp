@@ -44,6 +44,7 @@ bool gb16AlignTargetArcsec(int axis, float *arcsec) {
   if (axis == 1 && gb16AxisAngle(1, &now)) deg = now + remainder(deg - now, 360.0);
   *arcsec = (float)(deg * 3600.0); return true;
 }
+bool gb16AlignWarning() { return gb16AlignActive() && al.hold_ms > 0; }        // the buzzer itself is switched in one place only: gb16Warn10ms
 bool gb16AlignMoving() { return gb16AlignActive() && gb16_al_moving(&al); }
 static void gb16Align100ms() {
   bool slewing = gb16MountIsSlewing();
@@ -57,8 +58,7 @@ static void gb16Align100ms() {
     extern bool gb16AxisAngle(int axis, double *degrees); double ea, ee;
     if (al.landing && gb16AxisAngle(1, &ea) && gb16AxisAngle(2, &ee)) gb16_al_land(&al, ea * DEG_TO_RAD, ee * DEG_TO_RAD, gb16JulianDateUT(), &s);
     if (gb16_al_rate(&al, gb16JulianDateUT(), &s, &va, &ve)) { gb16AxisSetBaseRate(1, (float)(va * RAD_TO_DEG * 3600.0)); gb16AxisSetBaseRate(2, (float)(ve * RAD_TO_DEG * 3600.0)); }
-    bool hold = al.hold_ms > 0; gb16_al_tick(&al, 100);
-    if (hold) gb16BuzzerOn(al.hold_ms > 0);               // the 1 Hz Sun check and the stall detector stay in force during sweeps
+    gb16_al_tick(&al, 100);                               // the 1 Hz Sun check and the stall detector stay in force during sweeps
   }
   if (al.want_save) { al.want_save = 0; gb16_al_record_t r; gb16_al_pack(&al, &r); gb16NvWrite(GB16_NV_ALIGN, &r, sizeof r); }   // H-020: NV area
 }

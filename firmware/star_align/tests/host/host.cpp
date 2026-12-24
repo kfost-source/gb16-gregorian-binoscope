@@ -30,7 +30,7 @@ static struct { uint32_t period, next; void (*f)(); } T[16]; static int nT = 0; 
 uint8_t Tasks::add(uint32_t p, uint32_t, bool, uint8_t, void (*f)(), const char *) { T[nT] = {p, p, f}; nT++; return 1; } Tasks tasks;
 static uint64_t rs = 1; static double rnd() { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return (rs >> 11) / 9007199254740992.0; }
 static double gauss(double s) { return s * sqrt(-2 * log(1 - rnd())) * cos(2 * M_PI * rnd()); }
-static struct { double jd0, lat, lon, pr, tc, c[2], base[2], trim[2], cmd[2], phase[2][3], slewTo[2], slip; bool slewing, on, locked, dead[2]; int stops, buzz, refused; char report[120]; char nv[256]; size_t nvn; } M;
+static struct { double jd0, lat, lon, pr, tc, c[2], base[2], trim[2], cmd[2], phase[2][3], slewTo[2], slip; bool slewing, on, locked, dead[2]; int stops, buzz, refused; bool sound; double sounded; char report[120]; char nv[256]; size_t nvn; } M;
 static double encErr(int a, double t) { return (32 * sin(t + M.phase[a][0]) + 8 * sin(2 * t + M.phase[a][1]) + 3 * sin(360 * t + M.phase[a][2])) * AS; }
 // The azimuth encoder reads 0..360 (WRAPPED 1), as the IncOder does; a continuous reading (WRAPPED 0) must work as well.  gb16AxisAngle in the glue
 // makes it continuous; up to rev M the jump at zero switched the motors off as if blocked.
@@ -46,7 +46,7 @@ float gb16AxisCommandedArcsec(int a) { return (float)(M.cmd[a - 1] / AS); }
 float gb16AxisTargetEncoderArcsec(int a) { float v; if (gb16AlignTargetArcsec(a, &v)) return v; double d; gb16ReadAxisEncoder(a, &d); return (float)(d * 3600); }
 void gb16StopGotoAndTracking() { M.slewing = false; M.base[0] = M.base[1] = M.trim[0] = M.trim[1] = 0; M.stops++; gb16AlignEnd(); }
 void gb16DisableBothMountDrivers() { M.on = false; } void gb16EnableBothMountDrivers() { M.on = true; } void gb16StopAxis2() { M.base[1] = 0; } void gb16CancelGotoIfAltitude() { M.slewing = false; } void gb16StartPark() {}
-void gb16Buzz() { M.buzz++; } void gb16BuzzerOn(bool) {} void gb16Report(const char *t) { snprintf(M.report, sizeof M.report, "%s", t); }
+void gb16Buzz() { M.buzz++; } void gb16BuzzerOn(bool on) { M.sound = on; } void gb16Report(const char *t) { snprintf(M.report, sizeof M.report, "%s", t); }
 // where OnStepX believes it points: through the hook it will have in Transform
 double gb16AltitudeDeg() { double z = enc(0), a = enc(1); gb16MountToObserved(&z, &a); return a * RAD_TO_DEG; }
 double gb16AzimuthDeg() { double z = enc(0), a = enc(1); gb16MountToObserved(&z, &a); return z * RAD_TO_DEG; }
@@ -74,6 +74,7 @@ void h_run(int ms) {                                                            
     if (M.slewing) { double v = 2 * DEG_TO_RAD * .005, d0 = M.slewTo[0] - M.c[0], d1 = M.slewTo[1] - M.c[1], b = fmax(fabs(d0), fabs(d1)), f = b > v ? v / b : 1; if (M.on) { M.c[0] += d0 * f * (1 - M.slip); M.c[1] += d1 * f * (1 - M.slip); M.cmd[0] += d0 * f; M.cmd[1] += d1 * f; } if (f == 1) M.slewing = false; }
     else for (int a = 0; a < 2; a++) { double d = (M.base[a] + M.trim[a]) * .005; M.cmd[a] += d; if (M.on) M.c[a] += d * (1 - M.slip); }
     for (int i = 0; i < nT; i++) if ((int32_t)(now_ms - T[i].next) >= 0) { T[i].next += T[i].period; T[i].f(); }
+    if (M.sound) M.sounded += 5;
   } }
 // a frame as OnStepX's command buffer takes it: spaces dropped, 79 characters with ':' and '#'.  0 = no answer
 int h_frame(const char *in, char *out) {
@@ -85,6 +86,7 @@ int h_frame(const char *in, char *out) {
   if (strlen(r) > 78 || r[80] != 0x55) return -1; strcpy(out, r); return 1; }
 void h_state(double *v) { v[0] = M.c[0]; v[1] = M.c[1]; v[2] = M.slewing ? 0 : (M.base[0] + M.trim[0]); v[3] = M.slewing ? 0 : (M.base[1] + M.trim[1]); v[4] = M.jd0 + now_ms / 86400000.0; v[5] = M.stops; v[6] = M.slewing; v[7] = tl[0].state + tl[1].state; }
 const char *h_report() { return M.report; }
+double h_sounded() { double s = M.sounded; M.sounded = 0; return s; }                 // ms the buzzer was on since the last call
 void h_stop() { gb16StopRequest(); gb16StopGotoAndTracking(); }
 void h_dead(int axis, int dead) { M.dead[axis - 1] = dead != 0; }
 void h_drive(float r) { gb16AxisSetBaseRate(1, r); }

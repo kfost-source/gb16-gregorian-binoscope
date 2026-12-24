@@ -197,7 +197,7 @@ class Sky:
             if e > s.AGAIN: s.learn(); s.tel.track(ra, dec)                # the model takes it in, for the rest of the sky too
             else: q = s.tel.state(); s.tel.offset(q["x"] - x, q["y"] - y, 4 * AM)
         s.say(f"{e / AM:.1f} arcminutes from {name}"); return e
-    def nudge(s, x, y): q = s.tel.state(); s.tel.offset(q["x"] + x, q["y"] + y, 8 * AM)      # the arrows: right and up, on the sky
+    def nudge(s, x, y): q = s.tel.state(); s.tel.offset(q["x"] + x, q["y"] + y, 5 * AM)      # the arrows: right and up, on the sky; slow enough to start without the buzzer
     def calibrate(s, ra, dec):
         """a star (J2000) is centred in the eyepiece now"""
         o = s.photo(); s.bore.cal.append([o["ee"], *map(float, o["plate"].pixel(ra, dec))]); s.rec["bore"] = s.bore.cal; s.obs = []; s.model = None; s.save(s.rec); s.say(f"Calibrated with {len(s.bore.cal)} star{'s' * (len(s.bore.cal) > 1)}. Now let it find out again where the telescope points")

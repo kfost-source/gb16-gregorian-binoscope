@@ -81,8 +81,10 @@ static void gb16Read10ms() {                           // 100 Hz: encoder reads 
 
 #if GB16_STAR_ALIGN == ON
 bool gb16AlignMoving();                                // gb16_align_onstepx_glue.cpp: a sweep or offset of the alignment page is running
+bool gb16AlignWarning();                               // the same: the 2 s before a sweep
 #else
 static bool gb16AlignMoving() { return false; }
+static bool gb16AlignWarning() { return false; }
 #endif
 
 static void gb16Stall20ms() {                          // 50 Hz: stall / slip detector (D-015)
@@ -202,7 +204,7 @@ extern "C" int gb16GotoRequest(double ra, double dec, int coordsJ2000, int isPar
 extern "C" void gb16StopRequest() { gb16_sw_cancel(&slewWarn); gotoHeld.pending = false; }   // H-020: :Q# / Abort hook
 
 static void gb16Warn10ms() {                           // buzzer during the warning, then start the held go-to
-  gb16BuzzerOn(gb16_sw_tick(&slewWarn, 10) != 0);      // H-020: buzzer pin 17 on/off (STATUS_BUZZER)
+  gb16BuzzerOn(gb16_sw_tick(&slewWarn, 10) != 0 || gb16AlignWarning());      // H-020: buzzer pin 17 on/off (STATUS_BUZZER)
 #if GB16_COLUMN_INHIBIT_PIN >= 0                       // rev M (P6-DEC-2, D-036): column only while no slew is running or pending
   digitalWrite(GB16_COLUMN_INHIBIT_PIN, gb16_column_permit(gb16MountIsSlewing() ? 1 : 0, (gotoHeld.pending || slewWarn.state != GB16_SW_IDLE) ? 1 : 0) ? LOW : HIGH);
 #endif

@@ -5,12 +5,12 @@
 #include "Preferences.h"
 #include "src/lib/wifi/WifiManager.h"
 #include <random>
+#include <new>
 #define GB16_FACTORY_NVS_PARTITION "fctry"
 #define GB16_FACTORY_NVS_NAMESPACE "factory"
-#define GB16_STA_DEFAULT OFF
 #define GB16_EVLOG OFF
 #define GB16_STAR_ALIGN ON
-std::map<std::string, std::string> NVS; WiFiStub WiFi; WebServer www;
+std::map<std::string, std::string> NVS; WiFiStub WiFi; WebServer www; WifiStore wifiStore;
 #include "gb16_sws_glue.cpp"
 #include "gb16_login_sws_glue.cpp"
 #include "gb16_align_sws_glue.cpp"
@@ -31,7 +31,17 @@ static int stored = 0;
 static void netPage() {                                                     // as Network.cpp does it
   String v = www.arg("login"); if (v.length() && !strcmp(wifiManager.settings.masterPassword, v.c_str())) loginRequired = false;
   if (www.arg("logout").length()) loginRequired = true;
-  if (!loginRequired) for (const char *k : {"webpwd", "appwd", "stpwd", "otapwd"}) { v = www.arg(k); if (v.length()) stored++; if (!strcmp(k, "webpwd") && v.length()) snprintf(wifiManager.settings.masterPassword, 32, "%s", v.c_str()); }
+  if (!loginRequired) { WifiSettings &w = wifiManager.settings; bool nv = false;
+    for (const char *k : {"webpwd", "appwd", "stpwd", "otapwd"}) { v = www.arg(k); if (v.length()) stored++; if (!strcmp(k, "webpwd") && v.length()) { nv = true; snprintf(w.masterPassword, 32, "%s", v.c_str()); } }
+    v = www.arg("stssid"); if (v.length()) { snprintf(wifiManager.sta->ssid, 33, "%s", v.c_str()); w.stationEnabled = false; nv = true; }
+    v = www.arg("stpwd"); if (v.length()) snprintf(wifiManager.staPwd->password, 64, "%s", v.c_str());
+    v = www.arg("staen"); if (v.length()) w.stationEnabled = atoi(v.c_str());
+    v = www.arg("apssid"); if (v.length()) { snprintf(w.ap.ssid, 32, "%s", v.c_str()); w.accessPointEnabled = false; nv = true; }
+    v = www.arg("appwd"); if (v.length()) snprintf(w.ap.pwd, 32, "%s", v.c_str());
+    v = www.arg("apch"); if (v.length()) w.ap.channel = atoi(v.c_str());
+    v = www.arg("apen"); if (v.length()) w.accessPointEnabled = atoi(v.c_str());
+    for (int i = 0; i < 4; i++) { v = www.arg(("apip" + std::to_string(i + 1)).c_str()); if (v.length()) w.ap.ip[i] = atoi(v.c_str()); }
+    if (nv) wifiManager.writeSettings(); }
   moved++; www.send(200, "text/html", loginRequired ? "the maker's login" : "the network settings"); }
 static void split(const char *s, std::vector<std::pair<std::string, std::string>> &v) { v.clear(); while (*s) { const char *t = strchr(s, '\t'), *e = strchr(t, '\n'); v.push_back({std::string(s, t), std::string(t + 1, e)}); s = e + 1; } }
 #ifdef _WIN32
@@ -40,8 +50,8 @@ static void split(const char *s, std::vector<std::pair<std::string, std::string>
 #define X extern "C"
 #endif
 X int h_boot(const char *web, int (*f)(const char *, char *), int early) {
-  if (web) { NVS["fctry/factory/web"] = web; NVS["fctry/factory/psk"] = "PSK-FOR-THE-PC-TEST"; NVS["fctry/factory/ota"] = "OTA-FOR-THE-PC-TEST"; }
-  onstep = f; int r = gb16WifiStart("PC");
+  if (web) { NVS["fctry/factory/web"] = web; NVS["fctry/factory/psk"] = "PSK-FOR-THE-PC-TEST"; NVS["fctry/factory/ota"] = "OTA-FOR-THE-PC-TEST"; NVS["fctry/factory/ssid"] = "GB16-00042"; }
+  onstep = f; int r = gb16WifiStart();
   for (const char *u : {"/", "/index.htm", "/mount.htm", "/mount-ajax-get.txt"}) www.on(u, []() { moved++; www.send(200, "text/html", "a page of the Smart Web Server"); });
   www.on("/net.htm", netPage);
   www.onNotFound([]() { moved++; www.send(404, "text/plain", ""); });
@@ -53,6 +63,11 @@ X int h_locked() { return loginRequired; }
 X const char *h_master() { return wifiManager.settings.masterPassword; }
 X void h_setmaster(const char *p) { snprintf(wifiManager.settings.masterPassword, 32, "%s", p); }
 X int h_link(const char *c, char *o, int n) { return gb16OnStepCommand(c, o, n); }
+X int h_restart(const char *bad, int home) { wifiManager.~WifiManager(); new (&wifiManager) WifiManager(); WiFi.log.clear(); WiFi.bad = bad; WiFi.home = home; int r = gb16WifiStart(); gb16NetworkStart(); www.chain.pop_back(); return r; }   // power off and on
+X const char *h_wifi() { return WiFi.log.c_str(); }
+X void h_factory(const char *k, const char *v) { NVS[std::string("fctry/factory/") + k] = v; }
+X void h_store(const char *n, const char *p, int ap, int sta, int ch, int ip) { wifiStore.used = true; snprintf(wifiStore.s.ap.ssid, 32, "%s", n); snprintf(wifiStore.s.ap.pwd, 32, "%s", p); wifiStore.s.accessPointEnabled = ap; wifiStore.s.stationEnabled = sta; wifiStore.s.ap.channel = ch; wifiStore.s.ap.ip[0] = ip; }
+X int h_ip() { return wifiManager.settings.ap.ip[0]; }
 X int h_moved() { return moved; }
 X int h_request(int m, const char *uri, const char *args, int keepArgs, const char *head, unsigned ip, char *hd, char *body, int *n) {
   www.m = (HTTPMethod)m; www.uri_ = uri; if (!keepArgs) split(args, www.args_); else { std::vector<std::pair<std::string, std::string>> a; split(args, a); www.args_.insert(www.args_.begin(), a.begin(), a.end()); }

@@ -60,6 +60,16 @@ def child(dll, case):
         s = st(); return print(int(s[5] > 0 and t <= 10) if blocked else int(s[5] == 0 and t > 100), f"after {t / 10} s", h.h_report().decode())
     if case == "locked": run(1, False); r = [cmd("S"), cmd("S")]; run(4); return print(int(any(x.startswith("E") for x in r) or a.startswith("E")), h.h_report().decode())
     run(9); s0 = st(); assert not cmd("S").endswith(",1"), "still moving"
+    if case == "beep":                                                               # ms of buzzer, and s from the command until the tube moves more than the sky does
+        h.h_sounded.restype = C.c_double; h.h_sounded(); r = []
+        def off(): return float(cmd("S").split(",")[3]) / 1e8 / D * 60
+        def go(x, rate, more=40):
+            h.h_sounded(); a = off(); cmd(f"O{round(x / 60 * D * 1e8)},0,{round(rate * D * 1e8)}"); t = 0
+            while abs(off() - a) < .4 and t < 60: run(.1); t += 1
+            b = h.h_sounded(); run(more); r.append(f"{b:.0f}ms/{t / 10:.1f}s")
+        go(300, 1); go(-300, 1); go(-290, 4 / 60, 10); go(-280, 5 / 60, 10)                  # two sweeps, each from rest; two slow moves
+        go(-200, 3 / 60, 3); go(300, 1, 3); go(-300, 1, .1); cmd("X"); run(2)                # a sweep out of a slow move; turned round on the way
+        cmd(f"O{round(5 * D * 1e8)},0,{round(D * 1e8)}"); run(.5); cmd("X"); run(.3); h.h_sounded(); run(2); r.append(f"{h.h_sounded():.0f}ms after a stop"); return print(*r, sep=", ")
     cmd(f"O{round((-10 if case == 'zero' else 10) * D * 1e8)},0,1000000"); run(5); s1 = st(); moving = abs(s1[2]) > 1000 / 3600 * D
     if case == "stopkey": h.h_stop()
     if case == "blocked": h.h_fault(1.0, 0)
@@ -75,6 +85,8 @@ if __name__ == "__main__":
         def go(c, w=""): r = subprocess.run([sys.executable, os.path.abspath(__file__), d + w + "/h.dll", c], capture_output=True, text=True); return r.stdout.strip() or "0 99 9 " + r.stderr[-300:]
         r = go("plain"); w = r.split(); ok("a sweep runs at speed, with no false stop", w[0] == "1" and abs(float(w[1])) > 60 and w[2] == "0.0", r)
         r = go("stopkey"); w = r.split(); ok("the stop key ends a sweep at once and it stays stopped", w[0] == "1" and abs(float(w[1])) < .05, r)
+        r = go("beep"); w = [tuple(float(y.rstrip("ms")) for y in x.split("/")) for x in r.split(", ")[:-1]]
+        ok("every sweep sounds the buzzer for 2 s before the tube moves; slow moves and turning round on the way do not", len(w) == 7 and all(1900 <= b <= 2100 and t >= 2 for b, t in (w[0], w[1], w[5])) and all(b == 0 and t < 1 for b, t in w[2:5] + w[6:]), r); ok("a stop during the warning ends the sound", r.endswith(", 0ms after a stop"), "")
         r = go("pagestop"); ok("the stop command that ends a page's movement also ends a slew, and one still waiting for its warning", r == "1 1 1", r)
         r = go("blocked"); w = r.split(); ok("a blocked axis switches the motors off", w[0] == "1" and float(w[2]) > 0 and "obstruction" in r, r)
         r = go("silent"); w = r.split(); ok("a phone that goes silent stops it", w[0] == "1" and abs(float(w[1])) < 1, r)

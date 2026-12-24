@@ -208,15 +208,17 @@ void gb16_al_command(gb16_al_t *a, const char *c, double ea, double ee, double m
             state = 1;
             if (al_numbers(c + 1, v, 2) != 2 || v[0] < 0 || v[0] * AL_U > 2 * AL_PI + 1e-7 || fabs(v[1] * AL_U) > AL_PI / 2) err = "place not understood";
             else if (!a->have_model) err = "no pointing model yet";
-            else { a->ra = v[0] * AL_U; a->dec = v[1] * AL_U; a->have_star = 1; a->off[0] = a->off[1] = a->to[0] = a->to[1] = a->speed = 0; a->warned = 0; a->hold_ms = 0; a->start_ms = 0; a->refused = 0; a->want_goto = 1; }
+            else { a->ra = v[0] * AL_U; a->dec = v[1] * AL_U; a->have_star = 1; a->off[0] = a->off[1] = a->to[0] = a->to[1] = a->speed = 0; a->fast = 0; a->hold_ms = 0; a->start_ms = 0; a->refused = 0; a->want_goto = 1; }
             break;
         case 'O':
             state = 1;
             if (al_numbers(c + 1, v, 3) != 3 || fabs(v[0] * AL_U) > GB16_AL_OFFSET_MAX || fabs(v[1] * AL_U) > GB16_AL_OFFSET_MAX || v[2] <= 0) err = "offset out of range";
             else if (!a->have_star) err = "no star is being followed";
             else {
+                int32_t running = gb16_al_moving(a) && a->fast;
                 a->to[0] = v[0] * AL_U; a->to[1] = v[1] * AL_U; a->rate = v[2] * AL_U > GB16_AL_RATE_MAX ? GB16_AL_RATE_MAX : v[2] * AL_U;
-                if (a->rate > 0.1 * AL_D2R && !a->warned) { a->warned = 1; a->hold_ms = GB16_AL_WARN_MS; }
+                a->fast = a->rate > GB16_AL_SLOW;
+                if (a->fast && !running && gb16_al_moving(a)) { a->hold_ms = GB16_AL_WARN_MS; a->speed = 0; }
             }
             break;
         case 'X': state = 1; if (c[1]) { err = "unknown command"; break; } a->to[0] = a->off[0]; a->to[1] = a->off[1]; a->hold_ms = 0; a->speed = 0; break;
