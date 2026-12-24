@@ -155,7 +155,7 @@ Scripts are in `firmware/star_align/tests/`.
 | `check_sky.py` | 877 star places against Astropy: worst 1.0″ without refraction, 8.2″ with it. The limit was first set at 6″ and raised to 10″, the centring accuracy, after refraction exceeded it |
 | `run_sim.py 100`, `run_stress.py 100` | the two tables above; full output in `firmware/star_align/out/` |
 | `test_page.py` | the finished page with a simulated observer and telescope: 12 of 12 nights |
-| `test_chain.py 1 2 … 12` | the finished page, over a slow link that loses about 2 % of messages, to the telescope's own C and C++ code on a simulated mount: 12 of 12, each with a second night. Go-to landed 0.04′ to 0.24′ off over two runs. One earlier run of four on the same code had two failures whose messages were not kept; 56 of 56 have passed since, 12 of them with the PC heavily loaded, and the cause is not known |
+| `test_chain.py 1 2 … 12` | the finished page, over a slow link that loses about 2 % of messages, to the telescope's own C and C++ code on a simulated mount: 12 of 12, each with a second night. Go-to landed 0.04′ to 0.24′ off; a later run of 8 reached 0.32′. One earlier run of four on the same code had two failures whose messages were not kept; 56 of 56 have passed since, 12 of them with the PC heavily loaded, and the cause is not known |
 | `test_chain.py buttons` | 10 of 10: Stop pressed on the real page in a go-to, a sweep and an edge run; Resume after a blocked axis; not logged in: no movement, but Stop works |
 | `test_stops.py` | 18 of 18: stop, Resume, silent encoder, blocked axis, lost contact, altitude lock, Sun, north, first move after power-up, push by hand |
 | `test_align.c` | 46 of 46, telescope-side C code |

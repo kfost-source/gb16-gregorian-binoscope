@@ -263,5 +263,35 @@ To check on the real ESP32, before anybody relies on it:
 3. The factory record is read, and the label's password works in Safari and Chrome.
 4. Stop still answers while several phones are connected.
 
-Still open: `gb16OnStepCommand` (passes a command to the mount computer) is not written. The network page has a second password of its own, which
-is the maker's default until the credential work replaces it. Changing the settings password on the telescope is not possible yet.
+Changing the settings password on the telescope is not possible yet.
+
+## Link to the mount computer, and the network page's password (24 December 2026)
+
+**Result: both are written and pass their tests on a PC. Neither has been compiled for the ESP32 or the Teensy, or run over a real serial line.**
+
+**Link.** `gb16OnStepCommand` sends one star alignment command from the web server to the mount computer and brings back the answer. It passes on only
+an answer of the right form for that command. Anything cut off, late or left over from another command counts as no answer, and the page and the
+camera then ask again. So Stop is confirmed only when the mount computer has answered it.
+
+**Network page.** Smart Web Server ships it with the password "password", and one login there opens it for everybody. Now the unit's own password
+replaces it at the start and at every visit. Who is logged in to the telescope sees the page without a second login; nobody else does. The page refuses a
+new access point or update password under 12 characters or a known default, a home Wi-Fi password under 8, and any change of the settings password.
+
+Files: `gb16/gb16_link_sws_glue.cpp`, `gb16/gb16_link_onstepx_glue.cpp`, `gb16/gb16_network_sws_glue.cpp`.
+
+To install:
+
+- Smart Web Server: copy the two `_sws_glue` files, and call `gb16NetworkStart()` straight after `gb16LoginStart()`.
+- OnStepX: copy the other file, and put this first in `Telescope::command`: `if (gb16LinkCommand(reply, command, parameter, numericReply)) return true;`
+
+Check: `python firmware/test/test_link.py`, all pass. It includes whole go-tos from the camera through both ends of the link, with one command in 50 lost.
+
+To check on real hardware:
+
+1. Both programs compile with the new files.
+2. At the baud rate in use, no command fails for lack of time (limit 0.4 s), also while a go-to runs and a planetarium app is connected.
+3. Stop from a phone stops the motors while the mount is moving, and with the serial wire pulled out the page says there is no answer.
+4. After a cold start and after a settings reset, `/net.htm` does not accept "password".
+
+Still open: the access point must be started by `gb16WifiStart` and not by the server's own start-up, which still uses "password" for the Wi-Fi itself.
+Wi-Fi settings changed on the network page are stored, but `gb16WifiStart` does not read them: it uses the label's password and its own store.

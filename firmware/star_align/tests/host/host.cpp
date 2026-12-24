@@ -22,6 +22,7 @@ void gb16LoadFactoryRecord(gb16_fs_t *fs);
 // ---- the code under test, unchanged
 #include "gb16_onstepx_glue.cpp"
 #include "gb16_align_onstepx_glue.cpp"
+#include "gb16_link_onstepx_glue.cpp"
 
 // ---- the simulated mount --------------------------------------------------------------------------------------------------------
 static const double AS = DEG_TO_RAD / 3600;
@@ -77,8 +78,11 @@ void h_run(int ms) {                                                            
 // a frame as OnStepX's command buffer takes it: spaces dropped, 79 characters with ':' and '#'.  0 = no answer
 int h_frame(const char *in, char *out) {
   char f[80]; int n = 0; for (const char *c = in; *c; c++) { if (*c == ' ' || *c == '\r' || *c == '\n') continue; if (n > 78) return 0; f[n++] = *c; } f[n] = 0;
-  if (n < 5 || strncmp(f, ":XA", 3) || f[n - 1] != '#') return 0;
-  f[n - 1] = 0; char r[400]; gb16AlignCommand(f + 3, r, sizeof r); if (strlen(r) > 78) return -1; strcpy(out, r); return 1; }
+  if (n < 3 || f[0] != ':' || f[n - 1] != '#') return 0;
+  // then as OnStepX: two letters and the rest, a reply of 80, "0" or "1" without '#' unless the handler says otherwise
+  f[n - 1] = 0; char command[3] = {f[1], f[2], 0}; bool numeric = true; char r[400]; memset(r, 0x55, sizeof r); r[0] = 0;
+  if (!gb16LinkCommand(r, command, n > 4 ? f + 3 : "", &numeric) || numeric) return 0;
+  if (strlen(r) > 78 || r[80] != 0x55) return -1; strcpy(out, r); return 1; }
 void h_state(double *v) { v[0] = M.c[0]; v[1] = M.c[1]; v[2] = M.slewing ? 0 : (M.base[0] + M.trim[0]); v[3] = M.slewing ? 0 : (M.base[1] + M.trim[1]); v[4] = M.jd0 + now_ms / 86400000.0; v[5] = M.stops; v[6] = M.slewing; v[7] = tl[0].state + tl[1].state; }
 const char *h_report() { return M.report; }
 void h_stop() { gb16StopRequest(); gb16StopGotoAndTracking(); }

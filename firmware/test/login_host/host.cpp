@@ -1,8 +1,9 @@
-// host.cpp -- the web side of the telescope (three glue files, unchanged) on a PC, for ../test_login.py.  GPL-3.0-or-later
+// host.cpp -- the web side of the telescope (five glue files, unchanged) on a PC, for ../test_login.py.  GPL-3.0-or-later
 #include "Arduino.h"
 #include "WiFi.h"
 #include "WebServer.h"
 #include "Preferences.h"
+#include "src/lib/wifi/WifiManager.h"
 #include <random>
 #define GB16_FACTORY_NVS_PARTITION "fctry"
 #define GB16_FACTORY_NVS_NAMESPACE "factory"
@@ -13,11 +14,25 @@ std::map<std::string, std::string> NVS; WiFiStub WiFi; WebServer www;
 #include "gb16_sws_glue.cpp"
 #include "gb16_login_sws_glue.cpp"
 #include "gb16_align_sws_glue.cpp"
+#include "gb16_link_sws_glue.cpp"
+OnStepCmd onStep; WifiManager wifiManager; bool loginRequired = true;       // Smart Web Server's own
+#include "gb16_network_sws_glue.cpp"
 extern "C" { void gb16_hal_pin_write(int32_t, int32_t) {} int32_t gb16_hal_pin_read(int32_t) { return 0; } void gb16_hal_spi_delay(void) {} }   // the motor driver pins in gb16_misc.c, not used here
 static int64_t T = 0; static int moved = 0, (*onstep)(const char *, char *) = nullptr;
 int64_t esp_timer_get_time() { return T * 1000; }
 void esp_fill_random(void *p, size_t n) { static std::random_device r; for (size_t i = 0; i < n; i++) ((uint8_t *)p)[i] = (uint8_t)r(); }
-bool gb16OnStepCommand(const char *c, char *o, size_t) { return onstep && onstep(c, o); }
+static int raw = 0;                                        // 1: the test gives the characters on the line itself, else '#' is added here
+bool OnStepCmd::processCommand(const char *cmd, char *response, long) {
+  char line[400] = ""; response[0] = 0; if (!onstep || !onstep(cmd, line)) return false;
+  if (!raw) strcat(line, "#");
+  int n = 0; for (const char *p = line; *p; p++) { response[n++] = *p; if (n > 79) n = 79; response[n] = 0; if (*p == '#') break; }
+  return n > 0 && response[n - 1] == '#'; }
+static int stored = 0;
+static void netPage() {                                                     // as Network.cpp does it
+  String v = www.arg("login"); if (v.length() && !strcmp(wifiManager.settings.masterPassword, v.c_str())) loginRequired = false;
+  if (www.arg("logout").length()) loginRequired = true;
+  if (!loginRequired) for (const char *k : {"webpwd", "appwd", "stpwd", "otapwd"}) { v = www.arg(k); if (v.length()) stored++; if (!strcmp(k, "webpwd") && v.length()) snprintf(wifiManager.settings.masterPassword, 32, "%s", v.c_str()); }
+  moved++; www.send(200, "text/html", loginRequired ? "the maker's login" : "the network settings"); }
 static void split(const char *s, std::vector<std::pair<std::string, std::string>> &v) { v.clear(); while (*s) { const char *t = strchr(s, '\t'), *e = strchr(t, '\n'); v.push_back({std::string(s, t), std::string(t + 1, e)}); s = e + 1; } }
 #ifdef _WIN32
 #define X extern "C" __declspec(dllexport)
@@ -27,10 +42,17 @@ static void split(const char *s, std::vector<std::pair<std::string, std::string>
 X int h_boot(const char *web, int (*f)(const char *, char *), int early) {
   if (web) { NVS["fctry/factory/web"] = web; NVS["fctry/factory/psk"] = "PSK-FOR-THE-PC-TEST"; NVS["fctry/factory/ota"] = "OTA-FOR-THE-PC-TEST"; }
   onstep = f; int r = gb16WifiStart("PC");
-  for (const char *u : {"/", "/index.htm", "/mount.htm", "/mount-ajax-get.txt", "/net.htm"}) www.on(u, []() { moved++; www.send(200, "text/html", "a page of the Smart Web Server"); });
+  for (const char *u : {"/", "/index.htm", "/mount.htm", "/mount-ajax-get.txt"}) www.on(u, []() { moved++; www.send(200, "text/html", "a page of the Smart Web Server"); });
+  www.on("/net.htm", netPage);
   www.onNotFound([]() { moved++; www.send(404, "text/plain", ""); });
-  gb16AlignWebStart(); if (early) { gb16LoginStart(); www.begin(); } else { www.begin(); gb16LoginStart(); } return r; }
+  gb16AlignWebStart(); if (early) { gb16LoginStart(); gb16NetworkStart(); www.begin(); } else { www.begin(); gb16LoginStart(); gb16NetworkStart(); } return r; }
 X void h_time(double ms) { T = (int64_t)ms; }
+X void h_raw(int on) { raw = on; }
+X int h_stored() { return stored; }
+X int h_locked() { return loginRequired; }
+X const char *h_master() { return wifiManager.settings.masterPassword; }
+X void h_setmaster(const char *p) { snprintf(wifiManager.settings.masterPassword, 32, "%s", p); }
+X int h_link(const char *c, char *o, int n) { return gb16OnStepCommand(c, o, n); }
 X int h_moved() { return moved; }
 X int h_request(int m, const char *uri, const char *args, int keepArgs, const char *head, unsigned ip, char *hd, char *body, int *n) {
   www.m = (HTTPMethod)m; www.uri_ = uri; if (!keepArgs) split(args, www.args_); else { std::vector<std::pair<std::string, std::string>> a; split(args, a); www.args_.insert(www.args_.begin(), a.begin(), a.end()); }

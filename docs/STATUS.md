@@ -40,6 +40,8 @@ Corrected in December 2026 (details in [firmware/README.md](../firmware/README.m
 - The telescope's web pages had no login. Earlier versions of this page said the alignment page was behind the telescope's web login; that was
   wrong. Smart Web Server 2.11d asks for a password only on its network page. A login now stands in front of every page; without it only the
   login page, opening the alignment page (not its commands) and Stop work.
+- The network page had the maker's default password, and one login there opened it for everybody. The telescope's own login now covers it, and
+  weak new passwords are refused.
 
 Still open:
 
@@ -50,8 +52,13 @@ Still open:
   real star-matching program (ASTAP) or a Raspberry Pi.
 - Planetarium apps connect to the telescope without any login.
   Anyone who knows the telescope's Wi-Fi passphrase can still move it that way.
-- The login has not been compiled for the ESP32 or run on real hardware. `gb16OnStepCommand`, which passes a web page's command to the mount
-  computer, is not written. The network page still has the maker's default password, and the telescope's settings password cannot be changed yet.
+- Nothing has been compiled for the ESP32 or the Teensy. That includes the login, the network page fix and the link that passes a web page's
+  commands to the mount computer; the link has not run over a real serial line.
+- About 25 hardware functions for the Teensy are not written. They are declared at the top of
+  [host.cpp](../firmware/star_align/tests/host/host.cpp).
+- The Wi-Fi must be started by `gb16WifiStart`. The web server's own start-up would use the maker's "password" for the Wi-Fi itself.
+- Wi-Fi settings changed on the network page are stored but not used: `gb16WifiStart` does not read them. The settings password cannot be
+  changed yet.
 - The red-on-black alignment page has not been tried on a real phone or in the dark.
 - The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.
 

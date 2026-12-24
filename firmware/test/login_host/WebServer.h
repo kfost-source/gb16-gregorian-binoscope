@@ -21,6 +21,7 @@ public:
   void on(const char *u, std::function<void()> f) { pages[u] = f; } void onNotFound(std::function<void()> f) { none = f; }
   String uri() const { return uri_; } HTTPMethod method() const { return m; } NetworkClient &client() { return c; }
   String arg(const char *n) const { for (auto &a : args_) if (a.first == n) return a.second; return ""; }
+  int args() const { return (int)args_.size(); } String arg(int i) const { return args_[i].second; } String argName(int i) const { return args_[i].first; }
   String header(const char *n) const { for (auto &w : want) if (!strcasecmp(w.c_str(), n)) for (auto &h : all) if (!strcasecmp(h.first.c_str(), n)) return h.second; return ""; }
   void sendHeader(const String &n, const String &v) { sent.push_back({n, v}); }
   void send(int k, const char *t, const String &b) { code = k; type = t; body = b; }

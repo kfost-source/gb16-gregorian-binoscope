@@ -8,7 +8,7 @@
 #if GB16_STAR_ALIGN == ON
 extern WebServer www;                                    // the server object of Smart Web Server 2.11d
 bool gb16WebLoggedIn();                                  // gb16_login_sws_glue.cpp
-bool gb16OnStepCommand(const char *cmd, char *out, size_t n);   // still to be written: H-020, on onStep.processCommand
+bool gb16OnStepCommand(const char *cmd, char *out, size_t n);   // gb16_link_sws_glue.cpp
 
 static void alPage() { www.sendHeader("Content-Encoding", "gzip"); www.send_P(200, "text/html", (const char *)GB16_ALIGN_PAGE, GB16_ALIGN_PAGE_LEN); }
 static void alCmd() {

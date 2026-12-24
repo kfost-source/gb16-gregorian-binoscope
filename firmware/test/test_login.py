@@ -18,7 +18,7 @@ class Web:
     def __init__(s, d, pw, mount=None, early=0, port=0):
         f = tempfile.mktemp(".dll", dir=d); shutil.copy(os.path.join(d, "web.dll"), f); s.h = C.CDLL(f); s.h.h_time.argtypes = [C.c_double]; s.mount = mount; s.log = []; s.t = None; s.lock = threading.Lock(); s.before = lambda path: None
         def onstep(c, o):
-            c = c.decode()[3:-1]; s.log.append(c); r = s.mount(c) if s.mount else "K"
+            c = c.decode()[3:-1]; s.log.append(c); r = s.mount(c) if s.mount else "1,2,3,0,0,0" if c[:1] in ("S", "T", "O", "X") else "K"
             if r is None: return 0
             b = r.encode() + b"\0"; C.memmove(o, b, len(b)); return 1
         s.cb = s.CB(onstep); s.up = s.h.h_boot(pw.encode() if pw is not None else None, s.cb, early)
