@@ -57,7 +57,9 @@ telescope, a star centred by eye to 25″.
 3. Copy `config.example.json` to `config.json` and set the telescope's address and the folders.
 4. Set the password of the page: `python3 gb16_sky.py config.json password`. It asks for it twice; at least 12 characters. There is no default, and
    until it is set only Stop works. The same command replaces a forgotten password and logs every phone out.
-5. Start `python3 gb16_sky.py config.json`.
+5. Let the Pi log in to the telescope: with the telescope on and the Pi on its Wi-Fi, `python3 gb16_sky.py config.json telescope`. It asks for the
+   settings password on the telescope's label, tries it, and stores it only if the telescope accepts it.
+6. Start `python3 gb16_sky.py config.json`.
 
 More objects: `objects.csv` next to the program, one a line: name, right ascension in hours, declination in degrees (J2000).
 
@@ -76,16 +78,20 @@ simulated separately. Planets and the Moon are good to about 1′.
 ## Who can move the telescope
 
 - **Camera page:** the password above. Only a salted hash of it is kept, on the Pi. A wrong try takes a second, one at a time.
-- **Star alignment page:** the telescope's own web login. Stop works without it.
+- **The telescope's own pages, with the star alignment:** the settings password on the telescope's label. Stop works without it.
 - **Anyone may stop.** Someone on the Wi-Fi could therefore interrupt an observation, but not start a movement from these pages.
 - **Planetarium apps are not covered.** They connect to the telescope directly, by a protocol that has no login, so anyone who knows the Wi-Fi
   passphrase can still move the telescope with such an app. That passphrase is the real lock: give it only to people who may use the telescope.
 - The pages use plain HTTP, so on a shared network the password could be read in passing. On the telescope's own encrypted Wi-Fi an outsider cannot.
 
-The Pi itself also has to be logged in at the telescope (`headers` in `config.json`). How is still open, because the telescope's login function
-is one of those not yet written. Keep `config.json` and `password.json` out of any public copy.
+The Pi logs in to the telescope by itself, and again whenever the telescope was switched off or 12 hours have passed. For that it keeps the
+telescope's settings password in `telescope.key` in the photo folder. The file is readable, because the telescope wants the password itself: anyone who
+can log in to the Pi as the same user, or takes its memory card, has it. Keep `config.json`, `password.json` and `telescope.key` out of any public copy.
 
 ## Checks
+
+`python firmware/test/test_login.py`: all pass. The Pi's login against the telescope's own code: missing and wrong password, a telescope switched off and on,
+Stop during a login, and a whole go-to. That only the Pi's user can read `telescope.key` was not checked, because the test ran on Windows.
 
 `python firmware/sky_camera/tests/test_sky.py 100` (needs gcc, g++, numpy, pyerfa, astropy, pillow): all pass. It covers the sky arithmetic against Astropy, the page
 from calibration to go-to, the password, stop during a move with and without it, refusal of the Sun, and the table above. The built-in object list was compared with SIMBAD.

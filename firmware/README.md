@@ -26,6 +26,7 @@ programs on this machine. What was checked, and how, is in the last section.
 | `config/partitions_gb16.csv` | rev J: ESP32 flash layout, two OTA slots, otadata, factory NVS "fctry" (P3-FW-5/-6) |
 | `fixture/gen_unit_credentials.py` | rev J: per-unit credentials and factory-NVS input, written at the programming station (P3-FW-6) |
 | `star_align/`, `gb16/gb16_align*` | star alignment in place of a finder: phone page and telescope side; not yet switched on in `config/` (see `docs/Star_Alignment.md`) |
+| `gb16/gb16_login*` | the login in front of every page of the telescope (see "The telescope's login" below); tested on a PC only |
 | `sky_camera/` | go-to from photos of the sky, for the Raspberry Pi; simulated only, not yet run with a real camera (see [docs/Sky_Camera.md](../docs/Sky_Camera.md)) |
 
 ## The encoder's frame
@@ -231,3 +232,36 @@ continuous angle; both are tested. It must return false on a CRC error, the enco
 - A push backwards by hand while tracking still stops the motors, because the detector cannot tell a hand from an obstacle. Resume now switches
   them on again.
 - The risk assessment does not yet describe Resume or the encoder stop.
+
+## The telescope's login (24 December 2026)
+
+**Result: every web page of the telescope now asks for the unit's settings password. Tested on a PC against a stand-in for the ESP32's web
+server, not compiled for the ESP32.**
+
+Smart Web Server 2.11d asks for a password only on its network page. Its mount page starts a go-to for anybody on the Wi-Fi. So
+the check stands in front of all pages, not only the star alignment.
+
+- **Password:** the "settings password" on the unit's label, read from the factory record. It is not in the firmware. Without a proper one (missing,
+  under 12 characters, or the maker's default) nobody can log in.
+- **Without the login** only these work: the login itself, the star alignment page (its commands do not), and Stop (`H`). The login page has a Stop button.
+- **A login** lasts 12 hours, for 8 browsers at once; switching off ends all. After a wrong try that phone waits a second; others do not.
+- **Not covered:** planetarium apps on ports 9996 to 9999.
+
+Files: `gb16/gb16_login.c`, `gb16_login.h`, `gb16_login_sws_glue.cpp`, one line in `gb16_sws_glue.cpp`. `gb16_align_sws_glue.cpp` now uses `www`, the
+server's real name in Smart Web Server 2.11d.
+
+To install: copy these files into the Smart Web Server and call `gb16LoginStart()` straight after `www.begin()` in `SmartWebServer.ino`. Called before it,
+nobody can log in.
+
+Check: `python firmware/test/test_login.py`, all pass. It includes the camera computer logging in and doing a whole go-to through the login.
+
+To check on the real ESP32, before anybody relies on it:
+
+1. It compiles with arduino-esp32 3.3.8. Its `addMiddleware`, `collectHeaders` and `begin()` were read in the source, not run. That a request stops
+   when the check does not pass it on was assumed; that part of the source could not be read.
+2. Without a login, `/mount.htm`, `/mount-ajax-get.txt?goto=go`, `/net.htm` and an unknown address all answer 403, and `/gb16/align?c=H` stops the mount.
+3. The factory record is read, and the label's password works in Safari and Chrome.
+4. Stop still answers while several phones are connected.
+
+Still open: `gb16OnStepCommand` (passes a command to the mount computer) is not written. The network page has a second password of its own, which
+is the maker's default until the credential work replaces it. Changing the settings password on the telescope is not possible yet.

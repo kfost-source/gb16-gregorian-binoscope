@@ -6,3 +6,4 @@ __pycache__/
 ~$*
 firmware/sky_camera/config.json
 password.json
+telescope.key

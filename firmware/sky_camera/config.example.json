@@ -1,6 +1,5 @@
 {
   "telescope": "http://192.168.0.1",
-  "headers": {},
   "port": 8080,
   "folder": "/home/pi/sky",
   "photo": "sky.png",

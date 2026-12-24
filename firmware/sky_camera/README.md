@@ -7,7 +7,8 @@ Takes a photo of the sky, has ASTAP match its stars, and so tells the telescope 
 simulation, setting up the Raspberry Pi and what must be proven first: [docs/Sky_Camera.md](../../docs/Sky_Camera.md).
 
 The page has its own password, set on the Raspberry Pi with `python3 gb16_sky.py config.json password`. There is no default, and until one is
-set only Stop works. Never publish your `config.json` or `password.json`. Who can still move the telescope without it:
+set only Stop works. The Pi logs in to the telescope
+with the password stored by `python3 gb16_sky.py config.json telescope`. Never publish your `config.json`, `password.json` or `telescope.key`. Who can still move the telescope without it:
 [docs/Sky_Camera.md](../../docs/Sky_Camera.md#who-can-move-the-telescope).
 
 | File | What it is |

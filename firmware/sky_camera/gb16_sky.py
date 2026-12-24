@@ -1,6 +1,7 @@
 """gb16_sky.py -- the sky camera of the GB-16: takes a photo of the sky, finds where it is (ASTAP), and so tells the telescope where it points.
 
     python3 gb16_sky.py config.json password     sets the password of the page; nothing but Stop works before
+    python3 gb16_sky.py config.json telescope    lets this Pi log in to the telescope: asks for its settings password, once
     python3 gb16_sky.py config.json              serves a page on port 8080 for the phone
 
 What it does
@@ -11,7 +12,7 @@ What it does
              learns how the bracket bends.
 The motion itself is the telescope's: its Sun limit, altitude lock, warning and stop all stay in force (../gb16/gb16_align*).
 SPDX-License-Identifier: GPL-3.0-or-later"""
-import getpass, hashlib, hmac, http.cookies, http.server, json, math, os, re, secrets, subprocess, sys, threading, time, urllib.parse, urllib.request
+import contextlib, getpass, hashlib, hmac, http.client, http.cookies, http.server, json, math, os, re, secrets, subprocess, sys, threading, time, urllib.parse, urllib.request
 import erfa, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pointing as P
@@ -67,14 +68,49 @@ class Bore:
         w = np.diag([(s.px / 3600) ** 2, (s.px / 60) ** 2, (s.px / 60) ** 2]); return s.centre + np.array([1, math.cos(alt), math.sin(alt)]) @ np.linalg.solve(A.T @ A + w, A.T @ y)
 
 # ------------------------------------------------------------------------------------------------ telescope
-def http_wire(base, headers=None):
-    def send(c):
+class Key:
+    """the telescope's settings password.  The telescope wants the password itself, so it has to be kept readable: only this user of the Pi may read the file"""
+    def __init__(s, path): s.path = path
+    def read(s):
         try:
-            with urllib.request.urlopen(urllib.request.Request(base + "/gb16/align?c=" + urllib.parse.quote(c), headers=headers or {}), timeout=4) as r: return r.read().decode()
+            with open(s.path) as f: return f.read().strip() or None
+        except (OSError, ValueError): return None
+    def set(s, pw):
+        with contextlib.suppress(OSError): os.remove(s.path + ".new")      # an old one could have other rights
+        with os.fdopen(os.open(s.path + ".new", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as h: h.write(pw + "\n")
+        os.replace(s.path + ".new", s.path)
+class Stay(urllib.request.HTTPRedirectHandler):
+    def redirect_request(s, *a): return None                              # the password goes to the telescope's address and nowhere else
+class Wire:
+    """one command to the telescope -> its answer, or None: try again.  Logs in when the telescope asks for it (../gb16/gb16_login_sws_glue.cpp)"""
+    def __init__(s, base, key): s.base, s.key, s.token, s.one, s.net = base.rstrip("/"), key, "", threading.Lock(), urllib.request.build_opener(urllib.request.ProxyHandler({}), Stay)
+    def ask(s, path, headers, data=None): return s.net.open(urllib.request.Request(s.base + path, data=data, headers=headers), timeout=4)
+    def login(s, pw):
+        """-> None: try again"""
+        try:
+            with s.ask("/login", {"X-GB16-Password": pw}, b"") as r: t = http.cookies.SimpleCookie(r.headers.get("Set-Cookie", "")).get("gb16login")
         except urllib.error.HTTPError as e:
-            if e.code < 500: raise Trouble("the telescope did not accept the camera's login" if e.code == 403 else f"the telescope answered {e.code}")
-        except OSError: pass
-    return send
+            if e.code == 403: raise Trouble("the telescope refused its settings password. Set it again on the Pi: python3 gb16_sky.py config.json telescope")
+            if e.code == 429 or e.code >= 500: return None
+            raise Trouble(f"the telescope answered {e.code} to the login")
+        except (OSError, http.client.HTTPException): return None
+        if not t: raise Trouble("the telescope's answer to the login was garbled")
+        s.token = t.value; return True
+    def __call__(s, c):
+        used = s.token
+        try:
+            with s.ask("/gb16/align?c=" + urllib.parse.quote(c), {"Cookie": "gb16login=" + used} if used else {}) as r: return r.read().decode()
+        except urllib.error.HTTPError as e:
+            if e.code >= 500: return None
+            if e.code != 403: raise Trouble(f"the telescope answered {e.code}")
+        except (OSError, http.client.HTTPException): return None
+        if c == "H": return None                                           # Stop needs no login and never waits for one
+        with s.one:
+            if s.token == used:                                            # else another thread has just logged in
+                pw = s.key.read()
+                if not pw: raise Trouble("this Pi cannot log in to the telescope yet. On the Pi: python3 gb16_sky.py config.json telescope")
+                s.login(pw)
+        return None                                                        # the command is not sent from here: Stop may have been pressed meanwhile, and the caller looks
 class Telescope:
     """the commands of ../gb16/gb16_align.c: whole numbers of 1e-8 rad, no spaces.  Every command may safely arrive twice."""
     def __init__(s, wire, sleep=time.sleep): s.wire, s.sleep, s.place, s.halted = wire, sleep, None, False
@@ -294,11 +330,20 @@ def main(path, what=""):
         try: guard.set(a)
         except Trouble as e: sys.exit(f"{str(e)[0].upper()}{str(e)[1:]}. Nothing was changed.")
         return print("Set. Phones that were logged in have to log in again.")
+    wire = Wire(c["telescope"], Key(os.path.join(c["folder"], "telescope.key")))
+    if what == "telescope":
+        a = getpass.getpass("The telescope's settings password, from its label: ").strip()
+        try: good = a and a.isascii() and wire.login(a)
+        except Trouble: good = False
+        if good is None: sys.exit("The telescope did not answer. Switch it on, connect the Pi to its Wi-Fi and try again. Nothing was changed.")
+        if not good: sys.exit("The telescope did not accept that password. Nothing was changed.")
+        wire.key.set(a); return print("The telescope accepted it. This Pi now logs in by itself.")
     if what: sys.exit(__doc__)
+    if not wire.key.read(): print("This Pi cannot log in to the telescope yet: only Stop works. Set it up with: python3 gb16_sky.py", path, "telescope", flush=True)
     if not guard.read(): print("No password is set: only Stop works. Set one with: python3 gb16_sky.py", path, "password", flush=True)
     def save(r):
         with open(f + ".new", "w") as h: json.dump(r, h)
         os.replace(f + ".new", f)
-    sky = Sky(Telescope(http_wire(c["telescope"], c.get("headers"))), Camera(c), Bore([c["width"] / 2 + .5, c["height"] / 2 + .5], c["arcsec_per_pixel"], rec.get("bore", ())), rec, save)
+    sky = Sky(Telescope(wire), Camera(c), Bore([c["width"] / 2 + .5, c["height"] / 2 + .5], c["arcsec_per_pixel"], rec.get("bore", ())), rec, save)
     serve(App(sky, Objects()), c.get("port", 8080), guard).serve_forever()
 if __name__ == "__main__": main(*sys.argv[1:3])

@@ -12,6 +12,7 @@ extern "C" {
 
 static char apPsk[64], webPw[64], otaPw[64], staSsid[33], staPsk[64];
 static bool staByUser = false;
+const char *gb16WebPassword() { return webPw; }            // for gb16_login_sws_glue.cpp; empty until the factory record is read
 
 static bool loadFactory() {
   Preferences f;                                           // nvs partition GB16_FACTORY_NVS_PARTITION, namespace "factory"

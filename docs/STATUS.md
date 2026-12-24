@@ -37,6 +37,9 @@ Corrected in December 2026 (details in [firmware/README.md](../firmware/README.m
 - At the end of a fast move, or in a fast sweep, the stall detector could take the encoder's own small error for a blocked axis: about 1 in
   10,000 fast moves with the error assumed in the test. After the correction there were none in 300,000 simulated moves.
 - The alignment page had no Stop button, and its stop command did not end a go-to.
+- The telescope's web pages had no login. Earlier versions of this page said the alignment page was behind the telescope's web login; that was
+  wrong. Smart Web Server 2.11d asks for a password only on its network page. A login now stands in front of every page; without it only the
+  login page, opening the alignment page (not its commands) and Stop work.
 
 Still open:
 
@@ -45,9 +48,10 @@ Still open:
 - The risk assessment does not cover star alignment, the motors-on button or the stop when an encoder fails.
 - The sky camera's software ([Sky_Camera.md](Sky_Camera.md)) is untested on real hardware: it has not run with a real camera, real photos, the
   real star-matching program (ASTAP) or a Raspberry Pi.
-- The camera page has a password and the alignment page uses the telescope's web login, but planetarium apps connect without any login.
+- Planetarium apps connect to the telescope without any login.
   Anyone who knows the telescope's Wi-Fi passphrase can still move it that way.
-- The telescope's login function, and how the Raspberry Pi logs in to the telescope, are not written.
+- The login has not been compiled for the ESP32 or run on real hardware. `gb16OnStepCommand`, which passes a web page's command to the mount
+  computer, is not written. The network page still has the maker's default password, and the telescope's settings password cannot be changed yet.
 - The red-on-black alignment page has not been tried on a real phone or in the dark.
 - The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.
 
