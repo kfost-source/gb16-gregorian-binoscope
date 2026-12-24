@@ -79,7 +79,13 @@ careful taps on a phone, and would be no more accurate than one centred bright s
 6. **Refine.** Each next star is the one that reduces the whole-sky error most and is still sure to land in the field. The page
    shows the expected error after each star and says when to stop.
 
-Optional spoken prompts leave the eye at the eyepiece. The page is dark red to protect night vision.
+Optional spoken prompts leave the eye at the eyepiece; the speaker button turns them on or off, and turning them on repeats the
+last one. While a star is awaited, one large button is the main thing on the page, so it can be pressed without looking.
+
+The page draws only pure red on black, with no green or blue, to protect night vision, and the sun button has two dimmer steps.
+The phone's own bars, keyboard and pop-ups are outside its control: set the phone to dark mode, turn its brightness down and
+silence notifications. Lengthen the phone's screen timeout too: browsers let a page keep the screen on only over https, which the
+telescope's own page does not use. Vibration on a tap works on Android phones, not on iPhones.
 
 ## The pointing model
 
@@ -127,7 +133,7 @@ Rev M is released, so its two configuration files are unchanged. For the next re
    to the interface document and to `test_new_config_defines_for_icd`, which fails on any setting it does not list.
 2. Copy `firmware/gb16/gb16_align.*` and `gb16_align_onstepx_glue.cpp` into OnStepX. Call `gb16ObservedToMount` and
    `gb16MountToObserved` at the top of `observedPlaceToMount` and `mountToObservedPlace` in `Transform.cpp`.
-3. Copy `gb16_align_sws_glue.cpp` and `firmware/star_align/out/gb16_align_page.h` (45 kB of flash) into the Smart Web Server.
+3. Copy `gb16_align_sws_glue.cpp` and `firmware/star_align/out/gb16_align_page.h` (51 kB of flash) into the Smart Web Server.
    The page is then at `/align`.
 4. Write the hardware functions the project's code calls but nobody has written yet. They are listed at the top of
    `firmware/star_align/tests/host/host.cpp`, which stands in for them on the PC. Until they exist there is no firmware to compile,

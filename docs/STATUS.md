@@ -48,6 +48,7 @@ Still open:
 - The camera page has a password and the alignment page uses the telescope's web login, but planetarium apps connect without any login.
   Anyone who knows the telescope's Wi-Fi passphrase can still move it that way.
 - The telescope's login function, and how the Raspberry Pi logs in to the telescope, are not written.
+- The red-on-black alignment page has not been tried on a real phone or in the dark.
 - The board tests in [firmware/README.md](../firmware/README.md) must be done before the motors are powered.
 
 ## What is still needed before anyone builds one
