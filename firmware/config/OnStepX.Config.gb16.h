@@ -240,6 +240,11 @@
 #define GB16_ANVIL_INTERLOCK            ON
 #define GB16_ANVIL_PIN                   2      // board J20 pin 1 (pull-up 10k on the board); low = anvil fitted
 #define GB16_ANVIL_DEBOUNCE_MS          50      // 5 equal reads 10 ms apart; starts 'not fitted' at power-up (fail-safe)
+// Safety loop (26 December 2026, board change 2): 12 V through one normally-closed switch at each of the six cage clamps and one on the
+// red altitude lock, back on J20 pin 3.  Loop open = the board switches both mount drivers off by itself (OR gates in the enable lines);
+// the program also stops, keeps the motors off until Resume, and sounds the buzzer without end if the tube is not level.
+#define GB16_SAFETY_LOOP                ON
+#define GB16_LOOP_PIN                   11      // board net LOOP_OPEN: low = loop closed, high = open (10k pull-up on the board)
 // P5-SAF-3 (R10.3, REQ-SA-001): Sun exclusion
 #define GB16_SUN_EXCLUSION              ON      // refuse go-to within 15 deg of the Sun (target and path),
                                                // stop motion within 15 deg while tracking/guiding; override only by the per-power-cycle

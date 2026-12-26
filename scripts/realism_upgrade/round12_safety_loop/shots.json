@@ -1,0 +1,91 @@
+[
+ {
+  "name": "1_camera_cable_relief",
+  "focus": [
+   "PSC_Relief_*",
+   "PSC_QD_Camera_Plug",
+   "PSC_Camera_*"
+  ],
+  "dir": [
+   1.0,
+   0.0,
+   0.45
+  ],
+  "margin": 1.12,
+  "hide": [
+   "Field_*",
+   "Chair_*",
+   "Power_*",
+   "Fork_*"
+  ],
+  "lens": 80,
+  "fill": 32
+ },
+ {
+  "name": "2_red_lock_switch",
+  "focus": [
+   "Alt_ServiceLock",
+   "Alt_Lock_SwitchBlock"
+  ],
+  "dir": [
+   1.0,
+   -0.75,
+   -0.25
+  ],
+  "margin": 1.9,
+  "hide": [
+   "Field_*",
+   "Chair_*",
+   "Power_*",
+   "Cbl_Tube_Fork"
+  ],
+  "lens": 80,
+  "fill": 14
+ },
+ {
+  "name": "3_clamp_switch",
+  "focus": [
+   "Cage_Switch_Ring_1_L",
+   "Sw_CageClamp_1_L",
+   "Cage_Clamp_Bolt_1_L"
+  ],
+  "dir": [
+   0.75,
+   -0.75,
+   -0.35
+  ],
+  "margin": 1.25,
+  "hide": [
+   "Field_*",
+   "Chair_*",
+   "Power_*",
+   "Fork_*",
+   "Cage_Lug_L",
+   "Scr_Cage_Lug_*",
+   "Housing_Trim*"
+  ],
+  "lens": 80,
+  "fill": 40
+ },
+ {
+  "name": "4_whole",
+  "focus": [
+   "Tube_*",
+   "Fork_Arm_L",
+   "Housing_Shell"
+  ],
+  "dir": [
+   1.0,
+   -0.6,
+   0.25
+  ],
+  "margin": 1.02,
+  "hide": [
+   "Field_*",
+   "Chair_*",
+   "Power_*"
+  ],
+  "lens": 70,
+  "fill": 30
+ }
+]

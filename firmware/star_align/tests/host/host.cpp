@@ -58,7 +58,8 @@ bool gb16Weather(float *t, float *rh) { *t = 10; *rh = 50; return true; } bool g
 bool gb16FsPositionReached() { return true; } void gb16LoadRingLevels(int32_t *, int32_t *) {} void gb16SetParkAltAzIfUnset(double, double) {} void gb16LoadFactoryRecord(gb16_fs_t *) {}
 void gb16NvWrite(int, const void *p, size_t n) { memcpy(M.nv, p, n); M.nvn = n; } bool gb16NvRead(int, void *p, size_t n) { if (M.nvn != n) return false; memcpy(p, M.nv, n); return true; }
 void analogWrite(int, int) {} void pinMode(int, int) {} void digitalWrite(int, int) {} void digitalWriteFast(uint8_t, int) {} int digitalReadFast(uint8_t) { return 0; } void delayNanoseconds(int) {}
-int digitalRead(int pin) { return pin == GB16_ANVIL_PIN ? (M.locked ? HIGH : LOW) : LOW; } uint32_t millis() { return now_ms; }
+static bool loopOpen = false;
+int digitalRead(int pin) { return pin == GB16_LOOP_PIN ? (loopOpen ? HIGH : LOW) : pin == GB16_ANVIL_PIN ? (M.locked ? HIGH : LOW) : LOW; } uint32_t millis() { return now_ms; }
 
 extern "C" {
 void h_init(int seed, double jd, double lat, double lon, double az, double alt) {
@@ -90,5 +91,6 @@ double h_sounded() { double s = M.sounded; M.sounded = 0; return s; }           
 void h_stop() { gb16StopRequest(); gb16StopGotoAndTracking(); }
 void h_dead(int axis, int dead) { M.dead[axis - 1] = dead != 0; }
 void h_drive(float r) { gb16AxisSetBaseRate(1, r); }
+void h_loop(int open) { loopOpen = open != 0; } int h_on() { return M.on; }
 void h_fault(double slip, int locked) { M.slip = slip; M.locked = locked != 0; }
 }

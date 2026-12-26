@@ -80,6 +80,7 @@ FP_SIP3 = K.sip(3, "SIP-3_OKI-78SR", 10.4, 7.6, 16.5)
 FP_TSR = K.sip(3, "SIP-3_TSR-1", 11.7, 7.6, 10.2)
 FP_SOIC8 = K.soic(8)
 FP_SOT23 = K.sot23(3)
+FP_SOT235 = K.sot23(5)
 FP_SOT223 = K.custom("SOT-223", [(1, 0.0, 0.0, "rect", (1.0, 2.0), 0.0, True), (2, 2.3, 0.0, "rect", (1.0, 2.0), 0.0, True),
                                  (3, 4.6, 0.0, "rect", (1.0, 2.0), 0.0, True), (4, 2.3, 6.2, "rect", (3.3, 2.0), 0.0, True)], (-1.0, 1.3, 5.6, 4.9), 1.7)
 FP_DPAK = K.custom("TO-252_DPAK", [(1, 0.0, 0.0, "rect", (1.2, 2.2), 0.0, True), (3, 4.58, 0.0, "rect", (1.2, 2.2), 0.0, True),
@@ -194,7 +195,7 @@ B.net("TEENSY_VIN", f"{D_VIN}.K", "MOD1.VIN", f"{C_VIN}.1", volts=5.0)
 B.net("GND", f"{C_VIN}.2")
 B.net("GND", "MOD1.GND", "MOD1.GND_R", "MOD1.GND_R2")
 B.nc("MOD1.3V3", "MOD1.3V3_R")                    # the Teensy's own 3.3 V is not used on the board
-B.nc("MOD1.11")                                  # rev L: pin 2 is ANVIL_OK (D-029); pin 11 stays free (hardware SPI MOSI)
+# rev L: pin 2 is ANVIL_OK (D-029); pin 11 is LOOP_OPEN from board P1 change 2 (safety loop, end of "5 Ports")
 
 # ================================================================================================ 3 WI-FI AND ENCODERS
 S = "3 Wi-Fi and encoders"
@@ -279,7 +280,8 @@ for ref, name, jref, tp in AXES:
     B.net("GND", f"{ref}.GND", f"{ref}.GND2", f"{cv}.-")
     B.net("+3V3", f"{ref}.VIO")
     for sig in ("EN", "SDI", "SCK", "CS", "STEP", "DIR"):
-        B.net(f"{name}_{sig}", f"MOD1.{tp[sig]}", f"{ref}.{sig}")
+        # board change 2: the enable line of each mount driver passes through the OR gate of the safety loop ({name}_ENN)
+        B.net(f"{name}_{sig}", f"MOD1.{tp[sig]}", *([] if sig == "EN" else [f"{ref}.{sig}"]))
     B.net("TMC_SDO", f"{ref}.SDO")
     B.nc(f"{ref}.DCO")
     for ph in ("M1A", "M1B", "M2A", "M2B"):
@@ -513,11 +515,10 @@ S = "5 Ports"
 # active low: pulled up on the board, so an open switch, a missing anvil, an unplugged or broken lead all read "not fitted"
 # (fail-safe).  Same input circuit as the fine-stage home switches (Stage 3 practice, P3-ELE-3): 10k pull-up at the MCU pin,
 # 1k series resistor and 100 nF to ground (1.1 ms), 3.3 V suppressor on the lead side.  Debounced in the firmware (gb16_safety.c).
-B.add("J20", "anvil switch", FP_P3, {1: ("ANV", "passive", 3.6), 2: ("GND", "pwr_out"), 3: ("NC", "passive")}, sheet=S,
+B.add("J20", "anvil switch", FP_P3, {1: ("ANV", "passive", 3.6), 2: ("GND", "pwr_out"), 3: ("LOOP", "passive", 16)}, sheet=S,
       mpn="MCV 1,5/3-G-3,81 [HUMAN: Phoenix order no.]", maker="Phoenix Contact",
       note="rev L D-029: docking-anvil switch (Sw_AnvilPresent, normally open, closed = anvil fitted) on lead Cbl_AnvilSwitch; pin 1 switch, "
-           "pin 2 GND, pin 3 not connected; the only 3-way header on the board, so no other plug fits it (P5-PRD-2)")
-B.nc("J20.NC")
+           "pin 2 GND, pin 3 return of the 12 V safety loop (board change 2); the only 3-way header on the board, so no other plug fits it (P5-PRD-2)")
 R_ANV_PU, R_ANV_S, C_ANV = res("10k", S, "anvil", "ANVIL_OK pull-up: an open switch or lead reads 'anvil not fitted'"), \
     res("1k", S, "anvil", "series resistor, anvil-switch lead"), cap("100n", S, "anvil", note="with the 1k: 0.1 ms filter on the anvil-switch lead")
 B.net("ANVIL_OK", "MOD1.2", f"{R_ANV_PU}.1", f"{R_ANV_S}.1", f"{C_ANV}.1", volts=3.3)
@@ -527,6 +528,40 @@ B.net("GND", f"{C_ANV}.2", "J20.GND")
 D_ANV = tvs("ANVIL_J", T33, "docking-anvil switch line on the right-arm lead (rev L, D-029)")
 GROUP.setdefault("anvil", []).append(D_ANV)
 GROUP["prot"].remove(D_ANV) if D_ANV in GROUP.get("prot", []) else None
+# ================================================================================================ 4 MOTOR DRIVERS, board change 2
+# Safety loop (26 December 2026): the mount motors run only while the cage is clamped and the red altitude lock is out.
+# +12V_AUX leaves on J11.3, passes a 1 kohm resistor in the tube junction box, the six clamp switches (normally closed, forced open
+# when a clamp lets go), the altitude axis on the former J16.3 conductor, the lock switch in the left arm, and comes back on J20.3.
+# 2.2 kohm loads the loop with 3.7 mA (switch contacts need 1 mA); about 8 V there turns Q10 on and pulls LOOP_OPEN low.
+# LOOP_OPEN high (switch open, wire broken, plug out, short to ground, no 12 V) drives both OR gates high: DRV_ENN of the azimuth and
+# altitude drivers goes high whatever the mount computer or its program does.  The computer reads the same line on pin 11.
+S = "4 Motor drivers"
+R_LL = res("2k2", S, "loop", "load of the safety loop: 3.7 mA through the switch contacts")
+R_LG, R_LD = res("10k", S, "loop", "gate resistor, safety loop"), res("22k", S, "loop", "gate to ground: an open loop switches the transistor off")
+C_LG = cap("100n", S, "loop", note="with 10k and 22k: 0.7 ms filter")
+Q_LP = new("Q", "loop")
+B.add(Q_LP, "2N7002", FP_SOT23, {1: ("G", "in", 20), 2: ("S", "passive"), 3: ("D", "passive", 60)}, sheet=S, mpn="2N7002-7-F", maker="Diodes Inc.",
+      note="on while the safety loop is closed; its drain LOOP_OPEN is low then")
+R_LP = res("10k", S, "loop", "LOOP_OPEN pull-up: no loop current reads as open")
+B.net("LOOP_J", "J20.LOOP", f"{R_LL}.1", f"{R_LG}.1", volts=12.0)
+B.net("LOOP_G", f"{R_LG}.2", f"{R_LD}.1", f"{C_LG}.1", f"{Q_LP}.G", volts=8.0)
+B.net("LOOP_OPEN", f"{Q_LP}.D", f"{R_LP}.1", "MOD1.11", volts=3.3)
+B.net("+3V3", f"{R_LP}.2")
+B.net("GND", f"{R_LL}.2", f"{R_LD}.2", f"{C_LG}.2", f"{Q_LP}.S")
+D_LP = tvs("LOOP_J", T15, "return of the safety loop (board change 2)")
+GROUP["loop"].append(D_LP)
+GROUP["prot"].remove(D_LP) if D_LP in GROUP.get("prot", []) else None
+for name, ref in (("AZ", "DRV1"), ("ALT", "DRV2")):
+    u = new("U", "loop")
+    B.add(u, "74LVC1G32", FP_SOT235, {1: ("A", "in", 5.5), 2: ("B", "in", 5.5), 3: ("GND", "pwr_in"), 4: ("Y", "out"), 5: ("VCC", "pwr_in", 5.5)}, sheet=S,
+          mpn="SN74LVC1G32DBVR", maker="Texas Instruments", note=f"OR gate: the {name.lower()} motor driver is off when the computer says so OR the safety loop is open")
+    r, c_ = res("10k", S, "loop", "keeps the driver off if the gate is missing"), cap("100n", S, "loop")
+    B.net(f"{name}_EN", f"{u}.A")
+    B.net("LOOP_OPEN", f"{u}.B")
+    B.net(f"{name}_ENN", f"{u}.Y", f"{ref}.EN", f"{r}.1", volts=3.3)
+    B.net("+3V3", f"{u}.VCC", f"{r}.2", f"{c_}.1")
+    B.net("GND", f"{u}.GND", f"{c_}.2")
+B.load("+3V3", 0.001, "safety loop: pull-ups and two gates")
 # a connector pin that hands a supply on to a cable is not a source of that supply
 for ref_, part_ in B.parts.items():
     if ref_.startswith("J") and ref_ != "J1":
@@ -594,6 +629,8 @@ B.notes += ["Connectors: every pluggable connector is the top-entry type, so tha
             "clearance 0.2 mm; vias 0.8 / 0.4 mm.",
             "Rev L (D-029): J20 is the docking-anvil switch input ANVIL_OK (pin 1, active low, closed = anvil fitted; pin 2 GND). The switch "
             "carries only 0.33 mA: it needs gold-plated contacts for logic level [HUMAN part, CAD Sw_AnvilPresent].",
+            "Board change 2 (safety loop): J20 pin 3 takes the return of the 12 V loop through the six clamp switches and the red altitude lock; open loop = both "
+            "mount drivers off in hardware, latched off by the firmware until Resume. J16 pin 3 stays empty in the plug: its conductor carries the loop.",
             "Rev L (P5-PRD-2): fit the coding profiles and keys per the part notes before the first plug is mated.",
             "Rev L (P5-PRD-3): TP1..TP12 are bare pads for the bed-of-nails fixture FX-16; keep them free of conformal coat (mask them with the sockets)."]
 
@@ -689,6 +726,7 @@ pack((100.0, 102.0, 150.0, 106.5), GROUP["fs"])
 pack((130.0, 82.0, 139.5, 92.0), GROUP["acc"])
 pack((64.5, 0.8, 152.0, 7.6), GROUP["prot"])
 pack((140.5, 102.3, 151.0, 107.8), GROUP["anvil"], row_gap=2.0)   # rev L: the anvil-switch input parts beside J20
+pack((73.0, 41.0, 95.5, 58.0), GROUP["loop"])        # board change 2: safety loop, in the free field between the buzzer and the ESP32
 LOW_STRIP = 16.0                                    # nothing taller than 3 mm in the strip along the rear edge
 for p_ in B.parts.values():
     if B.body_box(p_)[1] < LOW_STRIP and p_.fp.height > 3.0:

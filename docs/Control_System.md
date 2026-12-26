@@ -450,7 +450,8 @@ Blender model showed it stopping light, and it was changed.
 | J6 pins 1 to 6 | altitude encoder | the encoder's own leads |
 | J2 pins 1 to 4 | power switch: contact, ring light | 4 × 0.25 mm² |
 | J11 pins 1 to 8 | tube: 12 V fans, fan return, 12 V heaters, M2 heater 1 return, M2 heater 2 return, 3.3 V, one-wire bus, 0 V | 8 × 0.14 mm² |
-| J16 pins 1 to 4 (rev J) | eyepiece heater straps: 12 V, return left, 12 V, return right | 4 × 0.14 mm², through the tube lead [harness: CAD workstream] |
+| J16 pins 1, 2, 4 | eyepiece heater straps: 12 V for both, return left, return right | 3 × 0.14 mm², through the tube lead [harness: CAD workstream] |
+| Tube lead, conductor formerly J16 pin 3 | safety loop back from the tube, through the red lock's switch in the left fork arm, to **J20 pin 3** (section 9). J16 pin 3 stays empty | 0.14 mm², then 2 × 0.25 mm² in the arm |
 | J17, J18 pins 1 to 6 (rev J) | fine-stage x, y actuators: phases 1B, 1A, 2A, 2B, home switch, 0 V | 12 conductors through the tube lead [harness: CAD workstream; trunnion hole and torsion, P3-FW-9] |
 | J12 | M12 accessory socket: switched 12 V, 1 A (own regulator from rev J) | 2 × 0.25 mm² |
 | J15 pins 1, 2 (rev J) | recessed Program push-button on the box wall | 2 × 0.25 mm² |
@@ -602,12 +603,30 @@ observer sees is now:
 - **Encoder failure.** If an axis encoder gives no good reading for 0.1 s, a go-to or a sweep stops with the motors
   still holding, and new go-tos are refused until the encoder answers again. Tracking goes on without the encoder
   correction, as before.
+- **Safety loop (26 December 2026).** Both motors are off unless all six cage clamps are closed and the red altitude lock is pulled right out. See below.
 - **Stop.** A Stop button is always at the top of the alignment page; it ends a go-to, a sweep and tracking.
 
 This is tested on a PC only (`firmware/test/test_motor_faults.py`, the released and corrected code side by side). There
 is still no loadable firmware: some hardware functions, among them `gb16ReadAxisEncoder`, are not written. The board
 tests to run before the motors are powered are at the end of `firmware/README.md`; the alignment page is described in
 `docs/Star_Alignment.md`.
+
+### Safety loop: cage clamps and red lock (December 2026, tested on a PC only)
+
+**Never tested on real hardware**, and `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers`, which switch the real drivers, are not written yet ([STATUS.md](STATUS.md#safety-read-this-before-using-the-design)).
+
+12 V from the tube's heater supply goes through a 1 kΩ resistor in the tube junction box, the three clamp switches on the left, the three on the right, the altitude
+axis, the lock switch in the left fork arm, and into J20 pin 3. On the board it feeds a 2.2 kΩ load (3.9 mA through the contacts) and holds a transistor on.
+
+| State | Board | Program (Teensy pin 11, read every 10 ms) |
+|---|---|---|
+| all closed | drivers may be enabled | motors on, if closed within 3 s of power-up; otherwise after Resume |
+| any switch open, wire broken, shorted to the frame or unplugged, no 12 V | two OR gates (U9, U10) hold both drivers' enable inputs off, whatever the program does | after 20 ms: motors off and latched, go-to and Resume refused, message on the page |
+| closed again | drivers may be enabled | stays off until Resume; nothing moves until the next go-to |
+
+With the enable input off, the TMC5160 drivers switch their outputs off. The worm drives lock themselves, so the tube stays where it is as long as the cage is on.
+More than 3° from level, or with the angle unknown, the buzzer sounds without a pause while the loop is open. It is a single channel, not a certified safety function. Test it at every
+assembly: open each clamp in turn and push the lock in.
 
 ## 10. Casters
 
@@ -622,7 +641,7 @@ Checked by computation or by the program named:
 |---|---|
 | Board, KiCad 10 design-rule check | 0 errors, 0 warnings, 0 unconnected pads, 0 footprint errors |
 | Board, footprints against KiCad's library | 120 of 120 agree in pin order; pads within 0.23 mm |
-| Circuit rule check | 120 parts, 103 nets, no finding |
+| Circuit rule check | 120 parts, 103 nets, no finding; with the safety loop (26 December 2026) 191 parts, 126 nets, no finding, and KiCad's design-rule check again 0 errors, 0 unconnected |
 | Encoder driver, against a model of the frame | 19 of 19 |
 | Firmware installing script, on stand-ins | 18 of 18 |
 | Pointing kernel | 36 of 36 checks against published examples |

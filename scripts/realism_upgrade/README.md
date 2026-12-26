@@ -111,6 +111,20 @@ the housing to the junction box; plugs seated; screws of the Raspberry Pi and co
 `mod_psc2.py` builds the parts, `apply_fc_gui.py` puts them into the FreeCAD model, `txt.py` updates the read-me text in the .blend, `chk.py` checks
 masses, balance and lost parts, `sweep.py` checks the tube against the mount over the tilt range, `shots2.json` lists the check pictures.
 
+## round10_handset_lead/
+
+26 December 2026: the hand controller's coiled lead connected at both ends (new socket and plug, beam hole moved, lead inside the beam re-ended). Set `GBW` to
+the gbx working folder. `mod_handset.py` builds the parts and checks their fit, `apply_fc_gui.py` and round 4's `apply_bl.py` put them into the models, `txt.py` updates
+the read-me text in the .blend, `chk.py` checks masses and lost parts, `five.py` and `rot.py` compare the two models and check the clearance in azimuth.
+
+## round11_cage_quick_release/
+
+26 December 2026: the carbon cage on six cam levers and two locating pins, self-connecting heater and camera leads, camera on a three-ball shoe with one hand
+knob, altitude service lock, rear balance bar. The scripts run in the gbx working folder (its path is written at the top of `chk.py`). `mod_cage.py` builds the parts in two halves
+(`GB_HALF=cage` and `GB_HALF=cam`), `run2.sh` puts them into both models (round 10's `apply_fc_gui.py`, the `apply_bl.py` here) and runs the checks: `chk.py` masses, balance and lost
+parts, `sweep.py` tilt range, `path.py` pulling the cage off, `ovl.py` overlaps, `cmp3.py` FreeCAD against Blender. `rt_cage.py` (ray trace) and `fe.py` (sag) are the
+alignment checks, `txt.py` updates the read-me text in the .blend, `pics.py` with `shots.json` renders the pictures in `renders/cage_quick_release_2026-12-26/`.
+
 ## round9_joints/
 
 `joints.py` writes `cad/out/Joints_revN.csv` from `Joints_revM.csv` and the parts dump of `round6_finder_removal/dump.py`, and reports parts that are

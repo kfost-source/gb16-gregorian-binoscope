@@ -10,6 +10,15 @@ eyepieces set at 45°.
 > firmware additions have never been compiled for the target boards, and the drawings are not a complete manufacturing set.
 > See [docs/STATUS.md](docs/STATUS.md) before relying on anything.
 
+> **Safety: read this before using the design.**
+>
+> - **The motor safety shutoff is untested on real hardware.** It is meant to switch both motors off when a clamp of the carbon cage is open or
+>   the red altitude lock is in. It has only been tested on a PC, and part of the firmware that switches the real motors is not written yet.
+> - **The lifting points fall short of the design's own rule:** 3.88 times the load, where the rule is 4.
+> - **The altitude clutch falls short in wet, gusty wind:** with the rear cover off, 1.44 times the load, where the rule is 1.5.
+>
+> The two margins are calculated, not measured. [More in docs/STATUS.md](docs/STATUS.md#safety-read-this-before-using-the-design).
+
 ## Download everything
 
 Paste this one line into Command Prompt, PowerShell or a Mac or Linux terminal, and press Enter:
@@ -40,7 +49,7 @@ If the files in `model/` are only about 1 KB each, Git LFS was missing. Install 
 | Eye spacing | 54 to 76 mm, one knob moves both eyepieces |
 | Mount | alt-azimuth fork, worm drives with slipping clutches, absolute encoder on each axis |
 | Controller | own board (KiCad), OnStepX and Smart Web Server with an added encoder driver |
-| Weight | 157.3 kg for the telescope and fork mount, calculated. This leaves out the base assembly (100.9 kg), eyepieces, observing chair and battery. With the base it is 258.7 kg, over the 250 kg design limit |
+| Weight | 159.0 kg for the telescope and fork mount, calculated. This leaves out the base assembly (100.9 kg), eyepieces, observing chair and battery. With the base it is 260.4 kg, over the 250 kg design limit |
 | Finding objects | no finder. A small camera on the tube is meant to work out the pointing from the stars (hardware designed, software tested in simulation only, never with a real camera: [Sky_Camera.md](docs/Sky_Camera.md)). The backup asks the observer which star group is in view (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
 
 ## How it works
@@ -65,6 +74,17 @@ in [verification/GB16_Optical_Verification.pdf](verification/GB16_Optical_Verifi
 | ![Plate-solving camera beside the left aperture](renders/camera.jpg) | ![Drives](renders/drives.jpg) |
 | ![Eyepiece tray under its dew hood](renders/tray.jpg) | ![Levelling feet on sloping ground, with the battery](renders/feet.jpg) |
 
+**Quick-release cage, designed 26 December 2026.** The carbon tubes, secondary mirrors and camera come off the white housing in one piece: six
+levers, no tools, two people. The red lock must be pushed in first, because without the cage the tube is heavy at the back and would swing.
+The motors cannot hold it; only the cage or the lock can.
+
+| | |
+|---|---|
+| ![The carbon cage fitted](renders/cage_fitted.jpg) | ![The cage coming off the white housing](renders/cage_coming_off.jpg) |
+| ![Camera power connector, apart: one half on the cage, one on the housing](renders/cage_connector_apart.jpg) | ![The red altitude lock with its switch](renders/red_lock.jpg) |
+| ![One clamp with part of its lug hidden, showing the switch](renders/clamp_switch.jpg) | ![Bend relief and clamp on the camera's cable](renders/camera_cable_relief.jpg) |
+| ![The hand controller plugged into its socket](renders/hand_controller.jpg) | |
+
 These are computer renders of the model in `model/`, set up at night on sloping grass. Soft lamps were added for the
 animation, close-ups and sections. The animation is sped up: the design turns at no more than 2° a second.
 
@@ -75,7 +95,7 @@ animation, close-ups and sections. The animation is sped up: the design turns at
 | [`model/`](model/) | the current Blender and FreeCAD models |
 | [`docs/`](docs/) | engineering documents; start with [Engineering_Summary.md](docs/Engineering_Summary.md) |
 | [`cad/`](cad/) | the FreeCAD scripts that generate the revision M instrument; its model, STEP file, parts list and fastener schedule are in `cad/out/`, with the current parts, screw and joints lists and mass budget (`*_revN.csv`) |
-| [`drawings/`](drawings/) | ten interface drawings (PDF), revision M; [`revN/`](drawings/revN/) has the ten sheets that are new or changed for the current model |
+| [`drawings/`](drawings/) | ten interface drawings (PDF), revision M; [`revN/`](drawings/revN/) has the ten sheets that are new or changed for the current model, except that they still show the old joint of the carbon cage |
 | [`electronics/`](electronics/) | the controller board: circuit and router scripts, KiCad project, manufacturing files |
 | [`firmware/`](firmware/) | encoder driver, motor protection, star alignment and settings for OnStepX and the Smart Web Server |
 | [`controls/`](controls/) | pointing kernel, its tests, and the go-to and tracking simulation |
@@ -90,7 +110,7 @@ Two states of the design are here, and they differ:
 
 - **Revision M** (17 December 2026) is the last fully checked design. The CAD scripts, STEP file, drawings, check results and most of
   the text in `docs/` describe it.
-- **The current model** (22 December 2026) is in `model/` and in the pictures above. [docs/Current_Model_Changes.md](docs/Current_Model_Changes.md)
+- **The current model** (26 December 2026) is in `model/` and in the pictures above. [docs/Current_Model_Changes.md](docs/Current_Model_Changes.md)
   lists what changed and what has not caught up. Its [parts list](cad/out/BOM_revN.csv) and [mass budget](cad/out/Mass_Budget_revN.csv) are
   called rev N.
 

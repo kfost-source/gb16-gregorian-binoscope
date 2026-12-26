@@ -22,6 +22,7 @@ class World:
         ms = 1798761600000 + seed * 37 % 360 * 864e5 + ((24 - lon / 15) % 24 + r.uniform(-1.5, 1.5)) * 36e5
         h.h_init(seed, (ms + s.clock) / 864e5 + 2440587.5, lat + site_off, lon + site_off, r.uniform(0, 6), 50 * D)
         s.roll = r.uniform(0, TAU); s.at = np.array([W / 2 + r.gauss(0, 40), HH / 2 + r.gauss(0, 40)]); s.b = [g(bend), g(bend), g(bend), g(bend)]; s.rest, s.noise, s.cloud = rest, noise, cloud; s.photos = s.lost = s.n = 0; s.t = 0.; s.key = None; s.longest = 0; s.shot = None
+        s.h.h_run(1000)                                       # the safety loop must be seen closed for 0.5 s before the motors come on
     def sleep(s, t): s.h.h_run(max(5, round(t * 200) * 5)); s.t += t
     def wire(s, c):
         s.sleep(.05); s.n += 1; k = s.r.random(); f = (":XA" + c + "#").encode(); s.longest = max(s.longest, len(f)); assert len(c) <= 72 and " " not in c
@@ -38,18 +39,18 @@ class World:
         if v[6] or s.key is None or abs(v[0] - s.kp[0]) + abs(v[1] - s.kp[1]) > .002: s.hy = [s.r.gauss(0, s.rest) * AS, s.r.gauss(0, s.rest) * AS]; s.kp = (v[0], v[1])   # rests a little differently after each move
         s.key = key; s.shot = s.tube(); s.sleep(.6)
     def solve(s, near=None):
-        s.sleep(1.5); ra, dec, alt, _ = s.shot
+        V = lambda a, d: np.array([math.cos(d) * math.cos(a), math.cos(d) * math.sin(a), math.sin(d)]); s.sleep(1.5); ra, dec, alt, _ = s.shot
         if s.r.random() < s.cloud: raise Q.Trouble("the photo could not be matched to the sky")
         if near: assert P.sep(near, (ra, dec)) < 12 * D
         # the pixel the telescope points at has moved with the bending of the bracket; the solution has noise
         x = s.at + np.array([s.b[0] * math.cos(alt) + s.b[1] * math.sin(alt) + s.hy[0], s.b[2] * math.cos(alt) + s.b[3] * math.sin(alt) + s.hy[1]]) / AS / PX + np.array([s.r.gauss(0, s.noise), s.r.gauss(0, s.noise)]) / PX
         crpix = np.array([W / 2 + .5, HH / 2 + .5])
-        for turn in range(12):                                              # closer to the pole than the pixel's distance from the middle, not every roll has a solution: take another
-            c, q = math.cos(s.roll + turn / 2), math.sin(s.roll + turn / 2); cd = np.array([[-c, q], [q, c]]) * PX / 3600; a, d = ra, dec
+        for turn in range(126):                                             # closer to the pole than the pixel's distance from the middle, not every roll has a solution: take another
+            c, q = math.cos(s.roll + turn / 20), math.sin(s.roll + turn / 20); cd = np.array([[-c, q], [q, c]]) * PX / 3600; a, d = ra, dec
             for _ in range(100):
                 pl = Q.Plate((a / D, d / D), crpix, cd); u = pl.sky(x)
                 if P.sep(u, (ra, dec)) < .05 * AS: return pl
-                a += .7 * P.wrap(ra - u[0]); d += .7 * (dec - u[1])
+                n = V(a, d) + .7 * (V(ra, dec) - V(*u)); a, d = math.atan2(n[1], n[0]) % TAU, math.atan2(n[2], math.hypot(n[0], n[1]))   # along the sky: works beside the pole too
         raise AssertionError("no photo position")
     def picture(s): return s.png
     png = b''

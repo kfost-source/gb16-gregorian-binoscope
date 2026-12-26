@@ -1,13 +1,13 @@
 """Joints list for the current model (rev N): cad/out/Joints_revM.csv with renamed, removed and changed parts put right, plus the joints of the parts
 added since. Rows where only one side of a pair touches name that side (from the measured gaps). Names without _L/_R stand for both sides, as in rev M. usage: joints.py <cur.json from round6 dump.py> <out.csv> [Joints_gaps_revN.csv]"""
 import csv, json, os, re, sys
-R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); C = json.load(open(sys.argv[1]))
+R = "C:/GB16"; C = json.load(open(sys.argv[1]))
 J = [[r[k] for k in ("kind", "part", "held to", "how")] for r in csv.DictReader(open(R + "/cad/out/Joints_revM.csv", encoding="utf-8"))]
 REN = dict(M1_Mirror="M1_Primary", M2_Mirror="M2_Secondary", M3_Mirror="M3_Tertiary", M4_Mirror="M4_Quaternary", M5_Mirror="M5_Diagonal", M6_Mirror="M6_Diagonal")
-DROP = re.compile(r"^(Finder_|Scr_Finder|Lbl_L18|Cbl_Tube_Tail|Tube_Conn_|Ctl_Modules|Ctl_Connectors|Ctl_Components|Tube_HarnessAllowance)")
+DROP = re.compile(r"^(Finder_|Scr_Finder|Lbl_L18|Cbl_Tube_Tail|Tube_Conn_|Ctl_Modules|Ctl_Connectors|Ctl_Components|Tube_HarnessAllowance|Scr_TubeFlange_)")
 GONE = {("Focuser_ClampPlunger", "Focuser_Drawtube"), ("Focuser_ClampLever", "Focuser_ClampPlunger"), ("Scr_Alt_Drive_PulleyMotor", "Alt_Drive_Motor"),
         ("Alt_Drive_Pulley_Motor", "Alt_Drive_Motor"), ("Scr_Az_Drive_PulleyMotor", "Az_Drive_Motor"), ("Az_Drive_Pulley_Motor", "Az_Drive_Motor"),
-        ("Cbl_AltMotor", "Alt_Drive_Motor"), ("Cbl_AzMotor", "Az_Drive_Motor"), ("Ctl_WeatherProbe", "Fork_CrossBeam"), ("Alt_TwistClip", "Cbl_Tube_Tail")} | {
+        ("Cbl_AltMotor", "Alt_Drive_Motor"), ("Cbl_AzMotor", "Az_Drive_Motor"), ("Ctl_WeatherProbe", "Fork_CrossBeam"), ("Alt_TwistClip", "Cbl_Tube_Tail"), ("Tube_RearFlange", "Housing_FrontPlate"), ("Cbl_Heater_Wires", "Cbl_Heater_Wall")} | {
         (f"Base_Caster_Wheel_{i}", f"Base_Caster_Fork_{i}") for i in "123"}
 out = []; old = 0
 for k, a, b, h in J:
@@ -41,8 +41,31 @@ add("fitted", "Focuser_Key", "Focuser_Base", "guide key"); add("slide", "Focuser
 # eye-spacing knob
 add("fitted", "IPD_Knob_Extension", "IPD_Knob", "slipped over the knob"); scr("Scr_IPD_KnobExtension", "IPD_Knob_Extension", "IPD_Shaft", "ISO 4762 - M3 x 25 - A2-70")
 # front
-add("seated", "Balance_Weight_Top", "Front_Bridge")
-for i in "12": scr("Scr_Balance_Top_" + i, "Balance_Weight_Top", "Front_Bridge", "ISO 4762 - M5 - A2-70, length to suit the bar")
+# quick-release joint of the carbon cage (round 11)
+for i, l in (("1", "Cage_Lug"), ("2", "Cage_Lug_Top"), ("3", "Cage_Lug_Bottom")):
+    c = "Cage_Clamp_"; add("bonded", "Cage_Pad_" + i, "Tube_RearFlange", "pressed and bonded into the ear"); add("seated", "Cage_Pad_" + i, l, "metal to metal, held by the clamp; faces lapped flat")
+    add("clamped", c + "Bolt_" + i, l, "T-head behind the lug, about 1.3 kN; a quarter turn frees it"); add("thread", c + "Lever_" + i, c + "Bolt_" + i, "M6, sets the clamp force; secured with thread locker")
+    add("seated", c + "Lever_" + i, c + "Plate_" + i, "cam on the contact plate"); add("seated", c + "Plate_" + i, c + "Spring_" + i, "on the disc springs"); add("seated", c + "Spring_" + i, "Tube_RearFlange", "in the ear")
+for q, ns in (("", "123"), ("_Top", "12"), ("_Bottom", "12")):
+    add("bonded", "Cage_Lug" + q, "Housing_Shell", "structural epoxy, with the screws")
+    for i in ns: scr("Scr_Cage_Lug" + q + "_" + i, "Cage_Lug" + q, "Housing_FrontPlate", "ISO 4762 - M5 x 40 - A2-70, into the edge of the plate")
+add("pressed", "Cage_LocatorPin", "Cage_Lug", "hardened 10 mm pin"); add("pressed", "Cage_Seat", "Tube_RearFlange", "pressed and bonded into the ear"); add("seated", "Cage_Seat", "Cage_LocatorPin", "notch on the left, flat on the right; carries the weight of the cage while clamping")
+add("bonded", "Cage_Seal", "Tube_RearFlange", "foam ring"); add("seated", "Cage_Seal", "Housing_FrontPlate", "foam, squeezed to 0.5 mm")
+for i in "12": scr("Scr_Cage_Contact_" + i, "Cage_Contact_Housing", "Housing_FrontPlate", "ISO 10642 - M3 x 10 - A2-70")
+add("bought", "Cage_Contact_Pins", "Cage_Contact_Housing", "spring contacts"); add("bonded", "Cage_Contact_Cage", "Tube", "inside the tube, outside the light"); add("seated", "Cage_Contact_Pins", "Cage_Contact_Cage", "touch when the cage is seated")
+add("clamped", "Cbl_Heater_Wall", "Cage_Contact_Housing", "wires soldered to the pins"); add("clamped", "Cbl_Heater_Tube", "Cage_Contact_Cage", "soldered"); add("clamped", "Cbl_Heater_Wires", "Cbl_Heater_Tube")
+add("slide", "Alt_ServiceLock", "Fork_Arm_L", "12 mm hole, ball detent, two positions")
+# safety loop (round 12)
+for i, l in (("1", "Cage_Lug"), ("2", "Cage_Lug_Top"), ("3", "Cage_Lug_Bottom")):
+    S = "Cage_Switch_"; add("slide", S + "Ring_" + i, l, "floating ring in the lug's pocket, 0.6 mm of travel; the T-head of the bolt pulls on it"); add("seated", S + "Spring_" + i, S + "Ring_" + i, "wave spring, pushes the ring onto the switch"); add("fitted", S + "Clip_" + i, l, "retaining ring in its groove")
+    add("seated", "Sw_CageClamp_" + i, l, "set with a shim"); scr("Scr_CageSwitch_" + i, "Sw_CageClamp_" + i, l, "2 x ISO 1207 - M2 x 8 - A2-70"); add("clamped", "Cbl_Loop", "Sw_CageClamp_" + i, "soldered to the switch's leads, sleeved")
+add("clamped", "Cbl_Loop", "Tube_JunctionBox"); add("clamped", "Cbl_Loop_L", "Cbl_Loop_R", "joined at the top, sleeved")
+add("seated", "Alt_Lock_SwitchBlock", "Fork_Arm_L"); add("slide", "Alt_ServiceLock", "Alt_Lock_SwitchBlock", "through the block")
+for i in "12": scr("Scr_AltLock_" + i, "Alt_Lock_SwitchBlock", "Fork_Arm_L", "ISO 4762 - M4 x 18 - A2-70")
+add("seated", "Sw_AltLock", "Alt_Lock_SwitchBlock"); scr("Scr_AltLockSwitch", "Alt_Lock_SwitchBlock", "Sw_AltLock", "2 x ISO 4766 - M2 x 10 - A2-70 set screws")
+add("clamped", "Cbl_LockSwitch", "Sw_AltLock", "moulded leads"); add("fitted", "Cbl_LockSwitch", "Fork_LockLeadGrommet"); add("fitted", "Fork_LockLeadGrommet", "Fork_Arm_L", "rubber grommet in a 7 mm hole")
+add("seated", "Balance_Weight_Rear", "Housing_Bulkhead")
+for i in "12": scr("Scr_Balance_Rear_" + i, "Balance_Weight_Rear", "Housing_Bulkhead", "ISO 4762 - M5 x 16 - A2-70")
 for x in ("Front_X", "Front_Y", "Rear_X", "Rear_Y"): add("bonded", f"TMD_{x}_Plate", "TMD_" + x, "rating plate")
 # rear cover
 for i in "123456":
@@ -53,8 +76,9 @@ add("bonded", "Rear_Cover_Gasket", "Rear_Cover", "foam strip on the edge"); add(
 for q in ("Front", "Inner", "Rear"): add("bonded", "Fork_CarbonInlay_" + q, "Fork_Arm", "carbon inlay")
 add("bonded", "Fork_Handset_Bumper", "Fork_Handset", "over-moulded"); add("bonded", "Fork_Handset_MagnetPlate", "Fork_Handset", "steel plate for the cradle's magnet")
 add("bought", "Fork_Handset_KeyLegends", "Fork_Handset", "print"); add("bought", "Fork_Handset_Display", "Fork_Handset_Screen", "picture on the screen")
-OPEN = "OPEN: drawn loose at both ends, 3.4 mm short of the hand controller and 34 mm short of Cbl_Handset (OI-122)"
-add("clamped", "Cbl_HandsetCoil", "Fork_Handset_Bumper", OPEN); add("clamped", "Cbl_HandsetCoil", "Cbl_Handset", OPEN)
+add("bonded", "Cbl_HandsetCoil", "Fork_Handset_Bumper", "moulded into the boot of the hand controller"); add("bonded", "Cbl_HandsetCoil", "Cbl_HandsetCoil_Plug", "plug moulded on the lead")
+add("thread", "Cbl_HandsetCoil_Plug", "Fork_HandsetPort", "M12 plug, hand tight"); add("fitted", "Fork_HandsetPort", "Fork_CrossBeam", "M12 panel socket in a 12.2 mm hole, nut inside the beam")
+add("clamped", "Cbl_Handset", "Fork_HandsetPort", "wires on the back of the socket")
 # controller
 B = "part of the controller board"
 for n in sorted(C):
@@ -94,8 +118,9 @@ for a, b in (("Label_Height", "Pier_LiftControl"), ("Label_IPD", "Bridge_Box"), 
              ("Logo_Fork", "Fork_CrossBeam"), ("Logo_Front", "Front_Bridge"), ("Logo_Top", "Housing_Shell"), ("Logo_Top_Sub", "Housing_Shell"), ("Az_ScaleTicks", "Az_ScaleRing")): add("bought", a, b, "engraving or print")
 # plate-solving camera
 P = "PSC_"
-add("seated", P + "Bracket", "Tube_FrontRing_L", "saddle on the ring")
-for i in "12": scr("Scr_PSC_Bracket_" + i, P + "Bracket", "Tube_FrontRing_L", "ISO 4762 - M4 x 16 - A2-70")
+add("seated", P + "Shoe", "Tube_FrontRing_L", "saddle on the ring")
+for i in "12": scr("Scr_PSC_Bracket_" + i, P + "Shoe", "Tube_FrontRing_L", "ISO 4762 - M4 x 12 - A2-70")
+add("bonded", P + "Shoe_Balls", P + "Shoe", "three 8 mm balls"); add("seated", P + "Bracket", P + "Shoe_Balls", "three grooves on three balls: comes back to the same direction"); add("thread", P + "Knob", P + "Shoe", "captive hand knob M6"); add("seated", P + "Knob", P + "Bracket")
 for i in "1234":
     s = P + "Standoff_" + i; add("seated", s, P + "Bracket", "6 mm spacer"); add("seated", P + "Camera_Board", s); add("screwed", "Scr_PSC_Camera_" + i, P + "Camera_Board", "head seat"); add("thread", "Scr_PSC_Camera_" + i, P + "Bracket", "ISO 7380 - M2.5 x 12 - A2-70, through the spacer")
     add("seated", P + "Pi_Board", P + "Pi_CaseBase"); add("screwed", "Scr_PSC_Pi_" + i, P + "Pi_Board", "head seat"); add("thread", "Scr_PSC_Pi_" + i, P + "Bracket", "ISO 7380 - M2.5 x 12 - A2-70, through the case base")
@@ -105,9 +130,16 @@ for a, b, h in (("Camera_Connector", "Camera_Board", "soldered"), ("Camera_Mount
 add("thread", P + "Camera_CSC", P + "Camera_Mount", "C-CS adapter ring"); add("thread", P + "Lens_Body", P + "Camera_CSC", "C mount"); add("thread", P + "LensHood", P + "Lens_Body", "30.5 mm filter thread")
 for i in "12": scr("Scr_PSC_ConvBox_" + i, P + "ConvBox_Base", P + "Bracket", "ISO 7380 - M2.5 x 8 - A2-70")
 add("bought", P + "ConvBox_Lid", P + "ConvBox_Base", "the box's own lid screws (not drawn)"); add("bonded", P + "Converter", P + "ConvBox_Base", "thermal pad")
-add("clamped", P + "Cbl_24V", P + "Converter", "soldered"); add("clamped", P + "Cbl_24V", P + "Gland"); add("clamped", P + "Cbl_24V", "Tube_JunctionBox"); add("clamped", P + "Cbl_24V", "Housing_Bulkhead", "through a 6 mm hole, sealed")
-add("clamped", P + "Gland", "Housing_Shell", "in its 12.2 mm hole, lock nut inside")
-for i in "123": add("bonded", P + "CableClip_" + i, "Tube_L", "adhesive pad"); add("clamped", P + "Cbl_24V", P + "CableClip_" + i)
+add("clamped", P + "QD_Camera_Socket", P + "ConvBox_Base", "panel socket, wires soldered to the converter"); add("fitted", P + "QD_Camera_Plug", P + "QD_Camera_Socket", "M8 snap-in, pulls off"); add("clamped", P + "Cbl_24V_Cam", P + "QD_Camera_Plug"); add("clamped", P + "Cbl_24V_Cam", P + "QD_Joint_Plug")
+add("fitted", P + "QD_Joint_Plug", P + "QD_Joint_Socket", "M8 snap-in, goes together and pulls apart with the cage"); add("clamped", P + "Cbl_24V", P + "QD_Joint_Socket"); add("clamped", P + "Cbl_24V", "Tube_JunctionBox"); add("clamped", P + "Cbl_24V", "Housing_Bulkhead", "through a 6 mm hole, sealed")
+add("seated", P + "Joint_Block", "Housing_Shell", "over the 12.2 mm hole of the lead, sealed")
+for i in "12":
+    scr("Scr_PSC_Joint_Block_" + i, "Housing_Shell", P + "Joint_Block", "ISO 4762 - M4 x 8 - A2-70, from inside the housing"); scr("Scr_PSC_Joint_Holder_" + i, P + "Joint_Holder", "Tube_RearFlange_L", "ISO 4762 - M3 x 14 - A2-70")
+add("seated", P + "Joint_Holder", "Tube_RearFlange_L"); add("fitted", P + "Joint_Bush", P + "Joint_Holder", "rubber bush"); add("fitted", P + "QD_Joint_Plug", P + "Joint_Bush", "held with 0.5 mm of give"); add("fitted", P + "QD_Joint_Socket", P + "Joint_Block", "screwed into the front of the block")
+add("bonded", P + "Relief_Base", "Tube_L", "3M VHB tape"); add("clamped", P + "Relief_Sleeve", P + "Relief_Base", "rubber sleeve"); add("clamped", P + "Cbl_24V_Cam", P + "Relief_Sleeve", "a pull on the cable ends here")
+for i in "12": scr("Scr_PSC_Relief_" + i, P + "Relief_Cap", P + "Relief_Base", "ISO 4762 - M3 x 10 - A2-70")
+add("clamped", P + "Relief_Cap", P + "Relief_Sleeve"); add("bonded", P + "Relief_Boot", P + "QD_Camera_Plug", "moulded on"); add("fitted", P + "Cbl_24V_Cam", P + "Relief_Boot"); add("bonded", P + "Relief_Ribbon", P + "Pi_CaseLid", "adhesive foam pad, 0.7 mm"); add("clamped", P + "Cbl_Ribbon", P + "Relief_Ribbon", "held flat")
+for i in "123": add("bonded", P + "CableClip_" + i, "Tube_L", "adhesive pad"); add("clamped", P + "Cbl_24V_Cam", P + "CableClip_" + i)
 add("clamped", P + "Cbl_5V", P + "Converter", "soldered"); add("clamped", P + "Cbl_5V", P + "Cbl_5V_Plug", "moulded on"); add("fitted", P + "Cbl_5V_Plug", P + "Pi_Ports", "USB-C plug in its socket")
 add("fitted", P + "Cbl_Ribbon", P + "Camera_Connector", "in its latch"); add("fitted", P + "Cbl_Ribbon", P + "Pi_Ports", "in the CAM connector's latch")
 seen = set(); res = []
@@ -122,7 +154,7 @@ if len(sys.argv) > 3:                                         # a part with one 
         for i, one in ((2, r[1]), (1, r[2])):
             a, b = inst(one), inst(r[i])
             if len(a) == 1 and len(b) == 2 and r[i] not in C:
-                v = [GAP.get((a[0], x) if i == 2 else (x, a[0]), 0) for x in b]
+                v = [GAP.get((a[0], x) if i == 2 else (x, a[0]), 99) for x in b]
                 if min(v) < 5 < max(v): r[i] = b[v.index(min(v))]; n += 1
     print("one side named in", n, "rows")
 miss = [r for r in res if not inst(r[1]) or not inst(r[2])]; print("carried", len(J) - old, "left out", old, "added", len(res) - len(J) + old, "total", len(res), "| names not in the model:", miss)

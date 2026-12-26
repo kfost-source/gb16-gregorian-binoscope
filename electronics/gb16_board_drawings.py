@@ -30,7 +30,7 @@ WHERE = {
     "J8": "GPS module (option)", "J9": "pressure, temperature and humidity probe outside the box (rev J)", "J11": "lead of the tube: fans, M2 heaters, temperature sensors",
     "J12": "switched 12 V, 1 A: accessory socket on the box", "J13": "wired handset (option)", "J14": "charging contacts of the handset cradle", "J15": "Program button on the box (rev J)",
     "J16": "eyepiece heater straps, through the tube lead (rev J)", "J17": "fine stage x: actuator and home switch (rev J)", "J18": "fine stage y: actuator and home switch (rev J)",
-    "J19": "lead to the Teensy's Program pad (rev J)", "J20": "docking-anvil switch on the right fork arm, ANVIL_OK (rev L, D-029)"}
+    "J19": "lead to the Teensy's Program pad (rev J)", "J20": "docking-anvil switch on the right fork arm, ANVIL_OK (rev L, D-029); pin 3: safety loop, cage clamps and red lock (December 2026)"}
 
 
 def sheet(title, n):

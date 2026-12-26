@@ -100,7 +100,8 @@ for n, p in sorted(C.items()):
         kind = "soft"
     elif re.search(r"Obj(Crown|Flint)|EyeLens|Prism_", n):
         kind = "optic"
-    elif std or re.search(r"(?i)spring|bush|pivot ball|guide rod|gland|receptacle|plug|contacts|insert, 24|band clamp|cable tie|bumper|knob, 35|rubber armour|Pololu|lens hood|cable clip|camera cable", note + " " + std):
+    elif n.startswith(("PSC_Relief_Base", "PSC_Relief_Cap", "PSC_Relief_Sleeve")): kind = "part"
+    elif std or re.search(r"(?i)spring|bush|pivot ball|guide rod|gland|receptacle|plug|contacts|insert, 24|band clamp|cable tie|bumper|knob, 35|rubber armour|Pololu|lens hood|cable clip|cam lever|snap-in|spring-contact|spring contacts|steel balls|camera cable|snap-action|retaining ring|grommet|bend-relief", note + " " + std):
         kind = "bought"
     else:
         kind = "part"
@@ -147,13 +148,16 @@ for fn, L, ex in (("BOM_revN.csv", ins, extra), ("BOM_Accessories_revN.csv", acc
         for r in ex: w.writerow([r[h] for h in hdr])
 # fastener totals: rev M totals (designations of the rev M fastener schedule), less what was removed, plus the fasteners added since
 tot = collections.Counter({r["designation"]: int(r["quantity for one instrument"]) for r in csv.DictReader(open(D + "cad/out/Fasteners_totals_revM.csv", encoding="utf-8"))})
+tot["ISO 4762 - M4 x 20 - A2-70"] -= 34                     # round 11: tube flange screws, now cam clamps
 tot["ISO 4762 - M4 x 10 - A2-70"] -= 2                      # red-dot finder screws (Scr_Finder_1/2), finder removed
 ADD = {"ISO 10642 - M4 x 10 - A2-70": ("Scr_WeatherShield", None), "ISO 10642 - M5 x 12 - A2-70": ("Scr_HubCap", None),
-       "ISO 4762 - M5 - A2-70, length to suit the balance bar": ("Scr_Balance_", None), "ISO 4762 - M3 x 25 - A2-70": ("Scr_IPD_KnobExtension", None),
-       "ISO 4762 - M4 x 16 - A2-70": ("Scr_PSC_Bracket", None), "ISO 7380 - M2.5 x 12 - A2-70": (("Scr_PSC_Camera", "Scr_PSC_Pi"), None),
+       "ISO 4762 - M5 x 16 - A2-70": ("Scr_Balance_Rear", None), "ISO 4762 - M5 x 40 - A2-70": ("Scr_Cage_Lug", None), "ISO 10642 - M3 x 10 - A2-70": ("Scr_Cage_Contact", None), "ISO 4762 - M3 x 25 - A2-70": ("Scr_IPD_KnobExtension", None),
+       "ISO 4762 - M4 x 12 - A2-70": ("Scr_PSC_Bracket", None), "ISO 4762 - M4 x 8 - A2-70": ("Scr_PSC_Joint_Block", None), "ISO 4762 - M3 x 14 - A2-70": ("Scr_PSC_Joint_Holder", None), "ISO 7380 - M2.5 x 12 - A2-70": (("Scr_PSC_Camera", "Scr_PSC_Pi"), None),
        "ISO 7380 - M2.5 x 8 - A2-70": ("Scr_PSC_ConvBox", None)}      # round 8: bracket on M4, Pi and converter-box screws drawn
 for k, (pre, _) in ADD.items():
     tot[k] += sum(1 for n in C if n.startswith(pre))
+tot["ISO 1207 - M2 x 8 - A2-70"] += 12; tot["ISO 4766 - M2 x 10 - A2-70"] += 2      # round 12: two per clamp switch, two for the lock switch (one solid pair each in the model)
+tot["ISO 4762 - M4 x 18 - A2-70"] += 2; tot["ISO 4762 - M3 x 10 - A2-70"] += 2       # round 12: lock switch block, camera cable clamp
 tot["ISO 7380 - M4 x 8 - A2-70 (dew hood handles, not drawn)"] += 4
 tot = {k: v for k, v in tot.items() if v}
 with open(os.path.join(OUT, "Fasteners_totals_revN.csv"), "w", encoding="utf-8", newline="") as fh:

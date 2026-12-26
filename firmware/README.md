@@ -233,6 +233,22 @@ continuous angle; both are tested. It must return false on a CRC error, the enco
   them on again.
 - Risk entries for Resume and the encoder stop are drafted, but no person has reviewed them.
 
+## Safety loop: cage clamps and red lock (26 December 2026)
+
+**Result: both motors are off while a clamp of the carbon cage is open or the red altitude lock is pushed in, and stay off until Resume. Tested on a PC only, not compiled for the Teensy, never tried on real hardware.** `gb16DisableBothMountDrivers` and
+`gb16EnableBothMountDrivers`, which switch the real drivers, are not written yet.
+
+`gb16/gb16_safety.c` (`gb16_loop_*`) reads the loop on pin 11 every 10 ms (`GB16_SAFETY_LOOP ON`, `GB16_LOOP_PIN 11`): open counts after 20 ms, closed after 0.5 s.
+The board's own logic takes the enable signal away from both drivers as well, without the program. The circuit and what the user sees are in [docs/Control_System.md](../docs/Control_System.md), section 9.
+
+| Check on the PC | Result |
+|---|---|
+| `python firmware/test/test_safety_loop.py`: the logic, the glue on the simulated mount, and the board's netlist | 23 of 23 |
+| `python firmware/star_align/tests/test_stops.py` and `test_chain.py buttons`, run again | 20 of 20, 10 of 10 |
+
+On the board, before the motors are powered: with each clamp switch, the lock switch and the plug opened in turn, measure that both drivers' enable pins go high with the Teensy
+**held in Program mode** too, so that the cut-off is seen to work without the program.
+
 ## The telescope's login (24 December 2026)
 
 **Result: every web page of the telescope now asks for the unit's settings password. Tested on a PC against a stand-in for the ESP32's web

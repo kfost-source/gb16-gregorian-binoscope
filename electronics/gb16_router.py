@@ -650,18 +650,133 @@ class Router:
         while queue:
             self.route_net(queue.popleft(), queue)
         self.failed = self.unrouted()
+        # what is left over gets further turns on the board as it stands, with the count of removals started afresh and the shortest-lived
+        # tracks made dearer to cross each time
+        global RIP_COST
+        keep, first_cost = (len(self.failed), list(self.records)), RIP_COST
+        for turn in range(int(os.environ.get("GB16_ROUTE_TURNS", "0"))):
+            if not self.failed:
+                break
+            self.net_rips, self.rips = {}, 0
+            RIP_COST = first_cost * (0.3, 1.0, 2.5, 0.6)[(turn + SEED) % 4]
+            queue = deque(sorted({n for n, _ in self.failed}, key=lambda n: (NID[n] * 7919 + (turn + 1) * 104729 * (SEED + 1)) % 97))
+            while queue:
+                self.route_net(queue.popleft(), queue)
+            self.failed = self.unrouted()
+            print(f"  turn {turn + 1}: {len(self.failed)} left ({', '.join(sorted({n for n, _ in self.failed}))}), {self.rips} removals, {time.time() - t0:.0f} s", flush=True)
+            if len(self.failed) <= keep[0]:
+                keep = (len(self.failed), list(self.records))
+        RIP_COST = first_cost
+        if keep[0] < len(self.failed):
+            self.records = keep[1]
+            for net in NETS:
+                self.reset_net(net)
+            self.redraw()
+            self.failed = self.unrouted()
         return time.time() - t0
+
+    def start_from(self, path):
+        """Take over the tracks of an earlier routes.json (GB16_ROUTE_FROM), so that a small change of the circuit leaves the rest of the
+        board as it was.  Copper of a net that is gone or that now runs too close to a pad is left out and routed afresh."""
+        old = json.load(open(path))
+        fixed = {(n, "FB".index(l), round(a[0], 3), round(a[1], 3), round(b[0], 3), round(b[1], 3)) for n, l, w, p in pre_routes()[0] for a, b in zip(p, p[1:])}
+        fvias = {(n, round(x, 3), round(y, 3)) for n, x, y, _, _ in pre_routes()[1]}
+        skip = set(filter(None, os.environ.get("GB16_ROUTE_AFRESH", "").split(",")))
+        kept = dropped = 0
+        # the old tracks were clean against the old parts, so only parts that carry no old net name need a look: GB16_ROUTE_NEW lists them
+        names = set(os.environ.get("GB16_ROUTE_NEW", "").split(","))
+        fresh = [((0,) if p["kind"] == "smd" else (0, 1), p["net"], p["x"], p["y"], p["w"] / 2, p["h"] / 2) for p in PADS if p["ref"] in names]
+        for net in NETS:
+            if net in skip:
+                continue
+            tr = [("FB".index(l), w, (x0, y0), (x1, y1)) for n, l, w, x0, y0, x1, y1 in old["tracks"] if n == net
+                  and (n, "FB".index(l), round(x0, 3), round(y0, 3), round(x1, 3), round(y1, 3)) not in fixed]
+            vi = [(x, y, p, d) for n, x, y, p, d in old["vias"] if n == net and (n, round(x, 3), round(y, 3)) not in fvias]
+            hits = lambda q, half, lays: any(nn != net and set(ly) & set(lays) and math.hypot(max(abs(q[0] - x) - hw, 0), max(abs(q[1] - y) - hh, 0)) < half + CL + SLACK
+                                             for ly, nn, x, y, hw, hh in fresh)
+            walk = lambda t: [(t[2][0] + (t[3][0] - t[2][0]) * k / 40, t[2][1] + (t[3][1] - t[2][1]) * k / 40) for k in range(41)]
+            n0 = len(tr) + len(vi)
+            tr = [t for t in tr if not any(hits(q, t[1] / 2, (t[0],)) for q in walk(t))]
+            vi = [v for v in vi if not hits(v[:2], v[2] / 2, (0, 1))]
+            if n0 > len(tr) + len(vi):
+                dropped += n0 - len(tr) - len(vi)
+                self.log.append(f"{net}: {n0 - len(tr) - len(vi)} old pieces of track taken up")
+            up = list(range(len(tr) + len(vi)))
+
+            def top(i):
+                while up[i] != i:
+                    i = up[i]
+                return i
+
+            def on(q, t):
+                (ax, ay), (bx, by) = t[2], t[3]
+                L2 = (bx - ax) ** 2 + (by - ay) ** 2
+                k = min(max(((q[0] - ax) * (bx - ax) + (q[1] - ay) * (by - ay)) / L2, 0), 1) if L2 else 0
+                return math.hypot(q[0] - ax - k * (bx - ax), q[1] - ay - k * (by - ay)) < 2e-3
+            for i, t in enumerate(tr):
+                for j, u in enumerate(tr):
+                    if j != i and t[0] == u[0] and (on(t[2], u) or on(t[3], u)):
+                        up[top(i)] = top(j)
+                for j, v in enumerate(vi):
+                    if on(v[:2], t):
+                        up[top(i)] = top(len(tr) + j)
+            for g in sorted({top(i) for i in range(len(up))}):
+                T = [t for i, t in enumerate(tr) if top(i) == g]
+                V = [v for i, v in enumerate(vi) if top(len(tr) + i) == g]
+                cells = []
+                for lay, w, a, b in T:
+                    n = max(int(math.hypot(b[0] - a[0], b[1] - a[1]) / G * 2), 1)
+                    for k in range(n + 1):
+                        c = CELL(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
+                        if not cells or cells[-1] != (lay, c):
+                            cells.append((lay, c))
+                pads = [k for k in self.pads_of[net] if any(lay in self.pad_cells[k][0] and abs(PADS[k]["x"] - q[0]) <= PADS[k]["w"] / 2
+                        and abs(PADS[k]["y"] - q[1]) <= PADS[k]["h"] / 2 for lay, w, a, b in T for q in (a, b))]
+                rec = dict(net=net, tracks=T, vias=V, cells=cells, start=None, end=None, plane=False, fixed=False, pads=pads, pts=[q for t in T for q in t[2:]] or [V[0][:2]])
+                self.records.append(rec)
+                self.draw(rec)
+                self.attach(rec)
+                kept += 1
+        print(f"taken over from {os.path.basename(path)}: {kept} pieces, {dropped} segments taken up, {len(self.unrouted())} connections to make", flush=True)
+
+    def prune(self, tracks, vias):
+        """Take away the loose ends that are left where old tracks were taken up."""
+        def on(q, t):
+            dx, dy = t[5] - t[3], t[6] - t[4]
+            L2 = dx * dx + dy * dy
+            k = min(max(((q[0] - t[3]) * dx + (q[1] - t[4]) * dy) / L2, 0), 1) if L2 else 0
+            return math.hypot(q[0] - t[3] - k * dx, q[1] - t[4] - k * dy) < max(t[2] / 2 - 0.02, 0.01)
+
+        def pad(net, q, lay):
+            return any(lay in self.pad_cells[k][0] and abs(PADS[k]["x"] - q[0]) <= PADS[k]["w"] / 2 and abs(PADS[k]["y"] - q[1]) <= PADS[k]["h"] / 2 for k in self.pads_of[net])
+        while True:
+            T, V = {}, {}
+            for t in tracks:
+                T.setdefault(t[0], []).append(t)
+            for v in vias:
+                V.setdefault(v[0], []).append(v)
+            ok = lambda t, q: (any(u is not t and u[1] == t[1] and on(q, u) for u in T[t[0]]) or pad(t[0], q, "FB".index(t[1]))
+                               or any(math.hypot(v[1] - q[0], v[2] - q[1]) < v[3] / 2 for v in V.get(t[0], [])))
+            t2 = [t for t in tracks if t[2] >= 1.9 or (ok(t, t[3:5]) and ok(t, t[5:7]))]
+            v2 = [v for v in vias if v[0] in self.plane or len({t[1] for t in T.get(v[0], []) if on(v[1:3], t)}) == 2]
+            if len(t2) == len(tracks) and len(v2) == len(vias):
+                return tracks, vias
+            tracks, vias = t2, v2
 
     def output(self):
         tracks = [(r["net"], "FB"[lay], w, round(a[0], 4), round(a[1], 4), round(b[0], 4), round(b[1], 4)) for r in self.records for lay, w, a, b in r["tracks"]]
         vias = [(r["net"], round(x, 4), round(y, 4), pad, drill) for r in self.records for x, y, pad, drill in r["vias"]]
+        if os.environ.get("GB16_ROUTE_FROM"):
+            tracks, vias = self.prune(tracks, vias)
         return tracks, vias
 
 
 def main():
     first, best = [], None
-    for attempt in range(1, 5):
+    for attempt in range(1, 2 if os.environ.get("GB16_ROUTE_TURNS") else 5):
         r = Router(order_first=first)
+        if os.environ.get("GB16_ROUTE_FROM"):
+            r.start_from(os.environ["GB16_ROUTE_FROM"])
         secs = r.run()
         nets_failed = sorted({n for n, _ in r.failed})
         tracks, vias = r.output()

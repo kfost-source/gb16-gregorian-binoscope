@@ -1,0 +1,9 @@
+[{"name":"1_cage_fitted","focus":["Tube_FrontRing_*","Housing_Shell"],"dir":[1.0,-0.9,0.5],"margin":0.72,"hide":["Field_*","Chair_*","Power_*"],"lens":60,"fill":28},
+{"name":"2_cage_coming_off","cage":0.40,"focus":["Tube_FrontRing_*","Housing_Shell"],"dir":[1.0,-0.9,0.5],"margin":0.72,"hide":["Field_*","Chair_*","Power_*"],"lens":60,"fill":28},
+{"name":"3_housing_joint_face","cage":3.0,"focus":["Housing_FrontPlate"],"dir":[0.45,-1.0,0.75],"margin":0.92,"hide":["Field_*","Chair_*","Power_*"],"lens":60,"fill":35},
+{"name":"4_clamp_and_connector_closed","focus":["Cage_Clamp_Lever_1_L","Cage_Lug_L","PSC_Joint_*"],"dir":[1.0,-0.45,0.3],"margin":1.25,"hide":["Field_*","Chair_*","Power_*","Fork_*"],"lens":80,"fill":35},
+{"name":"5_clamp_and_connector_apart","cage":0.07,"focus":["Cage_Clamp_Lever_1_L","Cage_Lug_L","PSC_Joint_*"],"dir":[1.0,-0.45,0.3],"margin":1.25,"hide":["Field_*","Chair_*","Power_*","Fork_*"],"lens":80,"fill":35},
+{"name":"6_camera_and_its_lead","focus":["PSC_Bracket","PSC_Joint_*","PSC_Camera_*"],"dir":[1.0,-0.35,0.05],"margin":0.95,"hide":["Field_*","Chair_*","Power_*","Fork_*"],"lens":70,"fill":30},
+{"name":"7_camera_lifted_off","cam":0.07,"focus":["PSC_Bracket","PSC_Shoe","PSC_Knob"],"dir":[0.55,-0.15,0.9],"margin":1.25,"hide":["Field_*","Chair_*","Power_*","Fork_*"],"lens":80,"fill":60},
+{"name":"8_connector_plugged_in","focus":["PSC_Joint_*","PSC_QD_Joint_*"],"dir":[1.0,-0.35,0.05],"margin":1.5,"hide":["Field_*","Chair_*","Power_*","Fork_*"],"lens":80,"fill":30},
+{"name":"9_connector_apart","cage":0.05,"focus":["PSC_Joint_*","PSC_QD_Joint_*"],"dir":[1.0,-0.35,0.05],"margin":1.4,"hide":["Field_*","Chair_*","Power_*","Fork_*"],"lens":80,"fill":30}]

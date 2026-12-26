@@ -33,7 +33,7 @@ bool gb16MountToObserved(double *z, double *a) {
 // 1800 arcsec/s.  H-020, two places: (1) gb16AxisTargetEncoderArcsec returns gb16AlignTargetArcsec's value when that returns true;
 // (2) Mount::update(), called once a second, must leave the rates to gb16AxisSetBaseRate while gb16AlignActive() is true, or it
 // would put its own tracking rate back in the middle of a sweep (axis1/axis2.setSynchronizedFrequency).
-void gb16StopAll(); bool gb16MotorsOff(); extern "C" int gb16ResumeRequest(); extern "C" void gb16StopRequest();
+void gb16StopAll(); bool gb16MotorsOff(); const char *gb16MotorsOffWhy(); extern "C" int gb16ResumeRequest(); extern "C" void gb16StopRequest();
 extern "C" int gb16GotoRequest(double ra, double dec, int coordsJ2000, int isPark, int source);                            // gb16_onstepx_glue.cpp
 bool gb16AlignActive() { return al.have_star && al.have_model && !al.want_goto && al.start_ms <= 0 && !gb16MountIsSlewing(); }
 bool gb16AlignTargetArcsec(int axis, float *arcsec) {
@@ -73,8 +73,8 @@ void gb16AlignEnd() {
 void gb16AlignCommand(const char *cmd, char *reply, int n) {
   double ea = 0, ee = 0; gb16_al_site_t s = alSite();
   if (cmd[0] == 'H' && !cmd[1]) { gb16StopRequest(); gb16StopAll(); al.refused = 0; snprintf(reply, n, "K"); return; }     // Stop button: everything stands still
-  if (cmd[0] == 'R' && !cmd[1]) { int r = gb16ResumeRequest(); al.refused = 0; snprintf(reply, n, r ? "Ean axis encoder does not answer; the motors stay off" : "K"); return; }
-  if (gb16MotorsOff() && strchr("STOX", cmd[0])) { snprintf(reply, n, "Ethe motors are off: something was in the way"); return; }
+  if (cmd[0] == 'R' && !cmd[1]) { int r = gb16ResumeRequest(); al.refused = 0; snprintf(reply, n, r == 2 ? "Ea cage clamp is open or the red lock is in; the motors stay off" : r ? "Ean axis encoder does not answer; the motors stay off" : "K"); return; }
+  if (gb16MotorsOff() && strchr("STOX", cmd[0])) { snprintf(reply, n, "Ethe motors are off: %s", gb16MotorsOffWhy()); return; }
   extern bool gb16AxisAngle(int axis, double *degrees);
   if (!gb16AxisAngle(1, &ea) || !gb16AxisAngle(2, &ee)) { snprintf(reply, n, "Ean axis encoder does not answer"); return; }
   if (!gb16TimeValid()) { snprintf(reply, n, "Ethe telescope has no date and time yet"); return; }

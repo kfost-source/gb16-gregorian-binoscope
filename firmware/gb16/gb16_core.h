@@ -211,6 +211,32 @@ int32_t gb16_anvil_poll(gb16_anvil_t *a, int32_t pin_level);
 float gb16_anvil_alt_rate(const gb16_anvil_t *a, float alt_rate);
 int32_t gb16_anvil_goto_allowed(const gb16_anvil_t *a, double alt_from_deg, double alt_to_deg);
 
+/* ------------------------------------------------------------------------------------------------ safety loop (26 December 2026)
+ * Board input LOOP_OPEN (Teensy pin 11): low = the 12 V loop is closed (all six cage clamps closed, red altitude lock pulled out, every
+ * wire and plug whole); high = open.  The board itself holds both motor drivers off while it is high (OR gates in the enable lines);
+ * this code stops the commands, keeps the motors off after the loop has closed again, and tells the user.
+ * Opening is taken after 2 equal reads (20 ms), closing after 50 (0.5 s).  Starts open and off.  A loop that is found closed right after
+ * power-up switches the motors on by itself; in every other case only a deliberate Resume does. */
+#define GB16_LOOP_OPEN_N         2
+#define GB16_LOOP_CLOSE_N        50
+#define GB16_LOOP_BOOT_N         300      /* 3 s of 10 ms polls */
+#define GB16_LOOP_NONE           0
+#define GB16_LOOP_OPENED         1
+#define GB16_LOOP_CLOSED         2        /* closed again: the motors stay off until Resume */
+#define GB16_LOOP_READY          3        /* found closed at power-up: motors may be switched on */
+#define GB16_LOOP_LOCK_ALT_DEG   3.0      /* the red lock goes in at 0 to 1 deg only: open further up = a clamp or a wire */
+typedef struct {
+    int32_t ok;              /* debounced: 1 = loop closed */
+    int32_t off;             /* 1 = motors held off by the loop, until gb16_loop_resume */
+    int32_t cnt;             /* reads in a row that disagree with ok */
+    int32_t polls;           /* since power-up, stops at GB16_LOOP_BOOT_N */
+    int32_t opens;           /* closed -> open transitions */
+} gb16_loop_t;
+void gb16_loop_init(gb16_loop_t *p);
+int32_t gb16_loop_poll(gb16_loop_t *p, int32_t pin_level);
+int32_t gb16_loop_resume(gb16_loop_t *p);                                  /* 0 = released, 1 = loop still open, stays off */
+int32_t gb16_loop_alarm(const gb16_loop_t *p, int32_t alt_known, double alt_deg);   /* 1 = keep the buzzer going: cage loose with the tube free */
+
 /* ------------------------------------------------------------------------------------------------ P5-SAF-8 pre-motion warning
  * A slew (go-to, park, home, or a move faster than guiding) started from a command channel (Wi-Fi app, web page, USB/serial
  * computer: LX200/Alpaca) starts only after GB16_REMOTE_SLEW_WARN_MS of buzzer.  Wired handset (ST4 buttons): at once. */

@@ -1,17 +1,37 @@
-router: 4571 track segments, 12830 mm; 578 vias; tracks taken up and relaid 75 times; connections not made: 0
-  +5V: one connection narrowed to 0.25 mm
-  FSX_M2B: one connection narrowed to 0.4 mm
-  +5V: one connection narrowed to 0.4 mm
-  AUX4_OUT: one connection narrowed to 0.25 mm
-  +24V: one connection narrowed to 0.4 mm
-  DEW1_OUT: one connection narrowed to 0.4 mm
+router: 5255 track segments, 13130 mm; 641 vias; tracks taken up and relaid 17 times; connections not made: 0
+  +3V3_EXT: 2 old pieces of track taken up
+  +5V: 2 old pieces of track taken up
+  ALT_STEP: 3 old pieces of track taken up
+  AUX4_PWM: 2 old pieces of track taken up
+  AZ_CS: 1 old pieces of track taken up
+  AZ_SDI: 1 old pieces of track taken up
+  AZ_STEP: 2 old pieces of track taken up
+  DEW3_OUT: 3 old pieces of track taken up
+  DEW3_PWM: 3 old pieces of track taken up
+  FAN_PWM: 2 old pieces of track taken up
+  GPS_RX: 2 old pieces of track taken up
+  ONEWIRE: 1 old pieces of track taken up
+  ST4_S_J: 1 old pieces of track taken up
+  +12V_AUX: one connection narrowed to 0.4 mm
+  +12V_AUX: one connection narrowed to 0.4 mm
   +12V_AUX: one connection narrowed to 0.25 mm
-  FSX_M1A: one connection narrowed to 0.4 mm
-  +24V: one connection narrowed to 0.25 mm
-  DEW1_OUT: one connection narrowed to 0.25 mm
-  FSX_M2A: one connection narrowed to 0.4 mm
-  +24V: one connection narrowed to 0.25 mm
-  FSY_M2A: one connection narrowed to 0.25 mm
-  +12V_ACC: one connection narrowed to 0.25 mm
-  FSY_M1A: one connection narrowed to 0.25 mm
-  FSY_M2A: one connection narrowed to 0.25 mm
+  +5V: one connection narrowed to 0.25 mm
+  +5V: one connection narrowed to 0.4 mm
+  +5V: one connection narrowed to 0.25 mm
+  CRADLE_5V: one connection narrowed to 0.25 mm
+  +12V_AUX: one connection narrowed to 0.25 mm
+  +5V: one connection narrowed to 0.4 mm
+  CRADLE_5V: one connection narrowed to 0.4 mm
+  DEW2_OUT: one connection narrowed to 0.4 mm
+  +12V_AUX: one connection narrowed to 0.4 mm
+  +24V: one connection narrowed to 1.0 mm
+  +5V: one connection narrowed to 0.4 mm
+  +24V: one connection narrowed to 1.0 mm
+  +12V_AUX: one connection narrowed to 0.25 mm
+  CRADLE_5V: one connection narrowed to 0.4 mm
+  +12V_AUX: one connection narrowed to 0.25 mm
+  +12V_AUX: one connection narrowed to 0.25 mm
+  +12V_FAN: one connection narrowed to 0.4 mm
+  +12V_AUX: one connection narrowed to 0.25 mm
+  +12V_AUX: one connection narrowed to 0.25 mm
+  +12V_AUX: one connection narrowed to 0.4 mm

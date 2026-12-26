@@ -1,6 +1,6 @@
 GB16_Controller_P1: library footprints against the footprints of the circuit script
 ==============================================================================
-178 parts; largest difference in pad position 0.225 mm
+191 parts; largest difference in pad position 0.225 mm
 
 J1    Terminal_1x02_P5.08      -> Connector_Phoenix_MSTB:PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical    turn 270  pads off by 0.000 mm
 F1    Fuseholder_5x20_PCB      -> Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open                 turn   0  pads off by 0.100 mm
@@ -182,3 +182,18 @@ R48   0805                     -> Resistor_SMD:R_0805_2012Metric                
 R49   0805                     -> Resistor_SMD:R_0805_2012Metric                                                     turn   0  pads off by 0.038 mm
 C30   0805                     -> Capacitor_SMD:C_0805_2012Metric                                                    turn   0  pads off by 0.000 mm
 D38   SOD-123                  -> Diode_SMD:D_SOD-123                                                                turn   0  pads off by 0.000 mm
+R50   0805                     -> Resistor_SMD:R_0805_2012Metric                                                     turn   0  pads off by 0.038 mm
+R51   0805                     -> Resistor_SMD:R_0805_2012Metric                                                     turn   0  pads off by 0.038 mm
+R52   0805                     -> Resistor_SMD:R_0805_2012Metric                                                     turn   0  pads off by 0.038 mm
+C31   0805                     -> Capacitor_SMD:C_0805_2012Metric                                                    turn   0  pads off by 0.000 mm
+Q12   SOT-23-3                 -> Package_TO_SOT_SMD:SOT-23-3                                                        turn  90  pads off by 0.083 mm
+R53   0805                     -> Resistor_SMD:R_0805_2012Metric                                                     turn   0  pads off by 0.038 mm
+D39   SOD-123                  -> Diode_SMD:D_SOD-123                                                                turn   0  pads off by 0.000 mm
+U9    SOT-23-5                 -> Package_TO_SOT_SMD:SOT-23-5                                                        turn  90  pads off by 0.195 mm  <-- CHECK
+        pad sizes (script -> library): 1: 0.6x1.1 -> 0.6x1.325; 2: 0.6x1.1 -> 0.6x1.325; 3: 0.6x1.1 -> 0.6x1.325; 4: 0.6x1.1 -> 0.6x1.325; 5: 0.6x1.1 -> 0.6x1.325
+R54   0805                     -> Resistor_SMD:R_0805_2012Metric                                                     turn   0  pads off by 0.038 mm
+C32   0805                     -> Capacitor_SMD:C_0805_2012Metric                                                    turn   0  pads off by 0.000 mm
+U10   SOT-23-5                 -> Package_TO_SOT_SMD:SOT-23-5                                                        turn  90  pads off by 0.195 mm  <-- CHECK
+        pad sizes (script -> library): 1: 0.6x1.1 -> 0.6x1.325; 2: 0.6x1.1 -> 0.6x1.325; 3: 0.6x1.1 -> 0.6x1.325; 4: 0.6x1.1 -> 0.6x1.325; 5: 0.6x1.1 -> 0.6x1.325
+R55   0805                     -> Resistor_SMD:R_0805_2012Metric                                                     turn   0  pads off by 0.038 mm
+C33   0805                     -> Capacitor_SMD:C_0805_2012Metric                                                    turn   0  pads off by 0.000 mm

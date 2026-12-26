@@ -245,3 +245,64 @@ int32_t gb16_tmc_ihold_irun(float irun_ma, float ihold_ma, float rsense_ohm, int
     if (iholddelay > 15) iholddelay = 15;
     return ih + ir * 256 + iholddelay * 65536;
 }
+
+/* ------------------------------------------------------------------------------------------------ safety loop: cage clamps + red altitude lock */
+void gb16_loop_init(gb16_loop_t *p)
+{
+    p->ok = 0;
+    p->off = 1;
+    p->cnt = 0;
+    p->polls = 0;
+    p->opens = 0;
+}
+
+/* One read of LOOP_OPEN (0 = closed).  Returns GB16_LOOP_... when something changed. */
+int32_t gb16_loop_poll(gb16_loop_t *p, int32_t pin_level)
+{
+    int32_t closed = (pin_level == 0) ? 1 : 0;
+    if (p->polls < GB16_LOOP_BOOT_N) {
+        p->polls = p->polls + 1;
+    }
+    if (closed == p->ok) {
+        p->cnt = 0;
+        return GB16_LOOP_NONE;
+    }
+    p->cnt = p->cnt + 1;
+    if (p->cnt < (closed ? GB16_LOOP_CLOSE_N : GB16_LOOP_OPEN_N)) {
+        return GB16_LOOP_NONE;
+    }
+    p->cnt = 0;
+    p->ok = closed;
+    if (!closed) {
+        p->off = 1;
+        p->opens = p->opens + 1;
+        return GB16_LOOP_OPENED;
+    }
+    if (p->opens == 0 && p->polls < GB16_LOOP_BOOT_N) {
+        p->off = 0;
+        return GB16_LOOP_READY;
+    }
+    return GB16_LOOP_CLOSED;
+}
+
+int32_t gb16_loop_resume(gb16_loop_t *p)
+{
+    if (!p->ok) {
+        return 1;
+    }
+    p->off = 0;
+    return 0;
+}
+
+/* The lock cannot be in when the tube stands away from level: then an open loop is a loose cage clamp (or a broken wire) with nothing
+ * but the friction clutch holding a tail-heavy tube.  Altitude not known: alarm. */
+int32_t gb16_loop_alarm(const gb16_loop_t *p, int32_t alt_known, double alt_deg)
+{
+    if (p->ok || (p->opens == 0 && p->polls < 100)) {        /* the first second after power-up is not a fault */
+        return 0;
+    }
+    if (!alt_known) {
+        return 1;
+    }
+    return (alt_deg > GB16_LOOP_LOCK_ALT_DEG || alt_deg < -GB16_LOOP_LOCK_ALT_DEG) ? 1 : 0;
+}

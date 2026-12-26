@@ -2,6 +2,26 @@
 
 **Nothing has been built.** There is no prototype, no measured performance and no certification. Everything is calculated.
 
+## Safety: read this before using the design
+
+- **The motor safety shutoff is untested on real hardware.** It is designed to switch both motors off when any of the six clamps of the carbon
+  cage is open, when the red altitude lock is pushed in, or when its wire breaks. Its logic was tested on a PC only. No switch, clamp or board
+  has been built, the firmware has not been compiled for the Teensy, and `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers`, the
+  functions that switch the real drivers, are not written yet. It has one channel, so a contact that sticks closed is not noticed, and it is
+  not a certified safety function. The sizes of the switches and springs are estimates.
+- **The shutoff does not hold the tube.** Without the cage the tube is about 150 N·m heavy at the back, and the clutch holds about 36 N·m. Only the
+  cage or the red lock holds it. Push the lock in before the cage comes off.
+- **Two calculated margins fall short of the design's own rules:**
+
+| Margin | Current model | Rule |
+|---|---|---|
+| Lifting points: two handles rated 185 kg each, tube 95.5 kg | **3.88** | 4 |
+| Altitude clutch, wet, in an 8 m/s gust, rear cover off | **1.44** | 1.5 |
+
+  With the rear cover on, the same clutch case is 1.50, so it only just meets the rule. Both wind figures assume a wind force factor of 1.2; a higher
+  real one would lower them. Nothing has been measured and no person has reviewed these figures.
+- **The drawings still show the old cage joint** with 34 screws, and the user manual has no text for taking the cage off.
+
 ## What has been checked, at revision M
 
 | Check | Result |
@@ -14,8 +34,8 @@
 | Calculated tip-over angle | 11.3° |
 | Calculated mass | 249.84 kg against a limit of 250 kg |
 
-**The current model** weighs 258.7 kg with its base, 9.5 kg more than revision M, so it does **not** meet the 250 kg limit as that was
-written. The weight now quoted, 157.3 kg, is the telescope and fork mount only: it leaves out the base assembly (100.9 kg), eyepieces,
+**The current model** weighs 260.4 kg with its base, 11.2 kg more than revision M, so it does **not** meet the 250 kg limit as that was
+written. The weight now quoted, 159.0 kg, is the telescope and fork mount only: it leaves out the base assembly (100.9 kg), eyepieces,
 observing chair and battery. Interference was
 re-checked for the changed parts only. Drive sizing, wind and tip-over were calculated again for the current model, but those records are internal and
 no person has reviewed them, so do not rely on the revision M figures above for the current model
@@ -50,9 +70,10 @@ Corrected in December 2026 (details in [firmware/README.md](../firmware/README.m
 
 Still open:
 
+- The safety shutoff has never run on real hardware (see the top of this page).
 - A push backwards by hand while tracking stops the motors, because the detector cannot tell a hand from an obstacle. "The way is clear:
   motors on" on the alignment page switches them on again.
-- Risk entries for star alignment, the motors-on button and the stop when an encoder fails are drafted, but no person has reviewed them.
+- Risk entries for star alignment, the motors-on button, the stop when an encoder fails and a loose cage are drafted, but no person has reviewed them.
 - The sky camera's software ([Sky_Camera.md](Sky_Camera.md)) is untested on real hardware: it has not run with a real camera, real photos, the
   real star-matching program (ASTAP) or a Raspberry Pi.
 - Planetarium apps connect to the telescope without any login.
@@ -73,9 +94,11 @@ Still open:
 
 - Firmware compiled and run on the real boards.
 - Mirror and eyepiece tolerances repeated with suppliers' real figures. The two sides must be bought as matched sets.
+- The lifting points and the altitude clutch brought up to their margins.
+- One cage clamp with its switch tried on the bench, then the whole shutoff on the real board, with the program halted too.
 - Load tests of the lifting handles, wind drag, clutch friction and pinch forces measured on hardware.
 - Tolerances and finishes on the made parts. The ten drawings cover the critical interfaces only.
-- About 9 kg taken out, or the weight limit rewritten to match the quoted weight.
+- About 10 kg taken out, or the weight limit rewritten to match the quoted weight.
 - The star alignment that replaces the finder, run on the real controllers, and the sky camera's software run with the real camera.
 - Drawings, fastener schedule and the remaining documents brought up to the current model
   ([Current_Model_Changes.md](Current_Model_Changes.md), section 5).

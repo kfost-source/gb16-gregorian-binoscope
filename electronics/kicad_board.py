@@ -45,7 +45,7 @@ KICAD = {
     "Terminal_1x02_P3.81": MCV.format(2), "Terminal_1x03_P3.81": MCV.format(3), "Terminal_1x04_P3.81": MCV.format(4), "Terminal_1x06_P3.81": MCV.format(6), "Terminal_1x08_P3.81": MCV.format(8),
     "Header_1x02_P2.54": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", "Header_1x04_P2.54": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical", "Header_1x05_P2.54": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
     "SIP-3_OKI-78SR": "Converter_DCDC:Converter_DCDC_Murata_OKI-78SR_Vertical", "SIP-3_TSR-1": "Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT", "SOIC-8": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-    "SOT-23-3": "Package_TO_SOT_SMD:SOT-23-3", "SOT-223": "Package_TO_SOT_SMD:SOT-223-3_TabPin2", "TO-252_DPAK": "Package_TO_SOT_SMD:TO-252-2",
+    "SOT-23-3": "Package_TO_SOT_SMD:SOT-23-3", "SOT-23-5": "Package_TO_SOT_SMD:SOT-23-5", "SOT-223": "Package_TO_SOT_SMD:SOT-223-3_TabPin2", "TO-252_DPAK": "Package_TO_SOT_SMD:TO-252-2",
     "Fuseholder_5x20_PCB": "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open",
     "CP_Radial_D12.5_P5.0": "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm", "CP_Radial_D8.0_P3.5": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
     "Buzzer_12mm_P7.6": "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
@@ -225,7 +225,7 @@ def build():
             tx, ty = mine["1"][0][0] - (x * math.cos(a) - y * math.sin(a)), mine["1"][0][1] - (x * math.sin(a) + y * math.cos(a))
         fp.SetReference(p["ref"])
         fp.SetValue(p["value"])
-        if p["footprint"] in ("0805", "1206", "1210", "SOD-123", "SMA", "SOT-23-3", "TestPoint_Pad_D1.5"):
+        if p["footprint"] in ("0805", "1206", "1210", "SOD-123", "SMA", "SOT-23-3", "SOT-23-5", "TestPoint_Pad_D1.5"):
             # small parts stand close together: their designators go on the assembly layer, at the middle of the part
             r = fp.Reference()
             r.SetLayer(pcbnew.F_Fab)

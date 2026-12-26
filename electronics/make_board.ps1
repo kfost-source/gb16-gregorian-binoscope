@@ -16,6 +16,9 @@ $prj = Join-Path $here "kicad"; $pcb = Join-Path $prj "GB16_Controller_P1.kicad_
 function Step($name, [scriptblock]$run) { Write-Host "== $name"; & $run; if ($LASTEXITCODE -ne 0) { throw "$name failed (exit $LASTEXITCODE)" } }
 Step "circuit" { & $py (Join-Path $here "gb16_controller.py") | Select-Object -Last 1 }
 Step "KiCad project" { $o = & $py (Join-Path $here "kicad_board.py") build; $o | Select-Object -First 3 }
+# The safety loop (December 2026) was added to a routed board: the router starts from the tracks of that board and lays only what changed.
+$env:GB16_ROUTE_FROM = Join-Path $prj "routes_before_safety_loop.json"; $env:GB16_ROUTE_NEW = "U9,U10,Q12,R50,R51,R52,R53,R54,R55,C31,C32,C33,D39"
+$env:GB16_ROUTE_AFRESH = "AZ_EN,ALT_EN"; $env:GB16_ROUTE_TURNS = "40"; $env:GB16_ROUTE_SEED = "3"
 Step "router" { & $py (Join-Path $here "gb16_router.py") }
 Step "tracks into the board" { & $py (Join-Path $here "kicad_board.py") route }
 Write-Host "== design-rule check"
