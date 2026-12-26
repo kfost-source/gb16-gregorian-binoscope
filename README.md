@@ -1,6 +1,6 @@
 # GB-16: a 16-inch twin-Gregorian binoscope
 
-![The GB-16](renders/hero.jpg)
+![The GB-16 turning through a full circle at night on a grass field](renders/hero.gif)
 
 The GB-16 is a design for a large binocular telescope: two complete 406 mm (16-inch) Gregorian telescopes in one body, one for each
 eye, on a motorised alt-azimuth fork and a lifting pier. The view is upright and correct-reading, through a pair of 1.25-inch
@@ -65,7 +65,8 @@ in [verification/GB16_Optical_Verification.pdf](verification/GB16_Optical_Verifi
 | ![Plate-solving camera beside the left aperture](renders/camera.jpg) | ![Drives](renders/drives.jpg) |
 | ![Eyepiece tray under its dew hood](renders/tray.jpg) | ![Levelling feet on sloping ground, with the battery](renders/feet.jpg) |
 
-These are computer renders of the model in `model/`, set up at night on sloping grass. Soft lamps were added for the close-ups and sections.
+These are computer renders of the model in `model/`, set up at night on sloping grass. Soft lamps were added for the
+animation, close-ups and sections. The animation is sped up: the design turns at no more than 2° a second.
 
 ## What is in this repository
 
