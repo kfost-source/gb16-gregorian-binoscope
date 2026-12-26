@@ -150,12 +150,11 @@ tot = collections.Counter({r["designation"]: int(r["quantity for one instrument"
 tot["ISO 4762 - M4 x 10 - A2-70"] -= 2                      # red-dot finder screws (Scr_Finder_1/2), finder removed
 ADD = {"ISO 10642 - M4 x 10 - A2-70": ("Scr_WeatherShield", None), "ISO 10642 - M5 x 12 - A2-70": ("Scr_HubCap", None),
        "ISO 4762 - M5 - A2-70, length to suit the balance bar": ("Scr_Balance_", None), "ISO 4762 - M3 x 25 - A2-70": ("Scr_IPD_KnobExtension", None),
-       "ISO 4762 - M5 x 20 - A2-70": ("Scr_PSC_Bracket", None), "ISO 7380 - M2.5 x 12 - A2-70": ("Scr_PSC_Camera", None)}
+       "ISO 4762 - M4 x 16 - A2-70": ("Scr_PSC_Bracket", None), "ISO 7380 - M2.5 x 12 - A2-70": (("Scr_PSC_Camera", "Scr_PSC_Pi"), None),
+       "ISO 7380 - M2.5 x 8 - A2-70": ("Scr_PSC_ConvBox", None)}      # round 8: bracket on M4, Pi and converter-box screws drawn
 for k, (pre, _) in ADD.items():
     tot[k] += sum(1 for n in C if n.startswith(pre))
 tot["ISO 7380 - M4 x 8 - A2-70 (dew hood handles, not drawn)"] += 4
-tot["ISO 7380 - M2.5 x 16 - A2-70 (Raspberry Pi 5 into the bracket, not drawn)"] += 4
-tot["ISO 7380 - M3 x 8 - A2-70 (converter box into the bracket, not drawn)"] += 2
 tot = {k: v for k, v in tot.items() if v}
 with open(os.path.join(OUT, "Fasteners_totals_revN.csv"), "w", encoding="utf-8", newline="") as fh:
     w = csv.writer(fh); w.writerow(["designation", "quantity for one instrument"])

@@ -231,7 +231,7 @@ continuous angle; both are tested. It must return false on a CRC error, the enco
 
 - A push backwards by hand while tracking still stops the motors, because the detector cannot tell a hand from an obstacle. Resume now switches
   them on again.
-- The risk assessment does not yet describe Resume or the encoder stop.
+- Risk entries for Resume and the encoder stop are drafted, but no person has reviewed them.
 
 ## The telescope's login (24 December 2026)
 

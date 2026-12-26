@@ -164,8 +164,8 @@ the bridge; a flap on each turret and a pleated seal between them keep the notch
 
 **Current model (December 2026):** quoted weight 157.3 kg, the telescope and fork mount with the plate-solving camera and
 without the base assembly (100.9 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
-focusers; the 2.3 kg in the tray are part of the base). With the base it is 258.6 kg, over the 250 kg limit as REQ-PD-007 is
-written. Tube with trunnions 98.8 kg; out of balance 0.10 N·m. The table below is the earlier breakdown; the current one, and where the extra mass
+focusers; the 2.3 kg in the tray are part of the base). With the base it is 258.7 kg, over the 250 kg limit as REQ-PD-007 is
+written. Tube with trunnions 98.8 kg; out of balance 0.16 N·m. The table below is the earlier breakdown; the current one, and where the extra mass
 comes from, is in `docs/Current_Model_Changes.md`, section 3.
 
 Every mass is volume times density of a CAD solid, or the catalogue mass of a bought part. Fasteners
@@ -192,7 +192,7 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
 - Size: 950 mm wide (1150 mm over the trunnion shafts, 1280 mm with the altitude clutch on the right
   trunnion and the encoder hub on the left), 480 mm high, 1425 mm from eyecups to front.
 - Finder: **none for the eye in the current model.** A plate-solving camera on the side of the left front ring
-  (Raspberry Pi Global Shutter Camera, Computar 25 mm f/1.4, Raspberry Pi 5 running ASTAP; 0.58 kg) is there to work out where the
+  (Raspberry Pi Global Shutter Camera, Computar 25 mm f/1.4, Raspberry Pi 5 running ASTAP; 0.60 kg) is there to work out where the
   telescope points from the stars it photographs. Its software has been tested in simulation only ([Sky_Camera.md](Sky_Camera.md)). Asking the observer which stars are in view is the backup
   (`docs/Star_Alignment.md`, `docs/Current_Model_Changes.md` section 1.1). The finder was removed in December 2026.
   Revision M had (P6-CX-1) a unit-power red-dot finder in a dovetail shoe on the top centre of the housing,

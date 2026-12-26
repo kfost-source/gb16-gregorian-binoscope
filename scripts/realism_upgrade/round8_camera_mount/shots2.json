@@ -1,0 +1,3 @@
+[{"name":"1_camera_on_ring","focus":["PSC_Bracket","PSC_Lens*","PSC_Pi_Case*"],"dir":[1,-0.6,0.5],"margin":1.5,"hide":["Field_*"],"fill":25},
+{"name":"2_cable_into_housing","focus":["PSC_Gland","PSC_CableClip_3"],"dir":[1,-0.5,-0.1],"margin":1.6,"hide":["Field_*","Fork_*","Alt_*","Cbl_Tube_Fork","Cbl_Alt*","Dowel*","Scr_Alt*"],"fill":12},
+{"name":"3_whole_telescope","focus":["Housing_Shell","PSC_*","Tube_L","Fork_Arm_*"],"dir":[1,-0.75,0.25],"margin":0.95,"hide":["Field_*","Chair_*","Power_*"],"fill":14}]

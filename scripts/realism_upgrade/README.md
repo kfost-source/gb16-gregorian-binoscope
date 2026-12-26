@@ -103,3 +103,15 @@ Hammond box, one machined bracket, leads, clips and a cable gland in the housing
 - `txt_bl.py`, `README_GB16_new.txt`: the read-me text inside the .blend.
 - The parts list comes from `round6_finder_removal/bom.py`, which now lists the camera products as bought units and writes
   the quoted weight (no base, chair, power station or eyepieces) at the end of `Mass_Budget_revN.csv`.
+
+## round8_camera_mount/
+
+26 December 2026: the camera package moved in 19 mm so that its bracket sits on the left front ring; its power lead runs through a gland in the side of
+the housing to the junction box; plugs seated; screws of the Raspberry Pi and converter box drawn. Set `GBW` to the gbx working folder.
+`mod_psc2.py` builds the parts, `apply_fc_gui.py` puts them into the FreeCAD model, `txt.py` updates the read-me text in the .blend, `chk.py` checks
+masses, balance and lost parts, `sweep.py` checks the tube against the mount over the tilt range, `shots2.json` lists the check pictures.
+
+## round9_joints/
+
+`joints.py` writes `cad/out/Joints_revN.csv` from `Joints_revM.csv` and the parts dump of `round6_finder_removal/dump.py`, and reports parts that are
+not tied in. `measure.py` (freecadcmd, on a copy of the model) measures the gap of every joint; results in `cad/out/Joints_gaps_revN.csv`.

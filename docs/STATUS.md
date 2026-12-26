@@ -14,11 +14,12 @@
 | Calculated tip-over angle | 11.3° |
 | Calculated mass | 249.84 kg against a limit of 250 kg |
 
-**The current model** weighs 258.6 kg with its base, 9.5 kg more than revision M, so it does **not** meet the 250 kg limit as that was
+**The current model** weighs 258.7 kg with its base, 9.5 kg more than revision M, so it does **not** meet the 250 kg limit as that was
 written. The weight now quoted, 157.3 kg, is the telescope and fork mount only: it leaves out the base assembly (100.9 kg), eyepieces,
 observing chair and battery. Interference was
-re-checked for the changed parts only. Drive sizing, wind and tip-over were not re-run
-([Current_Model_Changes.md](Current_Model_Changes.md)).
+re-checked for the changed parts only. Drive sizing, wind and tip-over were calculated again for the current model, but those records are internal and
+no person has reviewed them, so do not rely on the revision M figures above for the current model
+([Current_Model_Changes.md](Current_Model_Changes.md)). The camera bracket is drawn on assumed hole patterns and is not ready to be made.
 
 An internal review scored the design at revision M against 61 requirements: 15 pass, 37 at risk (they pass on paper but rest on an estimate or an
 untested assumption), 6 unverified and 3 fail. The failures are the gap between the two focus rings (7 mm, 15 mm wanted), the predicted
@@ -51,7 +52,7 @@ Still open:
 
 - A push backwards by hand while tracking stops the motors, because the detector cannot tell a hand from an obstacle. "The way is clear:
   motors on" on the alignment page switches them on again.
-- The risk assessment does not cover star alignment, the motors-on button or the stop when an encoder fails.
+- Risk entries for star alignment, the motors-on button and the stop when an encoder fails are drafted, but no person has reviewed them.
 - The sky camera's software ([Sky_Camera.md](Sky_Camera.md)) is untested on real hardware: it has not run with a real camera, real photos, the
   real star-matching program (ASTAP) or a Raspberry Pi.
 - Planetarium apps connect to the telescope without any login.

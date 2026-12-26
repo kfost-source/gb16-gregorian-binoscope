@@ -31,23 +31,23 @@ telescope,Finder,0.182,0,-0.182
 telescope,Fine_Stage_R,0.809,0.829,0.02
 telescope,Front_Bridge,3.556,3.854,0.298
 telescope,Handles,3.133,3.131,-0.002
-telescope,Housing,25.436,26.642,1.206
+telescope,Housing,25.436,26.64,1.204
 telescope,IPD_Slide,0.225,0.257,0.032
 telescope,Labels,0.008,0.007,-0.0
 telescope,LightPath,0,0.0,0.0
 telescope,M1_Cell,24.102,24.084,-0.018
 telescope,M2_Assembly,4.582,4.578,-0.004
 telescope,M3_Stage,0.804,0.804,-0.0
-telescope,Plate_Solver,0,0.576,0.576
+telescope,Plate_Solver,0,0.6,0.6
 telescope,Trunnions,6.506,6.506,-0.0
-telescope,Tube,10.02,10.018,-0.002
+telescope,Tube,10.02,10.017,-0.002
 telescope,Tube_Wiring,0.465,0.415,-0.05
-telescope,TOTAL,96.895,98.767,1.873
+telescope,TOTAL,96.895,98.789,1.894
 az,TOTAL,57.572,59.004,1.432
 base,TOTAL,94.706,100.877,6.171
 chair,TOTAL,0,18.362,18.362
 power,TOTAL,0,22.402,22.402
-headline,"Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)",,157.261,
+headline,"Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)",,157.283,
 left out,"Base assembly: pier, eyepiece tray and its eyepieces, base, casters, feet, supply",,100.877,
 left out,  of which the eyepieces and dust caps in the tray,,2.292,
 left out,Eyepieces in the two focusers,,0.51,

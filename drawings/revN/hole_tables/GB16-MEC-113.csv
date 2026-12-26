@@ -1,0 +1,5 @@
+part,dia_mm,axis_abs,X,Y,Z,depth_mm
+Balance_Weight_Top,5.5,"(0.0, 0.0, 1.0)",-45.0,-0.0,-3.38,6.76
+Balance_Weight_Top,5.5,"(0.0, 0.0, 1.0)",45.0,-0.0,-3.38,6.76
+Balance_Weight_Top,9.6,"(0.0, 0.0, 1.0)",-45.0,-0.0,-9.26,5.0
+Balance_Weight_Top,9.6,"(0.0, 0.0, 1.0)",45.0,-0.0,-9.26,5.0
