@@ -10,6 +10,23 @@ eyepieces set at 45°.
 > firmware additions have never been compiled for the target boards, and the drawings are not a complete manufacturing set.
 > See [docs/STATUS.md](docs/STATUS.md) before relying on anything.
 
+## Download everything
+
+Paste this one line into Command Prompt, PowerShell or a Mac or Linux terminal, and press Enter:
+
+```
+git clone https://github.com/kfost-source/gb16-gregorian-binoscope.git
+```
+
+It makes a folder called `gb16-gregorian-binoscope`, inside the folder you are in, with every file of the project. The download is
+about 260 MB and takes about 550 MB on disk.
+
+You need [Git](https://git-scm.com/downloads) and [Git LFS](https://git-lfs.com), which fetches the two large 3D models. Git for
+Windows normally includes Git LFS. On a Mac or Linux, install both, then run `git lfs install` once before you clone.
+
+If the files in `model/` are only about 1 KB each, Git LFS was missing. Install it, open the project folder in the terminal, and run
+`git lfs install`, then `git lfs pull`.
+
 ## At a glance
 
 | | |
@@ -88,9 +105,6 @@ python firmware/test/test_apply.py
 ```
 
 [docs/REBUILD.md](docs/REBUILD.md) covers rebuilding the CAD model, the board and the optical report.
-
-**Getting the big files:** the Blender and FreeCAD files in `model/` are stored with Git LFS. Install [Git LFS](https://git-lfs.com)
-before cloning, or open the file on GitHub and press the download button.
 
 ## Safety
 
