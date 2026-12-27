@@ -29,7 +29,7 @@
 // A prototype Teensy 4.1 (DVJ6B) runs the same build.
 #define PINMAP                        MaxPCB4
 #define SERIAL_B_BAUD_DEFAULT        9600      // link to the ESP32 module; the Smart Web Server raises it after connecting
-#define STATUS_LED                     ON      // the ring of the power switch: red from rev J (EAO 82-6151.2114), off in reset
+#define STATUS_LED                    OFF      // driven by the fork (pin 23, gb16Loop100ms), not by OnStepX: the ring of the power switch: red from rev J (EAO 82-6151.2114), off in reset
 #define WEATHER               BME280_0x76      // probe on J9, OUTSIDE the box from rev J (P3-ELE-1); first article: 0x76 or 0x77
 #define LIMIT_SENSE                   OFF      // rev J: no limit input any more (pin 9 drives eyepiece heater 1)
 #define AXIS1_SENSE_HOME              OFF      // rev J: no home inputs (pins 21, 22 reused); absolute encoders need none
@@ -70,6 +70,8 @@
 #define ST4_INTERFACE                  ON      // wired handset on J13 (rev M, D-033: industrial wired pendant, no radio, no battery)
 #define ST4_HAND_CONTROL               ON
 #define TRACK_AUTOSTART                ON
+#define LIMIT_HORIZON                   0      // degrees of altitude in which go-tos are accepted; OnStepX's own values are -10 and 80
+#define LIMIT_OVERHEAD                 90      // [HUMAN: they are only the values at first start; :Sh# and :So# change them]
 #define SLEW_RATE_BASE_DESIRED        2.0      // deg/s; OnStepX lets the user set half to twice this, but rev M (D-031, P6-DEC-1) caps every
                                                // slew at GB16_SLEW_RATE_MAX_DEGS below (supersedes the 'no slew cap' part of D-018)
 #define GB16_SLEW_RATE_MAX_DEGS       2.0      // rev M (D-031): REQ-EL-004 contact force <= 150 N at the eyepiece end (141 N) and the fork
@@ -89,23 +91,24 @@
                                                // (P4-ICD-OI-09: a FAN_PWM wire needs a J11 pin -- board decision P4-ELE-3, not made)
 #define FEATURE1_NAME              "Fans"
 #define FEATURE1_PIN                   24
-#define FEATURE2_PURPOSE       DEW_HEATER      // secondary mirror, left
+#define FEATURE2_PURPOSE              OFF      // heater, switched by the fork: secondary mirror, left
 #define FEATURE2_NAME           "M2 left"
 #define FEATURE2_PIN                   25
 #define FEATURE2_TEMP                 OFF      // first article: serial number of the DS18B20 on the back of the left M2 (P3-ELE-1)
-#define FEATURE3_PURPOSE       DEW_HEATER      // secondary mirror, right
+#define FEATURE3_PURPOSE              OFF      // heater, switched by the fork: secondary mirror, right
 #define FEATURE3_NAME          "M2 right"
 #define FEATURE3_PIN                   28
 #define FEATURE3_TEMP                 OFF      // first article: the DS18B20 on the right M2
 #define FEATURE4_PURPOSE           SWITCH      // accessory 12 V on the M12 socket (J12, own 1 A regulator from rev J)
 #define FEATURE4_NAME         "Accessory"
 #define FEATURE4_PIN                   29
+#define FEATURE4_TEMP                 OFF      // first article: serial number of the fine stage's RIGHT structure sensor (GB16_TEMP_CH_RIGHT), not of the accessory
 // FEATURE5/6: OnStepX offers up to eight auxiliary features [HUMAN: confirm the count in 10.30b; not read in this session]
-#define FEATURE5_PURPOSE       DEW_HEATER      // rev J: eyepiece heater strap, left (J16 pin 2)
+#define FEATURE5_PURPOSE              OFF      // heater, switched by the fork: rev J: eyepiece heater strap, left (J16 pin 2)
 #define FEATURE5_NAME     "Eyepiece left"
 #define FEATURE5_PIN                    9
 #define FEATURE5_TEMP                 OFF      // no sensor on the strap: driven by GB16_EYEPIECE_* below
-#define FEATURE6_PURPOSE       DEW_HEATER      // rev J: eyepiece heater strap, right (J16 pin 4)
+#define FEATURE6_PURPOSE              OFF      // heater, switched by the fork: rev J: eyepiece heater strap, right (J16 pin 4)
 #define FEATURE6_NAME    "Eyepiece right"
 #define FEATURE6_PIN                   22
 #define FEATURE6_TEMP                 OFF
@@ -223,15 +226,47 @@
 #define GB16_TL_KP                0.284605      // 1/s
 #define GB16_TL_KI                0.0284605     // 1/s^2
 #define GB16_TL_U_MAX_ARCSEC_S          30
-#define AXIS1_ENCODER         INCODER_BIS3      // read by the mount computer (pins 26 MA / 27 SLO); the fork uses the reading for the
-#define AXIS2_ENCODER         INCODER_BIS3      // loop and the stall detector only [HUMAN H-020: confirm that 10.30b accepts an
-#define AXIS1_ENCODER_A_PIN             26      // encoder on a TMC5160 (non-servo) axis; if not, the fork reads it through
-#define AXIS1_ENCODER_B_PIN             27      // firmware/incoder directly]
-#define AXIS2_ENCODER_A_PIN             32
-#define AXIS2_ENCODER_B_PIN             12
-#define AXIS1_COUNTS_PER_DEGREE 11650.844444
-#define AXIS2_COUNTS_PER_DEGREE 11650.844444
-#define BISSC_CLOCK_RATE_KHZ          1000
+#define AXIS1_ENCODER                  OFF      // OnStepX makes no encoder object for a TMC5160 step/direction axis; the fork reads the
+#define AXIS2_ENCODER                  OFF      // IncOders itself (gb16_hw.c, gb16_board_glue.cpp), for the loop, the stall detector and every go-to
+#define AXIS1_ENCODER_A_PIN             26      // MA (clock); with AXIS1_ENCODER OFF only the fork uses these two
+#define AXIS1_ENCODER_B_PIN             27      // SLO (data)
+#define GB16_AZ_ENC_MA_PIN     AXIS1_ENCODER_A_PIN
+#define GB16_AZ_ENC_SLO_PIN    AXIS1_ENCODER_B_PIN
+#define AXIS2_ENCODER_A_PIN             32      // MA (clock); with AXIS2_ENCODER OFF only the fork uses these two
+#define AXIS2_ENCODER_B_PIN             12      // SLO (data)
+#define GB16_ALT_ENC_MA_PIN     AXIS2_ENCODER_A_PIN
+#define GB16_ALT_ENC_SLO_PIN    AXIS2_ENCODER_B_PIN
+                                               // Never set AXISn_COUNTS_PER_DEGREE here: OnStepX takes it for the MOTOR's steps per degree
+                                               // (found in the cloud build, 26 December 2026: a 1 degree go-to would have moved 0.16 / 0.25 degree)
+#define GB16_AZ_ENC_ZERO_DEG          0.0      // first article: added to the reading so that azimuth is counted from true north, eastward,
+#define GB16_ALT_ENC_ZERO_DEG         0.0      // and altitude from level.  A factory record in the controller goes before these four lines
+#define GB16_AZ_ENC_DIR                 1      // first article: 1 or -1; a positive motor command must make the angle rise
+#define GB16_ALT_ENC_DIR                1
+
+// --- 26 December 2026: pins and channels the motor interface uses itself (gb16_board_glue.cpp; netlist of board P1) --------------------
+#define GB16_AZ_EN_PIN                 33      // through the OR gates of the safety loop; high = driver off
+#define GB16_AZ_CS_PIN                 35
+#define GB16_AZ_SCK_PIN                36
+#define GB16_AZ_SDI_PIN                37
+#define GB16_ALT_EN_PIN                40
+#define GB16_ALT_CS_PIN                14
+#define GB16_ALT_SCK_PIN               13
+#define GB16_ALT_SDI_PIN               41
+#define GB16_BUZZER_PIN                17
+#define GB16_HEATER_M2_LEFT_PIN        25      // the four heaters are switched by the fork, not by OnStepX's features (their PURPOSE is OFF)
+#define GB16_HEATER_M2_RIGHT_PIN       28
+#define GB16_HEATER_EYE_LEFT_PIN        9
+#define GB16_HEATER_EYE_RIGHT_PIN      22
+#define DS1820_DEVICES_PRESENT             // OnStepX leaves out its DS18B20 code when no FEATUREn_PURPOSE is DEW_HEATER, as here: without this line no sensor is read
+#define GB16_TEMP_CH_M2_LEFT            2      // n = the DS18B20 whose serial number stands in FEATUREn_TEMP; first article: enter the numbers
+#define GB16_TEMP_CH_M2_RIGHT           3
+#define GB16_TEMP_CH_BULKHEAD           5      // structure sensors of the fine stage
+#define GB16_TEMP_CH_FRONT              6
+#define GB16_TEMP_CH_LEFT               7
+#define GB16_TEMP_CH_RIGHT              4      // not 8: OnStepX 10.30b answers for sensors 1 to 7 only.  Feature 4 is a plain switch and needs no sensor of its own
+#define GB16_TEMP_CH_TOP                0      // 0 = not fitted (only sensor 1 is still free, so not both top and bottom)
+#define GB16_TEMP_CH_BOTTOM             0
+#define GB16_TEMP_FRONT_TO_BACK_M     0.0      // first article: metres between front ring and bulkhead sensors; 0 = front-to-back term not used
 
 // --- rev L (Stage 5): safety functions of the fork (firmware/gb16/gb16_safety.c, gb16_sun.c; host tests dvp/stage5/revL/elec/fw_tests)
 // D-029 docking-anvil interlock: microswitch Sw_AnvilPresent on the right fork-arm anvil seat closes to GND when the -5 deg
@@ -267,3 +302,6 @@
 // or no valid time) it runs at the night level: default the lowest step (12/4095 of full); the user may set 0 = off.
 #define GB16_RING_DAY_LEVEL              4
 #define GB16_RING_NIGHT_LEVEL            1      // 0 = off allowed; luminance <= 0.1 cd/m2 at the eyepiece [TEST]
+
+// --- star alignment (firmware/star_align) -------------------------------------------------------------------------------------------------
+#define GB16_STAR_ALIGN                 ON

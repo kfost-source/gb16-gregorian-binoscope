@@ -26,14 +26,14 @@ designed and checked, and what is not yet built or tested.
   unconnected pad: 120 parts, 103 nets, 2,413 track segments, 294 vias, four layers. Manufacturing
   files are written (section 4).
 - **The driver for the encoders is written** and checked against a bit-level model of the encoder's
-  frame, 19 of 19 checks. It is not compiled and not run on hardware (section 9).
+  frame, 19 of 19 checks. It is not run on hardware (section 9).
 - **Power:** a sealed 24 V, 199 W mains adaptor on the pier (Mean Well OWA-200U-24), section 6.
 - **Simulated performance** with the mount's geometry, these encoders and these drives: after a two-star
   alignment, with the instrument's own three error terms stored at the factory, 95 % of go-to targets
   land within 1.6 arcminutes of the centre of a 17.6-arcminute field, and every one inside the field.
   After a hand push of 8° the mount knows where it points to within half an arcminute, and one go-to
   brings the object back in 8.0 s at the 2°/s slew cap of revision M (6.7 s at the former 4°/s; section 8).
-- **Not done:** no board has been built, and the firmware has not been compiled or run; section 11.
+- **Not done:** no board has been built, and the firmware has not run on hardware; section 11.
 - **Alignment without a finder (December 2026).** The telescope has no finder. The go-to is aligned by asking the observer
   which group of stars is in view, then refined with stars in the main eyepiece ([Star_Alignment.md](Star_Alignment.md); simulated only).
   In the current model the Remote Slew box holds the routed board with its modules, plugs and harness, and the weather probe
@@ -576,9 +576,9 @@ back; every single wrong bit, every pair and every burst up to six bits caught; 
 dead line reported; the scale. 19 of 19. The installing script: 18 of 18 on stand-ins that hold the
 firmware's lines as they stood on 14 December 2026 (OnStepX 10.30b, Smart Web Server 2.11d).
 
-What was not: there is no C++ compiler and no copy of the two programs on this machine, so the driver
-has not been compiled, the script has not been run on the real sources, and nothing has read a real
-encoder.
+What was not: this driver has not been compiled, its installing script has not been run on the real sources, and nothing
+has read a real encoder. Since 26 December 2026 the mount computer reads the encoders through its own code
+(`firmware/gb16/gb16_hw.c`) instead, and that program builds for the Teensy.
 
 **Licence.** Both programs are GPL-3.0-or-later, and the driver, being derived from one of theirs, is
 too. Shipping them in a product means, for every instrument: the licence text; the complete source of
@@ -606,14 +606,14 @@ observer sees is now:
 - **Safety loop (26 December 2026).** Both motors are off unless all six cage clamps are closed and the red altitude lock is pulled right out. See below.
 - **Stop.** A Stop button is always at the top of the alignment page; it ends a go-to, a sweep and tracking.
 
-This is tested on a PC only (`firmware/test/test_motor_faults.py`, the released and corrected code side by side). There
-is still no loadable firmware: some hardware functions, among them `gb16ReadAxisEncoder`, are not written. The board
+This is tested on a PC only (`firmware/test/test_motor_faults.py`, the released and corrected code side by side). The
+functions that read the encoders and switch the motors were written on 26 December 2026, and the program builds for the Teensy. The board
 tests to run before the motors are powered are at the end of `firmware/README.md`; the alignment page is described in
 `docs/Star_Alignment.md`.
 
 ### Safety loop: cage clamps and red lock (December 2026, tested on a PC only)
 
-**Never tested on real hardware**, and `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers`, which switch the real drivers, are not written yet ([STATUS.md](STATUS.md#safety-read-this-before-using-the-design)).
+**Never tested on real hardware**, although the functions that switch the real drivers are now written ([STATUS.md](STATUS.md#safety-read-this-before-using-the-design)).
 
 12 V from the tube's heater supply goes through a 1 kΩ resistor in the tube junction box, the three clamp switches on the left, the three on the right, the altitude
 axis, the lock switch in the left fork arm, and into J20 pin 3. On the board it feeds a 2.2 kΩ load (3.9 mA through the contacts) and holds a transistor on.
@@ -675,7 +675,7 @@ Not done:
 
 - **No board has been built**, and nothing has been measured. The routing is automatic and correct by
   rule; a board designer should look over the power path and the placement before an order.
-- **The firmware has not been compiled or run** (section 9). The settings files are untested.
+- **The firmware has not run on hardware** (section 9). The mount computer's program builds for the Teensy; the web server's part has not been compiled for the ESP32.
 - **Which way to use the encoders** (section 8) is to be decided on the first instrument. The board is
   fitted for way A and takes way B by moving four links.
 - **The encoder's rotor pattern hand and a CAD model of the exact part** are to be had from the maker

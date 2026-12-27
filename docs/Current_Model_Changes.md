@@ -95,7 +95,7 @@ the motors are off while the lock is in or a clamp is open (section 1.3), but **
 ### 1.3 Safety loop, and the camera's cable relief (round 12)
 
 **Untested on real hardware.** Everything in this section is a design. The program ran on a PC only, no switch, board or clamp has been
-built, and the functions that switch the real motor drivers are not written yet. Do not rely on it for safety: see [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
+built. The functions that switch the real motor drivers are written, but have only met simulated chips. Do not rely on it for safety: see [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
 
 **What it does.** Both motors switch off when any of the six cage clamps is open, not hooked or gone, when the red lock is pushed in, and when
 the loop's wire is broken, shorted to the frame or unplugged. They stay off until everything is closed and Resume is pressed; pressing it moves
@@ -256,8 +256,7 @@ right), and the azimuth axis carries it in its bearing.
 with an estimated size.
 
 **Round 12 (26 December 2026), still open:**
-- Nothing has been built or powered. The firmware ran on a PC only and has not been compiled for the Teensy; `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers`
-  are still to be written.
+- Nothing has been built or powered. The firmware ran on a PC only. It now includes the functions that switch the motor drivers, and builds for the Teensy.
 - The size of the switches, the wave spring (60 N) and the ring's 0.6 mm of travel are estimates. Try one clamp with its switch on the bench first: it must open before
   the clamp loses its hold, and stay closed over temperature.
 - The control board is laid out again with the new parts (13 more, 191 in all) and passes KiCad's rule check with 0 errors and 0 unconnected; no board has been made. The board inside the model's
@@ -291,5 +290,5 @@ with an estimated size.
 - Firmware: the two faults found in the released rev M file `firmware/gb16/gb16_onstepx_glue.cpp` (the stall detector
   stopped the motors when the azimuth reading passed between 360° and 0°, and could miss a blocked first slew after
   power-up) are corrected in the source, with four related faults, a Resume button and a stop when an encoder fails
-  (`docs/Control_System.md`, section 9). Tested on a PC only: there is still no loadable firmware, because some hardware
-  functions (among them `gb16ReadAxisEncoder`) are not written. Details in `firmware/README.md` and `docs/Star_Alignment.md`.
+  (`docs/Control_System.md`, section 9). Tested on a PC only. The missing hardware functions are now
+  written and the program builds for the Teensy. Details in `firmware/README.md` and `docs/Star_Alignment.md`.

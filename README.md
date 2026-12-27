@@ -7,13 +7,13 @@ eye, on a motorised alt-azimuth fork and a lifting pier. The view is upright and
 eyepieces set at 45°.
 
 > **Status: a design, not a product. No GB-16 has been built.** Every figure here comes from CAD, ray tracing or simulation. The
-> firmware additions have never been compiled for the target boards, and the drawings are not a complete manufacturing set.
+> firmware has never run on a real board, and the drawings are not a complete manufacturing set.
 > See [docs/STATUS.md](docs/STATUS.md) before relying on anything.
 
 > **Safety: read this before using the design.**
 >
 > - **The motor safety shutoff is untested on real hardware.** It is meant to switch both motors off when a clamp of the carbon cage is open or
->   the red altitude lock is in. It has only been tested on a PC, and part of the firmware that switches the real motors is not written yet.
+>   the red altitude lock is in. The firmware that switches the motors is written, but it has only been tested on a PC.
 > - **The red altitude lock is untested too.** It is all that holds the tube when the carbon cage is off. In calculation its stop carries 400 N·m, against
 >   153 N·m from the bare tube resting on it. A tube that drops onto it could reach roughly 480 N·m, so the tube must rest on the pin before any cage
 >   lever is opened.

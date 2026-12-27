@@ -6,8 +6,7 @@
 
 - **The motor safety shutoff is untested on real hardware.** It is designed to switch both motors off when any of the six clamps of the carbon
   cage is open, when the red altitude lock is pushed in, or when its wire breaks. Its logic was tested on a PC only. No switch, clamp or board
-  has been built, the firmware has not been compiled for the Teensy, and `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers`, the
-  functions that switch the real drivers, are not written yet. It has one channel, so a contact that sticks closed is not noticed, and it is
+  has been built. The functions that switch the real drivers are written and the program builds for the Teensy, but it has never run on one. It has one channel, so a contact that sticks closed is not noticed, and it is
   not a certified safety function. The sizes of the switches and springs are estimates.
 - **The shutoff does not hold the tube.** Without the cage the tube is 153 N·m heavy at the back, and the clutch holds about 36 N·m. Only the
   cage or the red lock holds it.
@@ -54,11 +53,16 @@ first-pass factory yield, and the predicted first-year service rate.
 
 ## Firmware: corrected faults and what is open
 
-**There is no loadable firmware yet.** Some hardware functions, among them the one that reads the axis encoders, are not written. Everything
-below was tested on a PC only.
+**No firmware has run on a real board.** The mount computer's program (OnStepX with the GB-16 additions) is complete and builds for the Teensy 4.1. The
+web server's part has not been compiled for the ESP32. Everything below was tested on a PC only, against simulated chips.
 
 Corrected in December 2026 (details in [firmware/README.md](../firmware/README.md)):
 
+- **Go-tos stopped far short.** A wrong motor scale in the settings (`AXISn_COUNTS_PER_DEGREE`) would have moved the telescope only 0.16° to 0.25° for each
+  degree asked. If your copy of
+  [OnStepX.Config.gb16.h](../firmware/config/OnStepX.Config.gb16.h) has a line `#define AXIS1_COUNTS_PER_DEGREE`, it has the fault: download again.
+- The tracking correction would never have come on after power-up until Resume was pressed.
+- A go-to with J2000 coordinates ended about 0.4° beside the object.
 - The stall detector stopped the motors when the azimuth reading passed between 360° and 0°.
 - After power-up, or after a push by hand, a blocked slew could go unnoticed for a long time.
 - The tracking correction stayed off after a full-speed slew, and could keep turning an axis slowly after a stop.
@@ -85,13 +89,13 @@ Still open:
   real star-matching program (ASTAP) or a Raspberry Pi.
 - Planetarium apps connect to the telescope without any login.
   Anyone who knows the telescope's Wi-Fi passphrase can still move it that way.
-- Nothing has been compiled for the ESP32 or the Teensy. That includes the login, the network page, the Wi-Fi start-up, the buzzer and the
+- Nothing has been compiled for the ESP32, and the Teensy program has been built but never loaded. Untried on hardware are the login, the network page, the Wi-Fi start-up, the buzzer and the
   link that passes a web page's commands to the mount computer. The link has not run over a real serial line, the Wi-Fi has not run on a real
   radio or with a real phone, and nobody has heard the buzzer on the real board.
 - **Do not count on the buzzer as a warning of every movement.** Moves at 0.1°/s or slower start without it, by choice: the arrows, the slow runs
   over the edges and the small corrections.
-- About 25 hardware functions for the Teensy are not written. They are declared at the top of
-  [host.cpp](../firmware/star_align/tests/host/host.cpp).
+- The functions that read the encoders and switch the motors have only met simulated chips. Encoder zeros and directions, motor directions and the serial
+  numbers of the temperature sensors must be found on the first telescope.
 - An owner who changes the Wi-Fi password and forgets it can only get back in through the ESP32's USB socket, with the lid off.
 - The settings password cannot be changed yet.
 - The red-on-black alignment page has not been tried on a real phone or in the dark.
@@ -99,7 +103,7 @@ Still open:
 
 ## What is still needed before anyone builds one
 
-- Firmware compiled and run on the real boards.
+- The web server's part compiled for the ESP32, and both programs run on the real boards.
 - Mirror and eyepiece tolerances repeated with suppliers' real figures. The two sides must be bought as matched sets.
 - The lifting points and the altitude clutch brought up to their margins.
 - One cage clamp with its switch tried on the bench, then the whole shutoff on the real board, with the program halted too.

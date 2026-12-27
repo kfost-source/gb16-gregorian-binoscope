@@ -1,21 +1,18 @@
 // gb16_onstepx_glue.cpp -- binds the GB-16 core (gb16_core.h, plain C) to OnStepX 10.30b on the mount computer (MOD1).
-// TARGET-ONLY: not compiled or run on the verification PC (no toolchain, H-FM-1).  The OnStepX names used below (task
-// scheduler `tasks.add`, `axis1/axis2`, `mount`, `goTo`, `tracking`, feature outputs) are as understood from OnStepX's
-// structure and MUST be checked against the 10.30b source before the first build [HUMAN H-020]; every such call is marked
-// "H-020".  The core logic it calls is host-tested (oi045_fork/tests) and is the part under verification.
+// Everything it needs from the board and from OnStepX is declared in gb16_board.h and written in gb16_board_glue.cpp and gb16_osx_port.cpp;
+// firmware/apply_gb16.py puts the calls into OnStepX.  Run on a PC in star_align/tests/host/host.cpp and test/host_motor; not yet on the
+// telescope's own hardware (H-FM-1).  "H-020" marks what was to be checked against OnStepX's source, done on 26 December 2026.
 //
 // GPL-3.0, part of the Corresponding Source of the GB-16 OnStepX fork.
 
-#include <Arduino.h>
-extern "C" {
-#include "gb16_core.h"
-}
+#include "gb16_board.h"
 
 #if GB16_TRACK_LOOP == ON || GB16_STALL_DETECT == ON || GB16_FINE_STAGE == ON || GB16_DEW_CLOSED_LOOP == ON || GB16_ANVIL_INTERLOCK == ON || GB16_SUN_EXCLUSION == ON || GB16_SAFETY_LOOP == ON
 
 static gb16_trackloop_t tl[2];
 static gb16_stallpoll_t st[2];                           // after rev M: keeps the last readings itself (gb16_stall.c, end)
 static gb16_turn_t turn[2];                             // after rev M: axis angles that run on past 360 deg
+static const char *offWhy = 0;                          // why, if it was a driver; 0 = something was in the way
 static bool motorsOff = false;                         // after a stall stop, until gb16ResumeRequest
 static double encNow[2];                               // latest good reading, arcsec, continuous
 static gb16_fs_t fs;
@@ -46,11 +43,9 @@ extern "C" void gb16_hal_tmc_write(int32_t drv, int32_t reg, int32_t value) {
   (void)gb16_swspi_tmc_write(cs, GB16_FS_SCK_PIN, GB16_FS_SDI_PIN, GB16_FS_SDO_PIN, reg, value);   // status byte: driver faults (H-4)
 }
 
-// H-020: gb16ReadAxisEncoder is STILL TO BE WRITTEN for the board: the angle of the OnStepX encoder object of the axis (IncOder BiSS-C,
-// firmware/incoder), false on CRC error, error bit or timeout.  It may return 0..360 or a continuous angle: everything here reads
-// the axes through gb16AxisAngle, which makes the angle continuous.  After rev M: before, a jump from 360 to 0 stopped the motors.
+// gb16ReadAxisEncoder may return 0..360 or a continuous angle: everything reads the axes through gb16AxisAngle, which makes the angle
+// continuous.  After rev M: before, a jump from 360 to 0 stopped the motors.
 bool gb16AxisAngle(int axis, double *degrees) {
-  extern bool gb16ReadAxisEncoder(int axis, double *degrees);
   double deg;
   if (!gb16ReadAxisEncoder(axis, &deg) || !isfinite(deg)) return false;
   if (axis == 2 && deg > 180.0) deg -= 360.0;           // altitude a little below the horizon reads 359.x
@@ -105,10 +100,16 @@ static void gb16Stall20ms() {                          // 50 Hz: stall / slip de
     if (gb16_sp_poll(&st[a], cmd, enc, slewing ? 1 : 0)) {
       gb16DisableBothMountDrivers();                   // EN high on DRV1 and DRV2 at once (H-020: axis1.enable(false) ...)
       gb16StopAll();
-      motorsOff = true; gb16Buzz(); ledPattern = GB16_LED_PAT_FAULT;
+      motorsOff = true; offWhy = 0; gb16Buzz(); ledPattern = GB16_LED_PAT_FAULT;
       gb16Report("obstruction: drivers off");
     }
   }
+}
+
+// a motor driver that is not as it should be (gb16_board_glue.cpp): the same as after an obstruction, off until Resume
+void gb16DriverFaultStop(const char *why) {
+  gb16DisableBothMountDrivers(); gb16StopRequest(); gb16StopAll();
+  motorsOff = true; offWhy = why; gb16Buzz(); ledPattern = GB16_LED_PAT_FAULT; gb16Report(why);
 }
 
 static void gb16Loop100ms() {                          // 10 Hz: tracking correction (D-017)
@@ -162,7 +163,7 @@ static void gb16Loop10ms() {                           // 100 Hz poll of LOOP_OP
   } else if (ev == GB16_LOOP_CLOSED) {
     gb16Report("Clamps closed, lock out: press Resume");
   } else if (ev == GB16_LOOP_READY && !motorsOff) {
-    void gb16EnableBothMountDrivers();
+    for (int k = 0; k < 2; k++) gb16_sp_init(&st[k]);  // before: the "tripped" mark set while the loop was off stayed, and the tracking correction never came on
     gb16EnableBothMountDrivers();
   }
   double alt = 0;
@@ -185,18 +186,17 @@ extern "C" double gb16SlewRateFilter(double degs) { return gb16_slew_rate_limit(
 bool gb16MotorsOff() { return motorsOff || loop_.off; }
 const char *gb16MotorsOffWhy() {
   if (loop_.off && !loop_.ok) return "a cage clamp is open or the red lock is in";
-  return loop_.off ? "a cage clamp or the red lock was open; press Resume" : "something was in the way";
+  return loop_.off ? "a cage clamp or the red lock was open; press Resume" : (offWhy ? offWhy : "something was in the way");
 }
 extern "C" void gb16StopRequest();
 extern "C" int gb16ResumeRequest() {
-  void gb16EnableBothMountDrivers();                   // STILL TO BE WRITTEN: EN low on DRV1 and DRV2, step rates zero (H-020)
   double d;
   if (!motorsOff && !loop_.off) return 0;
   if (!loop_.ok) { gb16Report("Cage clamp open or red lock in: motors stay off"); return 2; }
   if (!gb16AxisAngle(1, &d) || !gb16AxisAngle(2, &d)) { gb16Report("Axis encoder not answering: motors stay off"); return 1; }
   gb16StopRequest(); gb16StopAll();        // whatever was asked for meanwhile is dropped
   for (int a = 0; a < 2; a++) { gb16_sp_init(&st[a]); gb16_tl_init(&tl[a], GB16_TRACK_LOOP == ON); }
-  (void)gb16_loop_resume(&loop_); motorsOff = false; ledPattern = GB16_LED_PAT_OK;
+  (void)gb16_loop_resume(&loop_); motorsOff = false; offWhy = 0; ledPattern = GB16_LED_PAT_OK;
   gb16EnableBothMountDrivers(); gb16Report("Motors on");
   return 0;
 }
@@ -207,8 +207,9 @@ extern "C" int gb16ResumeRequest() {
 // Returns 0 when accepted (started now or after the warning), else a refusal shown to the user.
 extern "C" int gb16GotoRequest(double ra, double dec, int coordsJ2000, int isPark, int source) {
   if (loop_.off) { gb16Buzz(); gb16Report(loop_.ok ? "Motors off after the safety loop opened: press Resume" : "Cage clamp open or red lock in: motors off"); return 5; }
-  if (motorsOff) { gb16Buzz(); gb16Report("Motors off after an obstruction: press Resume"); return 3; }
+  if (motorsOff) { gb16Buzz(); gb16Report(offWhy ? "Motors off after a driver fault: press Resume" : "Motors off after an obstruction: press Resume"); return 3; }
   if (st[0].missed >= GB16_ST_MISSED_MAX || st[1].missed >= GB16_ST_MISSED_MAX) { gb16Buzz(); gb16Report("Axis encoder not answering: go-to refused"); return 4; }
+  if (!isPark && !gb16TimeValid()) { gb16Buzz(); gb16Report("No date/time/site: go-to refused"); return 1; }   // also with the Sun filters confirmed: where the target is, is not known
   double alt0 = gb16AltitudeDeg(), az0 = gb16AzimuthDeg(), alt1, az1;
   int ok;
   if (isPark) {
@@ -225,6 +226,8 @@ extern "C" int gb16GotoRequest(double ra, double dec, int coordsJ2000, int isPar
     gb16Report(ok == GB16_SUN_REFUSE_NOTIME ? "No date/time/site: go-to refused" : (ok == 0 ? "Too close to the Sun (target)" : "Too close to the Sun (path)"));
     return 1;                                          // H-020: LX200 'below horizon / limits' class error code
   }
+  if (!isPark && (alt1 < AXIS2_LIMIT_MIN || alt1 > AXIS2_LIMIT_MAX)) { gb16Buzz(); gb16Report("Below the horizon: go-to refused"); return 6; }
+  if (!isPark && coordsJ2000) gb16_precess_j2000_to_date(gb16JulianDateUT(), &ra, &dec);   // before: checked at the right place, then driven to the J2000 one, 0.4 deg off
   if (!gb16_anvil_goto_allowed(&anvil, alt0, alt1)) { gb16Buzz(); gb16Report("Anvil not fitted: altitude locked"); return 2; }
   gotoHeld = {true, isPark != 0, ra, dec, alt1, az1};
   gb16_sw_request(&slewWarn, source);                  // handset: GO at once; remote: 2 s warning first (P5-SAF-8)
@@ -235,7 +238,7 @@ extern "C" void gb16StopRequest() { gb16_sw_cancel(&slewWarn); gotoHeld.pending 
 static void gb16Warn10ms() {                           // buzzer during the warning, then start the held go-to
   gb16BuzzerOn(gb16_sw_tick(&slewWarn, 10) != 0 || gb16AlignWarning() || loopAlarm);      // H-020: buzzer pin 17 on/off (STATUS_BUZZER)
 #if GB16_COLUMN_INHIBIT_PIN >= 0                       // rev M (P6-DEC-2, D-036): column only while no slew is running or pending
-  digitalWrite(GB16_COLUMN_INHIBIT_PIN, gb16_column_permit(gb16MountIsSlewing() ? 1 : 0, (gotoHeld.pending || slewWarn.state != GB16_SW_IDLE) ? 1 : 0) ? LOW : HIGH);
+  digitalWrite(GB16_COLUMN_INHIBIT_PIN, gb16_column_permit((gb16MountIsSlewing() || gb16AlignMoving()) ? 1 : 0, (gotoHeld.pending || slewWarn.state != GB16_SW_IDLE || gb16AlignWarning()) ? 1 : 0) ? LOW : HIGH);
 #endif
   if (gb16_sw_take_start(&slewWarn) && gotoHeld.pending) {
     gotoHeld.pending = false;
@@ -277,7 +280,7 @@ void gb16Init() {
   pinMode(GB16_ANVIL_PIN, INPUT);                      // rev L D-029: the board has the pull-up (10k); no internal pull-up needed
   pinMode(GB16_LOOP_PIN, INPUT);                       // the board has the pull-up (10k)
   gb16_loop_init(&loop_); loopAlarm = false; gb16DisableBothMountDrivers();   // off until the loop has been seen closed for 0.5 s
-  gb16_anvil_init(&anvil); gb16_sw_init(&slewWarn); sunFilterConfirmed = 0; motorsOff = false;
+  gb16_anvil_init(&anvil); gb16_sw_init(&slewWarn); sunFilterConfirmed = 0; motorsOff = false; offWhy = 0;
   gb16LoadRingLevels(&ringDayLevel, &ringNightLevel);  // H-020: user settings, defaults GB16_RING_DAY/NIGHT_LEVEL
   { double pa, pz; gb16_park_altaz(gb16Latitude(), &pa, &pz); gb16SetParkAltAzIfUnset(pa, pz); }   // P5-SAF-3b, H-020
   tasks.add(10, 0, true, 2, gb16Read10ms, "gb16enc");  // H-020: OnStepX task API

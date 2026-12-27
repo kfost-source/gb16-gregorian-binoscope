@@ -1,13 +1,12 @@
 // host.cpp -- the telescope's own code (gb16_onstepx_glue.cpp, gb16_align_onstepx_glue.cpp, gb16_align.c and the safety files), run on
-// a PC on a simulated mount, for tests/test_chain.py.  Everything OnStepX and the hardware must provide is in this file, so the list
-// of functions below is also the list of what is still to be written for the real board (H-020).  SPDX-License-Identifier: GPL-3.0-or-later
+// a PC on a simulated mount, for tests/test_chain.py.  The board and OnStepX are replaced in this file by simple stand-ins; the real
+// functions are in gb16/gb16_board_glue.cpp and are tested in firmware/test/test_motor_interface.py.  SPDX-License-Identifier: GPL-3.0-or-later
 #include "Arduino.h"
 #include "../../../config/OnStepX.Config.gb16.h"
 #define GB16_OW_M2_LEFT 0
 #define GB16_OW_M2_RIGHT 1
 #define GB16_NV_ALIGN 0
-#define GB16_STAR_ALIGN ON
-// ---- to be provided for the real board
+// ---- stand-ins for gb16_board_glue.cpp
 float gb16AxisCommandedArcsec(int axis); float gb16AxisTargetEncoderArcsec(int axis); void gb16AxisSetRateOffset(int axis, float arcsecPerS); void gb16AxisSetBaseRate(int axis, float arcsecPerS);
 bool gb16MountIsSlewing(); void gb16DisableBothMountDrivers(); void gb16EnableBothMountDrivers(); void gb16StopGotoAndTracking(); void gb16StopAxis2(); void gb16CancelGotoIfAltitude(); void gb16StartGoto(double raDeg, double decDeg); void gb16StartPark();
 void gb16Buzz(); void gb16BuzzerOn(bool on); void gb16Report(const char *text); double gb16AltitudeDeg(); double gb16AzimuthDeg(); void gb16TargetAltAz(double raDeg, double decDeg, int j2000, double *alt, double *az);
@@ -24,6 +23,7 @@ void gb16LoadFactoryRecord(gb16_fs_t *fs);
 #include "gb16_align_onstepx_glue.cpp"
 #include "gb16_link_onstepx_glue.cpp"
 
+void gb16LastReport(char *o, int n) { snprintf(o, n, "0,0,"); } void gb16Diagnosis(char *o, int n) { snprintf(o, n, "0"); }
 // ---- the simulated mount --------------------------------------------------------------------------------------------------------
 static const double AS = DEG_TO_RAD / 3600;
 static struct { uint32_t period, next; void (*f)(); } T[16]; static int nT = 0; static uint32_t now_ms = 0;

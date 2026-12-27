@@ -9,8 +9,11 @@ The controller runs two open-source programs by Howard Dutton, both under GPL-3.
 
 Neither knows the Celera Motion IncOder. This folder adds it.
 
-**Status: written and checked by model, not compiled and not run.** There is no C++ compiler and no copy of the two
-programs on this machine. What was checked, and how, is in the last section.
+> **Untested on real hardware.** This firmware has run only on a PC, against simulated chips. The mount computer's program builds for the Teensy, but nothing has
+> been loaded onto a board or has moved a motor. Do not connect it to a telescope before the bench tests below are done.
+
+**Status (26 December 2026): all code is written and tested on a PC against simulated chips. The complete OnStepX program with
+this code has been built for the Teensy 4.1 in the cloud without errors. Nothing has run on the telescope's own board.** See "The motor interface" below for what is tested and what is not.
 
 ## What is here
 
@@ -20,6 +23,9 @@ programs on this machine. What was checked, and how, is in the last section.
 | `apply_incoder.py` | puts the driver into a checked-out copy of both programs and makes the seven small changes that register it |
 | `config/SmartWebServer.Config.gb16.h` | the settings of the Smart Web Server for this board |
 | `config/OnStepX.Config.gb16.h` | the settings of OnStepX for this board and these gears |
+| `apply_gb16.py` | puts the telescope's own code (`gb16/`) into a checked-out copy of OnStepX and installs the calls to it |
+| `gb16/gb16_hw.*`, `gb16_board*`, `gb16_osx*`, `gb16_hooks.h` | the motor interface: encoders, motor drivers, every start and stop (see "The motor interface") |
+| `test/test_motor_interface.py`, `test/host_motor/` | the motor interface with simulated encoder and driver chips |
 | `test/biss_model.py` | bit-level model of the encoder's frame and of the driver's logic, with 19 checks |
 | `test/test_apply.py` | 18 checks of `apply_incoder.py` on stand-ins for the firmware files |
 | `GPL_COMPLIANCE.md` | what shipping this firmware in a product obliges you to do |
@@ -201,8 +207,7 @@ Files: `gb16/gb16_stall.c` and `gb16_core.h` (`gb16_sp_poll`, `gb16_turn_unwrap`
 `gb16_onstepx_glue.cpp` (`gb16AxisAngle`: every axis reading goes through it; `gb16StopAll`: every stop). The limits (10″ tracking, 200″ slewing) are unchanged; from 250″/s a move now
 counts as a slew whatever started it.
 
-`gb16ReadAxisEncoder`, which hands over the encoder's angle on the Teensy, **is still not written**. It may now return 0 to 360° or a
-continuous angle; both are tested. It must return false on a CRC error, the encoder's error bit or a timeout.
+`gb16ReadAxisEncoder`, which hands over the encoder's angle on the Teensy, was written on 26 December 2026 (see "The motor interface").
 
 | Check on the PC | Result |
 |---|---|
@@ -213,10 +218,8 @@ continuous angle; both are tested. It must return false on a CRC error, the enco
 
 ### Needed before the motors are powered
 
-1. **Write the missing hardware functions** (declared at the top of `star_align/tests/host/host.cpp`; `gb16ReadAxisEncoder`,
-   `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers` first). `gb16MountIsSlewing` must be true for every move faster than
-   tracking, the handset's too. With tracking off, `gb16AxisTargetEncoderArcsec` must return the axis' present
-   reading. Then build for the Teensy. There is no loadable firmware until then.
+1. **Build it for the Teensy** with `apply_gb16.py` (see "The motor interface"). A trial build in the cloud succeeded, with the calls in the finished program.
+   For a telescope, build again with its own sensor numbers, encoder zeros and directions.
 2. **Motor power off, board on.** Turn each axis by hand. Azimuth twice through north both ways: the angle must run on without a jump. Altitude
    through its range. Unplug each encoder: the reading must be reported as bad.
 3. **Check directions.** A positive motor command and a rising encoder angle must be the same way on both axes, at the same scale. If one is
@@ -233,10 +236,67 @@ continuous angle; both are tested. It must return false on a CRC error, the enco
   them on again.
 - Risk entries for Resume and the encoder stop are drafted, but no person has reviewed them.
 
+## The motor interface (26 December 2026)
+
+**Result: the functions that connect the telescope's own code to the motors, the encoders and OnStepX are written. They work on a PC with simulated chips.
+They have not run on the real board, with a real driver chip, or inside the real OnStepX.**
+
+| File in `gb16/` | What it does |
+|---|---|
+| `gb16_hw.c`, `.h` | reads the IncOder pin by pin (a wrong frame is read once more, a dead one is reported at once), reads the TMC5160 drivers back, limits the rates, keeps the followed place, checks stored records |
+| `gb16_board_glue.cpp`, `gb16_board.h` | motors on and off, go-to, park, stop, tracking target, buzzer, heaters, temperatures, messages |
+| `gb16_osx_port.cpp`, `gb16_osx.h` | the only file that uses OnStepX's own classes |
+| `gb16_hooks.h` | the calls that `apply_gb16.py` puts into OnStepX's files |
+
+What the user gets:
+
+- **No motor without permission.** OnStepX switches motors on by itself in several places. All of them now ask first. The motors are off from power-up until the
+  safety loop has been closed for 0.5 s, and after any stop for a fault until Resume.
+- **Drivers are checked every second** when the telescope is not slewing: no answer, restarted, too hot, short circuit, not on, not off. A fault switches both motors off. If a
+  driver does not switch off, the message says to switch the power off.
+- **Every go-to from every source** goes through the same check (time, Sun, 0 to 90° altitude, anvil, safety loop, 2 s warning). Homing is refused, because the encoders know the position.
+- **Altitude limits 0 and 90°** also hold for the handset; the telescope brakes and stops about 1° beyond at full speed. The hard stops are at -5 and 95°.
+- **OnStepX takes the position from the encoders** once a second, so a push by hand or an unpark cannot leave it wrong.
+- **For the bench:** `:XD#` shows both encoders and both drivers, `:XM#` the last message.
+
+### Faults found on the way, now corrected
+
+| Fault | What it would have done |
+|---|---|
+| `AXISn_COUNTS_PER_DEGREE` in the settings (found in the cloud build) | OnStepX uses it for the motor: a 1° go-to would have moved 0.16° or 0.25° |
+| After power-up the mark "blocked" stayed set from the time the safety loop was still off | the tracking correction would never have come on until Resume was pressed |
+| J2000 coordinates were checked at the right place, then driven to without the correction for precession | go-to about 0.4° beside the object |
+| OnStepX's own limits are -10 and 80° | no go-to above 80° |
+| No altitude check in the common go-to check; a go-to without date and time was possible with the Sun filters confirmed | refused now |
+| Column permit output (not fitted yet) did not know the sweeps of the star alignment | the column could have moved during a sweep |
+
+### Installing it in OnStepX
+
+1. Put the lines of `config/OnStepX.Config.gb16.h` into the tree's `Config.h`. `TASKS_MAX` must be 48 or more (it is 60 in 10.30b).
+   `DS1820_DEVICES_PRESENT` must stay defined, or OnStepX leaves out the code that reads the temperature sensors.
+2. `python apply_gb16.py --onstepx <folder> --check`, then without `--check`. It stops without writing anything if a line it expects has changed.
+3. Build, and check that `gb16Begin` is in the finished program.
+
+### Not proven, and still open
+
+- Everything on real hardware. (The build for the Teensy 4.1 succeeded in the cloud on 26 December 2026.) The TMC5160 register bits and the IncOder timing are as understood from the data sheets.
+- To be found on the first instrument: encoder zero and direction (`GB16_AZ_ENC_ZERO_DEG` and the three lines after it), motor direction, serial numbers of the temperature sensors (`FEATURE2_TEMP` to `FEATURE7_TEMP`; the right structure sensor is number 4, because OnStepX never answers for number 8).
+- Nothing writes the factory record yet; until then the settings file's values count.
+- A sweep of the star alignment runs at 256 microsteps, up to about 110,000 steps a second. Whether the Teensy keeps up is not tested.
+- OnStepX's sync command (`:CM#`) has no lasting effect: the star alignment gives the pointing.
+- OnStepX's driver calibration at start is skipped, because it would switch the motors on.
+
+| Check on the PC | Result |
+|---|---|
+| `python firmware/test/test_motor_interface.py` | 106 of 106 |
+| `test_motor_faults.py`, `test_safety_loop.py`, `test_stops.py`, `test_chain.py buttons` | 21, 23, 20 and 10, all pass |
+| `test_link.py`, `test_login.py`, `test_sky.py`, `test_align.c`, `biss_model.py`, `test_apply.py`, `test_page.py`, `test_wifi.py` | all pass |
+| rev M tests (internal records, not in this repository) | 69 of 70. The one that fails lists the settings that were new at rev M; it has failed since the safety loop added more |
+
 ## Safety loop: cage clamps and red lock (26 December 2026)
 
-**Result: both motors are off while a clamp of the carbon cage is open or the red altitude lock is pushed in, and stay off until Resume. Tested on a PC only, not compiled for the Teensy, never tried on real hardware.** `gb16DisableBothMountDrivers` and
-`gb16EnableBothMountDrivers`, which switch the real drivers, are not written yet.
+**Result: both motors are off while a clamp of the carbon cage is open or the red altitude lock is pushed in, and stay off until Resume. Tested on a PC only, never tried on real hardware.** `gb16DisableBothMountDrivers` and
+`gb16EnableBothMountDrivers`, which switch the real drivers, are part of the motor interface above.
 
 `gb16/gb16_safety.c` (`gb16_loop_*`) reads the loop on pin 11 every 10 ms (`GB16_SAFETY_LOOP ON`, `GB16_LOOP_PIN 11`): open counts after 20 ms, closed after 0.5 s.
 The board's own logic takes the enable signal away from both drivers as well, without the program. The circuit and what the user sees are in [docs/Control_System.md](../docs/Control_System.md), section 9.

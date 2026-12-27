@@ -4,7 +4,7 @@
 
 **Result: in simulation, every go-to put the object inside the 17.6′ eyepiece field: typically 0.3 to 0.5′ from the middle, 95 % within 1.0′, in
 about a minute.** Nothing has run on the Raspberry Pi, and neither the real camera nor the real star-matching program (ASTAP) has been tried yet.
-The telescope's own firmware also cannot be loaded until its missing hardware functions are written (`firmware/README.md`).
+The telescope's own firmware has not run on a real board either (`firmware/README.md`).
 
 A small camera on the tube photographs the sky, ASTAP recognises the stars in the photo, and the telescope then knows where it points. No star has
 to be named and nobody looks through a finder. If the camera cannot be used, the star alignment page is the backup ([Star_Alignment.md](Star_Alignment.md)).

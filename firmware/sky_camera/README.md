@@ -1,7 +1,7 @@
 # Sky camera
 
 > **Untested on real hardware.** This has only run in simulation on a PC: never with a real camera, a real photo, the real ASTAP program or a
-> Raspberry Pi. The telescope's own firmware cannot be loaded yet either. What is still open: [docs/STATUS.md](../../docs/STATUS.md).
+> Raspberry Pi. The telescope's own firmware has not run on a real board either. What is still open: [docs/STATUS.md](../../docs/STATUS.md).
 
 Takes a photo of the sky, has ASTAP match its stars, and so tells the telescope where it points. How to use it, how exact it is in
 simulation, setting up the Raspberry Pi and what must be proven first: [docs/Sky_Camera.md](../../docs/Sky_Camera.md).

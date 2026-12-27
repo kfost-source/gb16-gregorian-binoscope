@@ -4,8 +4,8 @@
 points at, then confirms and refines the answer with stars in the main eyepiece.
 
 **Status: designed, programmed and tested on a PC, and rechecked the same evening. The recheck found that the first version could not
-have worked on the telescope; that is corrected (see "What the recheck found"). Still not compiled for the telescope's
-controllers and never used under a real sky.** Every accuracy figure below comes from simulation.
+have worked on the telescope; that is corrected (see "What the recheck found"). Never run on the telescope's
+controllers or used under a real sky.** Every accuracy figure below comes from simulation.
 
 ## Result
 
@@ -129,20 +129,16 @@ tested and what must be tested on the real board: `firmware/README.md`, "After r
 
 ## Putting it on the telescope
 
-Rev M is released, so its two configuration files are unchanged. For the next revision:
+The mount computer's side is installed by a script since 26 December 2026:
 
-1. Add `#define GB16_STAR_ALIGN ON` to `firmware/config/OnStepX.Config.gb16.h` and to `SmartWebServer.Config.gb16.h`. Add both
-   to the interface document and to `test_new_config_defines_for_icd`, which fails on any setting it does not list.
-2. Copy `firmware/gb16/gb16_align.*` and `gb16_align_onstepx_glue.cpp` into OnStepX. Call `gb16ObservedToMount` and
-   `gb16MountToObserved` at the top of `observedPlaceToMount` and `mountToObservedPlace` in `Transform.cpp`.
+1. Put `firmware/config/OnStepX.Config.gb16.h` into OnStepX's `Config.h`; it has `GB16_STAR_ALIGN ON`. Add `#define GB16_STAR_ALIGN ON` to
+   `SmartWebServer.Config.gb16.h`.
+2. Run `python firmware/apply_gb16.py --onstepx <folder>`. It copies `firmware/gb16/` into OnStepX and puts in the calls
+   ([firmware/README.md](../firmware/README.md#the-motor-interface-26-december-2026)).
 3. Install the login first ([firmware/README.md](../firmware/README.md#the-telescopes-login-24-december-2026)). Copy `gb16_align_sws_glue.cpp` and `firmware/star_align/out/gb16_align_page.h` (51 kB of flash) into the Smart Web Server.
    The page is then at `/align`.
-4. Write the hardware functions the project's code calls but nobody has written yet. They are listed at the top of
-   `firmware/star_align/tests/host/host.cpp`, which stands in for them on the PC. Until they exist there is no firmware to compile,
-   whatever compiler is used.
-5. `gb16AxisSetBaseRate` carries sweeps and edge runs. OnStepX resets its rates once a second, so it must be applied after that.
-6. Every kind of stop (stop button, Sun, blocked axis, park, handset, any other go-to) must call `gb16AlignEnd`.
-7. Check every line marked `H-020` in the two glue files. They compile on a PC against the stand-in, not yet against OnStepX.
+4. The hardware functions are written (`firmware/gb16/gb16_board_glue.cpp`) and the mount computer's program builds for the Teensy. It has never run on one, and
+   the web server's part has not been compiled for the ESP32.
 
 First tests on hardware, in order: motion with the tube balanced and nobody at the eyepiece; the stop button and lost contact; edge
 timing on one star, ten times; one full first night with twenty go-to targets measured afterwards.

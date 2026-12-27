@@ -4,11 +4,7 @@
 // Transform::mountToObservedPlace (src/telescope/mount/coordinates/Transform.cpp) are the two places where the pointing model
 // is applied; for an ALTAZM mount axis 1 is coord->z and axis 2 is coord->a.  The logic it calls is host-tested
 // (firmware/star_align/tests/test_align.c).  SPDX-License-Identifier: GPL-3.0-or-later
-#include <Arduino.h>
-extern "C" {
-#include "gb16_core.h"
-#include "gb16_align.h"
-}
+#include "gb16_board.h"
 #if GB16_STAR_ALIGN == ON
 
 static gb16_al_t al;
