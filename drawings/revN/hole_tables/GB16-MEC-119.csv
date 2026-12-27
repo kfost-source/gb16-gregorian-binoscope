@@ -1,0 +1,10 @@
+part,dia_mm,axis_abs,X,Y,Z,depth_mm
+Alt_Lock_SwitchBlock,2.1,"(0.0, 0.0, 1.0)",-3.25,-11.2,12.4,5.2
+Alt_Lock_SwitchBlock,2.1,"(0.0, 0.0, 1.0)",3.25,-11.2,12.4,5.2
+Alt_Lock_SwitchBlock,3.3,"(1.0, 0.0, 0.0)",-10.69,-0.0,11.5,9.63
+Alt_Lock_SwitchBlock,3.3,"(1.0, 0.0, 0.0)",10.69,-0.0,3.0,9.63
+Alt_Lock_SwitchBlock,4.5,"(0.0, 0.0, 1.0)",-11.0,-17.0,5.4,10.8
+Alt_Lock_SwitchBlock,4.5,"(0.0, 0.0, 1.0)",11.0,-17.0,5.4,10.8
+Alt_Lock_SwitchBlock,8.2,"(0.0, 0.0, 1.0)",-11.0,-17.0,12.9,4.2
+Alt_Lock_SwitchBlock,8.2,"(0.0, 0.0, 1.0)",11.0,-17.0,12.9,4.2
+Alt_Lock_SwitchBlock,12.2,"(0.0, 0.0, 1.0)",-0.0,-0.0,7.5,15.0

@@ -100,7 +100,7 @@ for n, p in sorted(C.items()):
         kind = "soft"
     elif re.search(r"Obj(Crown|Flint)|EyeLens|Prism_", n):
         kind = "optic"
-    elif n.startswith(("PSC_Relief_Base", "PSC_Relief_Cap", "PSC_Relief_Sleeve")): kind = "part"
+    elif n.startswith(("PSC_Relief_Base", "PSC_Relief_Cap", "PSC_Relief_Sleeve", "Alt_Lock_SwitchBlock")): kind = "part"
     elif std or re.search(r"(?i)spring|bush|pivot ball|guide rod|gland|receptacle|plug|contacts|insert, 24|band clamp|cable tie|bumper|knob, 35|rubber armour|Pololu|lens hood|cable clip|cam lever|snap-in|spring-contact|spring contacts|steel balls|camera cable|snap-action|retaining ring|grommet|bend-relief", note + " " + std):
         kind = "bought"
     else:
@@ -158,6 +158,7 @@ for k, (pre, _) in ADD.items():
     tot[k] += sum(1 for n in C if n.startswith(pre))
 tot["ISO 1207 - M2 x 8 - A2-70"] += 12; tot["ISO 4766 - M2 x 10 - A2-70"] += 2      # round 12: two per clamp switch, two for the lock switch (one solid pair each in the model)
 tot["ISO 4762 - M4 x 18 - A2-70"] += 2; tot["ISO 4762 - M3 x 10 - A2-70"] += 2       # round 12: lock switch block, camera cable clamp
+tot["ISO 4028 - M4 x 10 - A2-70"] += 1                      # round 13: guide screw of the red altitude lock
 tot["ISO 7380 - M4 x 8 - A2-70 (dew hood handles, not drawn)"] += 4
 tot = {k: v for k, v in tot.items() if v}
 with open(os.path.join(OUT, "Fasteners_totals_revN.csv"), "w", encoding="utf-8", newline="") as fh:

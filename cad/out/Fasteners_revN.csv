@@ -44,6 +44,7 @@ designation,what,quantity,through (clearance hole),into (thread),thread,clearanc
 "ISO 4027 - M4 x 6 - A2-70","set screw, cone point",1,"","Az_Drive_Pulley_Worm","tapped through",,3.3,0.0,6.0,"",,"Scr_Az_Drive_PulleyWorm",""
 "ISO 4027 - M6 x 12 - A2-70","set screw, cone point",6,"","Trunnion_Flange","tapped through",,5.0,0.0,11.0,"",,"Scr_TrunnionShaft_1 ... Scr_TrunnionShaft_3","point sits in a 1 mm dimple in the shaft"
 "ISO 4027 - M8 x 30 - 45H","set screw, cone point",3,"","Base_Hub","tapped through",,6.8,0.0,29.8,"",,"Scr_ColumnLock_1 ... Scr_ColumnLock_3","locks the column in the socket"
+"ISO 4028 - M4 x 10 - A2-70","set screw with dog point",1,"","Alt_Lock_SwitchBlock","tapped through",,3.3,,,"",,"Scr_AltLock_Guide","rev N, round 13: until its point touches the bottom of the pin's slot, back a quarter turn, thread locker; the pin must slide and turn freely"
 "ISO 4028 - M4 x 8 - A2-70","set screw, dog point",2,"","M2_Hub","tapped through",,3.3,0.0,5.8,"",,"M2_KeyScrew","dog point runs in the sleeve keyway: the sleeve cannot turn"
 "ISO 4032 - M5 - A2-70","hexagon nut",1,"","Scr_Alt_Drive_Motor_1","",,,,4.7,"",,"Nut_Alt_Drive_Motor_1",""
 "ISO 4032 - M5 - A2-70","hexagon nut",1,"","Scr_Alt_Drive_Motor_2","",,,,4.7,"",,"Nut_Alt_Drive_Motor_2",""

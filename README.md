@@ -14,6 +14,9 @@ eyepieces set at 45°.
 >
 > - **The motor safety shutoff is untested on real hardware.** It is meant to switch both motors off when a clamp of the carbon cage is open or
 >   the red altitude lock is in. It has only been tested on a PC, and part of the firmware that switches the real motors is not written yet.
+> - **The red altitude lock is untested too.** It is all that holds the tube when the carbon cage is off. In calculation its stop carries 400 N·m, against
+>   153 N·m from the bare tube resting on it. A tube that drops onto it could reach roughly 480 N·m, so the tube must rest on the pin before any cage
+>   lever is opened.
 > - **The lifting points fall short of the design's own rule:** 3.88 times the load, where the rule is 4.
 > - **The altitude clutch falls short in wet, gusty wind:** with the rear cover off, 1.44 times the load, where the rule is 1.5.
 >
@@ -75,13 +78,14 @@ in [verification/GB16_Optical_Verification.pdf](verification/GB16_Optical_Verifi
 | ![Eyepiece tray under its dew hood](renders/tray.jpg) | ![Levelling feet on sloping ground, with the battery](renders/feet.jpg) |
 
 **Quick-release cage, designed 26 December 2026.** The carbon tubes, secondary mirrors and camera come off the white housing in one piece: six
-levers, no tools, two people. The red lock must be pushed in first, because without the cage the tube is heavy at the back and would swing.
+levers, no tools, two people. The red lock goes in first, because without the cage the tube is heavy at the back and would swing: push it in with the
+tube level, turn it a quarter until it clicks, then turn the tube nose-up by hand until it rests on the pin. Only then open the levers.
 The motors cannot hold it; only the cage or the lock can.
 
 | | |
 |---|---|
 | ![The carbon cage fitted](renders/cage_fitted.jpg) | ![The cage coming off the white housing](renders/cage_coming_off.jpg) |
-| ![Camera power connector, apart: one half on the cage, one on the housing](renders/cage_connector_apart.jpg) | ![The red altitude lock with its switch](renders/red_lock.jpg) |
+| ![Camera power connector, apart: one half on the cage, one on the housing](renders/cage_connector_apart.jpg) | ![The red altitude lock, open and locked, with its quarter-turn catch and switch](renders/red_lock.jpg) |
 | ![One clamp with part of its lug hidden, showing the switch](renders/clamp_switch.jpg) | ![Bend relief and clamp on the camera's cable](renders/camera_cable_relief.jpg) |
 | ![The hand controller plugged into its socket](renders/hand_controller.jpg) | |
 
@@ -95,7 +99,7 @@ animation, close-ups and sections. The animation is sped up: the design turns at
 | [`model/`](model/) | the current Blender and FreeCAD models |
 | [`docs/`](docs/) | engineering documents; start with [Engineering_Summary.md](docs/Engineering_Summary.md) |
 | [`cad/`](cad/) | the FreeCAD scripts that generate the revision M instrument; its model, STEP file, parts list and fastener schedule are in `cad/out/`, with the current parts, screw and joints lists and mass budget (`*_revN.csv`) |
-| [`drawings/`](drawings/) | ten interface drawings (PDF), revision M; [`revN/`](drawings/revN/) has the ten sheets that are new or changed for the current model, except that they still show the old joint of the carbon cage |
+| [`drawings/`](drawings/) | ten interface drawings (PDF), revision M; [`revN/`](drawings/revN/) has the 17 sheets that are new or changed for the current model |
 | [`electronics/`](electronics/) | the controller board: circuit and router scripts, KiCad project, manufacturing files |
 | [`firmware/`](firmware/) | encoder driver, motor protection, star alignment and settings for OnStepX and the Smart Web Server |
 | [`controls/`](controls/) | pointing kernel, its tests, and the go-to and tracking simulation |

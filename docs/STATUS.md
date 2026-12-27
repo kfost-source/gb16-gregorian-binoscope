@@ -9,8 +9,12 @@
   has been built, the firmware has not been compiled for the Teensy, and `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers`, the
   functions that switch the real drivers, are not written yet. It has one channel, so a contact that sticks closed is not noticed, and it is
   not a certified safety function. The sizes of the switches and springs are estimates.
-- **The shutoff does not hold the tube.** Without the cage the tube is about 150 N·m heavy at the back, and the clutch holds about 36 N·m. Only the
-  cage or the red lock holds it. Push the lock in before the cage comes off.
+- **The shutoff does not hold the tube.** Without the cage the tube is 153 N·m heavy at the back, and the clutch holds about 36 N·m. Only the
+  cage or the red lock holds it.
+- **The red lock is calculated, not tested.** The stop it works on carries 400 N·m in calculation, against 153 N·m from the bare tube **resting** on the pin. A
+  tube that drops onto the pin is roughly estimated at 480 N·m, more than has been calculated. So, before any cage lever is opened: tube level, push the pin
+  in, turn it a quarter clockwise until it clicks, then turn the tube nose-up by hand until it rests on the pin. The catch must be tried on
+  a bench, and the stop proof-tested with 240 N·m, before the cage comes off a real telescope.
 - **Two calculated margins fall short of the design's own rules:**
 
 | Margin | Current model | Rule |
@@ -20,7 +24,10 @@
 
   With the rear cover on, the same clutch case is 1.50, so it only just meets the rule. Both wind figures assume a wind force factor of 1.2; a higher
   real one would lower them. Nothing has been measured and no person has reviewed these figures.
-- **The drawings still show the old cage joint** with 34 screws, and the user manual has no text for taking the cage off.
+- **The drawings are a prototype issue** that no supplier has confirmed. They now show the quick-release cage and the lock. The housing front plate, shell and trim and
+  the camera's cable clamp have no drawing, the switch pockets wait for a chosen switch, and the camera bracket is not for manufacture
+  ([drawings/revN](../drawings/revN/README.md)).
+- **Do not put the housing on the transfer cart without its cage.** Its weight then lies outside the cart's pads.
 
 ## What has been checked, at revision M
 
@@ -97,7 +104,7 @@ Still open:
 - The lifting points and the altitude clutch brought up to their margins.
 - One cage clamp with its switch tried on the bench, then the whole shutoff on the real board, with the program halted too.
 - Load tests of the lifting handles, wind drag, clutch friction and pinch forces measured on hardware.
-- Tolerances and finishes on the made parts. The ten drawings cover the critical interfaces only.
+- Tolerances and finishes on the made parts. The drawings cover the critical interfaces only.
 - About 10 kg taken out, or the weight limit rewritten to match the quoted weight.
 - The star alignment that replaces the finder, run on the real controllers, and the sky camera's software run with the real camera.
 - Drawings, fastener schedule and the remaining documents brought up to the current model

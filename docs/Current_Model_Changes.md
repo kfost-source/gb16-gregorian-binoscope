@@ -1,7 +1,7 @@
 # The current model: what changed after revision M
 
 22 December 2026, last changed 26 December 2026. The model pair in `model/` (`GB16_Binocular_Telescope.blend` and `.FCStd`) is revision M with six rounds
-of detail and design changes made since, plus the plate-solving camera (rounds 7 and 8), the hand controller's lead (round 10), the quick-release carbon cage (round 11) and the safety loop with the camera's cable relief (round 12). This note lists those changes, gives the new parts list and mass budget
+of detail and design changes made since, plus the plate-solving camera (rounds 7 and 8), the hand controller's lead (round 10), the quick-release carbon cage (round 11), the safety loop with the camera's cable relief (round 12) and the catch of the red lock (round 13). This note lists those changes, gives the new parts list and mass budget
 (called **rev N** in the file names: rev M plus these changes), and says what the rest of the documents do not yet cover.
 The other documents in `docs/` still describe revision M unless they point here.
 
@@ -20,8 +20,9 @@ The other documents in `docs/` still describe revision M unless they point here.
 | 10 | **Hand controller's lead connected** (26 December 2026; round 9 was the joints list and changed no part): the coiled lead runs from the boot of the hand controller to a right-angle plug in a new M12 panel socket on the front of the fork's beam, 68 mm outboard of the cradle's centre; the lead inside the beam ends on the back of that socket; the beam's 7 mm hole behind the cradle, where nothing could be plugged in, is replaced by a 12.2 mm hole at the socket. Socket and plug are estimates until the hand controller is chosen: they need 6 contacts (J13 pins 1 to 6) | +0.014 kg on the fork, nothing on the tube; 2 more parts |
 | 11 | **Quick-release carbon cage and camera** (26 December 2026, section 1.2): the 34 screws between the carbon tubes and the white housing are replaced by six cam levers and two locating pins; the secondary heaters' leads and the camera's power lead connect by themselves; the camera also lifts off alone with one hand knob; red altitude service lock in the left fork arm; front balance bar replaced by a bar on the back of the bulkhead | tube +1.5 kg, fork +0.1 kg; 0.31 N·m out of balance; 2,193 parts (was 2,144) |
 | 12 | **Safety loop and camera cable relief** (26 December 2026, section 1.3): a switch at each of the six cage clamps and one on the red altitude lock, in one closed loop that switches both motors off; bend-relief boot and cable clamp on the camera's lead | tube +0.06 kg, fork +0.04 kg; 0.36 N·m out of balance; 2,239 parts (was 2,193) |
+| 13 | **Catch for the red lock** (26 December 2026, section 1.4): the pin locks with a quarter turn and cannot be pulled out; two faults of the old pin corrected; strength of the stop calculated | +0.003 kg; balance unchanged; 2,242 parts (was 2,239) |
 
-The scripts for each round are in `scripts/realism_upgrade/` (round 6: `round6_finder_removal/`; round 7: `round7_plate_solver/`; round 8: `round8_camera_mount/`; round 10: `round10_handset_lead/`; round 11: `round11_cage_quick_release/`; round 12: `round12_safety_loop/`). The model pairs from
+The scripts for each round are in `scripts/realism_upgrade/` (round 6: `round6_finder_removal/`; round 7: `round7_plate_solver/`; round 8: `round8_camera_mount/`; round 10: `round10_handset_lead/`; round 11: `round11_cage_quick_release/`; round 12: `round12_safety_loop/`; round 13: `round13_lock_catch/`). The model pairs from
 before each round are not in this repository.
 
 ### 1.1 Plate-solving camera (round 7)
@@ -75,11 +76,11 @@ The block takes the place of the former cable gland.
 **Camera alone.** Pull its plug at the converter box, undo the hand knob (`PSC_Knob`, five turns), lift it off. Three grooves on three
 8 mm balls bring it back to the same direction.
 
-**Taking the cage off.** 1. Switch the power off. Tube level; push the red altitude lock (`Alt_ServiceLock`) in. 2. Two people hold the cage. 3. Open the six levers, bottom ones
-first, and turn each bolt a quarter. 4. Lift 0.4 mm and pull straight forward. **Putting it back:** the reverse, top levers first; pull
-the lock out before slewing.
+**Taking the cage off.** 1. Switch the power off. Tube level; push the red altitude lock (`Alt_ServiceLock`) in and turn it a quarter clockwise until it clicks; then turn the tube nose-up by hand until it rests on the pin. 2. Two people hold the cage. 3. Open the six levers, bottom ones
+first, and turn each bolt a quarter. 4. Lift 0.4 mm and pull straight forward. **Putting it back:** the reverse, top levers first; turn
+the lock back and pull it out before slewing.
 
-**Why the lock.** Without the cage the tube is about 150 N·m heavy at the back, against 36 N·m of clutch: unlocked, it would swing. Since round 12
+**Why the lock.** Without the cage the tube is 153 N·m heavy at the back, against 36 N·m of clutch: unlocked, it would swing. Since round 12
 the motors are off while the lock is in or a clamp is open (section 1.3), but **the motors never hold the bare tube**: only the cage or the lock does.
 
 | Check | Result |
@@ -120,14 +121,30 @@ the other five still hold. The loop does not catch a tube whose cage has been ta
 125 mm below the plug: a pull on the cable ends at the clamp, and the cable cannot fold at the plug. The loop between them leaves enough slack to pull the plug. A small clip holds the camera's flat cable
 at the Raspberry Pi case. The camera still comes off with its one plug and the hand knob.
 
+### 1.4 Catch for the red lock (round 13)
+
+**Calculated only, never built or tested**: see [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
+
+**Why.** The parts list called the pin captive with a ball detent, but none was modelled: it could have worked its way out. Two more faults came up. Pushed right in, its tip ran 1 mm into the tube's
+flange, and with the tube exactly level the stop's rubber pad was in its way. The pin now sits 4° further round the same 80 mm circle, is 3 mm shorter, and goes in with the tube level (−5° to +2°).
+
+**How it works.** Push the pin in 22 mm and turn it a quarter clockwise until it clicks. A guide screw (`Scr_AltLock_Guide`) in the block on the arm runs in an L-shaped slot in the pin: turned, the pin cannot slide back;
+open, it cannot be pulled right out. A spring ball (`Alt_Lock_SpringBall`) gives the click in both positions but does not carry the lock. The white line on the knob points up when open and towards the eyepieces when locked.
+The motors go off in the first 1 to 2 mm of the push and stay off in every position but fully open.
+
+**Then let the tube rest on the pin**: turn it nose-up by hand until it stops, before any cage clamp is opened. Otherwise it drops through about 2°. That knock is roughly estimated at 480 N·m, more than the 400 N·m the stop has been
+calculated for.
+
+**Strength of the stop.** The dog on the tube's flange carries 400 N·m in calculation, against 153 N·m for the bare tube, also with loose screws. That is for a tube that rests on the pin, not one that falls onto it. No change was needed. Not tested.
+
 ## 2. Parts list
 
 | File | What it is |
 |---|---|
-| `cad/out/BOM_revN.csv` | the instrument: 695 lines from the model plus 26 lines with no solid (carried over from rev M), same columns as `BOM_revM.csv` |
+| `cad/out/BOM_revN.csv` | the instrument: 697 lines from the model plus 26 lines with no solid (carried over from rev M), same columns as `BOM_revM.csv` |
 | `cad/out/BOM_Accessories_revN.csv` | observing chair (18.4 kg) and portable power station (22.4 kg) |
-| `cad/out/Fasteners_totals_revN.csv` | 1,017 fasteners of 110 kinds (rev M: 986 of 103) |
-| `cad/out/Joints_revN.csv` | 3,082 joints: what holds each part (rev M: 2,608) |
+| `cad/out/Fasteners_totals_revN.csv` | 1,018 fasteners of 111 kinds (rev M: 986 of 103) |
+| `cad/out/Joints_revN.csv` | 3,087 joints: what holds each part (rev M: 2,608) |
 | `cad/out/Joints_gaps_revN.csv` | the gap measured in the model between the two parts of each joint |
 | `cad/out/Mass_Budget_revN.csv` | mass by assembly, rev M model against the current model, then the quoted weight and what it leaves out |
 
@@ -211,7 +228,7 @@ The tube (95.47 kg, with the camera) now has its centre of gravity 0.34 mm below
 to the left, which puts the centre of gravity 3 mm to the left; the altitude axis does not feel that (it runs left to
 right), and the azimuth axis carries it in its bearing.
 
-## 4. Checks run on the current model (rounds 6 to 12)
+## 4. Checks run on the current model (rounds 6 to 13)
 
 - Tube against the mount from −5° to 95° altitude in 5° steps: no contacts other than the two altitude seals that touch the
   trunnion flanges by design (the same as before).
@@ -228,10 +245,15 @@ right), and the azimuth axis carries it in its bearing.
 - Round 12 (26 December): the same 11 contacts in the tilt sweep; the new parts overlap others only where screws sit in their threads and leads enter their
   grommets and boxes; the cage still pulls off freely; 139 joints measured. The loop's C code and the mount's program pass the PC tests in
   `firmware/test/test_safety_loop.py`, and the board's cut-off is checked in its netlist.
-- The FreeCAD and Blender models hold the same 2,239 parts in the same
+- Round 13 (26 December): the tilt sweep from −5° to 95° gives the same contacts as before; the new parts overlap others only where screws sit in their threads; the pin was moved step by step
+  through its push and turn and clears everything (2.0 mm to the tube's flange when locked).
+- The FreeCAD and Blender models hold the same 2,242 parts in the same
   positions; the night field exists only in Blender, and the FreeCAD levelling feet are at their flat-floor setting.
 
 ## 5. Not yet updated
+
+**Round 13 (26 December 2026), still open:** the catch and the stop are calculated, not built. Try the catch on the bench, and proof-test the stop with 240 N·m, before the cage comes off a real telescope. The spring ball is a typical product
+with an estimated size.
 
 **Round 12 (26 December 2026), still open:**
 - Nothing has been built or powered. The firmware ran on a PC only and has not been compiled for the Teensy; `gb16DisableBothMountDrivers` and `gb16EnableBothMountDrivers`
@@ -240,24 +262,25 @@ right), and the azimuth axis carries it in its bearing.
   the clamp loses its hold, and stay closed over temperature.
 - The control board is laid out again with the new parts (13 more, 191 in all) and passes KiCad's rule check with 0 errors and 0 unconnected; no board has been made. The board inside the model's
   control box still shows the old one without the small added parts.
-- No drawings of the changed lugs, lock pin, switch block and cable clamp.
+- The changed lugs, lock pin and switch block are drawn (GB16-MEC-114, -115, -119, -120). The bonded cable clamp on the carbon tube has no drawing.
 
 **Round 11 (26 December 2026), still open:**
-- No drawings exist for the new made parts, and GB16-MEC drawings of the flange, front plate, shell, trim, bulkhead, left fork arm and
-  camera bracket show the old joint. `cad/out/Fasteners_revN.csv` has the new screws, but no printed sheet does.
-- The cam levers, spring contacts and M8 connectors are typical products with estimated sizes and masses; no product has been
+- The new made parts are drawn since the evening of 26 December (GB16-MEC-114 to -121), and the bulkhead, front ring, left fork arm and camera
+  bracket are updated (-101, -107, -108, -111). Still without a drawing: front plate, shell and trim. The skirt of the bonded flange is
+  22 mm long as drawn against 34 mm in the model's note. Which is right is not decided.
+- The cam levers, spring contacts and M8 connectors are typical products with estimated sizes and masses. No product has been
   chosen. The connector's pull-out force must be checked against the pins and the two-person lift.
-- The repeat of the locating pins, the sag and the clamp force are calculated, not measured. Settling and damper tuning were not re-run
-  with the new joint. The lifting points and the altitude clutch in a wet gust were, and both fall short: [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
-- The altitude stop's rating (at least 120 N·m) is an assumption while the red lock can see about 150 N·m.
+- The repeat of the locating pins, the sag and the clamp force are calculated, not measured. Balance, wind, settling and
+  tip-over were calculated again with the new masses; the stiffness of the joint itself is not in them. The lifting points and the altitude clutch
+  in a wet gust fall short: [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
 - On the transfer cart, the housing without its cage has its centre of gravity about 215 mm behind the axis, outside the cart's pads: it needs a support there.
-- The user manual has no text for taking the cage off; the steps are in section 1.2 only.
+- Taking the cage off is described in sections 1.2 and 1.4. Nobody has tried it.
 
 - The rev M generator (`cad/gb16_run.py`), its outputs in `cad/out/` other than the rev N files above, the drawings in
   `drawings/` outside `drawings/revN/`, `design/mass_properties.json`: they still show rev M
   with the red-dot finder. `scripts/run.ps1 -Build` would overwrite the finished model with plain rev M.
 - The camera bracket ([drawing 111](../drawings/revN/GB16-MEC-111.pdf)) is **preliminary, not for manufacture**: the hole patterns of the camera
-  board and the Raspberry Pi are assumed, the bracket's stiffness was not recalculated, and the sheet shows the bracket from before round 11.
+  board and the Raspberry Pi are assumed, and the bracket's stiffness was not recalculated.
 - The verification records and risk entries are internal, no person has reviewed them, and they are not in this repository. Do not rely on the
   revision M figures for the current model. The 250 kg limit (REQ-PD-007) is not met with the base: 260.4 kg.
 - The camera's software (ASTAP on the Pi 5, sending solutions to the go-to) is in `firmware/sky_camera/`, described in

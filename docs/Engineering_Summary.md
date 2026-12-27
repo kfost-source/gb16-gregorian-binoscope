@@ -200,11 +200,12 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
   Up to revision L no finder was fitted.
 - **How the structure is joined.** Shell to bulkhead and to front plate: twenty radial M4 button screws
   at each end, through the trim band and the shell into the edge of the plate. Tube flange to front
-  plate: seventeen M4 per tube; flanges and front rings are bonded to the carbon tubes. Front bridge to
-  the front rings: six M5 per tube. Every screw, pin and washer of the instrument is in
-  `Backup Files/CAD revisions/rev G/Fasteners_revG.csv`.
+  plate, in the current model: three cam levers per tube and one 10 mm locating pin per side (the quick-release cage,
+  [Current_Model_Changes.md](Current_Model_Changes.md) section 1.2; drawings GB16-MEC-114 to -117); up to revision M seventeen M4 screws per tube.
+  Flanges and front rings are bonded to the carbon tubes. Front bridge to
+  the front rings: six M5 per tube. Every screw, pin and washer of the current instrument is in `cad/out/Fasteners_revN.csv`.
 - The trunnion axis is placed on the computed centre of gravity (233 mm in front of the primary
-  vertices, 6 mm above the tube axes). Residual imbalance in the model: 0.1 N·m. Each trunnion flange
+  vertices, 6 mm above the tube axes; current model: 240.7 mm and 11.1 mm). Residual imbalance in the current model: 0.36 N·m. Each trunnion flange
   is bolted through the shell into a 12 mm saddle plate inside with eight M8 screws; the 60 mm journal
   is pressed into the flange.
 - **Bridge to bulkhead.** The fold-optics bridge box has an 8 mm mounting flange all round its front.
