@@ -24,7 +24,7 @@ for S,sx in (("L",1),("R",-1)):
             q=shp(n)
             if q.common(g).Volume>.01: g=g.cut(q); hit.append(n)
         print("glue",tag,S,"cut by",hit,"solids",len(g.Solids),"kg",round(g.Volume*EPX,4))
-        M.put("Tube_Glue_%s_%s"%(tag,S),g,like="Cage_Seal_"+S,mat="flat_black, toughened epoxy",mass=round(g.Volume*EPX,5),note="glue line, 0.3 mm: toughened two-part epoxy with 0.3 mm glass beads (2 % by mass); also keeps the carbon off the aluminium. Heat, cold and weight: dvp/revN/calc/flange_bond. Product [HUMAN]",extra=dict(Assembly="Tube",StandardPart=""))
+        M.put("Tube_Glue_%s_%s"%(tag,S),g,like="Tube_RearFlange_"+S,mat="flat_black, toughened epoxy",mass=round(g.Volume*EPX,5),note="glue line, 0.3 mm: toughened two-part epoxy with 0.3 mm glass beads (2 % by mass); also keeps the carbon off the aluminium. Heat, cold and weight: dvp/revN/calc/flange_bond. Product [HUMAN]",extra=dict(Assembly="Tube",StandardPart=""))
 # ---- 2 eye-spacing knob extension: M3 x 25 now reaches 7 mm into a tapped hole in the end of the shaft
 Y=V(0,1,0); ex=shp("IPD_Knob_Extension"); ex=ex.cut(cy(3.0,8.5,(0,-90.5,-196),(0,1,0))); upd("IPD_Knob_Extension",ex)
 sc=shp("Scr_IPD_KnobExtension"); sc.translate(V(0,5.5,0)); upd("Scr_IPD_KnobExtension",sc,"M3 x 25, through the extension, 6.9 mm into the end of the shaft")
