@@ -8,19 +8,20 @@ H = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(H, "../gb16"); 
 import test_sky as TS, gb16_sky as Q, pointing as P
 from pointing import D, AM, TAU
 new = lambda: "".join(secrets.choice("23456789ABCDEFGHJKLMNPQRSTUVWXYZ") for _ in range(12))
-def build(d):
+def build(d, *defs):
     o = []
-    for f in ("login", "misc"): o.append(os.path.join(d, f"w_{f}.o")); subprocess.run(["gcc", "-O1", "-std=c99", "-Wall", "-Wextra", "-c", os.path.join(G, f"gb16_{f}.c"), "-o", o[-1]], check=True)
-    subprocess.run(["g++", "-O1", "-std=gnu++17", "-Wall", "-shared", "-static", "-I", os.path.join(H, "login_host"), "-I", G, "-I", os.path.join(H, "../star_align/out"), os.path.join(H, "login_host/host.cpp"), *o, "-o", os.path.join(d, "web.dll")], check=True)
+    for f in ("login", "misc") + (("evlog", "msg") if defs else ()): o.append(os.path.join(d, f"w_{f}.o")); subprocess.run(["gcc", "-O1", "-std=c99", "-Wall", "-Wextra", "-c", os.path.join(G, f"gb16_{f}.c"), "-o", o[-1]], check=True)
+    subprocess.run(["g++", "-O1", "-std=gnu++17", "-Wall", "-shared", "-static", *defs, "-I", os.path.join(H, "login_host"), "-I", G, "-I", os.path.join(H, "../star_align/out"), os.path.join(H, "login_host/host.cpp"), *o, "-o", os.path.join(d, "web.dll")], check=True)
 class Web:
     """the ESP32: its web pages, and the wire to the mount"""
     CB = C.CFUNCTYPE(C.c_int, C.c_char_p, C.POINTER(C.c_char))
-    def __init__(s, d, pw, mount=None, early=0, port=0):
+    def __init__(s, d, pw, mount=None, early=0, port=0, line=None, flash=None, why=1):
         f = tempfile.mktemp(".dll", dir=d); shutil.copy(os.path.join(d, "web.dll"), f); s.h = C.CDLL(f); s.h.h_time.argtypes = [C.c_double]; s.mount = mount; s.log = []; s.t = None; s.lock = threading.Lock(); s.before = lambda path: None
         def onstep(c, o):
-            c = c.decode()[3:-1]; s.log.append(c); r = s.mount(c) if s.mount else "1,2,3,0,0,0" if c[:1] in ("S", "T", "O", "X") else "K"
+            c = c.decode(); own = c.startswith(":XA") or not line; r = None if own else line(c[1:-1]); c = c[3:-1]; s.log.append(c) if own else 0; r = r if not own else s.mount(c) if s.mount else "1,2,3,0,0,0" if c[:1] in ("S", "T", "O", "X") else "K"
             if r is None: return 0
             b = r.encode() + b"\0"; C.memmove(o, b, len(b)); return 1
+        if flash is not None: s.h.h_flash(flash, why)
         s.cb = s.CB(onstep); s.up = s.h.h_boot(pw.encode() if pw is not None else None, s.cb, early)
         class R(http.server.BaseHTTPRequestHandler):
             def go(q, m):
@@ -36,7 +37,7 @@ class Web:
             def do_POST(q): q.go(1)
             def do_PUT(q): q.go(2)
             def log_message(q, *a): pass
-        s.srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), R); s.url = f"http://127.0.0.1:{s.srv.server_port}"; threading.Thread(target=s.srv.serve_forever, daemon=True).start()
+        s.srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), R); s.url = f"http://127.0.0.1:{s.srv.server_port}"; threading.Thread(target=s.srv.serve_forever, args=(0.02,), daemon=True).start()
     def ask(s, path, pw=None, cookie=None, data=None, **h):
         if pw is not None: h["X-GB16-Password"] = pw; data = data or b""
         if cookie: h["Cookie"] = cookie

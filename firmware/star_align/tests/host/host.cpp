@@ -23,7 +23,7 @@ void gb16LoadFactoryRecord(gb16_fs_t *fs);
 #include "gb16_align_onstepx_glue.cpp"
 #include "gb16_link_onstepx_glue.cpp"
 
-void gb16LastReport(char *o, int n) { snprintf(o, n, "0,0,"); } void gb16Diagnosis(char *o, int n) { snprintf(o, n, "0"); }
+void gb16LastReport(char *o, int n) { snprintf(o, n, "0,0,"); } void gb16Diagnosis(char *o, int n) { snprintf(o, n, "0"); } void gb16NextReport(char *o, int n, uint32_t) { snprintf(o, n, "0,0,0,0,0"); }
 // ---- the simulated mount --------------------------------------------------------------------------------------------------------
 static const double AS = DEG_TO_RAD / 3600;
 static struct { uint32_t period, next; void (*f)(); } T[16]; static int nT = 0; static uint32_t now_ms = 0;

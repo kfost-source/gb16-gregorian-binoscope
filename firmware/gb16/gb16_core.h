@@ -352,7 +352,20 @@ int32_t gb16_column_permit(int32_t slewing, int32_t slew_pending);
 #define GB16_EV_POWER_LOW         8
 #define GB16_EV_PARK              9
 #define GB16_EV_OTA               10
+#define GB16_EV_LOOP              11       /* safety loop: a cage clamp, the red altitude lock or their wires */
+#define GB16_EV_DRIVER            12
+#define GB16_EV_ENCODER           13
+#define GB16_EV_REFUSED           14       /* a go-to that was asked for and not made */
+#define GB16_EV_MOTORS_ON         15
+#define GB16_EV_SETTINGS          16
+#define GB16_EV_MOUNT_BOOT        17       /* the mount computer has started */
+#define GB16_EV_LINK              18       /* v[0] = 0: it does not answer; 1: it answers again */
+#define GB16_EV_CLOCK             19       /* from here on date and time are known */
+#define GB16_EV_OTHER             99
 #define GB16_EV_USER              100
+/* What the Smart Web Server writes into v[]: v[0] = message number (gb16_msg.c) if v[2] > 0, else a detail of the event (BOOT: esp_reset_reason);
+ * v[1] = seconds since the web server started (also when the date is not known; negative = before it started);
+ * v[2] = running number of the message on the mount computer, 0 = the web server's own event; v[3] = messages lost or left out just before this one. */
 typedef struct {
     uint32_t seq;
     uint32_t time_s;
@@ -371,7 +384,7 @@ typedef struct {
     uint32_t corrupt;          /* non-blank slots with a bad magic or CRC found by the last open */
     uint32_t errors;           /* flash HAL calls that returned an error */
 } gb16_evlog_t;
-/* flash HAL (target: esp_partition_read/write/erase_range on the "evlog" partition, gb16_sws_glue.cpp; host: a NOR model).
+/* flash HAL (target: esp_partition_read/write/erase_range on the "evlog" partition, gb16_events_sws_glue.cpp; host: a NOR model).
  * Offsets are relative to the partition start.  Return 0 on success. */
 int32_t gb16_hal_flash_read(uint32_t off, uint8_t *buf, int32_t n);
 int32_t gb16_hal_flash_write(uint32_t off, const uint8_t *buf, int32_t n);
@@ -383,5 +396,16 @@ int32_t gb16_evlog_open(gb16_evlog_t *L, uint32_t part_bytes);  /* scan; returns
 int32_t gb16_evlog_append(gb16_evlog_t *L, uint32_t time_s, int32_t code, int32_t axis, int32_t v0, int32_t v1, int32_t v2, int32_t v3);
 uint32_t gb16_evlog_slot_off(const gb16_evlog_t *L, int32_t k); /* k-th slot from the oldest (k = 0 .. slots-1) */
 int32_t gb16_evlog_read(const gb16_evlog_t *L, int32_t k, gb16_evrec_t *r);   /* record in slot k from the oldest: 1/0/-1 as unpack */
+/* gb16_msg.c: messages as numbers, and the queue on the mount computer in which they wait until the web server fetches them (":XE") */
+#define GB16_EVQ_N                16
+typedef struct { int32_t id; uint32_t ms; } gb16_evq_item_t;
+typedef struct { uint32_t n; gb16_evq_item_t item[GB16_EVQ_N]; } gb16_evq_t;     /* all zero = empty; n = number of the last one */
+int32_t gb16_msg_id(const char *text);                   /* 0 = not in the table */
+const char *gb16_msg_text(int32_t id);
+int32_t gb16_msg_code(int32_t id);
+int32_t gb16_msg_axis(int32_t id);
+int32_t gb16_msg_urgent(int32_t id);
+void gb16_evq_add(gb16_evq_t *q, int32_t id, uint32_t now_ms);
+uint32_t gb16_evq_next(const gb16_evq_t *q, uint32_t after, gb16_evq_item_t *out);
 
 #endif

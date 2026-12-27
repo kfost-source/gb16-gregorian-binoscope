@@ -136,9 +136,9 @@ The mount computer's side is installed by a script since 26 December 2026:
 2. Run `python firmware/apply_gb16.py --onstepx <folder>`. It copies `firmware/gb16/` into OnStepX and puts in the calls
    ([firmware/README.md](../firmware/README.md#the-motor-interface-26-december-2026)).
 3. Install the login first ([firmware/README.md](../firmware/README.md#the-telescopes-login-24-december-2026)). Copy `gb16_align_sws_glue.cpp` and `firmware/star_align/out/gb16_align_page.h` (51 kB of flash) into the Smart Web Server.
-   The page is then at `/align`.
-4. The hardware functions are written (`firmware/gb16/gb16_board_glue.cpp`) and the mount computer's program builds for the Teensy. It has never run on one, and
-   the web server's part has not been compiled for the ESP32.
+   The page is then at `/align`. `python firmware/apply_gb16_sws.py --sws <folder>` does all of this, with the login, the Wi-Fi start and the event log.
+4. The hardware functions are written (`firmware/gb16/gb16_board_glue.cpp`) and both programs have been built, for the Teensy and
+   the ESP32. Neither has run on its board.
 
 First tests on hardware, in order: motion with the tube balanced and nobody at the eyepiece; the stop button and lost contact; edge
 timing on one star, ten times; one full first night with twenty go-to targets measured afterwards.

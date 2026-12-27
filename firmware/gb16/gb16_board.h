@@ -56,6 +56,7 @@ void gb16LoadRingLevels(int32_t *day, int32_t *night); void gb16SetParkAltAzIfUn
 void gb16NvWrite(int area, const void *p, size_t n); bool gb16NvRead(int area, void *p, size_t n);
 extern "C" void gb16LoadFactoryRecord(gb16_fs_t *fs);
 void gb16LastReport(char *out, int n);                          // ":XM#": number, age in s, text
+void gb16NextReport(char *out, int n, uint32_t after);           // ":XE<number>#": for the event log on the web server
 void gb16Diagnosis(char *out, int n);                           // ":XD#": both encoders and both drivers, for the first tests on the bench
 
 // ---- written in the other gb16 files

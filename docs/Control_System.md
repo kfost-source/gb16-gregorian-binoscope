@@ -576,7 +576,7 @@ back; every single wrong bit, every pair and every burst up to six bits caught; 
 dead line reported; the scale. 19 of 19. The installing script: 18 of 18 on stand-ins that hold the
 firmware's lines as they stood on 14 December 2026 (OnStepX 10.30b, Smart Web Server 2.11d).
 
-What was not: this driver has not been compiled, its installing script has not been run on the real sources, and nothing
+The driver compiles (27 December 2026). Not done: its installing script has not been run on the real sources, and nothing
 has read a real encoder. Since 26 December 2026 the mount computer reads the encoders through its own code
 (`firmware/gb16/gb16_hw.c`) instead, and that program builds for the Teensy.
 
@@ -675,7 +675,7 @@ Not done:
 
 - **No board has been built**, and nothing has been measured. The routing is automatic and correct by
   rule; a board designer should look over the power path and the placement before an order.
-- **The firmware has not run on hardware** (section 9). The mount computer's program builds for the Teensy; the web server's part has not been compiled for the ESP32.
+- **The firmware has not run on hardware** (section 9). Both programs have been built, for the Teensy and the ESP32, but not loaded on a board.
 - **Which way to use the encoders** (section 8) is to be decided on the first instrument. The board is
   fitted for way A and takes way B by moving four links.
 - **The encoder's rotor pattern hand and a CAD model of the exact part** are to be had from the maker
@@ -751,6 +751,6 @@ the CAD integrator: `dvp/stage6/revM/INTERFACE_revM.md`). **The controller board
 | D-033 / P6-DEC-3 | wired industrial handset on J13 ("handset port"): pin 1 +3.3 V (resettable fuse), 2 GND, 3 W, 4 S, 5 N, 6 E (ST4, 220 Ω and suppressor on each line); Phoenix Contact MC 1,5/6-G-3,81 header (1803468), plug MC 1,5/6-ST-3,81 (1803617), coding position 3; no radio, no battery; cradle J14 unused; industrial adaptor ≥ 199 W [HUMAN parts] | handset radio and lithium cell 1 → 0; charging load 5.5 W no longer drawn |
 | P6-DEC-6 / OI-073 | fine-stage TMC5160 on a software SPI (pins 13/41/34, CS 30/31) instead of the hardware SPI object | pin conflicts 1 → 0 (pin 12 = altitude encoder) [CALC] |
 | P6-DEC-6 | park "just above the horizon (1°)", azimuth toward the celestial pole | park altitude 0 → 1°, margin to the 0° limit 0 → 1°; smallest Sun angle at day park changes by ≤ 0.17° up to 60° latitude [CALC] |
-| P6-CX-6 | event log: flash partition `evlog` (0x3E0000, 64 kB) in the unused gap before `coredump`, 32-byte records, power-cut safe, JSON export on the Service page on request only | persistent events after power-off 0 → 1921–2048 records [CALC]; OTA slots unchanged |
+| P6-CX-6 | event log: flash partition `evlog` (0x3E0000, 64 kB) in the unused gap before `coredump`, 32-byte records, power-cut safe, JSON download from the page `/log.htm` on request only | persistent events after power-off 0 → 1921–2048 records [CALC]; OTA slots unchanged |
 
 Firmware host tests: 70 pass (`dvp/stage6/revM/elec/fw_tests`); not compiled for a target (H-FM-1); nothing tested on hardware.

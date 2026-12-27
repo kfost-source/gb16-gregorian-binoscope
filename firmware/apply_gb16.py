@@ -13,7 +13,7 @@ stand in gb16_core.h are the same in both (the plain C files see only gb16_core.
 What it does:
   1  copies firmware/gb16 (without the files for the Smart Web Server) to src/gb16
   2  OnStepX.ino                      gb16Begin() before "telescope.ready = true"
-  3  Telescope.command.cpp            the commands :XA (star alignment), :XM (last message), :XD (bench diagnosis)
+  3  Telescope.command.cpp            the commands :XA (star alignment), :XM (last message), :XE (messages for the event log), :XD (bench diagnosis)
   4  Mount.cpp                        no motor on without gb16MotorsMayRun(); tracking rates through gb16RateHook()
   5  StepDir.cpp, StepDir.h           the same veto where the enable pin is written, and before the driver calibration at start
   6  Goto.cpp, Park.cpp, Home.cpp     every go-to and park from every source goes through gb16GotoRequest(); homing is refused; unpark takes the position from the encoders

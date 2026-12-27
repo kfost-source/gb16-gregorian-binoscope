@@ -8,13 +8,17 @@
 #include <new>
 #define GB16_FACTORY_NVS_PARTITION "fctry"
 #define GB16_FACTORY_NVS_NAMESPACE "factory"
+#ifndef GB16_EVLOG                                        // test_evlog.py builds it with the event log
 #define GB16_EVLOG OFF
+#endif
+#define GB16_EVLOG_PARTITION "evlog"
 #define GB16_STAR_ALIGN ON
 std::map<std::string, std::string> NVS; WiFiStub WiFi; WebServer www; WifiStore wifiStore;
 #include "gb16_sws_glue.cpp"
 #include "gb16_login_sws_glue.cpp"
 #include "gb16_align_sws_glue.cpp"
 #include "gb16_link_sws_glue.cpp"
+#include "gb16_events_sws_glue.cpp"
 OnStepCmd onStep; WifiManager wifiManager; bool loginRequired = true;       // Smart Web Server's own
 #include "gb16_network_sws_glue.cpp"
 extern "C" { void gb16_hal_pin_write(int32_t, int32_t) {} int32_t gb16_hal_pin_read(int32_t) { return 0; } void gb16_hal_spi_delay(void) {} }   // the motor driver pins in gb16_misc.c, not used here
@@ -55,7 +59,24 @@ X int h_boot(const char *web, int (*f)(const char *, char *), int early) {
   for (const char *u : {"/", "/index.htm", "/mount.htm", "/mount-ajax-get.txt"}) www.on(u, []() { moved++; www.send(200, "text/html", "a page of the Smart Web Server"); });
   www.on("/net.htm", netPage);
   www.onNotFound([]() { moved++; www.send(404, "text/plain", ""); });
+#if GB16_EVLOG == ON
+  gb16EventsStart();
+#endif
   gb16AlignWebStart(); if (early) { gb16LoginStart(); gb16NetworkStart(); www.begin(); } else { www.begin(); gb16LoginStart(); gb16NetworkStart(); } return r; }
+#if GB16_EVLOG == ON
+// the flash partition as a NOR chip has it: writing clears bits only, erasing sets a sector; "cut" takes the power away after so many more bytes
+static uint8_t *chip = nullptr; static int cut = -1, wrote = 0, erased = 0, reset_ = ESP_RST_POWERON; static esp_partition_t part{GB16_EVLOG_PART_BYTES};
+const esp_partition_t *esp_partition_find_first(int, esp_partition_subtype_t s, const char *n) { return chip && s == 0x40 && !strcmp(n, "evlog") ? &part : nullptr; }
+esp_err_t esp_partition_mmap(const esp_partition_t *, size_t o, size_t, int, const void **p, esp_partition_mmap_handle_t *) { *p = chip + o; return ESP_OK; }
+esp_err_t esp_partition_write(const esp_partition_t *, size_t o, const void *b, size_t n) { for (size_t i = 0; i < n; i++) { if (cut == 0) return -1; if (cut > 0) cut--; chip[o + i] &= ((const uint8_t *)b)[i]; } wrote++; return ESP_OK; }
+esp_err_t esp_partition_erase_range(const esp_partition_t *, size_t o, size_t n) { if (cut == 0) return -1; if (o % 4096 || n % 4096) abort(); memset(chip + o, 0xFF, n); erased++; return ESP_OK; }
+esp_reset_reason_t esp_reset_reason() { return (esp_reset_reason_t)reset_; }
+X void h_flash(uint8_t *p, int why) { chip = p; reset_ = why; }
+X void h_cut(int n) { cut = n; }
+X int h_wrote(int what) { return what ? erased : wrote; }
+X void h_poll() { gb16EventsPoll(); }
+X void h_add(unsigned t, int code, int v0, int urgent) { add(t, code, 0, v0, upS(), 0, 0, urgent != 0); }
+#endif
 X void h_time(double ms) { T = (int64_t)ms; }
 X void h_raw(int on) { raw = on; }
 X int h_stored() { return stored; }

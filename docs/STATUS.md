@@ -56,8 +56,12 @@ first-pass factory yield, and the predicted first-year service rate.
 
 ## Firmware: corrected faults and what is open
 
-**No firmware has run on a real board.** The mount computer's program (OnStepX with the GB-16 additions) is complete and builds for the Teensy 4.1. The
-web server's part has not been compiled for the ESP32. Everything below was tested on a PC only, against simulated chips.
+**No firmware has run on a real board.** Both programs have been built (27 December 2026), the mount computer's (OnStepX with the GB-16 additions) for the
+Teensy 4.1 and the web server's for the ESP32. Neither has been loaded on a board. Everything below was tested on a PC only, against simulated chips.
+
+New on 27 December 2026: **an event log on the web server.** It keeps what the telescope reported (an open cage clamp, a motor or encoder fault, a refused
+go-to) also after the power is off, and shows it on the page "Log" behind the login. It was tested on a PC, and the part that writes the memory on an
+emulated ESP32, not on real hardware. **Update both programs together:** with an older mount computer program the log holds only the web server's own events.
 
 Corrected in December 2026 (details in [firmware/README.md](../firmware/README.md)):
 
@@ -92,7 +96,7 @@ Still open:
   real star-matching program (ASTAP) or a Raspberry Pi.
 - Planetarium apps connect to the telescope without any login.
   Anyone who knows the telescope's Wi-Fi passphrase can still move it that way.
-- Nothing has been compiled for the ESP32, and the Teensy program has been built but never loaded. Untried on hardware are the login, the network page, the Wi-Fi start-up, the buzzer and the
+- Both programs have been built but never loaded on a board. Untried on hardware are the login, the network page, the Wi-Fi start-up, the event log, the buzzer and the
   link that passes a web page's commands to the mount computer. The link has not run over a real serial line, the Wi-Fi has not run on a real
   radio or with a real phone, and nobody has heard the buzzer on the real board.
 - **Do not count on the buzzer as a warning of every movement.** Moves at 0.1°/s or slower start without it, by choice: the arrows, the slow runs
@@ -106,7 +110,7 @@ Still open:
 
 ## What is still needed before anyone builds one
 
-- The web server's part compiled for the ESP32, and both programs run on the real boards.
+- Both programs run on the real boards.
 - Mirror and eyepiece tolerances repeated with suppliers' real figures. The two sides must be bought as matched sets.
 - The lifting points and the altitude clutch brought up to their margins.
 - One cage clamp with its switch tried on the bench, then the whole shutoff on the real board, with the program halted too.

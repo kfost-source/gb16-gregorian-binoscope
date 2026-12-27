@@ -8,12 +8,12 @@
  *   - Each record carries a sequence number, a magic and a CRC-16/CCITT-FALSE.  gb16_evlog_open() scans the partition and
  *     continues after the newest valid record, so the log survives a power cut; a torn (half-written) or corrupt slot fails
  *     the CRC, is not reported, and is skipped by the writer (never written over without an erase).
- *   - Nothing leaves the instrument automatically: the Service page exports the log as JSON on the user's request.
+ *   - Nothing leaves the instrument automatically: the page /log.htm offers the log as a JSON file on the user's request.
  *
  * Record layout and API: gb16_core.h.  Flash access only through gb16_hal_flash_read/write/erase (target: esp_partition_*,
- * gb16_sws_glue.cpp).  Host-tested with the validated C-subset interpreter against a Python NOR-flash model:
- * dvp/stage6/revM/elec/fw_tests/test_evlog.py.  NOT YET COMPILED ON A TARGET (H-FM-1); flash wear and power-cut behaviour on the
- * real ESP32 flash [TEST, OI-073].  GPL-3.0 (part of the Corresponding Source of the SWS fork).
+ * gb16_events_sws_glue.cpp).  Host-tested with the validated C-subset interpreter against a Python NOR-flash model:
+ * dvp/stage6/revM/elec/fw_tests/test_evlog.py.  The present version: ../test/test_evlog.py, and on an emulated ESP32.  Flash wear and power-cut
+ * behaviour on the real ESP32 flash [TEST, OI-073].  GPL-3.0 (part of the Corresponding Source of the SWS fork).
  */
 #include "gb16_core.h"
 

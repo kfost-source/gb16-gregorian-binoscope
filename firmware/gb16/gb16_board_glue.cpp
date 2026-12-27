@@ -215,8 +215,15 @@ static void sound() {                                           // written only 
 void gb16Buzz() { beep = true; beepEnd = millis() + 500; sound(); }
 void gb16BuzzerOn(bool on) { level_ = on; sound(); }
 static char told[64] = ""; static uint32_t toldAt = 0, toldN = 0;
-void gb16Report(const char *t) { snprintf(told, sizeof told, "%s", t); toldAt = millis(); toldN++; osxLog(t); }
+static gb16_evq_t evq;                                          // the same messages as numbers, until the web server has fetched them
+void gb16Report(const char *t) { snprintf(told, sizeof told, "%s", t); toldAt = millis(); toldN++; gb16_evq_add(&evq, gb16_msg_id(t), toldAt); osxLog(t); }
 void gb16LastReport(char *out, int n) { snprintf(out, n, "%lu,%lu,%s", (unsigned long)toldN, (unsigned long)(toldN ? (millis() - toldAt) / 1000 : 0), told); }
+// seconds since the start, UT in Unix seconds (0 = not known), and the next message after 'after': its number (0 = none), seconds ago, which one
+void gb16NextReport(char *out, int n, uint32_t after) {
+  uint32_t now = millis(); gb16_evq_item_t e = {0, now}; uint32_t k = gb16_evq_next(&evq, after, &e);
+  unsigned long ut = gb16TimeValid() ? (unsigned long)((gb16JulianDateUT() - 2440587.5) * 86400.0 + 0.5) : 0;
+  snprintf(out, n, "%lu,%lu,%lu,%lu,%ld", (unsigned long)(now / 1000), ut, (unsigned long)k, (unsigned long)((now - e.ms) / 1000), (long)e.id);
+}
 void gb16Diagnosis(char *out, int n) {
   double d[2]; bool ok[2]; for (int a = 0; a < 2; a++) { d[a] = 0; ok[a] = gb16ReadAxisEncoder(a + 1, &d[a]); }
   snprintf(out, n, "%c%.4f,%d,%lu,%d;%c%.4f,%d,%lu,%d;%d", ok[0] ? '+' : '-', d[0], enc[0].code, (unsigned long)enc[0].bad, drvCode[0],
@@ -303,6 +310,7 @@ static void board10ms() {
 }
 
 void gb16Begin() {
+  evq = {};
   mayRun = false; pend.on = stopping = inStart = overrun = altSeen = false; follow.have = 0; runAt = millis();
   for (int a = 0; a < 2; a++) {
     pinMode(EN_PIN[a], OUTPUT); digitalWriteFast(EN_PIN[a], HIGH);

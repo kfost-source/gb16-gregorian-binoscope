@@ -24,6 +24,7 @@ this code has been built for the Teensy 4.1 in the cloud without errors. Nothing
 | `config/SmartWebServer.Config.gb16.h` | the settings of the Smart Web Server for this board |
 | `config/OnStepX.Config.gb16.h` | the settings of OnStepX for this board and these gears |
 | `apply_gb16.py` | puts the telescope's own code (`gb16/`) into a checked-out copy of OnStepX and installs the calls to it |
+| `apply_gb16_sws.py` | the same for the Smart Web Server. Update both programs together |
 | `gb16/gb16_hw.*`, `gb16_board*`, `gb16_osx*`, `gb16_hooks.h` | the motor interface: encoders, motor drivers, every start and stop (see "The motor interface") |
 | `test/test_motor_interface.py`, `test/host_motor/` | the motor interface with simulated encoder and driver chips |
 | `test/biss_model.py` | bit-level model of the encoder's frame and of the driver's logic, with 19 checks |
@@ -107,7 +108,7 @@ tube back by itself after a push (`controls/gb16_sim.py` shows both ways). It is
 |---|---|
 | `test/biss_model.py`: the driver's CRC table and routine against a bit-by-bit CRC, and that against the firmware's existing 26-bit routine; 50,000 frames from a model encoder read back; every single, double and short burst error caught; error bit, dead line, scale | 19 of 19 |
 | `test/test_apply.py`: the script finds and changes the expected lines, keeps line endings, changes nothing twice, refuses a tree it does not recognise | 18 of 18 |
-| Compiled for Teensy 4.1 and ESP32 | **not done**: no toolchain here |
+| Compiled for Teensy 4.1 and ESP32 | done on 27 December 2026 for both programs with all of the code in this folder; not loaded on a board |
 | `apply_incoder.py` run on the real trees | **not done**: the trees are not on this machine; the stand-ins hold the lines as read from the two repositories on 14 December 2026 |
 | Read a real encoder | **not done** |
 | The settings files | option names taken from the two `Config.h` files as read on 14 December 2026; values from the gear ratios and the board; not run |
@@ -179,7 +180,7 @@ H-FM-1); every OnStepX/SWS name in the glue is still H-020. The controller board
 | D-036 / P6-DEC-2 | column permit: `gb16_column_permit` (no slew running or pending); output `GB16_COLUMN_INHIBIT_PIN -1` = not fitted until the next board | `gb16_misc.c`, `gb16_core.h`, glue, config |
 | P6-DEC-6 / OI-073 | fine-stage drivers on a software SPI (SCK 13, SDI 41, SDO 34, CS 30/31; mode 3, 40 bits): `gb16_swspi_tmc_write`; no `SPI.h`, pin 12 (altitude encoder) no longer claimed | `gb16_misc.c`, glue |
 | P6-DEC-6 | park altitude 0.0 → 1.0° (config and core default) | config, `gb16_core.h` |
-| P6-CX-6 | event log: partition `evlog` (data, 0x40, 0x3E0000, 0x10000), ring of 32-byte records with sequence number and CRC, sector erase on entry, power-cut safe; JSON export on the Service page on request only | `gb16_evlog.c`, `gb16_core.h`, `gb16_sws_glue.cpp`, `SmartWebServer.Config.gb16.h`, `partitions_gb16.csv` |
+| P6-CX-6 | event log: partition `evlog` (data, 0x40, 0x3E0000, 0x10000), ring of 32-byte records with sequence number and CRC, sector erase on entry, power-cut safe; JSON download from the page `/log.htm` on request only | `gb16_evlog.c`, `gb16_core.h`, `gb16_sws_glue.cpp`, `SmartWebServer.Config.gb16.h`, `partitions_gb16.csv` |
 | D-033 | handset: wired industrial pendant on J13 (ST4 lines), no battery: cradle J14 unused | config comments |
 
 ## After revision M: motor-stop faults corrected (21 December 2026)
@@ -312,7 +313,7 @@ On the board, before the motors are powered: with each clamp switch, the lock sw
 ## The telescope's login (24 December 2026)
 
 **Result: every web page of the telescope now asks for the unit's settings password. Tested on a PC against a stand-in for the ESP32's web
-server, not compiled for the ESP32.**
+server. It compiles for the ESP32 (27 December 2026) and has not run on one.**
 
 Smart Web Server 2.11d asks for a password only on its network page. Its mount page starts a go-to for anybody on the Wi-Fi. So
 the check stands in front of all pages, not only the star alignment.
@@ -333,7 +334,7 @@ Check: `python firmware/test/test_login.py`, all pass. It includes the camera co
 
 To check on the real ESP32, before anybody relies on it:
 
-1. It compiles with arduino-esp32 3.3.8. Its `addMiddleware`, `collectHeaders` and `begin()` were read in the source, not run. That a request stops
+1. It compiles with arduino-esp32 3.3.8 (done). Its `addMiddleware`, `collectHeaders` and `begin()` were read in the source, not run. That a request stops
    when the check does not pass it on was assumed; that part of the source could not be read.
 2. Without a login, `/mount.htm`, `/mount-ajax-get.txt?goto=go`, `/net.htm` and an unknown address all answer 403, and `/gb16/align?c=H` stops the mount.
 3. The factory record is read, and the label's password works in Safari and Chrome.
@@ -343,7 +344,7 @@ Changing the settings password on the telescope is not possible yet.
 
 ## Link to the mount computer, and the network page's password (24 December 2026)
 
-**Result: both are written and pass their tests on a PC. Neither has been compiled for the ESP32 or the Teensy, or run over a real serial line.**
+**Result: both are written and pass their tests on a PC. Both compile for their chips (27 December 2026). Neither has run over a real serial line.**
 
 **Link.** `gb16OnStepCommand` sends one star alignment command from the web server to the mount computer and brings back the answer. It passes on only
 an answer of the right form for that command. Anything cut off, late or left over from another command counts as no answer, and the page and the
@@ -364,7 +365,7 @@ Check: `python firmware/test/test_link.py`, all pass. It includes whole go-tos f
 
 To check on real hardware:
 
-1. Both programs compile with the new files.
+1. Both programs compile with the new files (done).
 2. At the baud rate in use, no command fails for lack of time (limit 0.4 s), also while a go-to runs and a planetarium app is connected.
 3. Stop from a phone stops the motors while the mount is moving, and with the serial wire pulled out the page says there is no answer.
 4. After a cold start and after a settings reset, `/net.htm` does not accept "password".
@@ -405,3 +406,27 @@ Two faults, found by reading and confirmed on the simulated mount, are corrected
 Moves at 0.1 degrees a second or slower still start without it, see [docs/Star_Alignment.md](../docs/Star_Alignment.md#limits). The camera page's arrows went from 8 to 5 arcminutes
 a second, to stay below that. Files: `gb16/gb16_align.c`, `gb16_align.h`, `gb16_align_onstepx_glue.cpp`, `gb16_onstepx_glue.cpp`, `sky_camera/gb16_sky.py`.
 Check: `python firmware/star_align/tests/test_stops.py`. On the real board: listen that the sound lasts 2 s, also at the second sweep.
+
+## Event log on the web server (27 December 2026)
+
+**Result: the web server now keeps what the telescope reported, also after the power is off, and shows it on a page with a download. Both programs compile for their
+chips. Tested on a PC and, for the part that writes the flash, on an emulated ESP32. Not tested on a real board.**
+
+- **What is kept:** every message of the mount computer (cage clamp or lock, motor driver, encoder, anvil, Sun, limits, refused go-tos, motors on), starts of either
+  computer, and when the mount computer stops answering. About the last 1,900 to 2,000 records.
+- **Where to see it:** "Log" in the web server's menu, behind the login. Nothing is sent by itself.
+- **How it gets there:** the mount computer holds its last 16 messages as numbers (`gb16_msg.c`). The web server asks for the next one once a second with
+  `:XE<number>#`, and every 10 s while nobody answers.
+- **Power cuts:** a record cut off in the middle is left out, all others stay.
+- **A fault that comes and goes** cannot fill the log or wear out the flash: 40 records at once, then one every 30 s. What was left out is counted.
+- **Not in the log:** the park, updates, low supply voltage at the mount computer and the fine stage's time-out, because the mount computer gives no message for them. If the
+  mount computer does not answer when the web server starts, the web server waits for it (as 2.11d does) and logs nothing until then.
+
+Files: `gb16/gb16_events_sws_glue.cpp`, `gb16_msg.c`, `gb16_evlog.c`; on the mount computer `gb16_board_glue.cpp` and `gb16_link_onstepx_glue.cpp`. Install both programs
+together: an older mount program does not know the question, and then only the web server's own events are kept.
+
+`apply_gb16_sws.py` now installs everything on the Smart Web Server (login, Wi-Fi, star page, network page, event log), as `apply_gb16.py` does for OnStepX. It replaces the separate
+steps in the sections above; the settings and `apply_incoder.py` come first.
+
+Check: `python firmware/test/test_evlog.py`, all pass. On the real board: open a cage clamp, switch the power off and on, and find the message on the page; press Stop on one phone while
+another reads the whole log.

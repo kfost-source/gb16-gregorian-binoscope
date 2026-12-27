@@ -11,6 +11,8 @@ bool gb16LinkCommand(char *reply, const char *command, const char *parameter, bo
   if (command[0] != 'X') return false;
   if (command[1] == 'A') gb16AlignCommand(parameter, reply, 79);
   else if (command[1] == 'M' && !parameter[0]) gb16LastReport(reply, 79);                 // the last message: number, seconds ago, text
+  else if (command[1] == 'E' && parameter[0] && strlen(parameter) <= 10 && strspn(parameter, "0123456789") == strlen(parameter))
+    gb16NextReport(reply, 79, (uint32_t)strtoul(parameter, nullptr, 10));                 // for the event log: the next message after that number
   else if (command[1] == 'D' && !parameter[0]) gb16Diagnosis(reply, 79);                  // for the bench: encoders and drivers
   else return false;
   for (char *p = reply; *p; p++) if (*p == '#') *p = ' ';    // it would end the answer
