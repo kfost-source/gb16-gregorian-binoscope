@@ -1,7 +1,7 @@
 # The current model: what changed after revision M
 
 22 December 2026, last changed 26 December 2026. The model pair in `model/` (`GB16_Binocular_Telescope.blend` and `.FCStd`) is revision M with six rounds
-of detail and design changes made since, plus the plate-solving camera (rounds 7 and 8), the hand controller's lead (round 10), the quick-release carbon cage (round 11), the safety loop with the camera's cable relief (round 12) and the catch of the red lock (round 13). This note lists those changes, gives the new parts list and mass budget
+of detail and design changes made since, plus the plate-solving camera (rounds 7 and 8), the hand controller's lead (round 10), the quick-release carbon cage (round 11), the safety loop with the camera's cable relief (round 12), the catch of the red lock (round 13) and small corrections (round 14). This note lists those changes, gives the new parts list and mass budget
 (called **rev N** in the file names: rev M plus these changes), and says what the rest of the documents do not yet cover.
 The other documents in `docs/` still describe revision M unless they point here.
 
@@ -21,8 +21,9 @@ The other documents in `docs/` still describe revision M unless they point here.
 | 11 | **Quick-release carbon cage and camera** (26 December 2026, section 1.2): the 34 screws between the carbon tubes and the white housing are replaced by six cam levers and two locating pins; the secondary heaters' leads and the camera's power lead connect by themselves; the camera also lifts off alone with one hand knob; red altitude service lock in the left fork arm; front balance bar replaced by a bar on the back of the bulkhead | tube +1.5 kg, fork +0.1 kg; 0.31 N·m out of balance; 2,193 parts (was 2,144) |
 | 12 | **Safety loop and camera cable relief** (26 December 2026, section 1.3): a switch at each of the six cage clamps and one on the red altitude lock, in one closed loop that switches both motors off; bend-relief boot and cable clamp on the camera's lead | tube +0.06 kg, fork +0.04 kg; 0.36 N·m out of balance; 2,239 parts (was 2,193) |
 | 13 | **Catch for the red lock** (26 December 2026, section 1.4): the pin locks with a quarter turn and cannot be pulled out; two faults of the old pin corrected; strength of the stop calculated | +0.003 kg; balance unchanged; 2,242 parts (was 2,239) |
+| 14 | **Small corrections** (26 December 2026, section 1.5): room for the glue between carbon tubes and their rings, missing tapped holes, foot knobs, old label text | −0.09 kg; 0.60 N·m out of balance (was 0.36); 2,244 parts |
 
-The scripts for each round are in `scripts/realism_upgrade/` (round 6: `round6_finder_removal/`; round 7: `round7_plate_solver/`; round 8: `round8_camera_mount/`; round 10: `round10_handset_lead/`; round 11: `round11_cage_quick_release/`; round 12: `round12_safety_loop/`; round 13: `round13_lock_catch/`). The model pairs from
+The scripts for each round are in `scripts/realism_upgrade/` (round 6: `round6_finder_removal/`; round 7: `round7_plate_solver/`; round 8: `round8_camera_mount/`; round 10: `round10_handset_lead/`; round 11: `round11_cage_quick_release/`; round 12: `round12_safety_loop/`; round 13: `round13_lock_catch/`; round 14: `round14_small_corrections/`). The model pairs from
 before each round are not in this repository.
 
 ### 1.1 Plate-solving camera (round 7)
@@ -85,7 +86,8 @@ the motors are off while the lock is in or a clamp is open (section 1.3), but **
 
 | Check | Result |
 |---|---|
-| Sag of the joint at the horizon (finite elements, one tube's share of the cage, joint treated as closed) | 42 µm and 7″ (22 µm and 3″ with the 34 screws); limit for the secondary's centring 50 µm. Both sides sag alike |
+| Sag at the horizon (finite elements of the whole cage, 26 December) | 32 to 36 µm and 7 to 8″ (16 µm and 3″ with the 34 screws); limit for the secondary's centring 50 µm. Both sides sag alike |
+| Settling with the real stiffness of the joint | 0.722 s instead of 0.720 s |
 | Cage back 10 µm off (ray trace) | both images move together by 2.9″, none apart; image quality unchanged (Strehl 0.997) |
 | Cage back turned by 2.6″ (12 µm across the pins) | images 15′ apart at the eye at 528×, the limit |
 | Repeat of the pins | 1 to 2 µm expected. **An estimate: measure it on the first article** |
@@ -137,11 +139,31 @@ calculated for.
 
 **Strength of the stop.** The dog on the tube's flange carries 400 N·m in calculation, against 153 N·m for the bare tube, also with loose screws. That is for a tube that rests on the pin, not one that falls onto it. No change was needed. Not tested.
 
+### 1.5 Small corrections (round 14)
+
+**Calculated and drawn only, nothing built or tested.** The glue, the glue joint and the cart are untried.
+
+| What was wrong | Now |
+|---|---|
+| Carbon tube and the bores of its flange and front ring had the same diameter: no room for glue; the tube's end touched the housing | bores 448.6 mm, 0.3 mm glue line drawn (`Tube_Glue_*`), tube end 1 mm clear. 33 mm of glue length is enough with a soft toughened epoxy, −25 to +55 °C; the epoxy on the buying list is stiffer and needs a test ring first |
+| Screw of the eye-spacing knob's extension held on 1.5 mm | 6.9 mm into a tapped hole in the shaft |
+| Weather shield's screws had no holes in the beam | two M4 holes tapped in the 6 mm floor, no rivet nuts |
+| Hub cover's holes 5.1 mm; legs 2 and 3 without end-cap holes; cable clamp's base without tapped holes | 4.2 mm for M5; 3.3 mm for M4; 2.5 mm for M3 |
+| Rear cover's posts and studs without threads; foot knobs 2 and 3 loose on their rods | threads drawn; knobs fit the rod, spring pin noted |
+| "LIFT POINT 80 kg" still beside the handles | removed (the handles are rated 185 kg) |
+| Damper notes with the old settings | new starting values: 5.0 Hz / 0.15 sideways, 11.0 Hz / 0.15 up and down |
+| Front plate with hair-thin remains of the 34 old screw holes | same plate, drawn cleanly |
+
+**Cart for a tube without its cage.** Two more pads under the back of the housing make it stable: `cad/out/GB16_Cart_revN.*`, made by `cad/gb16_cart_revN.py`. The released cart
+(`cad/gb16_cart.py`) is unchanged and must not carry a tube without its cage. With the new pads the tube's centre of gravity lies 83 mm inside their rear edge. Calculated only.
+
+**Kept as it is:** the dew hood's handle screws hold on 5.5 mm (rule 6.0); a longer screw would come through the handle.
+
 ## 2. Parts list
 
 | File | What it is |
 |---|---|
-| `cad/out/BOM_revN.csv` | the instrument: 697 lines from the model plus 26 lines with no solid (carried over from rev M), same columns as `BOM_revM.csv` |
+| `cad/out/BOM_revN.csv` | the instrument: 698 lines from the model plus 26 lines with no solid (carried over from rev M), same columns as `BOM_revM.csv` |
 | `cad/out/BOM_Accessories_revN.csv` | observing chair (18.4 kg) and portable power station (22.4 kg) |
 | `cad/out/Fasteners_totals_revN.csv` | 1,018 fasteners of 111 kinds (rev M: 986 of 103) |
 | `cad/out/Joints_revN.csv` | 3,087 joints: what holds each part (rev M: 2,608) |
@@ -159,7 +181,7 @@ dew-hood handles that are not drawn.
 
 `Joints_revN.csv` has the columns of the rev M list; a name without `_L` or `_R` stands for both sides. 2,522 joints are carried over, 86 are
 left out (finder, old connector, block-model controller, changed focuser clamp, motors, weather probe and the tube flange screws) and 505 are new. The chair and power
-station are accessories and are not in it. Every joint was measured in the model. Of 3,203 pairs, 2,785 touch within 0.02 mm; most of the rest have
+station are accessories and are not in it. Every joint was measured in the model. Of 3,900 pairs, 3,391 touch within 0.02 mm; most of the rest have
 a running clearance, a glue line or a spring between them by design. Every screw has a joint that says what it is threaded into.
 Every part is tied in. The list had turned up one that was not, the hand controller's coiled lead, which round 10 connected.
 
@@ -171,17 +193,17 @@ dew hood (two mouldings, two trims, two handles), hub cover, caster wheel rims a
 
 ## 3. Mass and balance
 
-**Quoted weight: 159.0 kg.** This is the telescope and the fork mount it rides on, including the plate-solving camera. As
+**Quoted weight: 158.9 kg** (159.0 kg before round 14). This is the telescope and the fork mount it rides on, including the plate-solving camera. As
 the owner asked on 22 December 2026, it leaves out the base assembly, the observing chair, the power station and the
 eyepieces:
 
 | | kg |
 |---|---|
-| Tube with trunnions and the tube side of the altitude drive, with the camera | 100.38 |
+| Tube with trunnions and the tube side of the altitude drive, with the camera | 100.27 |
 | less the two eyepieces in the focusers | −0.51 |
 | Azimuth head: fork, azimuth bearing and drive, controller | 59.15 |
-| **Quoted weight** | **159.02** |
-| *Left out:* base assembly (pier, eyepiece tray, base, casters, feet, supply) | 100.88 |
+| **Quoted weight** | **158.91** |
+| *Left out:* base assembly (pier, eyepiece tray, base, casters, feet, supply) | 100.90 |
 | *of which* the ten eyepieces and their dust caps in the tray | 2.29 |
 | *Left out:* eyepieces in the focusers | 0.51 |
 | *Left out:* observing chair | 18.36 |
@@ -192,10 +214,10 @@ All masses are from the drawn parts (volume × density, or the catalogue mass of
 
 | Group | Rev M model | Current model | Change |
 |---|---|---|---|
-| Tube with trunnions and the tube side of the altitude drive | 96.9 kg | 100.4 kg | +3.5 kg |
+| Tube with trunnions and the tube side of the altitude drive | 96.9 kg | 100.3 kg | +3.4 kg |
 | Azimuth head: fork, azimuth bearing and drive, controller | 57.6 kg | 59.2 kg | +1.6 kg |
 | Pier, base, casters, feet, supply | 94.7 kg | 100.9 kg | +6.2 kg |
-| Complete instrument with the base | 249.2 kg (249.8 kg with the 0.67 kg allowance for parts not drawn) | 260.4 kg | +11.2 kg |
+| Complete instrument with the base | 249.2 kg (249.8 kg with the 0.67 kg allowance for parts not drawn) | 260.3 kg | +11.1 kg |
 | Accessories (not in the total) | – | chair 18.4 kg, power station 22.4 kg | |
 
 Where the 11.1 kg comes from:
@@ -215,20 +237,20 @@ Where the 11.1 kg comes from:
 | Other small parts | −0.1 |
 
 **The 250 kg limit.** REQ-PD-007 in the rev M records limits the complete instrument with its base, which is now
-260.4 kg, 10.4 kg over (rev M met it by 0.16 kg). The owner now quotes the weight without the base, chair, power station
-and eyepieces: 159.0 kg. Some of the
+260.3 kg, 10.3 kg over (rev M met it by 0.16 kg). The owner now quotes the weight without the base, chair, power station
+and eyepieces: 158.9 kg. Some of the
 increase is better accounting rather than new hardware (the tray eyepieces and the full-size foot pads were in rev M only
 as estimates or not at all).
 
 **Balance.** The trunnions are at y = 11.1 mm, z = 240.7 mm in the tube frame (rev M position). The camera package sits
 at the front of the tube, where the balance bars were, and the clamps of the carbon cage add weight in front of the axis too. Both
 front bars are therefore gone, and one 0.32 kg bar (`Balance_Weight_Rear`) sits at the top of the bulkhead's back, under the rear cover.
-The tube (95.47 kg, with the camera) now has its centre of gravity 0.34 mm below and 0.18 mm in front of the axis: out of balance
-**0.36 N·m**, against 0.31 N·m before round 12, 0.16 N·m before round 11, 0.36 N·m before the camera and 0.22 N·m in rev M. The camera is 500 mm off the tube's centre line
+The tube (95.36 kg, with the camera) now has its centre of gravity 0.32 mm below and 0.55 mm behind the axis: out of balance
+**0.60 N·m** (23 N·m allowed), against 0.36 N·m before round 14, 0.31 N·m before round 12, 0.16 N·m before round 11, 0.36 N·m before the camera and 0.22 N·m in rev M. The camera is 500 mm off the tube's centre line
 to the left, which puts the centre of gravity 3 mm to the left; the altitude axis does not feel that (it runs left to
 right), and the azimuth axis carries it in its bearing.
 
-## 4. Checks run on the current model (rounds 6 to 13)
+## 4. Checks run on the current model (rounds 6 to 14)
 
 - Tube against the mount from −5° to 95° altitude in 5° steps: no contacts other than the two altitude seals that touch the
   trunnion flanges by design (the same as before).
@@ -247,10 +269,13 @@ right), and the azimuth axis carries it in its bearing.
   `firmware/test/test_safety_loop.py`, and the board's cut-off is checked in its netlist.
 - Round 13 (26 December): the tilt sweep from −5° to 95° gives the same contacts as before; the new parts overlap others only where screws sit in their threads; the pin was moved step by step
   through its push and turn and clears everything (2.0 mm to the tube's flange when locked).
-- The FreeCAD and Blender models hold the same 2,242 parts in the same
+- Round 14 (26 December): tilt sweep as before; the changed parts overlap others only where screws sit in their threads; both files hold the same names.
+- The FreeCAD and Blender models hold the same 2,244 parts in the same
   positions; the night field exists only in Blender, and the FreeCAD levelling feet are at their flat-floor setting.
 
 ## 5. Not yet updated
+
+**Round 14 (26 December 2026), still open:** choose the glue and pull a test ring.
 
 **Round 13 (26 December 2026), still open:** the catch and the stop are calculated, not built. Try the catch on the bench, and proof-test the stop with 240 N·m, before the cage comes off a real telescope. The spring ball is a typical product
 with an estimated size.
@@ -261,27 +286,27 @@ with an estimated size.
   the clamp loses its hold, and stay closed over temperature.
 - The control board is laid out again with the new parts (13 more, 191 in all) and passes KiCad's rule check with 0 errors and 0 unconnected; no board has been made. The board inside the model's
   control box still shows the old one without the small added parts.
-- The changed lugs, lock pin and switch block are drawn (GB16-MEC-114, -115, -119, -120). The bonded cable clamp on the carbon tube has no drawing.
+- The changed lugs, lock pin and switch block are drawn (GB16-MEC-114, -115, -119, -120). The bonded cable clamp on the carbon tube is GB16-MEC-125.
 
 **Round 11 (26 December 2026), still open:**
 - The new made parts are drawn since the evening of 26 December (GB16-MEC-114 to -121), and the bulkhead, front ring, left fork arm and camera
-  bracket are updated (-101, -107, -108, -111). Still without a drawing: front plate, shell and trim. The skirt of the bonded flange is
-  22 mm long as drawn against 34 mm in the model's note. Which is right is not decided.
+  bracket are updated (-101, -107, -108, -111). Front plate, shell, trim bands and the camera's cable clamp followed in round 14 (-122 to -125), with the
+  corrected flange (-116).
 - The cam levers, spring contacts and M8 connectors are typical products with estimated sizes and masses. No product has been
   chosen. The connector's pull-out force must be checked against the pins and the two-person lift.
 - The repeat of the locating pins, the sag and the clamp force are calculated, not measured. Balance, wind, settling and
-  tip-over were calculated again with the new masses; the stiffness of the joint itself is not in them. The lifting points and the altitude clutch
+  tip-over were calculated again with the new masses; the stiffness of the joint itself was calculated in round 14 and changes them very little. The lifting points and the altitude clutch
   in a wet gust fall short: [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
-- On the transfer cart, the housing without its cage has its centre of gravity about 215 mm behind the axis, outside the cart's pads: it needs a support there.
+- On the transfer cart, the housing without its cage has its centre of gravity about 215 mm behind the axis, outside the pads of the released cart: two more pads are designed for it (section 1.5).
 - Taking the cage off is described in sections 1.2 and 1.4. Nobody has tried it.
 
 - The rev M generator (`cad/gb16_run.py`), its outputs in `cad/out/` other than the rev N files above, the drawings in
   `drawings/` outside `drawings/revN/`, `design/mass_properties.json`: they still show rev M
   with the red-dot finder. `scripts/run.ps1 -Build` would overwrite the finished model with plain rev M.
 - The camera bracket ([drawing 111](../drawings/revN/GB16-MEC-111.pdf)) is **preliminary, not for manufacture**: the hole patterns of the camera
-  board and the Raspberry Pi are assumed, and the bracket's stiffness was not recalculated.
+  board and the Raspberry Pi are assumed.
 - The verification records and risk entries are internal, no person has reviewed them, and they are not in this repository. Do not rely on the
-  revision M figures for the current model. The 250 kg limit (REQ-PD-007) is not met with the base: 260.4 kg.
+  revision M figures for the current model. The 250 kg limit (REQ-PD-007) is not met with the base: 260.3 kg.
 - The camera's software (ASTAP on the Pi 5, sending solutions to the go-to) is in `firmware/sky_camera/`, described in
   [Sky_Camera.md](Sky_Camera.md). It has been tested in simulation only, not with real pictures, ASTAP or a Raspberry Pi. The camera
   board's hole pattern and the Pi case's inside layout are assumed.

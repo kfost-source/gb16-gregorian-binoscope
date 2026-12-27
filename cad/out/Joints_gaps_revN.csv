@@ -211,10 +211,14 @@ Baffle_Stop_2_L,Baffle_Primary_L,0.0,exact,bonded
 Baffle_Stop_2_R,Baffle_Primary_R,0.0,exact,bonded
 Baffle_Stop_3_L,Baffle_Primary_L,0.0,exact,bonded
 Baffle_Stop_3_R,Baffle_Primary_R,0.0,exact,bonded
-Tube_RearFlange_L,Tube_L,0.0,exact,bonded
-Tube_RearFlange_R,Tube_R,0.0,exact,bonded
-Tube_FrontRing_L,Tube_L,0.0,exact,bonded
-Tube_FrontRing_R,Tube_R,0.0,exact,bonded
+Tube_Glue_RearFlange_L,Tube_L,0.0,exact,bonded
+Tube_RearFlange_L,Tube_Glue_RearFlange_L,0.0,exact,bonded
+Tube_Glue_RearFlange_R,Tube_R,0.0,exact,bonded
+Tube_RearFlange_R,Tube_Glue_RearFlange_R,0.0,exact,bonded
+Tube_Glue_FrontRing_L,Tube_L,0.0,exact,bonded
+Tube_FrontRing_L,Tube_Glue_FrontRing_L,0.0,exact,bonded
+Tube_Glue_FrontRing_R,Tube_R,0.0,exact,bonded
+Tube_FrontRing_R,Tube_Glue_FrontRing_R,0.0,exact,bonded
 Front_Bridge,Tube_L,0.2,exact,fitted
 Front_Bridge,Tube_R,0.2,exact,fitted
 Front_Bridge,Tube_FrontRing_L,0.0,exact,screwed
@@ -3126,7 +3130,7 @@ Base_LevellingFoot_Pad_2,Base_LevellingFoot_Rod_2,0.1,mesh,bought
 Base_LevellingFoot_Sole_2,Base_LevellingFoot_Pad_2,0.0,exact,bonded
 Base_LevellingFoot_Nut_2,Base_LevellingFoot_Rod_2,0.0,exact,thread
 Base_LevellingFoot_Nut_2,Base_Leg_2,0.0,exact,clamped
-Base_LevellingFoot_Knob_2,Base_LevellingFoot_Rod_2,1.183,mesh,bought
+Base_LevellingFoot_Knob_2,Base_LevellingFoot_Rod_2,0.0,exact,bought
 Base_CasterPad_2,Base_Leg_2,0.0,exact,welded
 Wsh_Scr_Caster_2_1,Scr_Caster_2_1,0.0,exact,clamped
 Base_Caster_Plate_2,Base_CasterPad_2,0.0,exact,screwed
@@ -3194,7 +3198,7 @@ Base_LevellingFoot_Pad_3,Base_LevellingFoot_Rod_3,0.1,mesh,bought
 Base_LevellingFoot_Sole_3,Base_LevellingFoot_Pad_3,0.0,exact,bonded
 Base_LevellingFoot_Nut_3,Base_LevellingFoot_Rod_3,0.0,exact,thread
 Base_LevellingFoot_Nut_3,Base_Leg_3,0.0,exact,clamped
-Base_LevellingFoot_Knob_3,Base_LevellingFoot_Rod_3,1.183,mesh,bought
+Base_LevellingFoot_Knob_3,Base_LevellingFoot_Rod_3,0.0,exact,bought
 Base_CasterPad_3,Base_Leg_3,0.0,exact,welded
 Wsh_Scr_Caster_3_1,Scr_Caster_3_1,0.0,exact,clamped
 Base_Caster_Plate_3,Base_CasterPad_3,0.0,exact,screwed
@@ -3291,7 +3295,7 @@ Focuser_Drawtube_R,Focuser_Key_R,0.1,exact,slide
 IPD_Knob_Extension,IPD_Knob,0.0,mesh,fitted
 IPD_Knob_Extension,IPD_Shaft,0.0,exact,screwed
 Scr_IPD_KnobExtension,IPD_Knob_Extension,0.0,exact,screwed
-Scr_IPD_KnobExtension,IPD_Shaft,0.1,exact,thread
+Scr_IPD_KnobExtension,IPD_Shaft,0.0,exact,thread
 Cage_Pad_1_L,Tube_RearFlange_L,0.0,exact,bonded
 Cage_Pad_1_R,Tube_RearFlange_R,0.0,exact,bonded
 Cage_Pad_1_L,Cage_Lug_L,0.0,exact,seated
@@ -3780,8 +3784,6 @@ Lbl_Rear_Cover,Rear_Cover,0.0,mesh,bonded
 Lbl_Tube_Quick_Disconnect,Alt_BearingCover_L,0.0,exact,bonded
 Label_Height,Pier_LiftControl,0.0,exact,bought
 Label_IPD,Bridge_Box,0.1,mesh,bought
-Label_Lift_L,Housing_Shell,0.082,mesh,bought
-Label_Lift_R,Housing_Shell,0.082,mesh,bought
 Label_M3_R,Optics_BackPlate,0.1,mesh,bought
 Label_Merge_L,Optics_BackPlate,0.1,mesh,bought
 Logo_Fork,Fork_CrossBeam,0.2,mesh,bought

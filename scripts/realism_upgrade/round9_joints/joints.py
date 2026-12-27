@@ -117,7 +117,7 @@ for n in sorted(C):
     if re.match(r"Lbl_Tray_\d+$", n): add("bonded", n, "Pier_AccessoryTray", "self-adhesive label")
     if n.endswith("_Text") and n.startswith(("Lbl_", "Pwr_")): add("bought", n, n[:-5], "print")
 for a, b in (("Lbl_Cover_Sun_Warning_L", "Rear_Cover"), ("Lbl_Cover_Sun_Warning_R", "Rear_Cover"), ("Lbl_Rear_Cover", "Rear_Cover"), ("Lbl_Tube_Quick_Disconnect", "Alt_BearingCover_L")): add("bonded", a, b, "self-adhesive label")
-for a, b in (("Label_Height", "Pier_LiftControl"), ("Label_IPD", "Bridge_Box"), ("Label_Lift_L", "Housing_Shell"), ("Label_Lift_R", "Housing_Shell"), ("Label_M3_R", "Optics_BackPlate"), ("Label_Merge_L", "Optics_BackPlate"),
+for a, b in (("Label_Height", "Pier_LiftControl"), ("Label_IPD", "Bridge_Box"), ("Label_M3_R", "Optics_BackPlate"), ("Label_Merge_L", "Optics_BackPlate"),
              ("Logo_Fork", "Fork_CrossBeam"), ("Logo_Front", "Front_Bridge"), ("Logo_Top", "Housing_Shell"), ("Logo_Top_Sub", "Housing_Shell"), ("Az_ScaleTicks", "Az_ScaleRing")): add("bought", a, b, "engraving or print")
 # plate-solving camera
 P = "PSC_"

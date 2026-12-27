@@ -31,7 +31,7 @@ git clone https://github.com/kfost-source/gb16-gregorian-binoscope.git
 ```
 
 It makes a folder called `gb16-gregorian-binoscope`, inside the folder you are in, with every file of the project. The download is
-about 260 MB and takes about 550 MB on disk.
+about 320 MB and takes about 680 MB on disk.
 
 You need [Git](https://git-scm.com/downloads) and [Git LFS](https://git-lfs.com), which fetches the two large 3D models. Git for
 Windows normally includes Git LFS. On a Mac or Linux, install both, then run `git lfs install` once before you clone.
@@ -52,7 +52,7 @@ If the files in `model/` are only about 1 KB each, Git LFS was missing. Install 
 | Eye spacing | 54 to 76 mm, one knob moves both eyepieces |
 | Mount | alt-azimuth fork, worm drives with slipping clutches, absolute encoder on each axis |
 | Controller | own board (KiCad), OnStepX and Smart Web Server with an added encoder driver |
-| Weight | 159.0 kg for the telescope and fork mount, calculated. This leaves out the base assembly (100.9 kg), eyepieces, observing chair and battery. With the base it is 260.4 kg, over the 250 kg design limit |
+| Weight | 158.9 kg for the telescope and fork mount, calculated. This leaves out the base assembly (100.9 kg), eyepieces, observing chair and battery. With the base it is 260.3 kg, over the 250 kg design limit |
 | Finding objects | no finder. A small camera on the tube is meant to work out the pointing from the stars (hardware designed, software tested in simulation only, never with a real camera: [Sky_Camera.md](docs/Sky_Camera.md)). The backup asks the observer which star group is in view (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
 
 ## How it works
@@ -96,10 +96,10 @@ animation, close-ups and sections. The animation is sped up: the design turns at
 
 | Folder | Contents |
 |---|---|
-| [`model/`](model/) | the current Blender and FreeCAD models |
+| [`model/`](model/) | the current Blender and FreeCAD models, and the same model as a STEP file for other CAD programs |
 | [`docs/`](docs/) | engineering documents; start with [Engineering_Summary.md](docs/Engineering_Summary.md) |
-| [`cad/`](cad/) | the FreeCAD scripts that generate the revision M instrument; its model, STEP file, parts list and fastener schedule are in `cad/out/`, with the current parts, screw and joints lists and mass budget (`*_revN.csv`) |
-| [`drawings/`](drawings/) | ten interface drawings (PDF), revision M; [`revN/`](drawings/revN/) has the 17 sheets that are new or changed for the current model |
+| [`cad/`](cad/) | the FreeCAD scripts that generate the revision M instrument; its model, STEP file, parts list and fastener schedule are in `cad/out/`, with the current parts, screw and joints lists and mass budget (`*_revN.csv`) and the transfer cart that can also hold a tube without its cage (`GB16_Cart_revN.*`) |
+| [`drawings/`](drawings/) | ten interface drawings (PDF), revision M; [`revN/`](drawings/revN/) has the 21 sheets that are new or changed for the current model |
 | [`electronics/`](electronics/) | the controller board: circuit and router scripts, KiCad project, manufacturing files |
 | [`firmware/`](firmware/) | encoder driver, motor protection, star alignment and settings for OnStepX and the Smart Web Server |
 | [`controls/`](controls/) | pointing kernel, its tests, and the go-to and tracking simulation |

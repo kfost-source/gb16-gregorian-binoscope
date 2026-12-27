@@ -1,0 +1,35 @@
+name,material,kind,mass_g,standard,note
+Cart_Frame_Side_L,steel,made,5691.6,"Steel hollow section EN 10219 S355J2H 80 x 40 x 3, welded frame",
+Cart_Frame_Side_R,steel,made,5691.6,Steel hollow section EN 10219 S355J2H 80 x 40 x 3,
+Cart_Frame_Front,steel,made,3006.9,Steel hollow section EN 10219 S355J2H 80 x 40 x 3,
+Cart_Frame_Rear,steel,made,3006.9,Steel hollow section EN 10219 S355J2H 80 x 40 x 3,
+Cart_Frame_Cross,steel,made,3006.9,Steel hollow section EN 10219 S355J2H 80 x 40 x 3,
+Cart_Mast_L,steel,made,10041.0,Steel hollow section EN 10219 S355J2H 80 x 80 x 4,
+Cart_Tine_L,steel,made,6872.8,"Steel hollow section EN 10219 S355J2H 100 x 60 x 4, cantilever tine",
+Cart_Pad_L,delrin,made,81.2,"UHMW-PE pad 160 x 60 x 6 mm, bonded",
+Cart_PadRear_L,delrin,made,32.5,"UHMW-PE pad 64 x 60 x 6 mm, bonded",rev N (OI-126): carries the back of the housing when the carbon cage is off; same height as Cart_Pad within 0.5 mm
+Cart_Brace_L,steel,made,3642.4,Steel flat 40 x 40 (drawn solid; tube 40 x 40 x 3 in the drawing),
+Cart_Mast_R,steel,made,10041.0,Steel hollow section EN 10219 S355J2H 80 x 80 x 4,
+Cart_Tine_R,steel,made,6872.8,"Steel hollow section EN 10219 S355J2H 100 x 60 x 4, cantilever tine",
+Cart_Pad_R,delrin,made,81.2,"UHMW-PE pad 160 x 60 x 6 mm, bonded",
+Cart_PadRear_R,delrin,made,32.5,"UHMW-PE pad 64 x 60 x 6 mm, bonded",rev N (OI-126): carries the back of the housing when the carbon cage is off; same height as Cart_Pad within 0.5 mm
+Cart_Brace_R,steel,made,3642.4,Steel flat 40 x 40 (drawn solid; tube 40 x 40 x 3 in the drawing),
+Cart_Strap,rubber,bought,600.0,"Ratchet strap 25 mm with padded saddle, 2 off",holds the tube on the tines while rolling; removed before the pier is raised
+Cart_DockArm,steel,made,3108.6,"Steel flat 30 x 40, welded",
+Cart_DockV,delrin,made,388.9,"PA6 V-block, 90 degree faces on the 208 mm column",centres the cart across and stops it along
+Cart_Caster_1,rubber,bought,1500.0,"Swivel caster with total brake, wheel 125 x 40 mm, 150 kg, height 165 mm [HUMAN part choice]",
+Cart_Caster_2,rubber,bought,1500.0,"Swivel caster with total brake, wheel 125 x 40 mm, 150 kg, height 165 mm [HUMAN part choice]",
+Cart_Caster_3,rubber,bought,1500.0,"Swivel caster with total brake, wheel 125 x 40 mm, 150 kg, height 165 mm [HUMAN part choice]",
+Cart_Caster_4,rubber,bought,1500.0,"Swivel caster with total brake, wheel 125 x 40 mm, 150 kg, height 165 mm [HUMAN part choice]",
+Cart_PushHandle,steel,made,5847.0,Steel tube 30 x 30 x 2 and 30 mm bar,
+Cart_EndCap_SideL_F,delrin,bought,9.0,"PE end cap for RHS 80 x 40, 2 mm head",rev L (P5-SAF-14)
+Cart_EndCap_SideL_R,delrin,bought,9.0,"PE end cap for RHS 80 x 40, 2 mm head",rev L (P5-SAF-14)
+Cart_EndCap_TineL,delrin,bought,16.9,"PE end cap for RHS 100 x 60, 2 mm head",rev L (P5-SAF-14)
+Cart_EndCap_SideR_F,delrin,bought,9.0,"PE end cap for RHS 80 x 40, 2 mm head",rev L (P5-SAF-14)
+Cart_EndCap_SideR_R,delrin,bought,9.0,"PE end cap for RHS 80 x 40, 2 mm head",rev L (P5-SAF-14)
+Cart_EndCap_TineR,delrin,bought,16.9,"PE end cap for RHS 100 x 60, 2 mm head",rev L (P5-SAF-14)
+Lbl_L6,delrin,bought,1.4,"Product label, 0.2 mm polyester, 120 x 40 mm [HUMAN supplier]",rev L (P5-SAF-18): L6 CART + TUBE 174 kg. Two people. Tube strapped. Max. slope 5 deg [ASSUME]. Lock casters before docking
+Lbl_L7_Cart,delrin,bought,0.4,"Product label, 0.2 mm polyester, 60 x 20 mm [HUMAN supplier]",rev L (P5-SAF-18): L7 CART 78 kg - two people
+Acc_Ramp_1,delrin,bought,73.1,"Caster ramp, HDPE, 80 x 90 x 12 mm, 1:6 slope over 72 mm, 18 mm landing, anti-slip base [HUMAN part]","rev L (OI-066, D-026): for a 10 mm step; one per caster of the mount; push per wheel about W/6 + 0.02 W (dvp/stage3/mount_ergo r56 method)"
+Acc_Ramp_2,delrin,bought,73.1,"Caster ramp, HDPE, 80 x 90 x 12 mm, 1:6 slope over 72 mm, 18 mm landing, anti-slip base [HUMAN part]","rev L (OI-066, D-026): for a 10 mm step; one per caster of the mount; push per wheel about W/6 + 0.02 W (dvp/stage3/mount_ergo r56 method)"
+Acc_Ramp_3,delrin,bought,73.1,"Caster ramp, HDPE, 80 x 90 x 12 mm, 1:6 slope over 72 mm, 18 mm landing, anti-slip base [HUMAN part]","rev L (OI-066, D-026): for a 10 mm step; one per caster of the mount; push per wheel about W/6 + 0.02 W (dvp/stage3/mount_ergo r56 method)"

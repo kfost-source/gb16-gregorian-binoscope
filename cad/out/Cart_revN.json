@@ -1,0 +1,58 @@
+{
+ "rev": "N",
+ "method": "pier lifting column raises the fork bearings into the trunnions (cart has no lift)",
+ "h_low_mm": 1384.0,
+ "h_cart_mm": 1524.0,
+ "bearing_clearance_mm": 90.9,
+ "m_ota_kg": 95.47,
+ "m_cart_kg": 77.98,
+ "m_total_kg": 173.45,
+ "cg_cart_mm": [
+  1.6,
+  516.4,
+  600.6
+ ],
+ "cg_total_mm": [
+  0.7,
+  232.2,
+  1108.9
+ ],
+ "tip_deg": {
+  "forward": 12.81,
+  "rearward": 33.28,
+  "sideways": 13.65
+ },
+ "tine_moment_Nm": 276.3,
+ "tine_stress_MPa": 8.5,
+ "tine_tip_deflection_mm": 0.09,
+ "z_tine_top": 1266.9,
+ "tube_without_cage": {
+  "m_tube_kg": 73.29,
+  "cg_behind_trunnions_mm": 213.3,
+  "support_from_to_mm": [
+   -80.0,
+   296.7
+  ],
+  "margin_to_rear_edge_mm": 83.4,
+  "margin_with_rev_M_pads_mm": -133.3,
+  "push_down_at_rear_cover_to_tip_N": 280.0,
+  "rear_pads_total_N": 579.0,
+  "pad_pressure_MPa": 0.075,
+  "tine_moment_Nm": 135.4,
+  "cg_total_mm": [
+   0.8,
+   369.5,
+   1049.4
+  ],
+  "tip_deg": {
+   "forward": 20.37,
+   "rearward": 29.36,
+   "sideways": 14.39
+  }
+ },
+ "evidence": {
+  "masses": "[CALC] geometry x density; casters and strap [EST]",
+  "tip": "[CALC] rigid-body statics",
+  "tine": "[CALC] beam formula"
+ }
+}

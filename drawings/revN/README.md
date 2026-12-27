@@ -9,6 +9,7 @@ The rev M sheets are in [`drawings/`](../). A sheet not listed here as rev N sta
 | 103, 106, 109 | part unchanged: the rev M sheet stays valid |
 | 112 rear cover | new sheet |
 | 114, 115 clamp lugs; 116 carbon-tube flange; 117 locating pin, seat and pad; 118 camera shoe; 119 lock switch block; 120 red altitude lock; 121 rear balance bar | new sheets for the quick-release cage and the safety loop |
+| 122 housing front plate; 123 housing shell; 124 trim bands; 125 cable clamp of the sky camera | first drawings of parts that had none (26 December, round 14) |
 | 113 front balance bar | **withdrawn**: the part is no longer in the design (replaced by 121) |
 | **111 camera bracket** | new, **PRELIMINARY - NOT FOR MANUFACTURE** |
 
@@ -19,7 +20,10 @@ balls of the shoe (118), which stays on the left front ring (107) with two M4 x 
 **Lock catch (26 December, round 13).** 108, 119 and 120 changed: the red pin has an L-shaped slot, two ball dimples and a white line; its block has a guide screw and a spring ball. 120 is no longer on hold; the catch has only been calculated and still has to be tried on the bench.
 
 **On hold.** 114, 115, 119: the switch pockets are for an estimated switch size.
-116: the skirt is 22 mm long as drawn, 34 mm in the model's note. Not drawn: housing front plate, shell, trim, cable clamp of the camera lead.
+125: the camera lead's diameter is assumed.
+
+**Glue joint (26 December, round 14).** 116 was wrong: the tube is glued into the flange's bore, 33 mm long, not onto the 22 mm skirt. 107 and 116
+now have the bore 448.6 mm for a 0.3 mm glue line. **Do not use older copies of 107 or 116.**
 
 Tolerances that are a choice made for this issue, not an existing rule, are marked `[REV N CHOICE]` on the sheets. Prototype issue: no supplier has
 confirmed any of them.

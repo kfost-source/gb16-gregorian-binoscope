@@ -18,15 +18,18 @@
 
 | Margin | Current model | Rule |
 |---|---|---|
-| Lifting points: two handles rated 185 kg each, tube 95.5 kg | **3.88** | 4 |
+| Lifting points: two handles rated 185 kg each, tube 95.4 kg | **3.88** | 4 |
 | Altitude clutch, wet, in an 8 m/s gust, rear cover off | **1.44** | 1.5 |
 
   With the rear cover on, the same clutch case is 1.50, so it only just meets the rule. Both wind figures assume a wind force factor of 1.2; a higher
   real one would lower them. Nothing has been measured and no person has reviewed these figures.
-- **The drawings are a prototype issue** that no supplier has confirmed. They now show the quick-release cage and the lock. The housing front plate, shell and trim and
-  the camera's cable clamp have no drawing, the switch pockets wait for a chosen switch, and the camera bracket is not for manufacture
+- **The drawings are a prototype issue** that no supplier has confirmed. The switch pockets wait for a chosen switch, and the camera bracket is not for manufacture.
+  **Sheet 116, the flange of the carbon tube, was wrong until this correction:** it showed the glue on a 22 mm skirt. The tube is glued into the bore, 33 mm long. Do not use older copies of it,
+  or of sheet 107, whose ring had no room for glue
   ([drawings/revN](../drawings/revN/README.md)).
-- **Do not put the housing on the transfer cart without its cage.** Its weight then lies outside the cart's pads.
+- **Do not put the housing on the released transfer cart without its cage.** Its weight then lies outside the cart's pads. A cart with two more pads is designed for
+  this (`cad/out/GB16_Cart_revN.*`). It is calculated only, never built.
+- **The glue joint of the carbon tubes is untested.** The epoxy first chosen is stiffer than wanted. Choose the glue and pull a test ring before any tube is glued.
 
 ## What has been checked, at revision M
 
@@ -40,8 +43,8 @@
 | Calculated tip-over angle | 11.3° |
 | Calculated mass | 249.84 kg against a limit of 250 kg |
 
-**The current model** weighs 260.4 kg with its base, 11.2 kg more than revision M, so it does **not** meet the 250 kg limit as that was
-written. The weight now quoted, 159.0 kg, is the telescope and fork mount only: it leaves out the base assembly (100.9 kg), eyepieces,
+**The current model** weighs 260.3 kg with its base, 11.1 kg more than revision M, so it does **not** meet the 250 kg limit as that was
+written. The weight now quoted, 158.9 kg, is the telescope and fork mount only: it leaves out the base assembly (100.9 kg), eyepieces,
 observing chair and battery. Interference was
 re-checked for the changed parts only. Drive sizing, wind and tip-over were calculated again for the current model, but those records are internal and
 no person has reviewed them, so do not rely on the revision M figures above for the current model

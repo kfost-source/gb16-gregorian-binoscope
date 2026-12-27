@@ -162,10 +162,10 @@ the bridge; a flap on each turret and a pleated seal between them keep the notch
 
 ## 6. Structure, mass and balance (computed from the CAD solids)
 
-**Current model (December 2026):** quoted weight 159.0 kg, the telescope and fork mount with the plate-solving camera and
+**Current model (December 2026):** quoted weight 158.9 kg, the telescope and fork mount with the plate-solving camera and
 without the base assembly (100.9 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
-focusers; the 2.3 kg in the tray are part of the base). With the base it is 260.4 kg, over the 250 kg limit as REQ-PD-007 is
-written. Tube with trunnions 100.4 kg; out of balance 0.36 N·m. The table below is the earlier breakdown; the current one, and where the extra mass
+focusers; the 2.3 kg in the tray are part of the base). With the base it is 260.3 kg, over the 250 kg limit as REQ-PD-007 is
+written. Tube with trunnions 100.3 kg; out of balance 0.60 N·m (23 allowed). The table below is the earlier breakdown; the current one, and where the extra mass
 comes from, is in `docs/Current_Model_Changes.md`, section 3.
 
 Every mass is volume times density of a CAD solid, or the catalogue mass of a bought part. Fasteners
@@ -205,7 +205,7 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
   Flanges and front rings are bonded to the carbon tubes. Front bridge to
   the front rings: six M5 per tube. Every screw, pin and washer of the current instrument is in `cad/out/Fasteners_revN.csv`.
 - The trunnion axis is placed on the computed centre of gravity (233 mm in front of the primary
-  vertices, 6 mm above the tube axes; current model: 240.7 mm and 11.1 mm). Residual imbalance in the current model: 0.36 N·m. Each trunnion flange
+  vertices, 6 mm above the tube axes; current model: 240.7 mm and 11.1 mm). Residual imbalance in the current model: 0.60 N·m. Each trunnion flange
   is bolted through the shell into a 12 mm saddle plate inside with eight M8 screws; the 60 mm journal
   is pressed into the flange.
 - **Bridge to bulkhead.** The fold-optics bridge box has an 8 mm mounting flange all round its front.

@@ -5,14 +5,14 @@ az,Az_Axis,0.623,0.622,-0.0
 az,Az_Drive,3.72,3.718,-0.002
 az,Azimuth,9.125,9.124,-0.0
 az,Cables,0.449,0.352,-0.096
-az,Controller,1.494,1.881,0.388
+az,Controller,1.494,1.881,0.387
 az,Fork,36.003,37.187,1.184
 az,Labels,0.002,0.002,0.0
 az,Pier,0.004,0.004,0.0
 base,Az_Axis,1.833,1.832,-0.0
 base,Az_Drive,3.829,3.821,-0.008
 base,Azimuth,9.511,9.511,0.0
-base,Base,47.38,50.667,3.287
+base,Base,47.38,50.688,3.308
 base,Cables,0.072,0.072,0.0
 base,Labels,0.001,0.001,0.0
 base,Pier,28.885,31.545,2.66
@@ -32,8 +32,8 @@ telescope,Finder,0.182,0,-0.182
 telescope,Fine_Stage_R,0.809,0.829,0.02
 telescope,Front_Bridge,3.556,3.552,-0.003
 telescope,Handles,3.133,3.131,-0.002
-telescope,Housing,25.436,26.632,1.196
-telescope,IPD_Slide,0.225,0.257,0.032
+telescope,Housing,25.436,26.638,1.202
+telescope,IPD_Slide,0.225,0.256,0.031
 telescope,Labels,0.008,0.007,-0.0
 telescope,LightPath,0,0.0,0.0
 telescope,M1_Cell,24.102,24.084,-0.018
@@ -41,15 +41,15 @@ telescope,M2_Assembly,4.582,4.578,-0.004
 telescope,M3_Stage,0.804,0.804,-0.0
 telescope,Plate_Solver,0,0.862,0.862
 telescope,Trunnions,6.506,6.506,-0.0
-telescope,Tube,10.02,10.151,0.131
+telescope,Tube,10.02,10.034,0.014
 telescope,Tube_Wiring,0.465,0.473,0.008
-telescope,TOTAL,96.895,100.38,3.485
-az,TOTAL,57.572,59.153,1.582
-base,TOTAL,94.706,100.877,6.171
+telescope,TOTAL,96.895,100.269,3.374
+az,TOTAL,57.572,59.153,1.581
+base,TOTAL,94.706,100.898,6.192
 chair,TOTAL,0,18.362,18.362
 power,TOTAL,0,22.402,22.402
-headline,"Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)",,159.023,
-left out,"Base assembly: pier, eyepiece tray and its eyepieces, base, casters, feet, supply",,100.877,
+headline,"Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)",,158.911,
+left out,"Base assembly: pier, eyepiece tray and its eyepieces, base, casters, feet, supply",,100.898,
 left out,  of which the eyepieces and dust caps in the tray,,2.292,
 left out,Eyepieces in the two focusers,,0.51,
 left out,Observing chair,,18.362,
