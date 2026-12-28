@@ -1,8 +1,9 @@
 # GB-16: a 16-inch twin-Gregorian binoscope
 
-![The GB-16 being taken apart in nine steps and put together again, seen from above](renders/hero.gif)
+![The GB-16 turning, tilting, raising its pier and finding a target, then being taken apart in nine steps and put together again](renders/hero.gif)
 
-*Taking the GB-16 apart and putting it together: 9 steps, 11 hand levers, no tools. This is an animation of the 3D model. The quick release is calculated
+*The GB-16 at work, then taken apart and put together: 9 steps, 11 hand levers, no tools. This is an animation of the 3D model. In the go-to, the pier
+moves to keep the eyepieces at one height; the present controller still locks the pier during a slew. The quick release is calculated
 only; nothing has been built or tested, and the mirror housing (71 kg) and pier (87 kg) need a lift.*
 
 The GB-16 is a design for a large binocular telescope: two complete 406 mm (16-inch) Gregorian telescopes in one body, one for each
