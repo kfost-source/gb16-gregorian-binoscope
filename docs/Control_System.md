@@ -4,6 +4,9 @@
 > the firmware settings and two new control-law modules. Section 12 lists them; the tables of section 4 and the wiring
 > list are updated. Sections not touched by revision J still describe revision G/H.
 
+> **Quick release (28 December 2026).** The leads of tube and arms now part by themselves when tube or arm is lifted out: a 26-contact connector at the tube and a 44-contact one at the foot of each arm (section 7). The safety loop runs through four cage clamps,
+> both tube latches, the lock and these connectors (section 9). The docking anvil is fixed and its switch is gone; a link in the right arm's plug gives ANVIL_OK. Board, circuit and program are unchanged.
+
 How the telescope finds and follows objects: the encoders, the drive electronics, the controller board and
 its box, the power supply, the cabling through both axes, and the firmware. Section 11 lists what is
 designed and checked, and what is not yet built or tested.
@@ -391,6 +394,20 @@ solid part, and its first run found eight leads cutting through metal: a corner 
 the front plate of the housing, a fan screw, the plug of the tube lead and others. All were re-routed,
 and the check runs with every full check of the model.
 
+### Connectors at tube and arms (current model, 28 December 2026)
+
+| Pair | Where | Carries |
+|---|---|---|
+| 26 contacts, `Tube_QD_*` on the tube, `Alt_QD_*` in the left cradle | joins when the tube drops into the cradles | the tube lead: J11 (8), J16 (3), J17 and J18 (12), safety loop (1): 24 conductors. The loop's contact is shorter than the others, so the motors are off before anything else opens |
+| 44 contacts, left arm foot | joins when the arm drops into the cross-beam | tube lead, altitude encoder (J6), lock switch, safety loop on two short contacts |
+| 44 contacts, right arm foot | the same | altitude motor (J4) with several contacts in parallel per lead, safety loop on two short contacts, and a **link between two contacts that joins J20 pin 1 (ANVIL_OK) to pin 2 (GND)** |
+
+The tube lead still crosses on the altitude axis, now inside the closed left head, and twists about 100° over 100 mm. Pin numbers are not assigned yet. **Open:** the 24 V for the plate-solving camera's computer (2 conductors) starts at the tube's junction box, but no conductor of the tube lead was ever assigned to it. It fits the two free contacts at the tube, which leaves no spare,
+and the lead needs 26 cores instead of 24; the current per contact has to be checked as well. Without the link in the right arm's plug the program reports "Anvil not fitted: altitude locked" and does not move the
+altitude axis: with this design the message means that the right arm is not seated. Mains: a locking powerCON TRUE1 TOP inlet at the pier replaces the fixed lead.
+
+The next section describes the lead up to round 16.
+
 ### To the tube, through the left trunnion
 
 Revision F had a socket on the box and no cable. A cable from that socket would have hung between fork
@@ -445,9 +462,10 @@ Blender model showed it stopping light, and it was changed.
 | Pier flange bonding stud | slip ring 10 A no. 3, then the beam's bonding stud | 1 × 1.5 mm² |
 | Slip ring 10 A no. 1, no. 2 (fork side) | J1 pins 1, 2 | the capsule's 0.82 mm² leads |
 | Azimuth motor, 4 leads | terminal strip, then 2 A rings in pairs, then J3: pin 1 phase 1B, 2 phase 1A, 3 phase 2A, 4 phase 2B | motor leads 0.5 mm²; capsule leads 2 × 0.13 mm² each |
-| J4 pins 1 to 4 (1B, 1A, 2A, 2B) | altitude motor | 4 × 0.75 mm², screened, PUR |
+| J4 pins 1 to 4 (1B, 1A, 2A, 2B) | altitude motor, through the right arm's connector | 4 × 0.75 mm², screened, PUR |
 | J5 pins 1 to 6 | azimuth encoder: red +5 V, black of that pair 0 V, blue and its black clock, green and its black data | the encoder's own leads |
-| J6 pins 1 to 6 | altitude encoder | the encoder's own leads |
+| J20 pins 1, 2 | link in the right arm's plug (ANVIL_OK to GND); up to round 16 the switch of the docking anvil |
+| J6 pins 1 to 6 | altitude encoder, through the left arm's connector | the encoder's own leads |
 | J2 pins 1 to 4 | power switch: contact, ring light | 4 × 0.25 mm² |
 | J11 pins 1 to 8 | tube: 12 V fans, fan return, 12 V heaters, M2 heater 1 return, M2 heater 2 return, 3.3 V, one-wire bus, 0 V | 8 × 0.14 mm² |
 | J16 pins 1, 2, 4 | eyepiece heater straps: 12 V for both, return left, return right | 3 × 0.14 mm², through the tube lead [harness: CAD workstream] |
@@ -604,7 +622,7 @@ observer sees is now:
 - **Encoder failure.** If an axis encoder gives no good reading for 0.1 s, a go-to or a sweep stops with the motors
   still holding, and new go-tos are refused until the encoder answers again. Tracking goes on without the encoder
   correction, as before.
-- **Safety loop (26 December 2026).** Both motors are off unless all six cage clamps are closed and the red altitude lock is pulled right out. See below.
+- **Safety loop (26 December 2026).** Both motors are off unless all cage clamps (four since 28 December) and both tube latches are closed, tube and arm connectors are joined and the red altitude lock is pulled right out. See below.
 - **Stop.** A Stop button is always at the top of the alignment page; it ends a go-to, a sweep and tracking.
 
 This is tested on a PC only (`firmware/test/test_motor_faults.py`, the released and corrected code side by side). The
@@ -616,18 +634,18 @@ tests to run before the motors are powered are at the end of `firmware/README.md
 
 **Never tested on real hardware**, although the functions that switch the real drivers are now written ([STATUS.md](STATUS.md#safety-read-this-before-using-the-design)).
 
-12 V from the tube's heater supply goes through a 1 kΩ resistor in the tube junction box, the three clamp switches on the left, the three on the right, the altitude
-axis, the lock switch in the left fork arm, and into J20 pin 3. On the board it feeds a 2.2 kΩ load (3.9 mA through the contacts) and holds a transistor on.
+12 V from the tube's heater supply goes through a 1 kΩ resistor in the tube junction box, the two clamp switches on the left, the two on the right (three each up to round 16), the switches of both tube latches,
+the tube connector, the lock switch in the left fork arm, the connectors of both arms, and into J20 pin 3. On the board it feeds a 2.2 kΩ load (3.9 mA through the contacts) and holds a transistor on.
 
 | State | Board | Program (Teensy pin 11, read every 10 ms) |
 |---|---|---|
 | all closed | drivers may be enabled | motors on, if closed within 3 s of power-up; otherwise after Resume |
-| any switch open, wire broken, shorted to the frame or unplugged, no 12 V | two OR gates (U9, U10) hold both drivers' enable inputs off, whatever the program does | after 20 ms: motors off and latched, go-to and Resume refused, message on the page |
+| any switch open, tube or arm lifted, wire broken, shorted to the frame or unplugged, no 12 V | two OR gates (U9, U10) hold both drivers' enable inputs off, whatever the program does | after 20 ms: motors off and latched, go-to and Resume refused, message on the page |
 | closed again | drivers may be enabled | stays off until Resume; nothing moves until the next go-to |
 
 With the enable input off, the TMC5160 drivers switch their outputs off. The worm drives lock themselves, so the tube stays where it is as long as the cage is on.
 More than 3° from level, or with the angle unknown, the buzzer sounds without a pause while the loop is open. It is a single channel, not a certified safety function. Test it at every
-assembly: open each clamp in turn and push the lock in.
+assembly: open each clamp and each tube latch in turn and push the lock in.
 
 ## 10. Casters
 

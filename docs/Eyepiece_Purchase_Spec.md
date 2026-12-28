@@ -16,8 +16,8 @@ Buy and measure **one of each** before the pairs. Against the limits below, from
 | 40 mm Omni | not published | not published; tray seat 45.2 mm is provisional | body, eye relief, focus position, wavefront test 4.1 |
 | 32 mm Plössl | 22 mm, meets it | 40.6 mm | focus only up to about 73 mm eye spacing without a 3 mm spacer ring |
 | 24 mm Panoptic | 15 mm, **2 mm short** | 48.3 mm, **0.3 mm over**: 1.7 mm between the straps at 54 mm | the same focus limit |
-| 15 mm Ultima Edge | 16 mm, meets it | 45 mm | focus position |
-| 10 mm Ultima Edge | 16 mm, meets it | 36.5 mm | focus position; heater strap must close this small |
+| 15 mm Ultima Edge | 16 mm, meets it | 45 mm | focus position; field: 65°, stop 19.6 mm, 12.8 arcmin |
+| 10 mm Ultima Edge | 16 mm, meets it | 36.5 mm | focus position; heater strap must close this small; **true field**: Celestron gives 60° (6.8 arcmin, used here) and a 14.7 mm stop (9.6 arcmin), which cannot both be right |
 
 Neither maker sells these as matched pairs, so section 1 cannot be met by buying alone: pairs have to be measured and picked, or the rule has to change.
 

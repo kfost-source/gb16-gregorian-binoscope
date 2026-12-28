@@ -20,8 +20,9 @@ Go-to error at 40 random targets per telescope, 15° to 80° altitude. "95 %" me
 | First night, 6 stars, centred by eye instead of by the edges | 132 | 1.1′ | 6.1 min |
 | Later nights, 3 stars (telescope moved, instrument already learned) | 132 | 0.4′ | 4.8 min |
 
-- The field is 17.6′ across in the 40, 32 and 24 mm eyepieces and 8.2′ in the 10 mm. From 4 stars on, centred by the edges,
-  every simulated target landed inside the 10 mm field.
+- The field is 17.6′ across in the 40, 32 and 24 mm eyepieces, 12.8′ in the 15 mm and 6.8′ in the 10 mm. Centred by the edges, more than 99 % of the
+  simulated targets landed inside the 10 mm field with 4 stars (worst 3.8′ from the centre), and all of them from 5 stars on. The simulation's own tables
+  (`firmware/star_align/out/`, `firmware/sky_camera/out/`) still count against 8.2′, the field of the earlier 10 mm eyepiece.
 - With fewer than 3 stars on a first night the go-to is not reliable: 49 % of targets in the wide field after 1 star, 89 % after 2.
 - A telescope that has not been moved since the last night needs one check star.
 - The star was identified correctly in all 1,060 simulated nights, including 41 in which the first star was taken for the wrong one.

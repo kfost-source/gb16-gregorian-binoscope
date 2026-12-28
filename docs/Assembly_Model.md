@@ -6,7 +6,7 @@ Blender model are the same thing.
 ## Summary
 
 > **Current model:** the model pair in `model/` is revision M plus the changes listed in `docs/Current_Model_Changes.md`
-> (rear cover, eyepiece tray and dew hood, detailed electronics, accessories, **no finder**). Its parts list is
+> (rear cover, eyepiece tray and dew hood, detailed electronics, accessories, **no finder**, and since 28 December 2026 the **quick release**: no bearing caps, 9 steps to take apart, section 1.8 there). Its parts list is
 > `cad/out/BOM_revN.csv`. This document describes revision M.
 
 - **One model.** The FreeCAD model holds the whole instrument: tube assembly, mount, pier and base,
@@ -102,7 +102,7 @@ and `cad/gb16_drive_sizing.py` (the drive calculation).
 | Fastener audit | For each screw: head or washer on its seat, no metal in the clearance holes, thread engaged at least 1.5 diameters in aluminium, 0.9 in steel, 1.0 in brass or in a wire insert (1.0 for a screw that only carries a spring), standard length, plain shank not longer than the grip, nothing else touched | 487 kinds measured, no findings |
 | Joints | The two parts of each joint are measured to touch (or to be within the stated fit). All joints together must connect every part | 2,156 joints, no findings, one assembly, no loose part |
 | Drives | Worm-gear centre distances; drive plate fully on the arm; the fork turned through 360 degrees against the fixed azimuth drive, and against the fixed parts on the axis | 97.500 and 142.500 mm; no overhang; 17.4 mm at closest; on the axis 1.17 mm (the encoder's own air gap) |
-| Lift-out | Bearing caps, encoder cup, drive cover and clutch knob off; the tube raised 260 mm in twelve steps | no interference |
+| Lift-out (rev M) | Bearing caps, encoder cup, drive cover and clutch knob off; the tube raised 260 mm in twelve steps | no interference |
 | Blender against CAD | Every CAD solid present in Blender with the same shape, place, volume and mass | 1,446 of 1,446 |
 | Ray cast through the Blender model | 1,200 rays per bundle, five field points, both tubes | no unexpected obstruction |
 | Mechanical checks on the Blender model | clearances, eye-spacing travel, altitude sweep, head room | all pass |
@@ -277,10 +277,14 @@ instrument is put together and used:
   for the docking anvil on the right. **Column gaiter (P5-SAF-10)** from the accessory tray to the underside of the pier flange.
 - **Lowest altitude axis 1384 mm** (the pier flange lands on the column collar; rev K said 1376), highest 1784 mm.
 
+**Replaced for the current model (28 December 2026).** The tube now drops into cradles and is held by one red lever per side; the docking anvil is fixed, and no bearing cap, cup, cover or plug has to come off. The steps are in
+`docs/Current_Model_Changes.md`, section 1.8. **The transfer cart has not been checked with the new lugs and cradles.** The checklist below is for revisions L and M only.
+
 **Docking checklist (rev L; rev M additions in steps 4a and 6a).** Docking with the transfer cart (`cad/gb16_cart.py`):
 
 1. Park (altitude 1° from rev M; rev L 0°). Lower the pier fully (axis 1384 mm) with the hold-to-run key. Turn the fork across the path of the cart and
-   take off the two bearing caps.
+   take off the two bearing caps. Clutch knob set and drive cover (right) and encoder cup (left) come off before the caps; the caps' way out is in
+   `docs/Current_Model_Changes.md`, section 1.7.
 2. **Check that the −5° docking anvil is NOT fitted** on the right arm (the port in the right stop guard is open; the controller
    shows the anvil missing). The cart sweep is only clear without it.
 3. Roll the cart in from the observer's side until its V-block meets the outer column; then lock its casters.

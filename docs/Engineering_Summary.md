@@ -49,23 +49,20 @@ zenith. The image is upright and correct-reading in both eyes.
 
 | Eyepiece | Magnification | Exit pupil | Apparent field assumed | Field stop | True field |
 |---|---|---|---|---|---|
-| 40 mm | 132× | 3.08 mm | 43° | 27.0 mm | 17.6 arcmin |
-| 32 mm | 165× | 2.46 mm | 52° | 27.0 mm | 17.6 arcmin |
-| 24 mm | 220× | 1.85 mm | 68° | 27.0 mm | 17.6 arcmin |
-| 19 mm | 278× | 1.46 mm | 68° | 22.5 mm | 14.7 arcmin |
-| 13 mm | 406× | 1.00 mm | 82° | 18.6 mm | 12.1 arcmin |
-| 10 mm | 528× | 0.77 mm | 72° | 12.6 mm | 8.2 arcmin |
+| 40 mm (Omni) | 132× | 3.08 mm | 43° | 27.0 mm | 17.6 arcmin |
+| 32 mm (TV Plössl) | 165× | 2.46 mm | 50° | 27.0 mm | 17.6 arcmin |
+| 24 mm (TV Panoptic) | 220× | 1.85 mm | 68° | 27.0 mm | 17.6 arcmin |
+| 15 mm (Ultima Edge) | 352× | 1.15 mm | 65° | 19.6 mm | 12.8 arcmin |
+| 10 mm (Ultima Edge) | 528× | 0.77 mm | 60° | 10.5 mm (see below) | 6.8 arcmin |
 
-The current model has a chosen set of five pairs, 40, 32, 24, 15 and 10 mm: [Current_Model_Changes.md](Current_Model_Changes.md), section 1.6. The 19 and 13 mm
-rows are revision M.
-
-- The field stop is taken as focal length × apparent field in radians, limited to 27 mm by the barrel.
-  The true field is the field stop times the plate scale: 0.651 arcmin per millimetre of field stop.
-- **Corrected values.** Earlier issues of the design report gave 15.5, 13.7 and 8.8 arcmin for the 19,
-  13 and 10 mm eyepieces. Those assumed field stops of 23.8, 21.0 and 13.5 mm, larger than eyepieces of
-  those apparent fields have. The 40, 32 and 24 mm rows are unchanged because the barrel sets their stop.
-- For a real eyepiece, use its catalogue field stop. A simple 50° type (a Plössl) shows less than the
-  table: about 13.1, 10.4, 7.1 and 5.5 arcmin at 24, 19, 13 and 10 mm.
+- These are the eyepieces chosen on 27 December 2026, with the makers' figures. The 40 mm row's field and stop are taken as
+  the barrel's limit of 27 mm; Celestron's own figures for it have not been read.
+- The true field is the field stop times the plate scale: 0.651 arcmin per millimetre of field stop.
+- **10 mm: Celestron's figures do not agree with each other.** 60° at 10 mm needs a stop of 10.5 mm, which gives 6.8 arcmin. The published stop of
+  14.7 mm would give 9.6 arcmin, but also an apparent field of about 84°. The design uses 60° and 6.8 arcmin, the smaller one, until an eyepiece has been measured
+  (time a star across the field).
+- 15 mm: 65° at 15 mm gives 17.0 mm by the same simple rule against 19.6 mm published, a difference that normal distortion explains. The published stop is used.
+- Revision M listed 19, 13 and 10 mm eyepieces of other types; those values are in `design/optical_design_report.txt`.
 
 ### Matching the two sides
 
@@ -165,10 +162,10 @@ the bridge; a flap on each turret and a pleated seal between them keep the notch
 
 ## 6. Structure, mass and balance (computed from the CAD solids)
 
-**Current model (December 2026):** quoted weight 158.95 kg, the telescope and fork mount with the plate-solving camera and
-without the base assembly (99.9 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
-focusers; the 1.2 kg in the tray are part of the base). With the base it is 259.3 kg, over the 250 kg limit as REQ-PD-007 is
-written. Tube with trunnions 100.3 kg; out of balance 0.57 N·m (23 allowed). The table below is the earlier breakdown; the current one, and where the extra mass
+**Current model (December 2026):** quoted weight 161.66 kg, the telescope and fork mount with the plate-solving camera and
+without the base assembly (100.1 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
+focusers; the 1.2 kg in the tray are part of the base). With the base it is 262.2 kg, over the 250 kg limit as REQ-PD-007 is
+written. Tube with cradles and spindles 102.3 kg, of which 93.2 kg lift off the fork; out of balance 0.83 N·m (23 allowed). The table below is the earlier breakdown; the current one, and where the extra mass
 comes from, is in `docs/Current_Model_Changes.md`, section 3.
 
 Every mass is volume times density of a CAD solid, or the catalogue mass of a bought part. Fasteners
@@ -240,19 +237,16 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
 - **Arm feet.** Each arm now ends in a rectangular foot the same width as the cross-beam (216 mm) and
   on the same centre line, standing 30 mm above the beam; the rake starts above the foot. Before, the
   raked edge ran straight down to the beam, so at the top of the beam the arm sat 46 mm off the beam's
-  centre and the front bolt column was 2 mm from the arm's edge. The six bolts per side are now 38 mm
-  inside the foot.
-- Bearing caps unbolt so the trunnions lower in from above. To lift the tube out again, the clutch
-  knob with its springs, the drive cover, the two drive-plate screws in the right cap and the left
-  encoder cup come off first; hub, wheel and pressure plate stay on the trunnion. The CAD check raises the tube 260 mm this way without a
-  collision.
-- **Altitude bearings.** One 6012-2RS ball bearing (60 × 95 × 18 mm) per side in a seat bored through
-  arm and cap together; each cap is held by two M10 × 60 screws. The left bearing is clamped by its cap
-  and locates the tube sideways. The right one slides in a seat 3 mm deeper against a wave spring of
-  about 200 N, so both run without play. A V-ring seal rides on a sleeve of each trunnion.
-- **Fork.** The arms are cored aluminium castings (9.3 kg each with paint, rev K / D-028; rev J 12.0 kg). Each is joined to the cross-beam, a
-  216 × 90 × 6 mm hollow section with a 20 mm plate welded into each end, by six M10 × 80 screws and
-  two 10 mm dowels. The dowels put the two bearing heads on one axis.
+  centre and the front bolt column was 2 mm from the arm's edge. Since 28 December 2026 the foot has no bolts: it is a
+  tapered dovetail held by one lever.
+- **Quick release (28 December 2026).** A tapered steel lug on each side of the housing drops from above into a cradle in the head of the arm and is pulled down by one red lever. The cradle turns with altitude and stays in the arm, with the drive on
+  the right and the encoder on the left closed in. The whole telescope comes apart in 9 steps with 11 hand levers and no tools. There are no bearing caps any more. Details, strength and open points: `docs/Current_Model_Changes.md`, section 1.8.
+- **Altitude bearings.** Two 6012-2RS ball bearings (60 × 95 × 18 mm) per arm in a closed seat, with a spacer between them. The left pair
+  locates the tube sideways. The right pair slides in its seat against a wave spring of
+  about 200 N, so both run without play. A V-ring seal closes each head towards the tube.
+- **Fork.** The arms are cored aluminium castings (9.3 kg each with paint, rev K / D-028; rev J 12.0 kg). Each stands with a tapered dovetail foot in the cross-beam, a
+  216 × 90 × 6 mm hollow section with a socket at each end, and is pulled down by two linked latches on one lever.
+  The tapers put the two bearing heads on one axis; how well has to be measured on the first article.
 - **Azimuth.** A crossed-roller ring 115 × 240 × 28 mm between the fixed base and the rotating housing,
   twelve M8 screws in each ring. The cross-beam is bolted to the rotating housing with eight M10.
 - **Drives.** The same unit on both axes: a hardened worm on three ball bearings, a toothed belt

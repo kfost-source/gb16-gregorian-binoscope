@@ -1,4 +1,4 @@
-# GB-16 interface drawings, rev N (2026-12-23; quick-release cage added 2026-12-26)
+# GB-16 interface drawings, rev N (2026-12-23; quick-release cage added 2026-12-26, quick release of the whole telescope 2026-12-28)
 
 Rev N sheets for the parts that differ from the rev M drawings, read from `model/GB16_Binocular_Telescope.FCStd` (design only, nothing built).
 The rev M sheets are in [`drawings/`](../). A sheet not listed here as rev N stays valid at rev M.
@@ -10,6 +10,8 @@ The rev M sheets are in [`drawings/`](../). A sheet not listed here as rev N sta
 | 112 rear cover | new sheet |
 | 114, 115 clamp lugs; 116 carbon-tube flange; 117 locating pin, seat and pad; 118 camera shoe; 119 lock switch block; 120 red altitude lock; 121 rear balance bar | new sheets for the quick-release cage and the safety loop |
 | 122 housing front plate; 123 housing shell; 124 trim bands; 125 cable clamp of the sky camera | first drawings of parts that had none (26 December, round 14) |
+| 128 tube lug; 129 cradle; 130 spindle; 131 tube flange; 132 tube latch shaft; 133 arm latches, link and ledges; 134 cross-beam sockets; 135 leg latch | new sheets for the quick release (28 December, round 17) |
+| 126 encoder cover; 127 eyepiece tray | 126 drawn anew for the closed cover (round 17). **127 is on HOLD**: the two 45.2 mm seats for the 40 mm pair wait until an Omni 40 mm has been measured |
 | 113 front balance bar | **withdrawn**: the part is no longer in the design (replaced by 121) |
 | **111 camera bracket** | new, **PRELIMINARY - NOT FOR MANUFACTURE** |
 
@@ -19,9 +21,10 @@ balls of the shoe (118), which stays on the left front ring (107) with two M4 x 
 
 **Lock catch (26 December, round 13).** 108, 119 and 120 changed: the red pin has an L-shaped slot, two ball dimples and a white line; its block has a guide screw and a spring ball. 120 is no longer on hold; the catch has only been calculated and still has to be tried on the bench.
 
-**Chosen parts (27 December, round 15).** No sheet changes: none of them shows a part that was re-made. The encoder cup (`Alt_BearingCover_L`, with its new connector collar) and
-the eyepiece tray (`Pier_AccessoryTray`) are made parts without a drawing. When they are drawn: the tray's 45.2 mm seat for the 40 mm pair is PROVISIONAL until an Omni 40 mm has been
-measured, and the connector cut-out is dia 20.1 +0.1 with 18.1 +0.1 across the flats in a 4 mm panel (6 mm at most).
+**Quick release (28 December, round 17).** 31 sheets now. Reissued: 108 (arm with one-piece bearing head and dovetail foot; no cap), 112 (rear cover in two halves), 117 (two pads per flange instead of three; the seats and pins stay) and 126 (closed cover, no collar for a connector).
+The parts of all other sheets are the same shape in the model before and after. The frames agree with the model where they can be measured; free lofted flanks (108, 128, 129, 134) and
+the lever's seat (132) cannot be read from the model and are marked "not checkable" in `drawing_index.csv`.
+114: the slot and the switch pocket of the side lug have no use any more (four clamps); a new part can leave them out. Everything is a prototype issue: no supplier has looked at the fits.
 
 **On hold.** 114, 115, 119: the switch pockets are for an estimated switch size.
 125: the camera lead's diameter is assumed.

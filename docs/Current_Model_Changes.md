@@ -1,7 +1,7 @@
 # The current model: what changed after revision M
 
-22 December 2026, last changed 27 December 2026. The model pair in `model/` (`GB16_Binocular_Telescope.blend` and `.FCStd`) is revision M with six rounds
-of detail and design changes made since, plus the plate-solving camera (rounds 7 and 8), the hand controller's lead (round 10), the quick-release carbon cage (round 11), the safety loop with the camera's cable relief (round 12), the catch of the red lock (round 13), small corrections (round 14) and the parts chosen on 27 December 2026 (round 15). This note lists those changes, gives the new parts list and mass budget
+22 December 2026, last changed 28 December 2026. The model pair in `model/` (`GB16_Binocular_Telescope.blend` and `.FCStd`) is revision M with six rounds
+of detail and design changes made since, plus the plate-solving camera (rounds 7 and 8), the hand controller's lead (round 10), the quick-release carbon cage (round 11), the safety loop with the camera's cable relief (round 12), the catch of the red lock (round 13), small corrections (round 14), the parts chosen on 27 December 2026 (round 15), the bearing cap screws (round 16) and the **quick release of the whole telescope** (28 December 2026, round 17, section 1.8). This note lists those changes, gives the new parts list and mass budget
 (called **rev N** in the file names: rev M plus these changes), and says what the rest of the documents do not yet cover.
 The other documents in `docs/` still describe revision M unless they point here.
 
@@ -23,8 +23,10 @@ The other documents in `docs/` still describe revision M unless they point here.
 | 13 | **Catch for the red lock** (26 December 2026, section 1.4): the pin locks with a quarter turn and cannot be pulled out; two faults of the old pin corrected; strength of the stop calculated | +0.003 kg; balance unchanged; 2,242 parts (was 2,239) |
 | 14 | **Small corrections** (26 December 2026, section 1.5): room for the glue between carbon tubes and their rings, missing tapped holes, foot knobs, old label text | −0.09 kg; 0.60 N·m out of balance (was 0.36); 2,244 parts |
 | 15 | **Chosen parts** (27 December 2026, section 1.6): ODU tube connector on a collar of the encoder cup, HIWIN guide blocks with light preload, five chosen eyepiece pairs instead of six generic ones | tube −0.01 kg, fork +0.04 kg, base −1.04 kg; 0.57 N·m out of balance; 2,223 parts (was 2,244) |
+| 16 | **Bearing cap screws** (28 December 2026, section 1.7): the two drive-plate screws behind the altitude hub and the plate's two upper prongs left out, so that the right bearing cap comes off | fork −0.18 kg; balance unchanged; 2,221 parts |
+| 17 | **Quick release of the whole telescope** (28 December 2026, section 1.8): 9 steps instead of 17, 11 hand levers, no tools and no loose fasteners; the tube drops into cradles in the arms, altitude drive and encoder stay closed in the arms, connectors join by themselves, arms and legs held by one lever each, four cage clamps instead of six, rear cover in two halves, control board drawn as routed | tube +2.06 kg, fork +0.83 kg, base +0.21 kg; 0.83 N·m out of balance; 2,195 parts (was 2,221) |
 
-The scripts for each round are in `scripts/realism_upgrade/` (round 6: `round6_finder_removal/`; round 7: `round7_plate_solver/`; round 8: `round8_camera_mount/`; round 10: `round10_handset_lead/`; round 11: `round11_cage_quick_release/`; round 12: `round12_safety_loop/`; round 13: `round13_lock_catch/`; round 14: `round14_small_corrections/`; round 15: `round15_chosen_parts/`). The model pairs from
+The scripts for each round are in `scripts/realism_upgrade/` (round 6: `round6_finder_removal/`; round 7: `round7_plate_solver/`; round 8: `round8_camera_mount/`; round 10: `round10_handset_lead/`; round 11: `round11_cage_quick_release/`; round 12: `round12_safety_loop/`; round 13: `round13_lock_catch/`; round 14: `round14_small_corrections/`; round 15: `round15_chosen_parts/`; round 16: `round16_cap_screws/`; round 17: `round17_quick_release/`). The model pairs from
 before each round are not in this repository.
 
 ### 1.1 Plate-solving camera (round 7)
@@ -64,6 +66,8 @@ only through its own lens and needs no Sun warning beyond the telescope's own.
 
 The cage is the two carbon tubes, the front bridge, both secondary mirrors and the camera: about 22 kg, a two-person lift. It
 comes off the white housing in one piece, without tools and with no loose parts.
+**Since round 17 there are four levers, not six** (section 1.8): the two at the sides are gone, the pins stay. The stiffness, sag and repeat figures in the table below are for six levers
+and have not been calculated again for four.
 
 **What holds it.** Three cam levers per tube (`Cage_Clamp_*`, 63 mm lever, M6 T-head bolt, disc springs, about 1.3 kN each [CALC]) on lugs
 outside the housing wall. Six lapped stainless pads touch metal to metal; a foam ring seals the 0.5 mm gap around them. Two 10 mm
@@ -99,6 +103,9 @@ the motors are off while the lock is in or a clamp is open (section 1.3), but **
 
 **Untested on real hardware.** Everything in this section is a design. The program ran on a PC only, no switch, board or clamp has been
 built. The functions that switch the real motor drivers are written, but have only met simulated chips. Do not rely on it for safety: see [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
+
+**Since round 17** the loop runs through four cage clamps, both tube latches, the lock and the connectors of tube and arms (section 1.8). What follows describes round 12.
+
 
 **What it does.** Both motors switch off when any of the six cage clamps is open, not hooked or gone, when the red lock is pushed in, and when
 the loop's wire is broken, shorted to the frame or unplugged. They stay off until everything is closed and Resume is pressed; pressing it moves
@@ -164,7 +171,7 @@ calculated for.
 
 The owner chose these on 27 December 2026. **Nothing has been bought, built or measured.** Sizes are from the makers' data sheets unless marked.
 
-**Tube connector** (`Alt_QD_*`). ODU MINI-SNAP series F size 3, 24 contacts, watertight: panel receptacle G83F1C-P24LFG0-0000 and right-angle plug W43F1C-P24MFG0-700S.
+**Tube connector** (`Alt_QD_*`), **replaced in round 17** (section 1.8). ODU MINI-SNAP series F size 3, 24 contacts, watertight: panel receptacle G83F1C-P24LFG0-0000 and right-angle plug W43F1C-P24MFG0-700S.
 The receptacle is about 20 mm longer behind its panel than the generic one drawn before, and the clip behind it may not move, because it sets how far the tube's wires twist. So the encoder
 cup (`Alt_BearingCover_L`) got a 35 mm collar that carries the connector 18.5 mm further out, on a 4 mm panel; its bore is 27 mm (was 24), so the cup still slides off over the receptacle, and the twist clip is 26.9 mm.
 The plug sticks out 33 mm further. Its orange ring is gone: **pull the grooved sleeve straight out**; the label says so. The plug needs a separately ordered bend relief (703.023.208.965.060). The nut takes 6.5 N·m.
@@ -181,19 +188,117 @@ the project's 95 %. **This is a deviation the owner accepted, not a pass.** It i
 | Tele Vue Plössl 32 mm | 40.6 mm | 41.8 mm (was 38.2) | 165×, 17.6′ | height estimated |
 | Tele Vue Panoptic 24 mm | 48.3 mm | 49.5 mm (was 47.2) | 220×, 17.6′ | drawn in the focusers; height estimated |
 | Celestron Ultima Edge 15 mm | 45 mm | 46.2 mm, new, in the old 19 mm place | 352×, 12.8′ | |
-| Celestron Ultima Edge 10 mm | 36.5 mm | 37.7 mm, in the old 13 mm place, hole 32.4 mm | 528×, 9.6′ | the published 14.7 mm field stop and 60° field do not agree: 60° would give about 7′ |
+| Celestron Ultima Edge 10 mm | 36.5 mm | 37.7 mm, in the old 13 mm place, hole 32.4 mm | 528×, 6.8′ | field from 60° apparent; Celestron's 14.7 mm field stop does not agree, see `docs/Eyepiece_Purchase_Spec.md` |
 
 The old 10 mm place in the tray stays plain. Dust caps and stickers follow. The 24 mm pair misses two limits of `docs/Eyepiece_Purchase_Spec.md` by a little (eye relief 15 mm against 17, body 0.3 mm too wide), and no maker sells
 any of them as matched pairs, so they have to be measured and paired. The heater strap has to close on bodies from 36.5 to 48.3 mm.
+
+### 1.7 Bearing cap screws (28 December 2026, round 16)
+
+**Replaced on the same day by round 17** (section 1.8): there are no bearing caps any more, and the drive cover, clutch knob and encoder stay on when the tube comes out. Kept as a record.
+
+**The fault.** `Scr_AltDrivePlate_1` and `_2` held the altitude drive plate to the right bearing cap. The flange of the altitude hub, the clutch rings and the worm wheel stand in front of both heads and have no holes. With the tube in the fork no
+key reaches them, and they have 9.5 mm to come out where they need 11.5 mm. The cap, and so the tube, could only be taken out after the hub, which sets the bearing preload.
+
+**The fix.** Both screws are gone, their holes in the cap too, and `Alt_DrivePlate` ends at the altitude axis: its two upper prongs held nothing any more and left the cap only 0.3 mm to pass. The plate stays on the arm with 3 × M5 and 4 × M6.
+Shorter screws would not have helped, because no key reaches them.
+
+**Checked by calculation** (elastic, 28 December; nothing built or tested): at the clutch's working torque the worm block moves 5.00 µm at most instead of 4.97; largest stress case 8.4 MPa; heaviest-loaded screw keeps a factor 1.3 against slipping, all seven together 4.8;
+the cap's two M10 at 30 N·m keep about 5 against a 480 N·m knock. The tube lifts out 260 mm with nothing in the way at 1° altitude.
+
+**Taking the caps off**, tube level (0 to 2°) and resting on the transfer cart, because the clutch is open:
+
+- *Right:* clutch knob set off (keep its shim), drive cover off, two M10 loosened from above. Cap 22 mm straight up; tip its top 7° outwards while drawing it 6 mm out and 7 mm up; go on up and outwards past the hub to 76 mm up and 31 mm out; draw it out over
+  the worm wheel at 80 mm.
+- *Left:* tube lead unplugged, encoder cup off (6 × M5, 1 × M4) with the stator left in it, two M10 loosened. Cap 23 mm straight up; tip the top 7 to 8° outwards, drawing it 7 mm out and 9 mm up; 25 mm straight out; then up and out over the encoder ring.
+- Smallest gaps: right 3.45 mm (hub flange), left 3.1 mm (handle grip). The connector socket, which stays on the tube when the cup comes off, was not in the left check. Refit in reverse, the 1.5 mm shims first.
+
+**Side effect:** above the axis the drive cover's edge has a 0.5 mm slit to the arm and cap with no plate behind it.
+
+### 1.8 Quick release of the whole telescope (28 December 2026, round 17)
+
+Asked for and approved by the owner on 28 December 2026. **Everything here is calculated and checked in the 3D models only. Nothing has been built or tested.**
+
+**Taking it apart.** Putting it together is the same list backwards.
+
+| Step | What | Weight | How |
+|---|---|---|---|
+| 1 | Eyepieces into the tray on the pier | 0.5 kg | they stay there |
+| 2 | Red altitude lock in, tube level | | push, a quarter turn until it clicks |
+| 3 | Mains cable off at the pier | | locking plug; the cable stays with the battery |
+| 4 | Carbon cage | 22 kg | tube nose-up by hand until it rests on the lock; 4 hand levers; straight forward, two people |
+| 5 | Mirror housing | 71 kg | 2 red levers, straight up; **a lift, with the back held up as well** (see below) |
+| 6 | Left arm | 16 kg | 1 red lever, up |
+| 7 | Right arm with the altitude drive | 25 kg | 1 red lever, up |
+| 8 | Three legs | 13 kg each | a block under the hub first; 1 red lever each, then outwards |
+| 9 | Pier unit | 87 kg | one piece; a lift |
+
+Before, it took 17 steps with bearing caps, clutch knob, drive cover, encoder cup, a hand-pulled plug, twelve arm bolts and 24 leg bolts.
+
+**Tube to arms.** A tapered steel lug on each side of the housing (`Tube_Lug_*`, 17-4PH, 8.2° a side with a 15° undercut) drops from above into a cradle (`Alt_Receiver_*`) in the head of the arm. The cradle turns with altitude on two
+6012 bearings per arm (one before) and stays in the arm, so the head is closed: the encoder on the left and the worm drive with its clutch on the right are covered all round and nothing of them comes off with the tube. One red lever per side
+(`Alt_TubeLatch_*`) pulls the lug down with about 2.5 kN and stands over a ledge, so the tube cannot rise even if the preload is lost. The bearing caps are gone; each arm is one casting.
+
+**Arms to cross-beam.** The six bolts and two dowels per arm are replaced by a tapered dovetail foot. One red lever (`Fork_ArmLatch_*`) turns two latch shafts, front and back, joined by a link behind a flush plate. Each cam sits under its own hardened ledge in the beam.
+
+**Legs to hub.** One lever and a cam per leg (`Base_LegLatch_*`) instead of eight bolts.
+
+**Cage.** Four levers instead of six, the locating pins stay. The lugs at the sides now only carry the pins; their old slot and switch pocket stay empty.
+
+**Rear cover.** Two halves (`Rear_Cover_Upper`, `Rear_Cover`) with the same six captive knobs. Both come off with the eyepieces and the focus clamp levers in place.
+
+**Connectors.** Three pairs join by themselves as the parts drop in: 26 contacts at the tube (`Tube_QD_*`, `Alt_QD_*`) and 44 at the foot of each arm (`Fork_ArmPlug_*`, `Fork_ArmSocket_*`). They replace the ODU plug. The left arm carries the tube lead,
+the altitude encoder, and the lock switch; the right arm the altitude motor. Chosen class: high-density D-sub, IP67, NorComp 780 series. The mains cable has a locking powerCON TRUE1 TOP inlet at the pier (Neutrik NAC3MPX-TOP), which the maker allows to be parted under load.
+
+**Safety loop.** One 12 V wire now runs through the four cage clamp switches, a switch at each tube latch (`Sw_TubeLatch_*`), the red lock's switch, and the tube and arm connectors, whose loop contacts are shorter than the others: they open first and close last.
+The board and the program are unchanged: they see one closed or open loop.
+
+**Altitude stop at −5°.** The docking anvil (`Fork_DockAnvil_R`) used to be fitted by hand after docking, with a switch that told the controller it was there. The stop dog now stays in the fork with the cradle, so the anvil is fixed and its switch is gone. The controller still wants
+its signal ANVIL_OK (J20 pins 1 and 2), otherwise it will not move the altitude axis: a link between two contacts in the right arm's plug gives it, so altitude only moves with the right arm in place.
+
+**Control board.** The box in both models holds the board as routed on 26 December: 191 parts, with the 13 of the safety loop, its copper, solder mask and lettering. No board has been made.
+
+**Strength, by hand calculation** for a tube without its cage that drops onto the stop (480 N·m at one arm):
+
+| | Result |
+|---|---|
+| Flank of the lug | 11 MPa |
+| Screws of the lug, of the spindle | factor 6.0; 4.9 |
+| Arm latches, needed to keep the foot seated against preload | 1.1 kN of 2.5 kN each: factor 2.3 |
+| One arm latch failed or its preload lost | the other cam holds under its ledge: 80 MPa in the shaft, 16 MPa in the casting |
+| Lever force by hand | about 50 N tube, 80 N legs, 100 N arms |
+
+**What the redesign did to the two old short margins:**
+
+| Margin | Rule | Before | Now |
+|---|---|---|---|
+| Lifting points, tube with its cage (93.2 kg) | 4 | 3.88 | **3.97, still just under** |
+| Lifting points, mirror housing without its cage (71.3 kg), the normal step 5 | 4 | not a normal lift | **5.19, meets the rule** |
+| Altitude clutch in a wet 8 m/s gust, rear cover off | 1.5 | 1.44 | **1.44, unchanged and still short** |
+| The same with the rear cover on | 1.5 | 1.50 | 1.50, unchanged |
+
+**Still open:**
+
+- **The bare housing does not hang level on its handles.** They sit where the complete tube balances; without the cage the housing's centre of gravity is about 155 mm behind the middle of the handles and 30 mm behind the end of their grips. On the handles alone it tips back.
+  It needs a strap or a hand at the back, or a lifting point there. None is designed yet.
+- The transfer cart was not checked with the new lugs and cradles. Its docking steps in `docs/Assembly_Model.md` are for the old bearing caps.
+- Float mountings for the three connector pairs: the IP67 series has none in the maker's list. Ask the maker, or choose a series with float and seal it another way. How often the contacts may be joined is not known either.
+- Open connectors need covers against dew when apart: NorComp caps are on the parts list; whether they fit both halves is not confirmed.
+- The camera computer's 24 V supply has no conductors in the tube lead yet (found on 28 December; it was missing before round 17 too). Two contacts are free at the tube connector, but the lead has 24 cores and needs 26.
+- The tube lead now twists about 100° over 100 mm (45° over 126 mm before). Its life is not calculated.
+- The latch preloads are design values. They have to be set and measured on real parts, and the arm latch proof-tested.
+- The cage joint with four clamps: sag, stiffness and repeat not calculated again.
+- The new made parts are drawn (GB16-MEC-128 to -135; -108, -112, -117 and -126 reissued) as a prototype issue; no supplier has looked at them.
+
 
 ## 2. Parts list
 
 | File | What it is |
 |---|---|
-| `cad/out/BOM_revN.csv` | the instrument: 694 lines from the model plus 26 lines with no solid (carried over from rev M), same columns as `BOM_revM.csv` |
+| `cad/out/BOM_revN.csv` | the instrument: 705 lines from the model plus 29 lines with no solid (25 carried over from rev M, 4 new: connector covers, float mountings, mains cover), same columns as `BOM_revM.csv` |
 | `cad/out/BOM_Accessories_revN.csv` | observing chair (18.4 kg) and portable power station (22.4 kg) |
-| `cad/out/Fasteners_totals_revN.csv` | 1,018 fasteners of 111 kinds (rev M: 986 of 103) |
-| `cad/out/Joints_revN.csv` | 3,067 joints: what holds each part (rev M: 2,608) |
+| `cad/out/Fasteners_totals_revN.csv` | 943 fasteners of 107 kinds (rev M: 986 of 103) |
+| `cad/out/Joints_revN.csv` | 3,031 joints: what holds each part (rev M: 2,608) |
 | `cad/out/Joints_gaps_revN.csv` | the gap measured in the model between the two parts of each joint |
 | `cad/out/Mass_Budget_revN.csv` | mass by assembly, rev M model against the current model, then the quoted weight and what it leaves out |
 
@@ -206,48 +311,49 @@ dew-hood handles that are not drawn.
 
 ### 2.1 Joints list
 
-`Joints_revN.csv` has the columns of the rev M list; a name without `_L` or `_R` stands for both sides. 2,437 joints are carried over (matched by the two part names), 171 are
-left out (finder, old connector, block-model controller, changed focuser clamp, motors, weather probe and the tube flange screws) and 630 are new. The chair and power
-station are accessories and are not in it. Every joint was measured in the model. Of 3,880 pairs, 3,380 touch within 0.02 mm; most of the rest have
+`Joints_revN.csv` has the columns of the rev M list; a name without `_L` or `_R` stands for both sides. Up to round 15, 2,437 joints were carried over (matched by the two part names), 171
+left out (finder, old connector, block-model controller, changed focuser clamp, motors, weather probe and the tube flange screws) and 630 were new. Round 17 left out 199 (bearing caps, arm and leg bolts, side clamps, ODU connector) and added 169. The chair and power
+station are accessories and are not in it. Every joint was measured in the model. Of 3,825 pairs, 3,296 touch within 0.02 mm; most of the rest have
 a running clearance, a glue line or a spring between them by design. Every screw has a joint that says what it is threaded into.
 Every part is tied in. The list had turned up one that was not, the hand controller's coiled lead, which round 10 connected.
 
-New bought items to buy (they are in `BOM_revN.csv`): rear-cover hand knobs and studs, ODU 24-contact push-pull connector
-pair with bend relief and gland, eyepiece dust caps (two each of four sizes), worm-drive clamp rings for the column gaiter, weather-probe
+New bought items to buy (they are in `BOM_revN.csv`): rear-cover hand knobs and studs, three self-mating connector pairs
+with covers and float mountings, mains inlet, plug and cover, two more 6012 bearings, two reed switches, eyepiece dust caps (two each of five sizes), worm-drive clamp rings for the column gaiter, weather-probe
 radiation shield, hand-controller coiled lead, hook-and-loop ties for the mains lead, and the plate-solving camera package
-(section 1.1). Made parts: rear cover, balance bars,
+(section 1.1). Made parts: lugs, cradles, latches and levers of round 17, rear cover, balance bars,
 dew hood (two mouldings, two trims, two handles), hub cover, caster wheel rims and leg bumpers as drawn.
 
 ## 3. Mass and balance
 
-**Quoted weight: 158.95 kg** (158.91 kg before round 15). This is the telescope and the fork mount it rides on, including the plate-solving camera. As
+**Quoted weight: 161.66 kg** (158.77 kg before round 17). This is the telescope and the fork mount it rides on, including the plate-solving camera. As
 the owner asked on 22 December 2026, it leaves out the base assembly, the observing chair, the power station and the
 eyepieces:
 
 | | kg |
 |---|---|
-| Tube with trunnions and the tube side of the altitude drive, with the camera | 100.26 |
+| Tube with trunnions and the tube side of the altitude drive, with the camera | 102.32 |
 | less the two eyepieces in the focusers | −0.50 |
-| Azimuth head: fork, azimuth bearing and drive, controller | 59.19 |
-| **Quoted weight** | **158.95** |
-| *Left out:* base assembly (pier, eyepiece tray, base, casters, feet, supply) | 99.86 |
-| *of which* the eight eyepieces and their dust caps in the tray | 1.21 |
+| Azimuth head: fork, azimuth bearing and drive, controller | 59.84 |
+| **Quoted weight** | **161.66** |
+| *Left out:* base assembly (pier, eyepiece tray, base, casters, feet, supply) | 100.07 |
+| *of which* the eight eyepieces and their dust caps in the tray | 1.22 |
 | *Left out:* eyepieces in the focusers | 0.50 |
 | *Left out:* observing chair | 18.36 |
-| *Left out:* power station (battery) | 22.40 |
-| Everything together | 300.07 |
+| *Left out:* power station (battery) | 22.41 |
+| Everything together | 302.99 |
 
 All masses are from the drawn parts (volume × density, or the catalogue mass of a bought part). By assembly:
 
 | Group | Rev M model | Current model | Change |
 |---|---|---|---|
-| Tube with trunnions and the tube side of the altitude drive | 96.9 kg | 100.3 kg | +3.4 kg |
-| Azimuth head: fork, azimuth bearing and drive, controller | 57.6 kg | 59.2 kg | +1.6 kg |
-| Pier, base, casters, feet, supply | 94.7 kg | 99.9 kg | +5.2 kg |
-| Complete instrument with the base | 249.2 kg (249.8 kg with the 0.67 kg allowance for parts not drawn) | 259.3 kg | +10.1 kg |
+| Tube with trunnions and the tube side of the altitude drive | 96.9 kg | 102.3 kg | +5.4 kg |
+| Azimuth head: fork, azimuth bearing and drive, controller | 57.6 kg | 59.8 kg | +2.3 kg |
+| Pier, base, casters, feet, supply | 94.7 kg | 100.1 kg | +5.4 kg |
+| Complete instrument with the base | 249.2 kg (249.8 kg with the 0.67 kg allowance for parts not drawn) | 262.2 kg | +13.1 kg |
+| *What is lifted off the fork: tube with cage 93.2 kg, housing alone 71.3 kg* | | | |
 | Accessories (not in the total) | – | chair 18.4 kg, power station 22.4 kg | |
 
-Where the 10.1 kg comes from:
+Where it came from: 10.1 kg up to round 15 as listed, −0.18 kg in round 16, and +3.1 kg in round 17 (lugs, cradles and spindles +2.2, fork with latches, second bearings and closed encoder cover +0.8, two cage clamps less −0.2, legs, mains inlet and caps +0.2):
 
 | Cause | kg |
 |---|---|
@@ -264,20 +370,20 @@ Where the 10.1 kg comes from:
 | Other small parts | −0.1 |
 
 **The 250 kg limit.** REQ-PD-007 in the rev M records limits the complete instrument with its base, which is now
-259.3 kg, 9.3 kg over (rev M met it by 0.16 kg). The owner now quotes the weight without the base, chair, power station
-and eyepieces: 158.95 kg. Some of the
+262.2 kg, 12.2 kg over (rev M met it by 0.16 kg). The owner now quotes the weight without the base, chair, power station
+and eyepieces: 161.66 kg. Some of the
 increase is better accounting rather than new hardware (the tray eyepieces and the full-size foot pads were in rev M only
 as estimates or not at all).
 
 **Balance.** The trunnions are at y = 11.1 mm, z = 240.7 mm in the tube frame (rev M position). The camera package sits
 at the front of the tube, where the balance bars were, and the clamps of the carbon cage add weight in front of the axis too. Both
 front bars are therefore gone, and one 0.32 kg bar (`Balance_Weight_Rear`) sits at the top of the bulkhead's back, under the rear cover.
-The tube (95.35 kg, with the camera) now has its centre of gravity 0.33 mm below and 0.51 mm behind the axis: out of balance
-**0.57 N·m** (23 N·m allowed), against 0.60 N·m before round 15, 0.36 N·m before round 14, 0.31 N·m before round 12, 0.16 N·m before round 11, 0.36 N·m before the camera and 0.22 N·m in rev M. The camera is 500 mm off the tube's centre line
+Since round 17 the parts that turn with the tube (97.4 kg with cradles and spindles) are out of balance by
+**0.83 N·m** (23 N·m allowed; the clutch still holds 2.5 times the worst load of heavy eyepieces, rule 1.5), against 0.57 N·m before, 0.60 N·m before round 15, 0.36 N·m before round 14, 0.31 N·m before round 12, 0.16 N·m before round 11, 0.36 N·m before the camera and 0.22 N·m in rev M. The camera is 500 mm off the tube's centre line
 to the left, which puts the centre of gravity 3 mm to the left; the altitude axis does not feel that (it runs left to
 right), and the azimuth axis carries it in its bearing.
 
-## 4. Checks run on the current model (rounds 6 to 15)
+## 4. Checks run on the current model (rounds 6 to 17)
 
 - Tube against the mount from −5° to 95° altitude in 5° steps: no contacts other than the two altitude seals that touch the
   trunnion flanges by design (the same as before).
@@ -299,13 +405,18 @@ right), and the azimuth axis carries it in its bearing.
 - Round 14 (26 December): tilt sweep as before; the changed parts overlap others only where screws sit in their threads; both files hold the same names.
 - Round 15 (27 December): tilt sweep as before, no new contact; the new parts overlap nothing but the straps' own leads; the lead at the connector bends no tighter than 45 mm radius (41 allowed) and clears the red lock by 65 mm.
   Positions, modifiers, materials, texture maps and face colors of every part compared before and after, in both files: only the 109 re-made parts changed.
-- The FreeCAD and Blender models hold the same 2,223 parts in the same
+- Round 16 (28 December): every part compared before and after in both files: only the plate and the right cap changed, two screws gone.
+- Round 17 (28 December): no collision of the new parts at 9 altitudes from −5° to 95° (only the stop's rubber pad is pressed at −5°); the way out of tube, arms, legs and both cover halves is clear, and so is every lever from closed to open;
+  the disassembly in the demo page was run apart and together again on the same parts, looking for contact every 0.2 s: pieces touch only where they are seated. Every joint measured. The STEP file read back: every part name present, total volume within 0.03 %.
+- The FreeCAD and Blender models hold the same 2,195 parts in the same
   positions; the night field exists only in Blender, and the FreeCAD levelling feet are at their flat-floor setting.
 
 ## 5. Not yet updated
 
-**Round 15 (27 December 2026), still open:** measure one Omni 40 mm before the tray is machined; check the heater strap on the 10 and 24 mm pairs; how the eyepieces are matched into pairs; a quote for the
-plug and its bend relief. The encoder cup and the tray have no drawing yet.
+**Round 17 (28 December 2026):** the open points of the design are at the end of section 1.8. The close-ups of the cage, clamps and lock on the front page, dated 26 December, show the earlier six-lever design.
+Points about bearing caps, the ODU connector and the six-lever cage in the older lists below no longer apply.
+
+**Round 15 (27 December 2026), still open:** measure one Omni 40 mm before the tray is machined; check the heater strap on the 10 and 24 mm pairs; how the eyepieces are matched into pairs.
 
 **Round 14 (26 December 2026), still open:** choose the glue and pull a test ring.
 
@@ -317,7 +428,7 @@ with an estimated size.
 - The size of the switches, the wave spring (60 N) and the ring's 0.6 mm of travel are estimates. Try one clamp with its switch on the bench first: it must open before
   the clamp loses its hold, and stay closed over temperature.
 - The control board is laid out again with the new parts (13 more, 191 in all) and passes KiCad's rule check with 0 errors and 0 unconnected; no board has been made. The board inside the model's
-  control box still shows the old one without the small added parts.
+  control box shows the new one since round 17.
 - The changed lugs, lock pin and switch block are drawn (GB16-MEC-114, -115, -119, -120). The bonded cable clamp on the carbon tube is GB16-MEC-125.
 
 **Round 11 (26 December 2026), still open:**
@@ -338,7 +449,7 @@ with an estimated size.
 - The camera bracket ([drawing 111](../drawings/revN/GB16-MEC-111.pdf)) is **preliminary, not for manufacture**: the hole patterns of the camera
   board and the Raspberry Pi are assumed.
 - The verification records and risk entries are internal, no person has reviewed them, and they are not in this repository. Do not rely on the
-  revision M figures for the current model. The 250 kg limit (REQ-PD-007) is not met with the base: 259.3 kg.
+  revision M figures for the current model. The 250 kg limit (REQ-PD-007) is not met with the base: 262.2 kg.
 - The camera's software (ASTAP on the Pi 5, sending solutions to the go-to) is in `firmware/sky_camera/`, described in
   [Sky_Camera.md](Sky_Camera.md). It has been tested in simulation only, not with real pictures, ASTAP or a Raspberry Pi. The camera
   board's hole pattern and the Pi case's inside layout are assumed.

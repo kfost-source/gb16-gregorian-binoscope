@@ -8,6 +8,11 @@ steppers without their own encoder, the two axis encoders are a chosen part mode
 encoder moved from the skirt of the housing to the axis, and the sizing is done for the 24 V supply and
 the drive current of the controller board.
 
+> **Current model (28 December 2026).** The drives, ratios and clutches below are unchanged. What the quick release changed around them: the altitude wheel, clutch and encoder now sit on a spindle that stays in the
+> fork arm with the cradle of the tube, closed all round, on two bearings per arm. Nothing of the drive or the encoder comes off to take the tube out (`docs/Current_Model_Changes.md`, section 1.8). Sizing with the new
+> masses: 97.4 kg and 19.5 kg·m² about the altitude axis, 162.2 kg and 46.8 kg·m² about the pier axis; loads 16.5 and 19.1 N·m against clutches of 35 and 31 N·m (2.1 and 1.6 times); all motor factors as before.
+> In a wet 8 m/s gust the altitude clutch holds 1.50 times the load with the rear cover on and **1.44 times with it off, short of the rule of 1.5**, as before the redesign.
+
 ## Summary
 
 - **One drive unit, used on both axes.** A hardened single-start worm on three ball bearings in an
@@ -125,7 +130,7 @@ rings, and V-ring seals ride on the sleeves.
 | Fork turned through 360°: closest a turning part passes a fixed one | 17.4 mm (clutch knob past the fixed base); on the axis 1.17 mm, which is the encoder's own air gap over its screw heads |
 | Lowest point of the tube assembly, any altitude | 994 mm above the floor; the fixed parts of the azimuth reach 803 mm |
 | Screws of the instrument | 850 fasteners, 487 kinds of screw joint; seat, clearance and thread length measured, no findings |
-| Lifting the tube out of the fork | With the bearing caps, the two drive-plate screws in the right cap, the left encoder cup, the drive cover and the clutch knob with its springs off, the tube rises 260 mm with hub, wheel and pressure plate still on the trunnion: no interference |
+| Lifting the tube out of the fork (up to round 16; since round 17 two levers and nothing else) | With the bearing caps, the left encoder cup, the drive cover and the clutch knob with its springs off (round 16: the two drive-plate screws in the right cap no longer exist; no key could reach them behind the hub), the tube rises 260 mm with hub, wheel and pressure plate still on the trunnion: no interference |
 | Tightest running clearances inside the drives | clutch sleeve in the cover hole 1.0 mm; wheel disc to worm block 1.5 mm; worm pulley to the base 2.1 mm; both encoder air gaps 1.10 mm |
 
 Ten faults were found and designed out on the way:
@@ -221,7 +226,7 @@ the 35 N·m clutch.
 | P5-PRD-4: altitude knob stop on a selected shim | `Alt_ClutchStopShim` (Ø 27 stainless disc on the hub end, hub end 0.25 mm shorter); shim chosen from 0.05–0.60 mm in 0.025 mm steps at EOL-06 | stop torque 37.8 N·m (unshimmed now 42.7) → 35.7 N·m nominal, window 34.8–36.2 N·m; worm factor at the stop 1.44 → 1.52 [CALC] |
 | D-029: one −5° docking anvil, right arm only, fitted after docking | `alt_stops()`: `Fork_DockAnvil_R` keyed in the arm, two captive M6 × 20 12.9 into thread inserts (P5-ENV-8), switch `Sw_AnvilPresent` (signal ANVIL_OK); left −5° anvil removed | see the docking sweep in `dvp/stage5/revL/cad/r72L` |
 | P5-SAF-9: stop-slot guards | `Fork_StopGuard_L/R`, lower half, port for the docking anvil on the right | pinch sweep in `dvp/stage5/revL/cad/pinch` |
-| OI-065: drive plate bore | plate bore and slot r 34 → 36 mm (72 mm slot) | see the docking sweep |
+| OI-065: drive plate bore | plate bore and slot r 34 → 36 mm (72 mm slot); since round 16 the plate ends at the altitude axis, without the two upper prongs | see the docking sweep |
 
 Gust hold at 8 m/s (REQ-ME-003 Rev D), Stage 4 gust method (`dvp/stage5/revL/cad/drive/drive_compare_L.py`) [CALC on ASSUME Cd]:
 altitude 1.98 (Cd 1.2) / 1.33 (Cd 2.0) dry, 1.51 / 1.02 wet at μ 0.23; azimuth 2.79 / 2.19 (rev K 2.25 / 1.77). Need 1.5.

@@ -129,3 +129,7 @@ alignment checks, `txt.py` updates the read-me text in the .blend, `pics.py` wit
 
 `joints.py` writes `cad/out/Joints_revN.csv` from `Joints_revM.csv` and the parts dump of `round6_finder_removal/dump.py`, and reports parts that are
 not tied in. `measure.py` (freecadcmd, on a copy of the model) measures the gap of every joint; results in `cad/out/Joints_gaps_revN.csv`.
+
+## round16_cap_screws/, round17_quick_release/
+
+Bearing cap screws, and the quick release of the whole telescope (28 December 2026): see the `README.md` in each folder.
