@@ -4,7 +4,7 @@
 
 *The GB-16 at work, then taken apart and put together: 9 steps, 11 hand levers, no tools. This is an animation of the 3D model. In the go-to, the pier
 moves to keep the eyepieces at one height; the present controller still locks the pier during a slew. The quick release is calculated
-only; nothing has been built or tested, and the mirror housing (71 kg) and pier (87 kg) need a lift.*
+only; nothing has been built or tested. The mirror housing (71 kg) goes straight onto its cart, and the pier (87 kg) needs a lift.*
 
 The GB-16 is a design for a large binocular telescope: two complete 406 mm (16-inch) Gregorian telescopes in one body, one for each
 eye, on a motorised alt-azimuth fork and a lifting pier. The view is upright and correct-reading, through a pair of 1.25-inch
