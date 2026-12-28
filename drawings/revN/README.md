@@ -19,6 +19,10 @@ balls of the shoe (118), which stays on the left front ring (107) with two M4 x 
 
 **Lock catch (26 December, round 13).** 108, 119 and 120 changed: the red pin has an L-shaped slot, two ball dimples and a white line; its block has a guide screw and a spring ball. 120 is no longer on hold; the catch has only been calculated and still has to be tried on the bench.
 
+**Chosen parts (27 December, round 15).** No sheet changes: none of them shows a part that was re-made. The encoder cup (`Alt_BearingCover_L`, with its new connector collar) and
+the eyepiece tray (`Pier_AccessoryTray`) are made parts without a drawing. When they are drawn: the tray's 45.2 mm seat for the 40 mm pair is PROVISIONAL until an Omni 40 mm has been
+measured, and the connector cut-out is dia 20.1 +0.1 with 18.1 +0.1 across the flats in a 4 mm panel (6 mm at most).
+
 **On hold.** 114, 115, 119: the switch pockets are for an estimated switch size.
 125: the camera lead's diameter is assumed.
 

@@ -30,6 +30,9 @@
 - **Do not put the housing on the released transfer cart without its cage.** Its weight then lies outside the cart's pads. A cart with two more pads is designed for
   this (`cad/out/GB16_Cart_revN.*`). It is calculated only, never built.
 - **The glue joint of the carbon tubes is untested.** The epoxy first chosen is stiffer than wanted. Choose the glue and pull a test ring before any tube is glued.
+- **The parts chosen on 27 December 2026 have not been bought or measured** ([Current_Model_Changes.md](Current_Model_Changes.md), section 1.6). Measure one 40 mm eyepiece before the tray is
+  machined: its seat is provisional. The chosen guide blocks have a light preload; by calculation 94.4 % of instruments then meet every alignment limit, where the design's rule is 95 %.
+  Do not lift or push the telescope by the tube connector.
 
 ## What has been checked, at revision M
 
@@ -43,8 +46,8 @@
 | Calculated tip-over angle | 11.3° |
 | Calculated mass | 249.84 kg against a limit of 250 kg |
 
-**The current model** weighs 260.3 kg with its base, 11.1 kg more than revision M, so it does **not** meet the 250 kg limit as that was
-written. The weight now quoted, 158.9 kg, is the telescope and fork mount only: it leaves out the base assembly (100.9 kg), eyepieces,
+**The current model** weighs 259.3 kg with its base, 10.1 kg more than revision M, so it does **not** meet the 250 kg limit as that was
+written. The weight now quoted, 158.95 kg, is the telescope and fork mount only: it leaves out the base assembly (99.9 kg), eyepieces,
 observing chair and battery. Interference was
 re-checked for the changed parts only. Drive sizing, wind and tip-over were calculated again for the current model, but those records are internal and
 no person has reviewed them, so do not rely on the revision M figures above for the current model

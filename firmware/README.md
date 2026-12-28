@@ -109,7 +109,7 @@ tube back by itself after a push (`controls/gb16_sim.py` shows both ways). It is
 | `test/biss_model.py`: the driver's CRC table and routine against a bit-by-bit CRC, and that against the firmware's existing 26-bit routine; 50,000 frames from a model encoder read back; every single, double and short burst error caught; error bit, dead line, scale | 19 of 19 |
 | `test/test_apply.py`: the script finds and changes the expected lines, keeps line endings, changes nothing twice, refuses a tree it does not recognise | 18 of 18 |
 | Compiled for Teensy 4.1 and ESP32 | done on 27 December 2026 for both programs with all of the code in this folder; not loaded on a board |
-| `apply_incoder.py` run on the real trees | **not done**: the trees are not on this machine; the stand-ins hold the lines as read from the two repositories on 14 December 2026 |
+| `apply_incoder.py` run on the real trees | done on 27 December 2026 on OnStepX 10.30b (commit 7a73235f) and Smart Web Server 2.11d (8954eb74): every line was found and changed |
 | Read a real encoder | **not done** |
 | The settings files | option names taken from the two `Config.h` files as read on 14 December 2026; values from the gear ratios and the board; not run |
 

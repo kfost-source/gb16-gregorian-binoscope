@@ -56,6 +56,9 @@ zenith. The image is upright and correct-reading in both eyes.
 | 13 mm | 406× | 1.00 mm | 82° | 18.6 mm | 12.1 arcmin |
 | 10 mm | 528× | 0.77 mm | 72° | 12.6 mm | 8.2 arcmin |
 
+The current model has a chosen set of five pairs, 40, 32, 24, 15 and 10 mm: [Current_Model_Changes.md](Current_Model_Changes.md), section 1.6. The 19 and 13 mm
+rows are revision M.
+
 - The field stop is taken as focal length × apparent field in radians, limited to 27 mm by the barrel.
   The true field is the field stop times the plate scale: 0.651 arcmin per millimetre of field stop.
 - **Corrected values.** Earlier issues of the design report gave 15.5, 13.7 and 8.8 arcmin for the 19,
@@ -162,10 +165,10 @@ the bridge; a flap on each turret and a pleated seal between them keep the notch
 
 ## 6. Structure, mass and balance (computed from the CAD solids)
 
-**Current model (December 2026):** quoted weight 158.9 kg, the telescope and fork mount with the plate-solving camera and
-without the base assembly (100.9 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
-focusers; the 2.3 kg in the tray are part of the base). With the base it is 260.3 kg, over the 250 kg limit as REQ-PD-007 is
-written. Tube with trunnions 100.3 kg; out of balance 0.60 N·m (23 allowed). The table below is the earlier breakdown; the current one, and where the extra mass
+**Current model (December 2026):** quoted weight 158.95 kg, the telescope and fork mount with the plate-solving camera and
+without the base assembly (99.9 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
+focusers; the 1.2 kg in the tray are part of the base). With the base it is 259.3 kg, over the 250 kg limit as REQ-PD-007 is
+written. Tube with trunnions 100.3 kg; out of balance 0.57 N·m (23 allowed). The table below is the earlier breakdown; the current one, and where the extra mass
 comes from, is in `docs/Current_Model_Changes.md`, section 3.
 
 Every mass is volume times density of a CAD solid, or the catalogue mass of a bought part. Fasteners

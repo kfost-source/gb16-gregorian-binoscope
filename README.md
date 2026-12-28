@@ -46,13 +46,13 @@ If the files in `model/` are only about 1 KB each, Git LFS was missing. Install 
 | Aperture | 2 × 406.4 mm |
 | Optics, each side | f/2 paraboloid primary, concave ellipsoid secondary (Gregorian), four flats |
 | Focal length | 5283 mm, f/13 |
-| Magnification | 132× to 528× with 40 mm to 10 mm eyepieces |
+| Magnification | 132× to 528× with five pairs of eyepieces: 40, 32, 24, 15 and 10 mm (chosen, not yet tried) |
 | Largest true field | 17.6 arcmin (the Moon does not fit in one view) |
 | Central obstruction | 34 % of the diameter |
 | Eye spacing | 54 to 76 mm, one knob moves both eyepieces |
 | Mount | alt-azimuth fork, worm drives with slipping clutches, absolute encoder on each axis |
 | Controller | own board (KiCad), OnStepX and Smart Web Server with an added encoder driver |
-| Weight | 158.9 kg for the telescope and fork mount, calculated. This leaves out the base assembly (100.9 kg), eyepieces, observing chair and battery. With the base it is 260.3 kg, over the 250 kg design limit |
+| Weight | 158.95 kg for the telescope and fork mount, calculated. This leaves out the base assembly (99.9 kg), eyepieces, observing chair and battery. With the base it is 259.3 kg, over the 250 kg design limit |
 | Finding objects | no finder. A small camera on the tube is meant to work out the pointing from the stars (hardware designed, software tested in simulation only, never with a real camera: [Sky_Camera.md](docs/Sky_Camera.md)). The backup asks the observer which star group is in view (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
 
 ## How it works

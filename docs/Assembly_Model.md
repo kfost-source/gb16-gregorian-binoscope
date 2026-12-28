@@ -187,7 +187,7 @@ from the interference check or because the part existed only in Blender, where o
 | DC-006 | M1 edge supports lower and sprung | Edge tips at 14 mm above the back face (was 18.5); M8 × 1 stop-limited spring plungers, 80 N preload, about 20 N/mm, 0.2 mm left to the stop at 20 °C, lock nut |
 | DC-007 | M2 cell bore 134.0 mm | 1.0 mm radial gap; three RTV edge dots at 30°, 150° and 270° |
 | DC-008 | M4 to M6 bond pads 1.0 mm | Bond gap 1.0 mm |
-| DC-009 | Stiffer back plate | Two 14 × 6 mm ribs over \|x\| ≤ 120 mm with countersunk M4 screws; 22 more M4 screws on the rim (34 in all, 6 of them from inside the box) on 22 more tapped blocks; guide blocks medium preload (Z2) |
+| DC-009 | Stiffer back plate | Two 14 × 6 mm ribs over \|x\| ≤ 120 mm with countersunk M4 screws; 22 more M4 screws on the rim (34 in all, 6 of them from inside the box) on 22 more tapped blocks; guide blocks medium preload (Z2); current model: light preload Z1, deviation accepted on 27 December 2026 (`Current_Model_Changes.md`, section 1.6) |
 
 ### Structure of the tube assembly
 
@@ -288,7 +288,7 @@ instrument is put together and used:
    the bearing caps. Unlock and roll the cart out.
 4a. (rev M, P6-CX-2) To plug the tube lead: take off the left encoder cup (6 × M5 × 60, 4 mm key from the tool roll) to reach the
    tube connector, plug it, and refit the cup with its six screws (it carries the altitude-encoder stator: check the encoder reading
-   after the refit [TEST]).
+   after the refit [TEST]). Current model: the socket goes into the cup's collar from inside, its M20 × 1 nut on the outside (6.5 N·m), then the plug pushes on from outside.
 5. **Fit the docking anvil:** slide its key into the keyway of the right arm, seat the saddle on the arm edge and tighten its two
    captive screws (torque on the drawing [HUMAN]). The anvil switch closes (ANVIL_OK); only now does the controller move the
    altitude axis.

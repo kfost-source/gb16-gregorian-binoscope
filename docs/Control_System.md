@@ -576,7 +576,8 @@ back; every single wrong bit, every pair and every burst up to six bits caught; 
 dead line reported; the scale. 19 of 19. The installing script: 18 of 18 on stand-ins that hold the
 firmware's lines as they stood on 14 December 2026 (OnStepX 10.30b, Smart Web Server 2.11d).
 
-The driver compiles (27 December 2026). Not done: its installing script has not been run on the real sources, and nothing
+The driver compiles (27 December 2026). The installing script was run on the real sources of both programs that day and
+found every line it changes. Not done: nothing
 has read a real encoder. Since 26 December 2026 the mount computer reads the encoders through its own code
 (`firmware/gb16/gb16_hw.c`) instead, and that program builds for the Teensy.
 

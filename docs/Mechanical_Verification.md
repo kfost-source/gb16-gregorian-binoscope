@@ -87,7 +87,7 @@ acts along it at any altitude, so friction is all that is needed.
 | Part | Standard part | Quantity |
 |---|---|---|
 | Guide rails | Miniature linear guide rail, size 9 (MGN9R), 195 mm; rev H: accuracy class H, seat flat within 0.005 mm (DC-005) | 2 |
-| Guide blocks | Size 9 block (MGN9C); rev H: class H, medium preload Z2 (DC-009; DC-005 said Z1) | 8 |
+| Guide blocks | Size 9 block (MGN9C); rev H: class H, medium preload Z2 (DC-009; DC-005 said Z1). Current model: HIWIN MGN9C class P, Z1 (accepted deviation, `Current_Model_Changes.md`, section 1.6) | 8 |
 | Pinion and racks | Module 0.5: 24-tooth spur gear, 5 mm bore; 5 × 6 mm rack, 44 mm | 1 + 2 |
 | Pinion shaft and bushings | 5 mm ground shaft; sintered bronze bushings 5 × 8 | 1 + 2 |
 | M3 and M2 tilt adjusters | Fine adjuster screw M6 × 0.25 with threaded bushing, ball tip; rev H (DC-001): M3 has a ball-ended pivot screw M6 × 0.5 with lock nut and two differential merge adjusters (0.05 mm per turn, 36 mm lever) instead | 6 + 6 → 2 pivot + 4 merge, 6 |

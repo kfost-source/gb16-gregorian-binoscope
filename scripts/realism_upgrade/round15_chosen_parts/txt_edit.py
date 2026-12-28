@@ -1,0 +1,5 @@
+R("same 2,244 telescope","same 2,223 telescope")
+R("paired seats for the 40 / 32 / 19 / 13 / 10 mm eyepieces (the 24 mm pair is in the focusers),","paired seats for the 40 / 32 / 15 / 10 mm eyepieces (the 24 mm pair is in the focusers),")
+R("push-pull quick-disconnect on the altitude axis,","ODU push-pull tube connector on the altitude axis,")
+R("Tube with trunnions and the tube side of the altitude drive 100.4 kg; complete instrument 260.4 kg","Tube with trunnions and the tube side of the altitude drive 100.3 kg; complete instrument 259.3 kg")
+R("out of balance 0.36 N.m","out of balance 0.57 N.m")

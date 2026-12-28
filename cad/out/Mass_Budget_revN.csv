@@ -1,12 +1,12 @@
 group,assembly,rev M model (kg),rev N model (kg),change (kg)
 az,Alt_Drive,5.024,5.019,-0.005
-az,Alt_Encoder,1.129,1.242,0.113
+az,Alt_Encoder,1.129,1.282,0.153
 az,Az_Axis,0.623,0.622,-0.0
 az,Az_Drive,3.72,3.718,-0.002
 az,Azimuth,9.125,9.124,-0.0
-az,Cables,0.449,0.352,-0.096
+az,Cables,0.449,0.352,-0.097
 az,Controller,1.494,1.881,0.387
-az,Fork,36.003,37.187,1.184
+az,Fork,36.003,37.186,1.184
 az,Labels,0.002,0.002,0.0
 az,Pier,0.004,0.004,0.0
 base,Az_Axis,1.833,1.832,-0.0
@@ -15,7 +15,7 @@ base,Azimuth,9.511,9.511,0.0
 base,Base,47.38,50.688,3.308
 base,Cables,0.072,0.072,0.0
 base,Labels,0.001,0.001,0.0
-base,Pier,28.885,31.545,2.66
+base,Pier,28.885,30.503,1.618
 base,Supply,3.195,3.428,0.233
 chair,Observing chair,0,18.362,18.362
 power,Power station,0,22.402,22.402
@@ -26,14 +26,14 @@ telescope,Bridge,3.88,3.878,-0.002
 telescope,Cage_Joint,0,1.127,1.127
 telescope,Carriage,1.372,1.37,-0.001
 telescope,Dampers,5.035,5.361,0.325
-telescope,Eyepieces,0.51,0.51,0.0
+telescope,Eyepieces,0.51,0.5,-0.01
 telescope,Fans,0.453,0.451,-0.001
 telescope,Finder,0.182,0,-0.182
 telescope,Fine_Stage_R,0.809,0.829,0.02
 telescope,Front_Bridge,3.556,3.552,-0.003
 telescope,Handles,3.133,3.131,-0.002
 telescope,Housing,25.436,26.638,1.202
-telescope,IPD_Slide,0.225,0.256,0.031
+telescope,IPD_Slide,0.225,0.257,0.032
 telescope,Labels,0.008,0.007,-0.0
 telescope,LightPath,0,0.0,0.0
 telescope,M1_Cell,24.102,24.084,-0.018
@@ -41,16 +41,16 @@ telescope,M2_Assembly,4.582,4.578,-0.004
 telescope,M3_Stage,0.804,0.804,-0.0
 telescope,Plate_Solver,0,0.862,0.862
 telescope,Trunnions,6.506,6.506,-0.0
-telescope,Tube,10.02,10.034,0.014
+telescope,Tube,10.02,10.034,0.015
 telescope,Tube_Wiring,0.465,0.473,0.008
-telescope,TOTAL,96.895,100.269,3.374
-az,TOTAL,57.572,59.153,1.581
-base,TOTAL,94.706,100.898,6.192
+telescope,TOTAL,96.895,100.258,3.364
+az,TOTAL,57.572,59.192,1.62
+base,TOTAL,94.706,99.857,5.151
 chair,TOTAL,0,18.362,18.362
 power,TOTAL,0,22.402,22.402
-headline,"Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)",,158.911,
-left out,"Base assembly: pier, eyepiece tray and its eyepieces, base, casters, feet, supply",,100.898,
-left out,  of which the eyepieces and dust caps in the tray,,2.292,
-left out,Eyepieces in the two focusers,,0.51,
+headline,"Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)",,158.95,
+left out,"Base assembly: pier, eyepiece tray and its eyepieces, base, casters, feet, supply",,99.857,
+left out,  of which the eyepieces and dust caps in the tray,,1.212,
+left out,Eyepieces in the two focusers,,0.5,
 left out,Observing chair,,18.362,
 left out,Power station (battery),,22.402,

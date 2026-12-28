@@ -8,7 +8,20 @@ Basis and models: `dvp/stage3/optics/README.md` (R2.6, R2.7), `r26_r27_eyepiece_
 Every eyepiece supplied with GB-16 is bought to this specification. It is a purchase specification, not a
 supplier list. No supplier has been asked, and no supplier data has been received ([HUMAN], OI-002, OI-033).
 
-**Current model (December 2026):** the five pairs stored in the pier tray each get a push-on rubber dust cap over the eye cup,
+**Chosen on 27 December 2026 by the owner:** Celestron Omni 40 mm, Tele Vue Plössl 32 mm, Tele Vue Panoptic 24 mm, Celestron Ultima Edge 15 mm and 10 mm, a pair of each.
+Buy and measure **one of each** before the pairs. Against the limits below, from the makers' pages (nothing measured):
+
+| Pair | Eye relief (17 mm for f ≥ 19, else 15) | Body (≤ 48 mm) | Still to check |
+|---|---|---|---|
+| 40 mm Omni | not published | not published; tray seat 45.2 mm is provisional | body, eye relief, focus position, wavefront test 4.1 |
+| 32 mm Plössl | 22 mm, meets it | 40.6 mm | focus only up to about 73 mm eye spacing without a 3 mm spacer ring |
+| 24 mm Panoptic | 15 mm, **2 mm short** | 48.3 mm, **0.3 mm over**: 1.7 mm between the straps at 54 mm | the same focus limit |
+| 15 mm Ultima Edge | 16 mm, meets it | 45 mm | focus position |
+| 10 mm Ultima Edge | 16 mm, meets it | 36.5 mm | focus position; heater strap must close this small |
+
+Neither maker sells these as matched pairs, so section 1 cannot be met by buying alone: pairs have to be measured and picked, or the rule has to change.
+
+**Current model (December 2026):** the four pairs stored in the pier tray each get a push-on rubber dust cap over the eye cup,
 and the tray has a two-piece dew hood (`cad/out/BOM_revN.csv`, `docs/Current_Model_Changes.md`).
 
 ## 1. Pairs

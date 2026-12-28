@@ -11,7 +11,7 @@ def ok(name, cond, note=""):
 def build(d, name, *defs):
     o = []
     for f in sorted(glob.glob(os.path.join(F, "gb16", "*.c"))):
-        if "login" in f or "evlog" in f: continue
+        if "login" in os.path.basename(f) or "evlog" in os.path.basename(f): continue
         x = os.path.join(d, os.path.basename(f) + ".o"); o.append(x)
         subprocess.run(["gcc", "-O1", "-std=c99", "-Wall", "-Wextra", "-Werror", "-c", f, "-o", x], check=True) if not os.path.exists(x) else None
     dll = os.path.join(d, name + ".dll")

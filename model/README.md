@@ -4,9 +4,9 @@
 |---|---|
 | `GB16_Binocular_Telescope.blend` | Blender 5.3 or newer: night field, materials, cameras |
 | `GB16_Binocular_Telescope.FCStd` | FreeCAD 26.3 |
-| `GB16_Binocular_Telescope_STEP.zip` | any CAD program: one STEP file with part names and colours, 56 MB zipped, 294 MB unpacked |
+| `GB16_Binocular_Telescope_STEP.zip` | any CAD program: one STEP file with part names and colours, 55 MB zipped, 291 MB unpacked |
 
-All three hold the same 2,244 parts. In the STEP file some swept and cut parts are split along planes, because Onshape distorted them. They are newer than the revision M documents; see
+All three hold the same 2,223 parts. In the STEP file some swept and cut parts are split along planes, because Onshape distorted them. They are newer than the revision M documents; see
 [Current_Model_Changes.md](../docs/Current_Model_Changes.md). The files are stored with Git LFS.
 
 **In Blender** the file opens on the telescope at night on sloping grass, already in colour. The field exists only in Blender. In FreeCAD the
