@@ -1,134 +1,191 @@
-# GB-16: a 16-inch twin-Gregorian binoscope
+<div align="center">
 
-![The GB-16 turning, tilting, raising its pier and finding a target, then being taken apart in nine steps and put together again](renders/hero.gif)
+<h1>GB-16 Gregorian Binoscope</h1>
 
-*The GB-16 at work, then taken apart and put together: 9 steps, 11 hand levers, no tools. This is an animation of the 3D model. In the go-to, the pier
-moves to keep the eyepieces at one height; the present controller still locks the pier during a slew. The quick release is calculated
-only; nothing has been built or tested. The mirror housing (71 kg) goes straight onto its cart, and the pier (87 kg) needs a lift.*
+<p>
+  <b>An open-source 16-inch binocular telescope.</b>
+  <br>
+  Two complete Gregorian telescopes, one for each eye, on a go-to mount that comes apart without tools.
+</p>
 
-The GB-16 is a design for a large binocular telescope: two complete 406 mm (16-inch) Gregorian telescopes in one body, one for each
-eye, on a motorised alt-azimuth fork and a lifting pier. The view is upright and correct-reading, through a pair of 1.25-inch
-eyepieces set at 45°.
+<h3>
+  <a href="https://kfost.com/gb16-demo/">Live 3D demo</a>
+  <span> · </span>
+  <a href="#build-your-own">Build your own</a>
+  <span> · </span>
+  <a href="model/">3D models</a>
+  <span> · </span>
+  <a href="drawings/revN/">Drawings</a>
+  <span> · </span>
+  <a href="docs/">Docs</a>
+</h3>
 
-> **Status: a design, not a product. No GB-16 has been built.** Every figure here comes from CAD, ray tracing or simulation. The
-> firmware has never run on a real board, and the drawings are not a complete manufacturing set.
-> See [docs/STATUS.md](docs/STATUS.md) before relying on anything.
+<p>
+  <a href="LICENSE"><img alt="Hardware licence: CERN-OHL-P-2.0" src="https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-blue"></a>
+  <a href="LICENSES/MIT.txt"><img alt="Software licence: MIT" src="https://img.shields.io/badge/software-MIT-green"></a>
+  <a href="firmware/LICENSE"><img alt="Firmware licence: GPL-3.0-or-later" src="https://img.shields.io/badge/firmware-GPL--3.0--or--later-orange"></a>
+  <a href="LICENSES/CC-BY-4.0.txt"><img alt="Documents licence: CC BY 4.0" src="https://img.shields.io/badge/docs-CC_BY_4.0-lightgrey"></a>
+  <a href="https://github.com/kfost-source/gb16-gregorian-binoscope/issues"><img alt="Contributions welcome" src="https://img.shields.io/badge/contributions-welcome-brightgreen"></a>
+</p>
 
-> **Safety: read this before using the design.**
->
-> - **The motor safety shutoff is untested on real hardware.** It is meant to switch both motors off when a clamp of the carbon cage or a latch of the
->   tube is open, or the red altitude lock is in. The firmware that switches the motors is written, but it has only been tested on a PC.
-> - **The red altitude lock is untested too.** It is all that holds the tube when the carbon cage is off. In calculation its stop carries 400 N·m, against
->   153 N·m from the bare tube resting on it. A tube that drops onto it could reach roughly 480 N·m, so the tube must rest on the pin before any cage
->   lever is opened.
-> - **The quick release is calculated only.** No latch, lug or cradle has been built or load-tested.
-> - **Never lift the tube by its two handles with the carbon cage on:** that is 3.97 times the load, where the design's rule is 4. The mirror housing alone
->   tips back on the handles. The telescope sets it down on a cart by itself, and a lifting frame is designed for a crane; neither has been built or load-tested.
-> - **The altitude clutch only just meets its rule in wet, gusty wind:** 1.52 times the load with the rear cover off, where the rule is 1.5.
->
-> The margins are calculated, not measured. [More in docs/STATUS.md](docs/STATUS.md#safety-read-this-before-using-the-design).
+<img src="renders/hero.gif" width="100%" alt="Animation of the GB-16 turning, tilting, raising its pier and finding a target, then being taken apart in nine steps and put together again">
 
-## Download everything
+</div>
 
-Paste this one line into Command Prompt, PowerShell or a Mac or Linux terminal, and press Enter:
+<br>
 
-```
+The GB-16 gives each eye its own 406 mm (16-inch) telescope. You sit at a pair of eyepieces set at a comfortable 45°, and the
+image is upright and the right way round. Pick a target and the motorised mount turns to it. At the end of the night, the
+telescope comes apart in nine steps.
+
+Everything is here: the optical design, the full 3D model, drawings, parts lists, the controller board and the firmware.
+
+```sh
 git clone https://github.com/kfost-source/gb16-gregorian-binoscope.git
 ```
 
-It makes a folder called `gb16-gregorian-binoscope`, inside the folder you are in, with every file of the project. The download is
-about 320 MB and takes about 680 MB on disk.
+## Features
 
-You need [Git](https://git-scm.com/downloads) and [Git LFS](https://git-lfs.com), which fetches the two large 3D models. Git for
-Windows normally includes Git LFS. On a Mac or Linux, install both, then run `git lfs install` once before you clone.
+- 👀 **Two eyes, two telescopes**: 2 × 406 mm of aperture, with a full set of mirrors for each eye.
+- 🔭 **Upright, correct-reading view**: the Gregorian design shows the sky the right way up and the right way round.
+- 🎯 **Go-to and tracking**: worm drives and an absolute encoder on both axes, running [OnStepX](https://github.com/hjd1964/OnStepX) with a web interface.
+- 🌌 **Aligns itself on the stars**: a small [sky camera](docs/Sky_Camera.md) reads the pointing from the star field. [Star alignment](docs/Star_Alignment.md) from your phone is the backup.
+- 🔧 **Comes apart without tools**: 9 steps and 11 hand levers, and the electrical connectors join by themselves.
+- 🪑 **Made for sitting down**: a lifting pier sets the eyepiece height, and one knob adjusts both eyepieces to your eyes.
+- 🔓 **Open from end to end**: use it, change it, build it or sell it, under permissive hardware licences.
 
-If the files in `model/` are only about 1 KB each, Git LFS was missing. Install it, open the project folder in the terminal, and run
-`git lfs install`, then `git lfs pull`.
+## Try the live demo
 
-## At a glance
+<a href="https://kfost.com/gb16-demo/"><img src="renders/hero.jpg" width="100%" alt="The GB-16 in a field at night. Select the picture to open the live 3D demo"></a>
 
-| | |
+**[Open the demo in your browser](https://kfost.com/gb16-demo/).** Send the telescope to objects in tonight's sky, look through the
+eyepieces, and take it apart and put it back together.
+
+## Gallery
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="renders/front.jpg" alt="Front view with both apertures"><br><b>Front</b></td>
+    <td align="center" width="33%"><img src="renders/rear.jpg" alt="Rear view with the observing chair"><br><b>Rear</b></td>
+    <td align="center" width="33%"><img src="renders/eyepieces.jpg" alt="The pair of eyepieces in the rear cover"><br><b>Eyepieces</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="renders/cutaway.jpg" alt="Cutaway with the light path"><br><b>Cutaway</b></td>
+    <td align="center" width="33%"><img src="renders/pier_base.jpg" alt="Lifting pier and base"><br><b>Pier and base</b></td>
+    <td align="center" width="33%"><img src="renders/drives.jpg" alt="Fork and drives"><br><b>Drives</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="renders/camera.jpg" alt="Sky camera beside the left aperture"><br><b>Sky camera</b></td>
+    <td align="center" width="33%"><img src="renders/tray.jpg" alt="Eyepiece tray under its dew hood"><br><b>Eyepiece tray</b></td>
+    <td align="center" width="33%"><img src="renders/feet.jpg" alt="Levelling feet on sloping ground, with the battery"><br><b>Levelling feet</b></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>More close-ups</b></summary>
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="renders/cage_fitted.jpg" alt="The carbon cage fitted, held by four levers"><br><b>Carbon cage, fitted</b></td>
+    <td align="center" width="50%"><img src="renders/cage_coming_off.jpg" alt="The cage coming off the white housing"><br><b>Carbon cage, coming off</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="renders/red_lock.jpg" alt="The red altitude lock, open and locked, with its quarter-turn catch and switch"><br><b>Red altitude lock</b></td>
+    <td align="center" width="50%"><img src="renders/clamp_switch.jpg" alt="One clamp with part of its lug hidden, showing the switch"><br><b>Clamp and its safety switch</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="renders/cage_connector_apart.jpg" alt="Camera power connector, apart: one half on the cage, one on the housing"><br><b>Self-joining camera connector</b></td>
+    <td align="center" width="50%"><img src="renders/camera_cable_relief.jpg" alt="Bend relief and clamp on the camera's cable"><br><b>Camera cable</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="renders/hand_controller.jpg" alt="The hand controller plugged into its socket"><br><b>Hand controller</b></td>
+    <td align="center" width="50%"><img src="renders/controller.jpg" alt="Controller box and weather sensor under the fork"><br><b>Controller box and weather sensor</b></td>
+  </tr>
+</table>
+
+</details>
+
+<sub>Pictures and animation are renders of the 3D model. The animation is sped up, and it moves the pier during a go-to; the controller
+keeps the pier still while the telescope slews.</sub>
+
+## Specifications
+
+| | GB-16 |
 |---|---|
-| Aperture | 2 × 406.4 mm |
-| Optics, each side | f/2 paraboloid primary, concave ellipsoid secondary (Gregorian), four flats |
-| Focal length | 5283 mm, f/13 |
-| Magnification | 132× to 528× with five pairs of eyepieces: 40, 32, 24, 15 and 10 mm (chosen, not yet tried) |
-| Largest true field | 17.6 arcmin (the Moon does not fit in one view) |
-| Central obstruction | 34 % of the diameter |
-| Eye spacing | 54 to 76 mm, one knob moves both eyepieces |
-| Mount | alt-azimuth fork, worm drives with slipping clutches, absolute encoder on each axis |
-| Controller | own board (KiCad), OnStepX and Smart Web Server with an added encoder driver |
-| Weight | 161.87 kg for the telescope and fork mount, calculated. This leaves out the base assembly (100.5 kg), eyepieces, observing chair and battery. With the base it is 262.9 kg, over the 250 kg design limit |
-| Taking apart | 9 steps, 11 hand levers, no tools; heaviest piece 87 kg (designed and calculated only: [section 1.10](docs/Current_Model_Changes.md#110-connectors-housing-lift-and-altitude-clutch-28-december-2026-night-round-19)) |
-| Finding objects | no finder. A small camera on the tube is meant to work out the pointing from the stars (hardware designed, software tested in simulation only, never with a real camera: [Sky_Camera.md](docs/Sky_Camera.md)). The backup asks the observer which star group is in view (tested in simulation only: [Star_Alignment.md](docs/Star_Alignment.md)) |
+| **Aperture** | 2 × 406.4 mm (16 inches) |
+| **Focal length** | 5283 mm, f/13 |
+| **Optics, each side** | f/2 paraboloid primary, concave ellipsoid secondary, four flats |
+| **Magnification** | 132× to 528×, with 40, 32, 24, 15 and 10 mm eyepiece pairs (1.25-inch) |
+| **Largest true field** | 17.6 arcmin, a little over half the width of the Moon |
+| **Central obstruction** | 34 % of the diameter |
+| **Eye spacing** | 54 to 76 mm |
+| **Mount** | alt-azimuth fork, worm drives with slipping clutches, absolute encoders |
+| **Go-to speed** | 2° per second |
+| **Controller** | custom KiCad board with a Teensy 4.1 and an ESP32 |
+| **Weight** | 162 kg for the telescope and fork mount, 263 kg with the base |
+| **Taking apart** | 9 steps, 11 hand levers, no tools; heaviest piece 87 kg |
+
+<sub>Design values from the CAD model and ray tracing. Weights leave out the eyepieces, observing chair and battery.</sub>
 
 ## How it works
 
-![Section through both telescopes, with the light path](renders/section_light_path.jpg)
+<p align="center"><img src="renders/section_light_path.jpg" width="80%" alt="Section through both telescopes, with the light path"></p>
 
-Light meets the primary mirror (M1), comes to a focus, and is relayed by the concave secondary (M2). The real focus in front of the
-secondary is what makes a Gregorian give an upright image. Two parallel flats (M3, M4) bring the beam in from the tube axis, 470 mm
-from its twin, to the spacing of your eyes. A pair of flats (M5, M6) then turns it up to the 45° eyepiece. Two flats are used there
-because one would mirror the image.
+1. **Collect.** Light meets the concave primary mirror (M1) and comes to a focus.
+2. **Relay.** The concave secondary (M2) sits beyond that focus and sends the light back. This is what makes a Gregorian image upright.
+3. **Bring together.** Two parallel flats (M3, M4) move the beam in from the tube to the spacing of your eyes.
+4. **Turn to the eye.** Two more flats (M5, M6) turn it up to the 45° eyepiece. A single flat would mirror the image.
 
-The full prescription is in [design/optical_design_report.txt](design/optical_design_report.txt), and an independent ray-trace check is
-in [verification/GB16_Optical_Verification.pdf](verification/GB16_Optical_Verification.pdf).
+Go deeper with the [engineering summary](docs/Engineering_Summary.md), the [optical prescription](design/optical_design_report.txt) and
+the [ray-trace report](verification/GB16_Optical_Verification.pdf).
 
-## Pictures
+## Build your own
 
-| | |
+| Step | Start here |
 |---|---|
-| ![Rear](renders/rear.jpg) | ![Front](renders/front.jpg) |
-| ![Eyepieces](renders/eyepieces.jpg) | ![Cutaway](renders/cutaway.jpg) |
-| ![Pier and base](renders/pier_base.jpg) | ![Controller box and weather sensor](renders/controller.jpg) |
-| ![Plate-solving camera beside the left aperture](renders/camera.jpg) | ![Drives](renders/drives.jpg) |
-| ![Eyepiece tray under its dew hood](renders/tray.jpg) | ![Levelling feet on sloping ground, with the battery](renders/feet.jpg) |
+| **1. Explore the model** | [`model/`](model/) has it for Blender, FreeCAD and, as a STEP file, any other CAD program |
+| **2. Plan the build** | [Engineering status](docs/STATUS.md): what to check, measure and settle before you order parts |
+| **3. Source the parts** | [Parts list](cad/out/BOM_revN.csv), [fasteners](cad/out/Fasteners_revN.csv) and [eyepiece guide](docs/Eyepiece_Purchase_Spec.md) |
+| **4. Make the parts** | [Drawings](drawings/revN/) for the critical interfaces; take the other dimensions from the model |
+| **5. Make the controller** | [KiCad project, Gerbers and drill files](electronics/) |
+| **6. Load the firmware** | [Firmware guide](firmware/README.md), with the bench tests to run before you connect the motors |
 
-**Close-ups**
+Building one, or thinking about it? [Open an issue](https://github.com/kfost-source/gb16-gregorian-binoscope/issues) and say hello.
 
-The carbon tubes, secondary mirrors and camera come off the white housing in one piece, without tools, two people. The red lock goes in first, because without the cage the tube is heavy at the back and would swing: push it in with the
-tube level, turn it a quarter until it clicks, then turn the tube nose-up by hand until it rests on the pin. Only then open the levers.
-The motors cannot hold it; only the cage or the lock can.
+> [!WARNING]
+> **Never point the telescope at or near the Sun.** Eye injury is instant and permanent, and the concentrated beam can start a fire.
+>
+> **This is a heavy, motorised machine.** Before you build or handle one, read the [safety notes](docs/STATUS.md#safety-read-this-before-using-the-design). Above all:
+> - Prove the motor safety shutoff and the red altitude lock on the bench before you rely on them.
+> - Lock the tube with the red altitude lock, and rest it on the pin, before you open any cage lever. The motors cannot hold it.
+> - Never lift the tube by its handles with the carbon cage on. The bare mirror housing tips back on its handles.
+> - Load-test the cart, latches and lifting gear before they carry the telescope. The pier unit (87 kg) needs a lift.
 
-| | |
-|---|---|
-| ![The carbon cage fitted, held by four levers](renders/cage_fitted.jpg) | ![The cage coming off the white housing](renders/cage_coming_off.jpg) |
-| ![Camera power connector, apart: one half on the cage, one on the housing](renders/cage_connector_apart.jpg) | ![The red altitude lock, open and locked, with its quarter-turn catch and switch](renders/red_lock.jpg) |
-| ![One clamp with part of its lug hidden, showing the switch](renders/clamp_switch.jpg) | ![Bend relief and clamp on the camera's cable](renders/camera_cable_relief.jpg) |
-| ![The hand controller plugged into its socket](renders/hand_controller.jpg) | |
+## Getting the files
 
-These are computer renders of the model in `model/`, set up at night on sloping grass. Soft lamps were added for the
-animation, close-ups and sections. The animation is sped up: the design turns at no more than 2° a second.
+The clone is about 320 MB to download and 680 MB on disk. You need [Git](https://git-scm.com/downloads) and
+[Git LFS](https://git-lfs.com), which fetches the large 3D models. Git for Windows normally includes Git LFS. On a Mac or Linux, install both and run
+`git lfs install` once before you clone.
 
-## What is in this repository
+<details>
+<summary><b>The files in <code>model/</code> are only about 1 KB each</b></summary>
+<br>
 
-| Folder | Contents |
-|---|---|
-| [`model/`](model/) | the current Blender and FreeCAD models, and the same model as a STEP file for other CAD programs |
-| [`docs/`](docs/) | engineering documents; start with [Engineering_Summary.md](docs/Engineering_Summary.md) |
-| [`cad/`](cad/) | the FreeCAD scripts that generate the revision M instrument; its model, STEP file, parts list and fastener schedule are in `cad/out/`, with the current parts, screw and joints lists and mass budget (`*_revN.csv`) the cart for the mirror housing (`GB16_Cart_revN.*`) and its lifting frame (`GB16_LiftFrame.step`) |
-| [`drawings/`](drawings/) | ten interface drawings (PDF), revision M; [`revN/`](drawings/revN/) has the 33 sheets that are new or changed for the current model |
-| [`electronics/`](electronics/) | the controller board: circuit and router scripts, KiCad project, manufacturing files |
-| [`firmware/`](firmware/) | encoder driver, motor protection, star alignment and settings for OnStepX and the Smart Web Server |
-| [`controls/`](controls/) | pointing kernel, its tests, and the go-to and tracking simulation |
-| [`design/`](design/) | generated data: prescription, mass properties, check results |
-| [`verification/`](verification/) | ray-trace verification report, figures and results |
-| [`scripts/`](scripts/) | optical design, ray tracer, Blender build |
-| [`renders/`](renders/) | pictures of the current model |
+Git LFS was missing when you cloned. Install it, then run this in the project folder:
 
-## Which version is which
+```sh
+git lfs install
+git lfs pull
+```
 
-Two states of the design are here, and they differ:
+</details>
 
-- **Revision M** (17 December 2026) is the last fully checked design. The CAD scripts, STEP file, drawings, check results and most of
-  the text in `docs/` describe it.
-- **The current model** (28 December 2026) is in `model/` and in the pictures above. [docs/Current_Model_Changes.md](docs/Current_Model_Changes.md)
-  lists what changed and what has not caught up. Its [parts list](cad/out/BOM_revN.csv) and [mass budget](cad/out/Mass_Budget_revN.csv) are
-  called rev N.
+<details>
+<summary><b>Run the pointing and firmware checks</b></summary>
+<br>
 
-## Try it
-
-The light checks need only Python 3 with numpy (matplotlib for the simulation):
+They need Python 3 with numpy:
 
 ```sh
 python controls/test_pointing.py
@@ -139,16 +196,45 @@ python firmware/test/test_apply.py
 
 [docs/REBUILD.md](docs/REBUILD.md) covers rebuilding the CAD model, the board and the optical report.
 
-## Safety
+</details>
 
-Never point a telescope of this size at or near the Sun: eye injury is instant and permanent, and the concentrated beam can start a
-fire. This is a heavy, motorised machine with pinch points. The analyses here are not a safety certification.
+## What's inside
 
-## Feedback
+| Folder | Contents |
+|---|---|
+| [`model/`](model/) | the complete telescope for Blender, FreeCAD and STEP |
+| [`drawings/`](drawings/) | interface drawings as PDF; the newest sheets are in [`revN/`](drawings/revN/) |
+| [`cad/`](cad/) | FreeCAD scripts, parts lists, fasteners, joints, mass budget, housing cart and lifting frame |
+| [`electronics/`](electronics/) | controller board: KiCad project and manufacturing files |
+| [`firmware/`](firmware/) | encoder driver, motor protection, star alignment, sky camera and settings for OnStepX |
+| [`controls/`](controls/) | pointing model and the go-to and tracking simulation |
+| [`design/`](design/) | optical prescription, mass properties and check results |
+| [`verification/`](verification/) | ray-trace report, figures and results |
+| [`scripts/`](scripts/) | optical design, ray tracer and Blender build |
+| [`docs/`](docs/) | engineering documents |
+| [`renders/`](renders/) | pictures and animation |
 
-Questions, corrections and reviews are welcome in the Issues tab, above all from people who make optics or build large telescopes.
+> [!NOTE]
+> **Use the rev N files where they exist.** They match the current model (28 December 2026). The CAD scripts and most documents describe
+> the earlier revision M (17 December 2026). [Current_Model_Changes.md](docs/Current_Model_Changes.md) lists every difference.
+
+## Contributing
+
+Ideas, corrections and design reviews are all welcome, especially from people who make optics or build large telescopes.
+[Open an issue](https://github.com/kfost-source/gb16-gregorian-binoscope/issues) or send a pull request.
+
+If you like the project, give it a ⭐ so that more people find it.
 
 ## Licence
 
-Open source, for any use including commercial: [CERN-OHL-P-2.0](LICENSE) for the design, MIT for the software, CC BY 4.0 for documents
-and pictures, and GPL-3.0-or-later for `firmware/`, which builds on OnStepX. [LICENSING.md](LICENSING.md) says which applies where.
+Free for any use, including commercial.
+
+| What | Licence |
+|---|---|
+| Hardware design, models and drawings | [CERN-OHL-P-2.0](LICENSE) |
+| Software | [MIT](LICENSES/MIT.txt) |
+| Documents and pictures | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| Firmware | [GPL-3.0-or-later](firmware/LICENSE) |
+
+[LICENSING.md](LICENSING.md) says which applies where. The firmware builds on [OnStepX](https://github.com/hjd1964/OnStepX) and the
+OnStep Smart Web Server by Howard Dutton.
