@@ -76,7 +76,7 @@ try:
             if f.Area > 400 and (r.Length > 200 and nn.dot(r) < -.3 * r.Length or n != "Housing_Shell" and nn.z > .3): app[i] = fl; k += 1
             elif max(app[i].DiffuseColor[:3]) < .2: app[i] = white; rs += 1        # black carried over from the old shape's cut edges
         o.ViewObject.ShapeAppearance = app; P("black inside", n, rs, "back to white", k, "of", len(app))
-    for cn in ('Housing_Cart','Lifting_Frame'):      # hidden container: accessories
+    for cn in ('Housing_Cart','Lifting_Frame','Pier_Truck','Pier_LiftingBar'):      # hidden container: accessories
         if doc.getObject(cn):
             doc.getObject(cn).ViewObject.Visibility = False
             for o in doc.getObject(cn).Group: o.ViewObject.Visibility = False

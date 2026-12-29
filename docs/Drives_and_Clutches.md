@@ -78,7 +78,7 @@ On the outer face of the right fork arm, under a black cover:
 - **Knob**: 92 mm, a cap nut. About 0.6 of a turn takes it from free to 25 N·m, at 2.1 N·m of hand
   torque. After 1.5 mm it bottoms on the end of the hub, which limits the clutch to 38 N·m; the wheel
   teeth carry that with a factor of 1.4. Revision L (P5-PRD-4): it bottoms on a selected stop shim on the end of the hub
-  (free travel 1.75 mm less the shim), at 34.8–36.2 N·m set at EOL-06 (section 8); 37.0–38.4 N·m since 28 December 2026.
+  (free travel 1.90 mm less the shim), at 37.0–38.4 N·m set at EOL-06 (section 8); until 28 December 2026 1.75 mm and 34.8–36.2 N·m.
 - **Hand knob** of 60 mm on the end of the worm shaft: one turn moves the tube 3.27° with the motor
   unpowered.
 - **Cover**: stays inside the 95 mm bearing head. It lifts off after the knob and springs; a slot lets

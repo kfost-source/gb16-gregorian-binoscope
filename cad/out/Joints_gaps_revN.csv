@@ -2183,6 +2183,8 @@ Dowel_Alt_Enc_Stator_2,Alt_Enc_Stator,0.1,exact,fitted
 Alt_Enc_Rotor,Alt_Enc_Stator,1.1,exact,bearing
 Alt_TwistClip,Alt_BearingCover_L,0.05,exact,fitted
 Alt_TwistClip,Cbl_Tube_Twist,0.7,exact,clamped
+Alt_TwistClip_Inner,Trunnion_Shaft_L,0.0,exact,fitted
+Alt_TwistClip_Inner,Cbl_Tube_Twist,0.0,exact,clamped
 Fork_DockAnvil_R,Fork_Arm_R,0.0,mesh,pressed
 Pad_AltStop_R1,Fork_DockAnvil_R,0.0,exact,bonded
 Ins_Scr_DockAnvil_R1,Fork_Arm_R,0.0,exact,pressed
@@ -3799,6 +3801,8 @@ Fork_ArmPlug_Shell_L,Fork_ArmSocket_Shell_L,0.045,exact,fitted
 Alt_Bearing2_L,Fork_Arm_L,0.0,exact,pressed
 Alt_Bearing2_R,Fork_Arm_R,0.0,exact,fitted
 Fork_ArmLatch_Ledge_L2,Fork_CrossBeam,0.05,exact,bonded
+Fork_LiftPlug_L,Fork_CrossBeam,0.0,exact,thread
+Fork_LiftPlug_R,Fork_CrossBeam,0.0,exact,thread
 Trunnion_Shaft_R,Alt_Receiver_R,0.0,exact,fitted
 Scr_ArmLatchPlate_L2,Fork_Arm_L,0.0,exact,thread
 Scr_ArmLatchPlate_L5,Fork_Arm_L,0.0,exact,thread

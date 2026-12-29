@@ -145,3 +145,11 @@ Glenair connectors, lifting lugs, housing cart and lifting frame, altitude worm 
 ## round20_one_piece_rear_cover/
 
 Rear cover in one piece again, with a higher eyepiece window (28 December 2026, night): see its own `README.md`.
+
+## round21_frame_welds_and_lead_clip/
+
+Lifting frame with weld sizes, second clip on the tube lead (29 December 2026): see its own `README.md`.
+
+## round22_pier_truck_and_bar/
+
+Truck and lifting bar for the pier unit (29 December 2026): see its own `README.md`.

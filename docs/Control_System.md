@@ -404,7 +404,7 @@ All three pairs are Glenair HiPer-D (`docs/Current_Model_Changes.md`, section 1.
 | 44 contacts, left arm foot | joins when the arm drops into the cross-beam | tube lead, altitude encoder (J6), lock switch, safety loop on two short contacts |
 | 44 contacts, right arm foot | the same | altitude motor (J4) with several contacts in parallel per lead, safety loop on two short contacts, and a **link between two contacts that joins J20 pin 1 (ANVIL_OK) to pin 2 (GND)** |
 
-The tube lead still crosses on the altitude axis, now inside the closed left head, and twists about 100° over 100 mm. Pin numbers are not assigned yet. The 24 V for the plate-solving camera's computer comes from J1 through a 2 A fuse in the lead and uses the last two contacts at the tube, so none is spare there.
+The tube lead still crosses on the altitude axis, now inside the closed left head, and twists about 100° over the 84 mm between its two clips. Pin numbers are not assigned yet. The 24 V for the plate-solving camera's computer comes from J1 through a 2 A fuse in the lead and uses the last two contacts at the tube, so none is spare there.
 **Open:** the voltage drop and current of those two wires with the real computer. Without the link in the right arm's plug the program reports "Anvil not fitted: altitude locked" and does not move the
 altitude axis: with this design the message means that the right arm is not seated. Mains: a locking powerCON TRUE1 TOP inlet at the pier replaces the fixed lead.
 

@@ -28,8 +28,10 @@ The other documents in `docs/` still describe revision M unless they point here.
 | 18 | **Eyepiece tray and mains inlet** (28 December 2026, evening, section 1.9): tray seats, rim and dew covers 9 mm further out, 11 mm clear of the lowered pier top; the mains inlet has its own box on the column | +0.45 kg in the base; 2,207 parts |
 | 19 | **Connectors, housing lift and altitude clutch** (28 December 2026, night, section 1.10): Glenair HiPer-D connectors that float; four lifting lugs, a lifting frame and a cart 40 mm higher, so that the telescope sets its housing down on the cart by itself; stronger bronze for the altitude worm wheel and a tighter clutch | +0.24 kg on the tube; 1.00 N·m out of balance; 2,240 parts |
 | 20 | **Rear cover in one piece again** (28 December 2026, night, section 1.11), with a higher eyepiece window, so that it comes straight back over the eyepieces | −0.03 kg; 0.90 N·m; 2,237 parts |
+| 21 | **Lifting frame with weld sizes, second clip on the tube lead** (29 December 2026, section 1.12) | +0.01 kg; balance unchanged; 2,238 parts |
+| 22 | **Truck and lifting bar for the pier unit** (29 December 2026, section 1.13); two M12 threads with plugs in the cross-beam | +5 g; balance unchanged; 2,240 parts |
 
-The scripts for each round are in `scripts/realism_upgrade/` (round 6: `round6_finder_removal/`; round 7: `round7_plate_solver/`; round 8: `round8_camera_mount/`; round 10: `round10_handset_lead/`; round 11: `round11_cage_quick_release/`; round 12: `round12_safety_loop/`; round 13: `round13_lock_catch/`; round 14: `round14_small_corrections/`; round 15: `round15_chosen_parts/`; round 16: `round16_cap_screws/`; round 17: `round17_quick_release/`; round 18: `round18_tray_and_mains/`; round 19: `round19_connectors_cart_clutch/`; round 20: `round20_one_piece_rear_cover/`). The model pairs from
+The scripts for each round are in `scripts/realism_upgrade/` (round 6: `round6_finder_removal/`; round 7: `round7_plate_solver/`; round 8: `round8_camera_mount/`; round 10: `round10_handset_lead/`; round 11: `round11_cage_quick_release/`; round 12: `round12_safety_loop/`; round 13: `round13_lock_catch/`; round 14: `round14_small_corrections/`; round 15: `round15_chosen_parts/`; round 16: `round16_cap_screws/`; round 17: `round17_quick_release/`; round 18: `round18_tray_and_mains/`; round 19: `round19_connectors_cart_clutch/`; round 20: `round20_one_piece_rear_cover/`; round 21: `round21_frame_welds_and_lead_clip/`; round 22: `round22_pier_truck_and_bar/`). The model pairs from
 before each round are not in this repository.
 
 ### 1.1 Plate-solving camera (round 7)
@@ -288,7 +290,7 @@ its signal ANVIL_OK (J20 pins 1 and 2), otherwise it will not move the altitude 
 - (done) Float mountings for the three connector pairs: the IP67 series has none in the maker's list. Ask the maker, or choose a series with float and seal it another way. How often the contacts may be joined is not known either.
 - Open connectors need covers against dew when apart: Glenair 289-003 or 289-019 since round 19; whether they fit both halves is not confirmed.
 - (done) The camera computer's 24 V supply has no conductors in the tube lead yet (found on 28 December; it was missing before round 17 too). Two contacts are free at the tube connector, but the lead has 24 cores and needs 26.
-- The tube lead now twists about 100° over 100 mm (45° over 126 mm before). Its life is not calculated.
+- The tube lead now twists about 100° over 100 mm (45° over 126 mm before). Estimate of its life: section 1.12.
 - The latch preloads are design values. They have to be set and measured on real parts, and the arm latch proof-tested.
 - (done) The cage joint with four clamps: sag, stiffness and repeat not calculated again.
 - The new made parts are drawn (GB16-MEC-128 to -135; -108, -112, -117 and -126 reissued) as a prototype issue; no supplier has looked at them.
@@ -339,7 +341,7 @@ Material was cut away for the connectors and checked by hand: foot of the arm ab
 
 **Housing lift.** Four lifting lugs (`Lift_Lug_*`, one part used four times) sit on top of the housing, screwed into the edges of the bulkhead and the front plate. A separate lifting frame (3.2 kg, `cad/out/GB16_LiftFrame.step`) locks into them with two red levers and hangs the housing level from a crane, for a car or a crate.
 **On and off the telescope no crane is needed:** the column sets the housing down on the transfer cart. For that the cart (`cad/gb16_cart_revN.py`) is 40 mm higher than before, because the housing's side lugs struck the open red levers. It tips at 20° forwards, 14° sideways and 29° backwards with the housing on it; both weigh 149 kg together.
-Factor 4 at 100 kg is met by frame, lugs and lifting eye. The tube with its cage on (93 kg) must not hang on the two handles any more (3.97 against 4), and does not have to. Proof-load frame and lugs with 200 kg first; weld sizes are open.
+Factor 4 at 100 kg is met by frame, lugs and lifting eye. The tube with its cage on (93 kg) must not hang on the two handles any more (3.97 against 4), and does not have to. Proof-load frame and lugs with 200 kg first; weld sizes: section 1.12.
 The hubs of the two red levers at the tube are flattened: the flange now passes them with 1.9 mm to either side (0.7 mm before). Cart and frame are in both models as hidden groups (`Housing_Cart`, `Lifting_Frame`) and not in the part count, weight or STEP file.
 
 **Altitude clutch.** Worm wheel in CuSn12Ni2 (centrifugally cast) instead of CuSn12, clutch set to 37.0 to 38.4 N·m (34.8 to 36.2 before), outer end of the drive hub 0.15 mm shorter. In a wet 8 m/s gust the clutch now holds with a factor of **1.52 with the rear cover off and 1.59 with it on, at the lowest setting** (rule 1.5; 1.43 and 1.49 before on the same basis). Worm teeth 1.70, motor torque 2.06.
@@ -349,8 +351,8 @@ The hubs of the two red levers at the tube are flattened: the flange now passes 
 **Still open:**
 
 - With the connector maker: guaranteed float, how far apart the joined flanges stand (6.7 mm assumed, up to 0.5 mm of shim allowed), how far off centre the guide pins still catch, joining force, which wire diameters the seals accept, whether the dust covers fit, and the price.
-- Frame: weld sizes, a drawing, the proof load. Crane: hook at 1.95 m or higher. Cart on grass: not tried.
-- The pier unit (87 kg) still has no lifting point.
+- Frame: the check of its drawing (section 1.12) and the proof load. Crane: hook at 1.95 m or higher. Cart on grass: not tried.
+- The pier unit (87 kg): solved in section 1.13, not load-tested.
 - The cage only stays within its sag limit (34 to 38 µm of 50) if it sits on both locating pins when the levers are closed. Proposed for the manual, not decided.
 - Two leads touch their neighbours in the model by a fraction of a millimetre (`Cbl_Tube_Fork` at the encoder, `Cbl_AltMotor` at the right arm), since round 17.
 
@@ -367,6 +369,37 @@ What it costs: through the higher window more of the inside can be seen above th
 
 3 parts changed, 3 gone: 2,237 parts in both models. Script: `scripts/realism_upgrade/round20_one_piece_rear_cover/`.
 
+### 1.12 Lifting frame with weld sizes, second clip on the tube lead (29 December 2026, round 21)
+
+**Lifting frame.** 16 parts changed and 7 new, from the drawing work on the frame: guide blocks bevelled for their welds, the hook boss with a 28 mm shoulder that carries the pull instead of the weld, flats and a screw for the red levers on their cranks (the 12 mm shaft stood in an 11 mm hole before), washers under the links, and the weld beads as one part. 53 parts, 3.2 kg. Three-sheet drawing: `GB16-MEC-138`. Highest weld stress 102 MPa of 168 at 4 times 100 kg; at the lugs 21 MPa bearing and 14 MPa tear-out.
+**The drawing is not released.** A qualified person has to check it and the strength figures, and the frame has to pass the 200 kg load test, before anyone lifts with it.
+
+**Tube lead.** Since the connector moved, nothing held the lead at the cradle end, so the twist of the altitude turn could reach the crimps and the rear seal of the connector. A split clip (`Alt_TwistClip_Inner`) now sits in the mouth of the left spindle and turns with the cradle; the lead comes onto the axis just in front of it. 84 mm between the two clips take the turn of 100°.
+Between the clips the wires lie in a loose plastic sleeve; the metal screen ends at the clip in the cover, because it would rub through first. Clamp the wires untwisted with the tube at 45°, with 2 to 3 mm of slack, and do not tie them between the clips.
+Estimated life, for 83 mm: about 600,000 full sweeps if the strands slide on each other, 31,000 in the worst case, against roughly 6,000 in 20 years of ordinary use. Such estimates can be wrong by a factor of 10.
+
+**Clutch stop shim.** Only its note was out of date: 1.90 mm free travel, set of 0.05 to 0.65 mm.
+
+**Still open:** the check and the load test of the frame; a test of one sample lead with real clips, 120,000 sweeps, partly cold.
+
+One part more in the instrument: 2,238 parts in both models, +0.01 kg, the balance is unchanged. Script: `scripts/realism_upgrade/round21_frame_welds_and_lead_clip/`.
+
+### 1.13 Truck and lifting bar for the pier unit (29 December 2026, round 22)
+
+The pier unit (87 kg, 89 kg with the eyepieces and the hand controller; strength worked out for 100 kg) was the last piece that had to be lifted by hand. The owner chose both ways to move it:
+
+- **Pier truck** (11.7 kg, 41 parts, `GB16-MEC-139`): a hand truck that slides over the front tongue of the hub in place of leg 1 and locks with the same red lever. It rolls the unit over ground and up a ramp; no crane. About 175 N at the handle tips it back, it balances at 25°.
+- **Lifting bar** (2.6 kg, 12 parts, `GB16-MEC-140`): an aluminium tube with two captive M12 hand screws and an eye, for a crane or hoist. For it the cross-beam has **two M12 threads** in the top of its solid ends, 956 mm apart, closed by set screws (`Fork_LiftPlug_L/_R`).
+
+**How the truck is used:** column fully down, cross-beam square to the truck, block under the hub (under 190 mm wide, to fit between the toes). Leg 1 off, truck on until its lever clicks, strap round the cross-beam, then legs 2 and 3 off. Tip back, pull the block out, roll. Never lay the unit down, and never leave it unstrapped or on a slope: standing, about 210 N at the cross-beam tips it.
+**Condition for buying the lifting column:** hanging on the bar, the lower parts pull the column apart with 339 N; it must allow at least 1,360 N of pull when fully in.
+At 4 times 100 kg: highest weld 110 MPa of 168 and posts 105 MPa of 118 (truck), bar 124 MPa of 250, eye rated 3,400 N and loaded with about 1,000 N at 100 kg.
+
+**Neither drawing is released.** A qualified person has to check both, and both have to pass load tests (200 kg), before anyone uses them. Hand calculations; weld strengths from secondary sources. Wheels, strap and column are not chosen, and rolling on grass is not tried.
+
+Truck and bar are hidden groups in both models (`Pier_Truck`, `Pier_LiftingBar`), moved aside from the telescope, and not in the part count, weight or STEP file; their own files are `cad/out/GB16_PierTruck.step` and `cad/out/GB16_PierLiftingBar.step`, drawn where they sit on the telescope with the column down.
+Two parts more in the instrument: 2,240 parts in both models, +5 g. Script: `scripts/realism_upgrade/round22_pier_truck_and_bar/`.
+
 
 ## 2. Parts list
 
@@ -375,7 +408,7 @@ What it costs: through the higher window more of the inside can be seen above th
 | `cad/out/BOM_revN.csv` | the instrument: 725 lines from the model plus 29 lines with no solid (25 carried over from rev M, 4 new: connector covers, mains cover, camera fuse), same columns as `BOM_revM.csv` |
 | `cad/out/BOM_Accessories_revN.csv` | observing chair (18.4 kg) and portable power station (22.4 kg) |
 | `cad/out/Fasteners_totals_revN.csv` | 972 fasteners of 112 kinds (rev M: 986 of 103) |
-| `cad/out/Joints_revN.csv` | 3,069 joints: what holds each part (rev M: 2,608) |
+| `cad/out/Joints_revN.csv` | 3,073 joints: what holds each part (rev M: 2,608) |
 | `cad/out/Joints_gaps_revN.csv` | the gap measured in the model between the two parts of each joint |
 | `cad/out/Mass_Budget_revN.csv` | mass by assembly, rev M model against the current model, then the quoted weight and what it leaves out |
 
@@ -402,7 +435,7 @@ dew hood (two mouldings, two trims, two handles), hub cover, caster wheel rims a
 
 ## 3. Mass and balance
 
-**Quoted weight: 161.87 kg** (158.77 kg before round 17). This is the telescope and the fork mount it rides on, including the plate-solving camera. As
+**Quoted weight: 161.88 kg** (158.77 kg before round 17). This is the telescope and the fork mount it rides on, including the plate-solving camera. As
 the owner asked on 22 December 2026, it leaves out the base assembly, the observing chair, the power station and the
 eyepieces:
 
@@ -411,7 +444,7 @@ eyepieces:
 | Tube with trunnions and the tube side of the altitude drive, with the camera | 102.53 |
 | less the two eyepieces in the focusers | −0.50 |
 | Azimuth head: fork, azimuth bearing and drive, controller | 59.83 |
-| **Quoted weight** | **161.87** |
+| **Quoted weight** | **161.88** |
 | *Left out:* base assembly (pier, eyepiece tray, base, casters, feet, supply) | 100.52 |
 | *of which* the eight eyepieces and their dust caps in the tray | 1.22 |
 | *Left out:* eyepieces in the focusers | 0.50 |
@@ -448,7 +481,7 @@ Where it came from: 10.1 kg up to round 15 as listed, −0.18 kg in round 16, an
 
 **The 250 kg limit.** REQ-PD-007 in the rev M records limits the complete instrument with its base, which is now
 262.9 kg, 12.9 kg over (rev M met it by 0.16 kg). The owner now quotes the weight without the base, chair, power station
-and eyepieces: 161.87 kg. Some of the
+and eyepieces: 161.88 kg. Some of the
 increase is better accounting rather than new hardware (the tray eyepieces and the full-size foot pads were in rev M only
 as estimates or not at all).
 
@@ -490,7 +523,9 @@ right), and the azimuth axis carries it in its bearing.
 - Round 19 (28 December, night): the new parts touch others only where they are seated or screwed. Tube lifting out over 80 mm, arms over 20 mm, connectors at the end of their float: no contact. The whole new sequence with the cart was run every 0.2 s in the demo page, with the column
   moving: pieces touch only where they are seated, and everything is back in its place after assembly. 724 joints of the changed parts measured. Settling, tip-over of the whole telescope and the damper settings were not calculated again for +0.24 kg.
 - Round 20 (28 December, night): the way out of the one-piece rear cover, every 10 mm (closer at the start), with five eyepiece pairs at three eye spacings: no contact.
-- The FreeCAD and Blender models hold the same 2,237 parts in the same
+- Round 21 (29 December): the new clip and the lead against every part around them, the changed frame parts against the rest of the frame: only the threads overlap, as drawn screws do, and two touches of the lead that were there before.
+- Round 22 (29 December): the truck rolling in, tipping back and the bar going on touch nothing but their own joints (checked against the round 20 model).
+- The FreeCAD and Blender models hold the same 2,240 parts in the same
   positions; the night field exists only in Blender, and the FreeCAD levelling feet are at their flat-floor setting.
 
 ## 5. Not yet updated

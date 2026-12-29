@@ -53,7 +53,7 @@
 | Calculated mass | 249.84 kg against a limit of 250 kg |
 
 **The current model** weighs 262.9 kg with its base, 13.7 kg more than revision M, so it does **not** meet the 250 kg limit as that was
-written. The weight now quoted, 161.87 kg, is the telescope and fork mount only: it leaves out the base assembly (100.5 kg), eyepieces,
+written. The weight now quoted, 161.88 kg, is the telescope and fork mount only: it leaves out the base assembly (100.5 kg), eyepieces,
 observing chair and battery. Interference was
 re-checked for the changed parts only. Drive sizing, wind and tip-over were calculated again for the current model, but those records are internal and
 no person has reviewed them, so do not rely on the revision M figures above for the current model

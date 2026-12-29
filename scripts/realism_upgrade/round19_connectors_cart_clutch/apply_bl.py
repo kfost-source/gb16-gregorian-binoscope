@@ -186,7 +186,7 @@ def drape_mains():                             # the mains cable lies on the une
     o.data.vertices.foreach_set("co", [c for p in new for c in p]); o.data.update(); print("mains cable laid on the grass:", len(new), "points")
 
 drape_mains()
-for cn in ('Housing_Cart','Lifting_Frame'):      # hidden container: accessories
+for cn in ('Housing_Cart','Lifting_Frame','Pier_Truck','Pier_LiftingBar'):      # hidden container: accessories
     c_=bpy.data.collections.get(cn)
     if c_: c_.hide_render = c_.hide_viewport = True
 
