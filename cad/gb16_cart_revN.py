@@ -5,6 +5,12 @@ stays put without its carbon cage (OI-126); texts of the labels.  gb16_cart.py i
 rev L (rev J P3-TUB-4, D-012; rev K Stage 4 P4-INT-3: tines 80 mm higher; rev L P5-SAF-10c: low axis 1384 mm, labels L6/L7,
 end caps P5-SAF-14, ramps OI-066): transfer cart for the one-piece tube assembly.
 
+ROUND 19 (28 December 2026, housing-lift study): the cart carries the MIRROR HOUSING WITHOUT ITS CAGE, 40 mm higher than before.
+  Off: cage off, tube level, altitude lock in; column up 200 mm; cart in until the V-block touches the column, casters locked; column down 20 mm, the
+  housing rests on the four pads; open the two red levers; column right down (180 mm); strap; roll out.  On: the same backwards.
+  With the cage and the camera on, the camera case hits the left cradle on the way in.
+What follows is the text of the older revisions, for the one-piece tube with bearing caps.
+
 The tube stays one piece (D-012).  It lives on this cart, lying at altitude 0 (optical axes horizontal, front toward -Y), held under
 the flat bottom of the M1 housing by two tines.  Docking and lifting method:
   1. lower the pier fully (altitude axis 1384 mm [CALC, CAD: the pier flange lands on the column collar; rev K text 1376 mm, dvp/stage5/safety
@@ -33,7 +39,7 @@ REV = "N"
 OUT = os.path.join(HERE, "out")
 Y_PIER = -330.0
 H_LOW = 1384.0                     # lowest altitude-axis height of the pier: the pier flange lands on the column collar (rev L, P5-SAF-10c; rev K 1376 [mount_ergo r54])
-H_CART = H_LOW + 140.0             # rev K (Stage 4 P4-INT-3, was + 60): trunnions clear the altitude drive plate in the roll-in (Stage 4 R7.2: 9.0 mm)
+H_CART = H_LOW + 180.0             # round 19 (28 December 2026, was + 140): the side lugs of the housing clear the open red levers and the latch shafts of the quick release
 RHS = "Steel hollow section EN 10219 S355J2H"
 
 
@@ -52,7 +58,7 @@ def rhs_z(xc, yc, z0, z1, b, h, t):
 
 def main():
     # masses and centres of gravity of the current model (kg, mm), taken from the internal calculation records
-    m_ota = 95.468                                     # tube assembly without the drive and encoder parts that stay on the fork
+    m_ota = 97.379                                     # tube assembly without the drive and encoder parts that stay on the fork
     y_cg_t, z_cg_t = 11.1, 240.7                       # altitude axis in the telescope's frame
     # at altitude 0: telescope (x, y, z) -> floor (x, -(z - z_cg), y - y_cg + H)
     z_bottom = H_CART + (-240.0 - y_cg_t)              # flat bottom of the M1 housing (tel y = -240)
@@ -107,7 +113,7 @@ def main():
             std="PE end cap for RHS 100 x 60, 2 mm head", note="rev L (P5-SAF-14)")
     # rev L (P5-SAF-18): labels L6 and L7 (cart) on the outer faces of the frame
     add("Lbl_L6", box(XH + 0.05, XH + 0.25, 470.0 - 60.0, 470.0 + 60.0, zf - 20.0, zf + 20.0), "delrin", kind="bought", mass_g=1.4,
-        std="Product label, 0.2 mm polyester, 120 x 40 mm [HUMAN supplier]", note="rev L (P5-SAF-18): L6 CART + TUBE 174 kg. Two people. Tube strapped. "
+        std="Product label, 0.2 mm polyester, 120 x 40 mm [HUMAN supplier]", note="rev L (P5-SAF-18): L6 CART + HOUSING 149 kg. Cage off. Two people. Housing strapped. "
         "Max. slope 5 deg [ASSUME]. Lock casters before docking")
     add("Lbl_L7_Cart", box(-XH - 0.25, -XH - 0.05, 470.0 - 30.0, 470.0 + 30.0, zf - 10.0, zf + 10.0), "delrin", kind="bought", mass_g=0.4,
         std="Product label, 0.2 mm polyester, 60 x 20 mm [HUMAN supplier]", note="rev L (P5-SAF-18): L7 CART 78 kg - two people")
@@ -132,7 +138,7 @@ def main():
     tip = dict(forward=math.degrees(math.atan2(cg_tot.y - yf, cg_tot.z)), rearward=math.degrees(math.atan2(yr - cg_tot.y, cg_tot.z)),
                sideways=math.degrees(math.atan2(xs - abs(cg_tot.x), cg_tot.z)))
     # rev N: bare tube (cage off), mass and centre of gravity relative to the altitude axis, from the same records
-    bt = dict(kg=73.29, dy_mm=2.94, dz_mm=-213.3)
+    bt = {'kg': 73.29, 'dy_mm': 2.94, 'dz_mm': -213.3, 'moment_Nm': 153.32}
     mb, yb = bt["kg"], -bt["dz_mm"]
     ct = (cg_cart * m_cart + V(0, yb, H_CART + bt["dy_mm"]) * mb) * (1.0 / (m_cart + mb))
     y0, y1 = -80.0, z_cg_t + 56.0                       # outer edges of the front and rear pads

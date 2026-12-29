@@ -133,3 +133,15 @@ not tied in. `measure.py` (freecadcmd, on a copy of the model) measures the gap 
 ## round16_cap_screws/, round17_quick_release/
 
 Bearing cap screws, and the quick release of the whole telescope (28 December 2026): see the `README.md` in each folder.
+
+## round18_tray_and_mains/
+
+Eyepiece tray further out, mains inlet in its own box (28 December 2026, evening): see its own `README.md`.
+
+## round19_connectors_cart_clutch/
+
+Glenair connectors, lifting lugs, housing cart and lifting frame, altitude worm wheel and clutch (28 December 2026, night): see its own `README.md`.
+
+## round20_one_piece_rear_cover/
+
+Rear cover in one piece again, with a higher eyepiece window (28 December 2026, night): see its own `README.md`.

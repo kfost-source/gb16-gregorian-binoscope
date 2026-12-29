@@ -6,7 +6,7 @@ Blender model are the same thing.
 ## Summary
 
 > **Current model:** the model pair in `model/` is revision M plus the changes listed in `docs/Current_Model_Changes.md`
-> (rear cover, eyepiece tray and dew hood, detailed electronics, accessories, **no finder**, and since 28 December 2026 the **quick release**: no bearing caps, 9 steps to take apart, section 1.8 there). Its parts list is
+> (rear cover, eyepiece tray and dew hood, detailed electronics, accessories, **no finder**, and since 28 December 2026 the **quick release**: no bearing caps, 9 steps to take apart, the housing onto its cart; sections 1.8 and 1.10 there). Its parts list is
 > `cad/out/BOM_revN.csv`. This document describes revision M.
 
 - **One model.** The FreeCAD model holds the whole instrument: tube assembly, mount, pier and base,

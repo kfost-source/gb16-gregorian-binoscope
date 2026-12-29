@@ -162,10 +162,10 @@ the bridge; a flap on each turret and a pleated seal between them keep the notch
 
 ## 6. Structure, mass and balance (computed from the CAD solids)
 
-**Current model (December 2026):** quoted weight 161.66 kg, the telescope and fork mount with the plate-solving camera and
-without the base assembly (100.1 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
-focusers; the 1.2 kg in the tray are part of the base). With the base it is 262.2 kg, over the 250 kg limit as REQ-PD-007 is
-written. Tube with cradles and spindles 102.3 kg, of which 93.2 kg lift off the fork; out of balance 0.83 N·m (23 allowed). The table below is the earlier breakdown; the current one, and where the extra mass
+**Current model (December 2026):** quoted weight 161.87 kg, the telescope and fork mount with the plate-solving camera and
+without the base assembly (100.5 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
+focusers; the 1.2 kg in the tray are part of the base). With the base it is 262.9 kg, over the 250 kg limit as REQ-PD-007 is
+written. Tube with cradles and spindles 102.5 kg, of which 93.4 kg lift off the fork; out of balance 0.90 N·m (23 allowed). The table below is the earlier breakdown; the current one, and where the extra mass
 comes from, is in `docs/Current_Model_Changes.md`, section 3.
 
 Every mass is volume times density of a CAD solid, or the catalogue mass of a bought part. Fasteners
@@ -259,7 +259,7 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
   70 mm knob facing the observer clamps the fork to the wheel. Both are set to 25 N·m, 1.5 and 1.3
   times the worst load assumed; the altitude knob cannot be tightened past 38 N·m. (Revision L: altitude 35 N·m,
   the knob bottoming on a selected shim at 34.8–36.2 N·m (P5-PRD-4); azimuth 31 N·m set at end of line with a torque
-  sensor U ≤ 0.5 % (D-030); `docs/Drives_and_Clutches.md` section 8.)
+  sensor U ≤ 0.5 % (D-030); since 28 December 2026 the altitude wheel is CuSn12Ni2 and its clutch is set to 37.0–38.4 N·m; `docs/Drives_and_Clutches.md` section 8.)
 - **Encoders.** An absolute inductive encoder of 100 mm and 20 bit (Celera Motion IncOder) on each
   axis itself, so the pointing is kept when a clutch slips or the tube is pushed by hand. The altitude
   encoder is at the left trunnion; the azimuth encoder is on the axis inside the cross-beam.

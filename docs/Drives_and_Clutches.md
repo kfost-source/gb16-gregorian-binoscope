@@ -8,10 +8,12 @@ steppers without their own encoder, the two axis encoders are a chosen part mode
 encoder moved from the skirt of the housing to the axis, and the sizing is done for the 24 V supply and
 the drive current of the controller board.
 
-> **Current model (28 December 2026).** The drives, ratios and clutches below are unchanged. What the quick release changed around them: the altitude wheel, clutch and encoder now sit on a spindle that stays in the
+> **Current model (28 December 2026).** The drives and ratios below are unchanged; the altitude worm wheel is a stronger bronze and its clutch is set tighter. What the quick release changed around them: the altitude wheel, clutch and encoder now sit on a spindle that stays in the
 > fork arm with the cradle of the tube, closed all round, on two bearings per arm. Nothing of the drive or the encoder comes off to take the tube out (`docs/Current_Model_Changes.md`, section 1.8). Sizing with the new
-> masses: 97.4 kg and 19.5 kg·m² about the altitude axis, 162.2 kg and 46.8 kg·m² about the pier axis; loads 16.5 and 19.1 N·m against clutches of 35 and 31 N·m (2.1 and 1.6 times); all motor factors as before.
-> In a wet 8 m/s gust the altitude clutch holds 1.50 times the load with the rear cover on and **1.44 times with it off, short of the rule of 1.5**, as before the redesign.
+> masses: 97.4 kg and 19.5 kg·m² about the altitude axis, 162.2 kg and 46.8 kg·m² about the pier axis; loads 16.5 and 19.1 N·m against clutches of 37 and 31 N·m (2.2 and 1.6 times).
+> **Altitude clutch, changed the same night (section 1.10 there):** wheel in CuSn12Ni2 (centrifugally cast, proof stress 180 instead of 150 N/mm²), clutch set to **37.0 to 38.4 N·m** instead of 34.8 to 36.2, outer end of the drive hub 0.15 mm shorter, stop shims 0.05 to 0.65 mm.
+> In a wet 8 m/s gust it holds 1.52 times the load with the rear cover off and 1.59 times with it on, at the lowest setting (1.43 and 1.49 before; rule 1.5). Teeth 1.70, motor from standstill 2.06. The wet friction (0.23) and the wind drag (1.2) are assumptions still to be measured.
+> Numbers of 35 N·m, 34.8–36.2 N·m and CuSn12 for the altitude drive further down are the state before this change.
 
 ## Summary
 
@@ -76,7 +78,7 @@ On the outer face of the right fork arm, under a black cover:
 - **Knob**: 92 mm, a cap nut. About 0.6 of a turn takes it from free to 25 N·m, at 2.1 N·m of hand
   torque. After 1.5 mm it bottoms on the end of the hub, which limits the clutch to 38 N·m; the wheel
   teeth carry that with a factor of 1.4. Revision L (P5-PRD-4): it bottoms on a selected stop shim on the end of the hub
-  (free travel 1.75 mm less the shim), at 34.8–36.2 N·m set at EOL-06 (section 8).
+  (free travel 1.75 mm less the shim), at 34.8–36.2 N·m set at EOL-06 (section 8); 37.0–38.4 N·m since 28 December 2026.
 - **Hand knob** of 60 mm on the end of the worm shaft: one turn moves the tube 3.27° with the motor
   unpowered.
 - **Cover**: stays inside the 95 mm bearing head. It lifts off after the knob and springs; a slot lets

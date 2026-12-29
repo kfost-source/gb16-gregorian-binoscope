@@ -2,30 +2,30 @@
  "rev": "N",
  "method": "pier lifting column raises the fork bearings into the trunnions (cart has no lift)",
  "h_low_mm": 1384.0,
- "h_cart_mm": 1524.0,
- "bearing_clearance_mm": 90.9,
- "m_ota_kg": 95.47,
- "m_cart_kg": 77.98,
- "m_total_kg": 173.45,
+ "h_cart_mm": 1564.0,
+ "bearing_clearance_mm": 130.9,
+ "m_ota_kg": 97.38,
+ "m_cart_kg": 78.74,
+ "m_total_kg": 176.12,
  "cg_cart_mm": [
   1.6,
-  516.4,
-  600.6
+  517.5,
+  616.5
  ],
  "cg_total_mm": [
   0.7,
-  232.2,
-  1108.9
+  231.4,
+  1140.4
  ],
  "tip_deg": {
-  "forward": 12.81,
-  "rearward": 33.28,
-  "sideways": 13.65
+  "forward": 12.43,
+  "rearward": 32.58,
+  "sideways": 13.29
  },
- "tine_moment_Nm": 276.3,
- "tine_stress_MPa": 8.5,
- "tine_tip_deflection_mm": 0.09,
- "z_tine_top": 1266.9,
+ "tine_moment_Nm": 281.8,
+ "tine_stress_MPa": 8.7,
+ "tine_tip_deflection_mm": 0.1,
+ "z_tine_top": 1306.9,
  "tube_without_cage": {
   "m_tube_kg": 73.29,
   "cg_behind_trunnions_mm": 213.3,
@@ -41,13 +41,13 @@
   "tine_moment_Nm": 135.4,
   "cg_total_mm": [
    0.8,
-   369.5,
-   1049.4
+   370.9,
+   1074.7
   ],
   "tip_deg": {
-   "forward": 20.37,
-   "rearward": 29.36,
-   "sideways": 14.39
+   "forward": 19.99,
+   "rearward": 28.73,
+   "sideways": 14.06
   }
  },
  "evidence": {

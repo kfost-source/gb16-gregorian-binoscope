@@ -1,8 +1,10 @@
 designation,quantity for one instrument
+4-40 UNC x 3/8 in - stainless,8
 DIN 8140 - M4 x 6 (1.5 d) wire thread insert,6
 DIN 8140 - M5 x 7.5 (1.5 d) wire thread insert,4
 DIN 8140 - M6 x 9 (1.5 d) wire thread insert,18
 DIN 8140 - M8 x 12 (1.5 d) wire thread insert,6
+ISO 10642 - M2.5 x 8 - A2-70,2
 ISO 10642 - M3 x 10 - A2-70,10
 ISO 10642 - M3 x 12 - A2-70,13
 ISO 10642 - M3 x 16 - A2-70,2
@@ -14,7 +16,7 @@ ISO 10642 - M4 x 25 - A2-70,4
 ISO 10642 - M5 x 12 - A2-70,6
 ISO 10642 - M5 x 16 - A2-70,16
 ISO 10642 - M5 x 20 - A2-70,2
-ISO 10642 - M6 x 12 - 10.9,12
+ISO 10642 - M6 x 12 - 10.9,11
 ISO 10642 - M6 x 25 - A2-70,4
 ISO 10642 - M8 x 30 - A2-70,4
 ISO 10642 - M8 x 35 - A2-70,8
@@ -42,6 +44,8 @@ ISO 4762 - M2 x 5 - A2-70,4
 ISO 4762 - M2 x 8 - A2-70,8
 ISO 4762 - M2.5 x 10 - A2-70,8
 ISO 4762 - M2.5 x 12 - A2-70,4
+ISO 4762 - M2.5 x 4 - A2-70,2
+ISO 4762 - M2.5 x 6 - A2-70,2
 ISO 4762 - M2.5 x 8 - A2-70,8
 ISO 4762 - M3 x 10 - A2-70,22
 ISO 4762 - M3 x 12 - A2-70,27
@@ -55,7 +59,7 @@ ISO 4762 - M4 x 25 - 12.9,5
 ISO 4762 - M4 x 35 - A2-70,18
 ISO 4762 - M4 x 40 - A2-70,2
 ISO 4762 - M4 x 8 - A2-70,2
-ISO 4762 - M5 x 16 - A2-70,19
+ISO 4762 - M5 x 16 - A2-70,21
 ISO 4762 - M5 x 20 - A2-70,8
 ISO 4762 - M5 x 25 - A2-70,4
 ISO 4762 - M5 x 30 - A2-70,12
@@ -86,12 +90,13 @@ ISO 7380 - M2.5 x 12 - A2-70,8
 ISO 7380 - M2.5 x 8 - A2-70,2
 "ISO 7380 - M4 x 8 - A2-70 (dew hood handles, not drawn)",4
 ISO 7380-1 - M3 x 6 - A2-70,4
-ISO 7380-1 - M3 x 8 - A2-70,12
+ISO 7380-1 - M3 x 8 - A2-70,18
 ISO 7380-1 - M4 x 10 - A2-70,14
 ISO 7380-1 - M4 x 12 - A2-70,54
 ISO 7380-1 - M4 x 16 - A2-70,2
 ISO 7380-1 - M4 x 8 - A2-70,19
 ISO 7380-1 - M5 x 20 - A2-70,12
+ISO 7380-1 - M5 x 25 - A4-80,8
 ISO 8734 - 2 x 10 - A - C1,2
 ISO 8734 - 2 x 6 - A - C1,8
 ISO 8734 - 2 x 8 - A - C1,6

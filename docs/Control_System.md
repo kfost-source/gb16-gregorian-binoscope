@@ -336,7 +336,7 @@ What it lacks, plainly:
 
 **On the instrument.** The adaptor is screwed to a bracket on the fixed part of the lifting column,
 below the accessory tray. Its 24 V lead rises outside the tray to the inlet, with a loop that takes the
-400 mm travel of the column; its mains lead goes down to the floor between two legs. Because the
+400 mm travel of the column; its mains lead goes to the inlet box on the column (since 28 December 2026), where the mains cable plugs in. Because the
 adaptor is class II, there is no earth: the conductor through the third power ring of the slip ring
 bonds fork and pier to each other and, at the board, to 0 V.
 
@@ -396,14 +396,16 @@ and the check runs with every full check of the model.
 
 ### Connectors at tube and arms (current model, 28 December 2026)
 
+All three pairs are Glenair HiPer-D (`docs/Current_Model_Changes.md`, section 1.10): 280-018P2H26 with 280-019S2H26 at the tube, 280-030P3H44 with 280-031S3H44 at each arm.
+
 | Pair | Where | Carries |
 |---|---|---|
-| 26 contacts, `Tube_QD_*` on the tube, `Alt_QD_*` in the left cradle | joins when the tube drops into the cradles | the tube lead: J11 (8), J16 (3), J17 and J18 (12), safety loop (1): 24 conductors. The loop's contact is shorter than the others, so the motors are off before anything else opens |
+| 26 contacts, `Tube_QD_*` on the tube, `Alt_QD_*` in the left cradle | joins when the tube drops into the cradles | the tube lead: J11 (8), J16 (3), J17 and J18 (12), safety loop (1), 24 V for the camera's computer (2): 26 single wires of 24 AWG. The loop's contact is shorter than the others, so the motors are off before anything else opens |
 | 44 contacts, left arm foot | joins when the arm drops into the cross-beam | tube lead, altitude encoder (J6), lock switch, safety loop on two short contacts |
 | 44 contacts, right arm foot | the same | altitude motor (J4) with several contacts in parallel per lead, safety loop on two short contacts, and a **link between two contacts that joins J20 pin 1 (ANVIL_OK) to pin 2 (GND)** |
 
-The tube lead still crosses on the altitude axis, now inside the closed left head, and twists about 100° over 100 mm. Pin numbers are not assigned yet. **Open:** the 24 V for the plate-solving camera's computer (2 conductors) starts at the tube's junction box, but no conductor of the tube lead was ever assigned to it. It fits the two free contacts at the tube, which leaves no spare,
-and the lead needs 26 cores instead of 24; the current per contact has to be checked as well. Without the link in the right arm's plug the program reports "Anvil not fitted: altitude locked" and does not move the
+The tube lead still crosses on the altitude axis, now inside the closed left head, and twists about 100° over 100 mm. Pin numbers are not assigned yet. The 24 V for the plate-solving camera's computer comes from J1 through a 2 A fuse in the lead and uses the last two contacts at the tube, so none is spare there.
+**Open:** the voltage drop and current of those two wires with the real computer. Without the link in the right arm's plug the program reports "Anvil not fitted: altitude locked" and does not move the
 altitude axis: with this design the message means that the right arm is not seated. Mains: a locking powerCON TRUE1 TOP inlet at the pier replaces the fixed lead.
 
 The next section describes the lead up to round 16.
