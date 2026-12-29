@@ -212,7 +212,7 @@ float gb16_anvil_alt_rate(const gb16_anvil_t *a, float alt_rate);
 int32_t gb16_anvil_goto_allowed(const gb16_anvil_t *a, double alt_from_deg, double alt_to_deg);
 
 /* ------------------------------------------------------------------------------------------------ safety loop (26 December 2026)
- * Board input LOOP_OPEN (Teensy pin 11): low = the 12 V loop is closed (all six cage clamps closed, red altitude lock pulled out, every
+ * Board input LOOP_OPEN (Teensy pin 11): low = the 12 V loop is closed (the cage clamps and tube latches closed, red altitude lock pulled out, every
  * wire and plug whole); high = open.  The board itself holds both motor drivers off while it is high (OR gates in the enable lines);
  * this code stops the commands, keeps the motors off after the loop has closed again, and tells the user.
  * Opening is taken after 2 equal reads (20 ms), closing after 50 (0.5 s).  Starts open and off.  A loop that is found closed right after

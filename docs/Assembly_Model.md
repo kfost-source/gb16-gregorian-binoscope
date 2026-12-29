@@ -278,7 +278,7 @@ instrument is put together and used:
 - **Lowest altitude axis 1384 mm** (the pier flange lands on the column collar; rev K said 1376), highest 1784 mm.
 
 **Replaced for the current model (28 December 2026).** The tube now drops into cradles and is held by one red lever per side; the docking anvil is fixed, and no bearing cap, cup, cover or plug has to come off. The steps are in
-`docs/Current_Model_Changes.md`, section 1.8. **The transfer cart has not been checked with the new lugs and cradles.** The checklist below is for revisions L and M only.
+`docs/Current_Model_Changes.md`, section 1.10. The cart is 40 mm higher for it and takes the housing without its cage (`cad/gb16_cart_revN.py`; calculated only, never built). **The checklist below is for revisions L and M only.**
 
 **Docking checklist (rev L; rev M additions in steps 4a and 6a).** Docking with the transfer cart (`cad/gb16_cart.py`):
 

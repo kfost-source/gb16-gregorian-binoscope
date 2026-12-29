@@ -1,4 +1,4 @@
-"""test_safety_loop.py -- the safety loop (six cage-clamp switches, red altitude lock) on the firmware's own code, on a PC with gcc/g++:
+"""test_safety_loop.py -- the safety loop (cage-clamp and tube-latch switches, red altitude lock) on the firmware's own code, on a PC with gcc/g++:
 the C logic with every kind of input, and the mount's program on the simulated mount of star_align/tests/host.  The board's own cut-off
 (OR gates in the enable lines) needs no program and is checked from the netlist.  Neither replaces the test on the real telescope."""
 import csv, ctypes as C, math, os, random, subprocess, sys, tempfile

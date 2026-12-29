@@ -1,6 +1,6 @@
 # The current model: what changed after revision M
 
-22 December 2026, last changed 28 December 2026 (night). The model pair in `model/` (`GB16_Binocular_Telescope.blend` and `.FCStd`) is revision M with six rounds
+22 December 2026, last changed 29 December 2026. The model pair in `model/` (`GB16_Binocular_Telescope.blend` and `.FCStd`) is revision M with six rounds
 of detail and design changes made since, plus the plate-solving camera (rounds 7 and 8), the hand controller's lead (round 10), the quick-release carbon cage (round 11), the safety loop with the camera's cable relief (round 12), the catch of the red lock (round 13), small corrections (round 14), the parts chosen on 27 December 2026 (round 15), the bearing cap screws (round 16) and the **quick release of the whole telescope** (28 December 2026, round 17, section 1.8), with the eyepiece tray and the mains inlet corrected the same evening (round 18, section 1.9), connectors, lifting points and altitude clutch changed after it (round 19, section 1.10) and the rear cover in one piece again (round 20, section 1.11). This note lists those changes, gives the new parts list and mass budget
 (called **rev N** in the file names: rev M plus these changes), and says what the rest of the documents do not yet cover.
 The other documents in `docs/` still describe revision M unless they point here.
@@ -71,8 +71,8 @@ only through its own lens and needs no Sun warning beyond the telescope's own.
 
 The cage is the two carbon tubes, the front bridge, both secondary mirrors and the camera: about 22 kg, a two-person lift. It
 comes off the white housing in one piece, without tools and with no loose parts.
-**Since round 17 there are four levers, not six** (section 1.8): the two at the sides are gone, the pins stay. The stiffness, sag and repeat figures in the table below are for six levers
-and have not been calculated again for four.
+**Since round 17 there are four levers, not six** (section 1.8): the two at the sides are gone, the pins stay. The figures in the table below are for six levers;
+with four the sag is 34 to 38 µm of the 50 µm allowed, if the cage sits on both locating pins (section 1.10).
 
 **What holds it.** Three cam levers per tube (`Cage_Clamp_*`, 63 mm lever, M6 T-head bolt, disc springs, about 1.3 kN each [CALC]) on lugs
 outside the housing wall. Six lapped stainless pads touch metal to metal; a foam ring seals the 0.5 mm gap around them. Two 10 mm
@@ -285,7 +285,7 @@ its signal ANVIL_OK (J20 pins 1 and 2), otherwise it will not move the altitude 
 **Still open when round 17 was finished** (points marked "done" were settled in round 19, section 1.10):
 
 - (done) **The bare housing does not hang level on its handles.** They sit where the complete tube balances; without the cage the housing's centre of gravity is about 155 mm behind the middle of the handles and 30 mm behind the end of their grips. On the handles alone it tips back.
-  It needs a strap or a hand at the back, or a lifting point there. None is designed yet.
+  Solved by the cart and the lifting frame.
 - (done) The transfer cart was not checked with the new lugs and cradles. Its docking steps in `docs/Assembly_Model.md` are for the old bearing caps.
 - (done) Float mountings for the three connector pairs: the IP67 series has none in the maker's list. Ask the maker, or choose a series with float and seal it another way. How often the contacts may be joined is not known either.
 - Open connectors need covers against dew when apart: Glenair 289-003 or 289-019 since round 19; whether they fit both halves is not confirmed.
@@ -331,7 +331,7 @@ Three changes chosen on 28 December 2026. **Calculated and checked in the 3D mod
 | 6 | Left arm | 16 kg | 1 red lever, up |
 | 7 | Right arm with the altitude drive | 25 kg | 1 red lever, up |
 | 8 | Three legs | 13 kg each | a block under the hub first; 1 red lever each, then outwards |
-| 9 | Pier unit | 87 kg | one piece; a lift |
+| 9 | Pier unit | 87 kg | one piece; the pier truck, or a hoist with the lifting bar (section 1.13, neither released yet) |
 
 **Connectors.** The three pairs that join by themselves are now Glenair HiPer-D (aluminium shells, crimp contacts, IP67 when joined, 500 matings in the data sheet): 280-018P2H26 and 280-019S2H26 at the tube, 280-030P3H44 and 280-031S3H44 at the foot of each arm. They replace the NorComp parts, for which no float mounting exists.
 At the arms the maker's own guide pins and float bushings let both halves move about 0.5 mm. At the tube the maker has no floating version, so the fork half sits on a floating plate of ours (`Alt_QD_Plate`, 1.2 mm of travel each way in a slot of the left cradle, two 4 mm guide pins).
@@ -340,7 +340,7 @@ The tube lead has 26 single 24 AWG wires (24 before): the two new ones carry 24 
 Material was cut away for the connectors and checked by hand: foot of the arm about 68 MPa in its weakest section, unchanged, factor 2.4 on A356-T6; end of the cross-beam about 37 MPa; the corner taken off the stop dog changes nothing (about 23 MPa in what is left at 6 kN).
 
 **Housing lift.** Four lifting lugs (`Lift_Lug_*`, one part used four times) sit on top of the housing, screwed into the edges of the bulkhead and the front plate. A separate lifting frame (3.2 kg, `cad/out/GB16_LiftFrame.step`) locks into them with two red levers and hangs the housing level from a crane, for a car or a crate.
-**On and off the telescope no crane is needed:** the column sets the housing down on the transfer cart. For that the cart (`cad/gb16_cart_revN.py`) is 40 mm higher than before, because the housing's side lugs struck the open red levers. It tips at 20° forwards, 14° sideways and 29° backwards with the housing on it; both weigh 149 kg together.
+**On and off the telescope no crane is needed:** the column sets the housing down on the transfer cart. For that the cart (`cad/gb16_cart_revN.py`) is 40 mm higher than before, because the housing's side lugs struck the open red levers. It tips at 20° forwards, 14° sideways and 29° backwards with the housing on it; both weigh about 150 kg together.
 Factor 4 at 100 kg is met by frame, lugs and lifting eye. The tube with its cage on (93 kg) must not hang on the two handles any more (3.97 against 4), and does not have to. Proof-load frame and lugs with 200 kg first; weld sizes: section 1.12.
 The hubs of the two red levers at the tube are flattened: the flange now passes them with 1.9 mm to either side (0.7 mm before). Cart and frame are in both models as hidden groups (`Housing_Cart`, `Lifting_Frame`) and not in the part count, weight or STEP file.
 
@@ -405,9 +405,9 @@ Two parts more in the instrument: 2,240 parts in both models, +5 g. Script: `scr
 
 | File | What it is |
 |---|---|
-| `cad/out/BOM_revN.csv` | the instrument: 725 lines from the model plus 29 lines with no solid (25 carried over from rev M, 4 new: connector covers, mains cover, camera fuse), same columns as `BOM_revM.csv` |
+| `cad/out/BOM_revN.csv` | the instrument: 727 lines from the model plus 29 lines with no solid (25 carried over from rev M, 4 new: connector covers, mains cover, camera fuse), same columns as `BOM_revM.csv` |
 | `cad/out/BOM_Accessories_revN.csv` | observing chair (18.4 kg) and portable power station (22.4 kg) |
-| `cad/out/Fasteners_totals_revN.csv` | 972 fasteners of 112 kinds (rev M: 986 of 103) |
+| `cad/out/Fasteners_totals_revN.csv` | 974 fasteners of 113 kinds (rev M: 986 of 103) |
 | `cad/out/Joints_revN.csv` | 3,073 joints: what holds each part (rev M: 2,608) |
 | `cad/out/Joints_gaps_revN.csv` | the gap measured in the model between the two parts of each joint |
 | `cad/out/Mass_Budget_revN.csv` | mass by assembly, rev M model against the current model, then the quoted weight and what it leaves out |
@@ -422,8 +422,8 @@ dew-hood handles that are not drawn.
 ### 2.1 Joints list
 
 `Joints_revN.csv` has the columns of the rev M list; a name without `_L` or `_R` stands for both sides. Up to round 15, 2,437 joints were carried over (matched by the two part names), 171
-left out (finder, old connector, block-model controller, changed focuser clamp, motors, weather probe and the tube flange screws) and 630 were new. Round 17 left out 199 (bearing caps, arm and leg bolts, side clamps, ODU connector) and added 169; round 18 left out 1 and added 27; round 19 left out 9 and added 60; round 20 left out 3. The chair and power
-station are accessories and are not in it. Every joint was measured in the model. Of 3,901 pairs, 3,360 touch within 0.02 mm; most of the rest have
+left out (finder, old connector, block-model controller, changed focuser clamp, motors, weather probe and the tube flange screws) and 630 were new. After round 15 the list had 3,067 joints, after the quick release (round 17) 3,031, after round 20 3,069, and now 3,073. The chair and power
+station are accessories and are not in it. Every joint was measured in the model. Of 3,905 pairs, 3,364 touch within 0.02 mm; most of the rest have
 a running clearance, a glue line or a spring between them by design. Every screw has a joint that says what it is threaded into.
 Every part is tied in. The list had turned up one that was not, the hand controller's coiled lead, which round 10 connected.
 
@@ -463,7 +463,7 @@ All masses are from the drawn parts (volume × density, or the catalogue mass of
 | *What is lifted off the fork: tube with cage 93.4 kg, housing alone 71.5 kg* | | | |
 | Accessories (not in the total) | – | chair 18.4 kg, power station 22.4 kg | |
 
-Where it came from: 10.1 kg up to round 15 as listed, −0.18 kg in round 16, and +3.1 kg in round 17 (lugs, cradles and spindles +2.2, fork with latches, second bearings and closed encoder cover +0.8, two cage clamps less −0.2, legs, mains inlet and caps +0.2), and +0.45 kg in round 18 (tray and covers +0.19, inlet box, lead and plug +0.27), and +0.23 kg in round 19 (lifting lugs with their screws +0.21, the rest connectors and pads), and −0.03 kg in round 20 (rear cover):
+Where it came from: 10.1 kg up to round 15 as listed, −0.18 kg in round 16, and +3.1 kg in round 17 (lugs, cradles and spindles +2.2, fork with latches, second bearings and closed encoder cover +0.8, two cage clamps less −0.2, legs, mains inlet and caps +0.2), and +0.45 kg in round 18 (tray and covers +0.19, inlet box, lead and plug +0.27), and +0.23 kg in round 19 (lifting lugs with their screws +0.21, the rest connectors and pads), −0.03 kg in round 20 (rear cover), and +0.02 kg in rounds 21 and 22:
 
 | Cause | kg |
 |---|---|
@@ -493,7 +493,7 @@ Since round 17 the parts that turn with the tube (97.6 kg with cradles and spind
 to the left, which puts the centre of gravity 3 mm to the left; the altitude axis does not feel that (it runs left to
 right), and the azimuth axis carries it in its bearing.
 
-## 4. Checks run on the current model (rounds 6 to 20)
+## 4. Checks run on the current model (rounds 6 to 22)
 
 - Tube against the mount from −5° to 95° altitude in 5° steps: no contacts other than the two altitude seals that touch the
   trunnion flanges by design (the same as before).
@@ -530,7 +530,7 @@ right), and the azimuth axis carries it in its bearing.
 
 ## 5. Not yet updated
 
-**Rounds 17 to 20 (28 December 2026):** open points of the design are at the ends of sections 1.8 and 1.10.
+**Rounds 17 to 22 (28 and 29 December 2026):** open points of the design are at the ends of sections 1.8, 1.10 and 1.12, and in section 1.13.
 Points about bearing caps, the ODU connector and the six-lever cage in the older lists below no longer apply.
 
 **Round 15 (27 December 2026), still open:** measure one Omni 40 mm before the tray is machined; check the heater strap on the 10 and 24 mm pairs; how the eyepieces are matched into pairs.
@@ -555,8 +555,7 @@ with an estimated size.
 - The cam levers, spring contacts and M8 connectors are typical products with estimated sizes and masses. No product has been
   chosen. The connector's pull-out force must be checked against the pins and the two-person lift.
 - The repeat of the locating pins, the sag and the clamp force are calculated, not measured. Balance, wind, settling and
-  tip-over were calculated again with the new masses; the stiffness of the joint itself was calculated in round 14 and changes them very little. The lifting points and the altitude clutch
-  in a wet gust fall short: [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
+  tip-over were calculated again with the new masses; the stiffness of the joint itself was calculated in round 14 and changes them very little. Since then the altitude clutch meets its rule in a wet gust, and the tube must not hang on its handles with the cage on: [STATUS.md](STATUS.md#safety-read-this-before-using-the-design).
 - On the transfer cart, the housing without its cage has its centre of gravity about 215 mm behind the axis, outside the pads of the released cart: two more pads are designed for it (section 1.5).
 - Taking the cage off is described in sections 1.2 and 1.4. Nobody has tried it.
 

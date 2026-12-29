@@ -116,8 +116,8 @@ tube back by itself after a push (`controls/gb16_sim.py` shows both ways). It is
 ## Design revision J (Stage 3, 2026-12-15)
 
 What changed in the settings, and what the GB-16 forks of the two programs must add.  The `GB16_...` lines in
-`config/*.gb16.h` are **fork settings, not upstream options**: the code behind them is still to be written, compiled and
-run (no toolchain on this machine, H-FM-1).  Their behaviour is fixed by the reference implementations named below,
+`config/*.gb16.h` are **fork settings, not upstream options**: the code behind them is in `gb16/`. It has been compiled for
+both boards and has only run on a PC.  Their behaviour is fixed by the reference implementations named below,
 which are tested on the PC.  Record: `dvp/stage3/integration/revJ_elec/README.md`.
 
 | ID | What | Where | Reference / test |

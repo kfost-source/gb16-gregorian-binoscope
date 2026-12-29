@@ -275,7 +275,7 @@
 #define GB16_ANVIL_INTERLOCK            ON
 #define GB16_ANVIL_PIN                   2      // board J20 pin 1 (pull-up 10k on the board); low = anvil fitted
 #define GB16_ANVIL_DEBOUNCE_MS          50      // 5 equal reads 10 ms apart; starts 'not fitted' at power-up (fail-safe)
-// Safety loop (26 December 2026, board change 2): 12 V through one normally-closed switch at each of the six cage clamps and one on the
+// Safety loop (26 December 2026, board change 2): 12 V through one normally-closed switch at each cage clamp and tube latch and one on the
 // red altitude lock, back on J20 pin 3.  Loop open = the board switches both mount drivers off by itself (OR gates in the enable lines);
 // the program also stops, keeps the motors off until Resume, and sounds the buzzer without end if the tube is not level.
 #define GB16_SAFETY_LOOP                ON

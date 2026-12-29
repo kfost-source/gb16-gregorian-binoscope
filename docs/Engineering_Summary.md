@@ -200,12 +200,12 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
   Up to revision L no finder was fitted.
 - **How the structure is joined.** Shell to bulkhead and to front plate: twenty radial M4 button screws
   at each end, through the trim band and the shell into the edge of the plate. Tube flange to front
-  plate, in the current model: three cam levers per tube and one 10 mm locating pin per side (the quick-release cage,
-  [Current_Model_Changes.md](Current_Model_Changes.md) section 1.2; drawings GB16-MEC-114 to -117); up to revision M seventeen M4 screws per tube.
+  plate, in the current model: two cam levers per tube and one 10 mm locating pin per side (the quick-release cage,
+  [Current_Model_Changes.md](Current_Model_Changes.md) sections 1.2 and 1.8; drawings GB16-MEC-114 to -117); up to revision M seventeen M4 screws per tube.
   Flanges and front rings are bonded to the carbon tubes. Front bridge to
   the front rings: six M5 per tube. Every screw, pin and washer of the current instrument is in `cad/out/Fasteners_revN.csv`.
 - The trunnion axis is placed on the computed centre of gravity (233 mm in front of the primary
-  vertices, 6 mm above the tube axes; current model: 240.7 mm and 11.1 mm). Residual imbalance in the current model: 0.60 N·m. Each trunnion flange
+  vertices, 6 mm above the tube axes; current model: 240.7 mm and 11.1 mm). Residual imbalance in the current model: 0.90 N·m. Each trunnion flange
   is bolted through the shell into a 12 mm saddle plate inside with eight M8 screws; the 60 mm journal
   is pressed into the flange.
 - **Bridge to bulkhead.** The fold-optics bridge box has an 8 mm mounting flange all round its front.
@@ -213,7 +213,8 @@ The tube assembly was 75.0 kg in the previous revision. That figure assumed a bu
   a hole, one in a slot) locate it, and sixteen M6 screws clamp it. The dowels matter because a roll of
   the bridge about the tube axis is the one movement that pulls the two images apart: 0.78 arcmin at
   the eye at 528× per arcsecond. Friction in the joint holds 166 times the 7.4 kg it carries.
-- **Lifting handles.** One handle per side, 360 mm long overall (316 mm between foot centres, the same
+- **Lifting handles.** **In the current model, never lift the tube by its handles with the carbon cage on** (3.97 times the load, rule 4), and do not carry the bare housing by them: it tips back.
+  The telescope sets the housing down on its cart (`docs/Current_Model_Changes.md`, section 1.10). What follows, with its lifting instructions, describes revision M and earlier. One handle per side, 360 mm long overall (316 mm between foot centres, the same
   as the former pair), centred on the housing shell (z = 176 mm, shell from -88 to 440 mm). Each is a
   22 × 2.5 mm stainless tube welded to two turned feet, with a 250 mm grip, standing 64 mm off the
   shell. Three M5 screws per foot go through the shell into an 8 mm doubler strip inside. The

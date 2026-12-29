@@ -11,10 +11,12 @@
 - **The shutoff does not hold the tube.** Without the cage the tube is 153 N·m heavy at the back, and the clutch holds about 37 N·m. Only the
   cage or the red lock holds it.
 - **The quick release (28 December 2026) is calculated and checked in the 3D models only.** Nothing has been built or tested: no latch, lug, cradle or lever. The latch
-  forces are design values that have to be set, measured and proof-tested on real parts. The sag, stiffness and repeat of the cage joint were calculated for six levers and not again for
-  the four it has now ([Current_Model_Changes.md](Current_Model_Changes.md), section 1.8).
-- **The mirror housing without its cage (71 kg) tips back when it is lifted by its handles.** Its centre of gravity is about 155 mm behind the middle of the handles. Its back must be held up as well, and
-  no strap or lifting point for that is designed yet.
+  forces are design values that have to be set, measured and proof-tested on real parts. The sag of the cage joint with its four levers stays inside its limit
+  only if the cage sits on both locating pins when the levers are closed ([Current_Model_Changes.md](Current_Model_Changes.md), section 1.10).
+- **The mirror housing without its cage (71 kg) tips back when it is lifted by its handles.** Its centre of gravity is about 155 mm behind the middle of the handles. So do not lift it by hand:
+  the telescope sets it down on its cart by itself, and a lifting frame on four lugs hangs it level from a crane. Cart, lugs and frame are calculated only, never built or load-tested.
+- **The lifting gear is not released.** Drawings 138 (lifting frame), 139 (pier truck) and 140 (lifting bar for the pier unit) need a qualified person's check, and each piece has to pass its
+  200 kg load test, before anyone lifts with it. The pier unit weighs 87 kg ([Current_Model_Changes.md](Current_Model_Changes.md), sections 1.12 and 1.13).
 - **The red lock is calculated, not tested.** The stop it works on carries 400 N·m in calculation, against 153 N·m from the bare tube **resting** on the pin. A
   tube that drops onto the pin is roughly estimated at 480 N·m, more than has been calculated. So, before any cage lever is opened: tube level, push the pin
   in, turn it a quarter clockwise until it clicks, then turn the tube nose-up by hand until it rests on the pin. The catch must be tried on
@@ -121,7 +123,7 @@ Still open:
 
 - Both programs run on the real boards.
 - Mirror and eyepiece tolerances repeated with suppliers' real figures. The two sides must be bought as matched sets.
-- The lifting frame, its four lugs and the housing cart built and proof-tested, weld sizes included, and a lifting point for the pier unit.
+- The lifting frame, its four lugs and the housing cart built and proof-tested, after a qualified person has checked drawing 138; the same for the pier truck and the lifting bar (139, 140).
 - One cage clamp with its switch tried on the bench, then the whole shutoff on the real board, with the program halted too.
 - The latches of the quick release built and proof-tested.
 - Load tests of the lifting handles, wind drag, clutch friction and pinch forces measured on hardware.

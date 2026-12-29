@@ -310,7 +310,7 @@ async function halt() {
 async function blocked(told) {
   drawer = null; $("stop").hidden = true;
   for (let why = "";;) {
-    show("The motors switched themselves off", why + (/clamp|lock/.test(told || "") ? "A clamp of the front cage is open, or the red lock is pushed in. Close all six clamps and pull the red lock right out. If a clamp is open, do not lift the cage off unless the red lock is in. Then switch the motors on again. Nothing moves until the next go-to." : "Something was in the telescope's way, or the tube was pushed while it was moving. Look at the telescope and clear the way. Then switch the motors on again. Nothing moves until the next go-to."));
+    show("The motors switched themselves off", why + (/clamp|lock/.test(told || "") ? "A clamp of the front cage or a latch of the tube is open, or the red lock is pushed in. Close every clamp and both red tube latches, and pull the red lock right out. If a clamp is open, do not lift the cage off unless the red lock is in. Then switch the motors on again. Nothing moves until the next go-to." : "Something was in the telescope's way, or the tube was pushed while it was moving. Look at the telescope and clear the way. Then switch the motors on again. Nothing moves until the next go-to."));
     await choose([[/clamp|lock/.test(told || "") ? "All closed: motors on" : "The way is clear: motors on", 1, true]]);
     try { await mount.resume(); show("The motors are on", "The alignment is kept."); await choose([["Continue", 1, true]]); location.reload(); return; } catch (e) { why = "They did not come on: " + e.message + ". "; }
   }

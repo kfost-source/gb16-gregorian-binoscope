@@ -160,7 +160,8 @@ Building one, or thinking about it? [Open an issue](https://github.com/kfost-sou
 > - Prove the motor safety shutoff and the red altitude lock on the bench before you rely on them.
 > - Lock the tube with the red altitude lock, and rest it on the pin, before you open any cage lever. The motors cannot hold it.
 > - Never lift the tube by its handles with the carbon cage on. The bare mirror housing tips back on its handles.
-> - Load-test the cart, latches and lifting gear before they carry the telescope. The pier unit (87 kg) needs a lift.
+> - Load-test the cart, latches and lifting gear before they carry the telescope. Move the pier unit (87 kg) with its truck or with a hoist and the lifting bar, never by hand.
+> - Before anyone lifts with the lifting frame, pier truck or lifting bar (drawings 138 to 140, not released yet), have a qualified person check them and pass the 200 kg load tests.
 
 ## Getting the files
 
@@ -204,7 +205,7 @@ python firmware/test/test_apply.py
 |---|---|
 | [`model/`](model/) | the complete telescope for Blender, FreeCAD and STEP |
 | [`drawings/`](drawings/) | interface drawings as PDF; the newest sheets are in [`revN/`](drawings/revN/) |
-| [`cad/`](cad/) | FreeCAD scripts, parts lists, fasteners, joints, mass budget, housing cart and lifting frame |
+| [`cad/`](cad/) | FreeCAD scripts, parts lists, fasteners, joints, mass budget, housing cart, pier truck and lifting gear |
 | [`electronics/`](electronics/) | controller board: KiCad project and manufacturing files |
 | [`firmware/`](firmware/) | encoder driver, motor protection, star alignment, sky camera and settings for OnStepX |
 | [`controls/`](controls/) | pointing model and the go-to and tracking simulation |
@@ -215,7 +216,7 @@ python firmware/test/test_apply.py
 | [`renders/`](renders/) | pictures and animation |
 
 > [!NOTE]
-> **Use the rev N files where they exist.** They match the current model (28 December 2026). The CAD scripts and most documents describe
+> **Use the rev N files where they exist.** They match the current model (29 December 2026). The CAD scripts and most documents describe
 > the earlier revision M (17 December 2026). [Current_Model_Changes.md](docs/Current_Model_Changes.md) lists every difference.
 
 ## Contributing
