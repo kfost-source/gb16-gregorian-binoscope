@@ -162,7 +162,7 @@ the bridge; a flap on each turret and a pleated seal between them keep the notch
 
 ## 6. Structure, mass and balance (computed from the CAD solids)
 
-**Current model (December 2026):** quoted weight 161.88 kg, the telescope and fork mount with the plate-solving camera and
+**Current model (December 2026):** quoted weight 161.91 kg, the telescope and fork mount with the plate-solving camera and
 without the base assembly (100.5 kg), observing chair (18.4 kg), power station (22.4 kg) or eyepieces (0.5 kg in the
 focusers; the 1.2 kg in the tray are part of the base). With the base it is 262.9 kg, over the 250 kg limit as REQ-PD-007 is
 written. Tube with cradles and spindles 102.5 kg, of which 93.4 kg lift off the fork; out of balance 0.90 N·m (23 allowed). The table below is the earlier breakdown; the current one, and where the extra mass

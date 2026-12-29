@@ -192,7 +192,7 @@ bool gb16GuideHook(int axis, int dir) {
   double alt;
   if (!mayRun || gb16MotorsOff()) return false;
   if (axis == 2) {
-    if (gb16Axis2RateFilter(1.0f) == 0.0f) { gb16Report("Anvil not fitted: altitude locked"); return false; }
+    if (gb16Axis2RateFilter(1.0f) == 0.0f) { gb16Report("Right arm not seated: altitude locked"); return false; }
     if (altitudeNow(&alt) && ((dir > 0 && alt >= AXIS2_LIMIT_MAX) || (dir < 0 && alt <= AXIS2_LIMIT_MIN))) { gb16Report("Altitude limit"); return false; }
   }
   gb16StopRequest(); pend.on = false; follow.have = 0; gb16AlignEnd();

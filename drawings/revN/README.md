@@ -14,6 +14,8 @@ The rev M sheets are in [`drawings/`](../). A sheet not listed here as rev N sta
 | 136 lifting lug; 137 floating plate of the tube connector | new sheets for the housing lift and the Glenair connectors (28 December, round 19) |
 | **138 lifting frame** (3 sheets: welds, single parts, load test) | new (29 December, round 21), **NOT RELEASED**: a qualified person has to check it, and the frame has to pass the 200 kg load test, before anyone lifts with it |
 | **139 pier truck** (2 sheets), **140 lifting bar for the pier unit**, with the threads in the cross-beam | new (29 December, round 22), **NOT RELEASED**: the same conditions, a qualified person's check and the load tests |
+| **141 block under the hub** of the pier unit | new (29 December, round 23), **NOT RELEASED**: a qualified person's check and a 200 kg standing test |
+| 142 floating plate of the arm connectors | new sheet (29 December, round 23) |
 | 126 encoder cover; 127 eyepiece tray | 126 drawn anew for the closed cover (round 17). **127 is on HOLD**: the two 45.2 mm seats for the 40 mm pair wait until an Omni 40 mm has been measured. 127 reissued the same evening (round 18): seats, rim and outside 9 mm further out |
 | 113 front balance bar | **withdrawn**: the part is no longer in the design (replaced by 121) |
 | **111 camera bracket** | new, **PRELIMINARY - NOT FOR MANUFACTURE** |
@@ -25,6 +27,8 @@ balls of the shoe (118), which stays on the left front ring (107) with two M4 x 
 **Lock catch (26 December, round 13).** 108, 119 and 120 changed: the red pin has an L-shaped slot, two ball dimples and a white line; its block has a guide screw and a spring ball. 120 is no longer on hold; the catch has only been calculated and still has to be tried on the bench.
 
 **Connectors, housing lift (28 December, night, round 19).** 33 sheets now. Reissued: 101, 122, 123, 124 (holes and gaps for the lifting lugs), 108, 128, 129, 134 (pockets and holes for the floating Glenair HiPer-D connectors; one spindle screw less in the left cradle, 129). The altitude worm wheel (now CuSn12Ni2) and the drive hub (0.15 mm shorter) have no sheet of their own. The lifting frame is on 138 (`cad/out/GB16_LiftFrame.step`).
+
+**Arm connectors, hub block (29 December, round 23).** 38 drawings now. Reissued: 108 and 134 (guide dowels, floating plate, new connector numbers), 128 (deeper pocket with shim), 129 and 137 (centring springs), 122 (only a word: four pads of the cage, not six). 142 is new. 141 is new and, like 138 to 140, not made by `make_revN.py`. Its solid is `cad/out/GB16_HubBlock.step`.
 
 **Pier unit (29 December, round 22).** 139 and 140 added (`cad/out/GB16_PierTruck.step`, `GB16_PierLiftingBar.step`). 140 also shows the two M12 threads in the top of the cross-beam; sheet 134 (its arm sockets) does not.
 

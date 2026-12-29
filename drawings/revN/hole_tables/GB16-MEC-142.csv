@@ -1,0 +1,9 @@
+part,dia_mm,axis_abs,X,Y,Z,depth_mm
+Fork_ArmFloat_Bush_L1,2.6,"(0.0, 0.0, 1.0)",-32.6,0.0,-1.21,3.7
+Fork_ArmFloat_Bush_L2,2.6,"(0.0, 0.0, 1.0)",32.6,0.0,-1.21,3.7
+Fork_ArmFloat_Plate_L,2.1,"(0.0, 0.0, 1.0)",-23.52,0.0,-1.5,3.0
+Fork_ArmFloat_Plate_L,2.1,"(0.0, 0.0, 1.0)",23.52,0.0,-1.5,3.0
+Fork_ArmFloat_Plate_L,3.96,"(0.0, 0.0, 1.0)",-40.5,0.0,-1.5,3.0
+Fork_ArmFloat_Plate_L,3.96,"(0.0, 0.0, 1.0)",40.5,0.0,-1.5,3.0
+Fork_ArmFloat_Plate_L,6.6,"(0.0, 0.0, 1.0)",-32.6,0.0,-1.5,3.0
+Fork_ArmFloat_Plate_L,6.6,"(0.0, 0.0, 1.0)",32.6,0.0,-1.5,3.0

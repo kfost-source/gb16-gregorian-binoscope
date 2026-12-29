@@ -55,7 +55,7 @@ def evening(d, L):
     after(lambda: L.m_loop(0), "Clamps closed, lock out: press Resume", "LOOP")
     after(L.m_resume, "Motors on", "MOTORS_ON")
     rd = m.radec(150, 50); after(lambda: (L.m_enc(1, 1), L.m_run(500), m.goto(*rd)), "Axis encoder not answering: go-to refused", "ENCODER"); L.m_enc(1, 0); L.m_run(1000); L.m_resume(); s.run(12)
-    after(lambda: L.m_anvil(1), "Anvil not fitted", "ANVIL_LOST"); L.m_anvil(0); s.run(12)
+    after(lambda: L.m_anvil(1), "Right arm not seated", "ANVIL_LOST"); L.m_anvil(0); s.run(12)
     after(lambda: L.m_chip(1, 4, 1 << 25), "too hot", "DRIVER"); L.m_chip(1, 4, 0); L.m_resume(); s.run(12)
     r = s.log(); ok("nothing is lost and nothing comes twice", [x["v"][3] for x in r] == [0] * len(r) and [x["v"][2] for x in r if x["v"][2]] == list(range(1, sum(x["v"][2] > 0 for x in r) + 1)), f"{len(r)} records")
     ok("the last message can still be asked for as before", m.link("XM").count(",") >= 2 and m.link("XE") == 0 and m.link("XE-1") == 0 and m.link("XE1x") == 0 and m.link("XE12345678901") == 0, m.link("XM"))

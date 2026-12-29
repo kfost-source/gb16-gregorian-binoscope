@@ -4,9 +4,9 @@ az,Alt_Encoder,1.129,1.226,0.097
 az,Az_Axis,0.623,0.622,-0.0
 az,Az_Drive,3.72,3.718,-0.002
 az,Azimuth,9.125,9.124,-0.0
-az,Cables,0.449,0.272,-0.176
+az,Cables,0.449,0.271,-0.177
 az,Controller,1.494,1.881,0.387
-az,Fork,36.003,37.857,1.854
+az,Fork,36.003,37.887,1.884
 az,Labels,0.002,0.002,0.0
 az,Pier,0.004,0.004,0.0
 base,Az_Axis,1.833,1.862,0.03
@@ -41,15 +41,15 @@ telescope,M1_Cell,24.102,24.084,-0.018
 telescope,M2_Assembly,4.582,4.578,-0.004
 telescope,M3_Stage,0.804,0.804,-0.0
 telescope,Plate_Solver,0,0.862,0.862
-telescope,Trunnions,6.506,8.724,2.218
+telescope,Trunnions,6.506,8.723,2.217
 telescope,Tube,10.02,10.034,0.015
-telescope,Tube_Wiring,0.465,0.499,0.034
+telescope,Tube_Wiring,0.465,0.500,0.035
 telescope,TOTAL,96.895,102.537,5.643
-az,TOTAL,57.572,59.842,2.270
+az,TOTAL,57.572,59.871,2.299
 base,TOTAL,94.706,100.519,5.813
 chair,TOTAL,0,18.362,18.362
 power,TOTAL,0,22.406,22.406
-headline,"Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)",,161.879,
+headline,"Telescope and fork mount (quoted weight: no base, chair, power station or eyepieces)",,161.908,
 left out,"Base assembly: pier, eyepiece tray and its eyepieces, base, casters, feet, supply",,100.519,
 left out,  of which the eyepieces and dust caps in the tray,,1.222,
 left out,Eyepieces in the two focusers,,0.5,

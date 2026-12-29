@@ -15,7 +15,7 @@
   only if the cage sits on both locating pins when the levers are closed ([Current_Model_Changes.md](Current_Model_Changes.md), section 1.10).
 - **The mirror housing without its cage (71 kg) tips back when it is lifted by its handles.** Its centre of gravity is about 155 mm behind the middle of the handles. So do not lift it by hand:
   the telescope sets it down on its cart by itself, and a lifting frame on four lugs hangs it level from a crane. Cart, lugs and frame are calculated only, never built or load-tested.
-- **The lifting gear is not released.** Drawings 138 (lifting frame), 139 (pier truck) and 140 (lifting bar for the pier unit) need a qualified person's check, and each piece has to pass its
+- **The lifting gear is not released.** Drawings 138 (lifting frame), 139 (pier truck), 140 (lifting bar for the pier unit) and 141 (block under the hub) need a qualified person's check, and each piece has to pass its
   200 kg load test, before anyone lifts with it. The pier unit weighs 87 kg ([Current_Model_Changes.md](Current_Model_Changes.md), sections 1.12 and 1.13).
 - **The red lock is calculated, not tested.** The stop it works on carries 400 N·m in calculation, against 153 N·m from the bare tube **resting** on the pin. A
   tube that drops onto the pin is roughly estimated at 480 N·m, more than has been calculated. So, before any cage lever is opened: tube level, push the pin
@@ -40,7 +40,7 @@
 - **The glue joint of the carbon tubes is untested.** The epoxy first chosen is stiffer than wanted. Choose the glue and pull a test ring before any tube is glued.
 - **The parts chosen on 27 December 2026 have not been bought or measured** ([Current_Model_Changes.md](Current_Model_Changes.md), section 1.6). Measure one 40 mm eyepiece before the tray is
   machined: its seat is provisional. The chosen guide blocks have a light preload; by calculation 94.4 % of instruments then meet every alignment limit, where the design's rule is 95 %.
-  The tube connector chosen that day (ODU) has been replaced by self-mating Glenair HiPer-D connectors (500 matings in the data sheet). Their float, joining force and dust covers are still to be confirmed by the maker.
+  The tube connector chosen that day (ODU) has been replaced by self-mating Glenair HiPer-D connectors (500 matings in the data sheet). Float, joining force, joined distance and covers are settled from published data and cautious assumptions ([Current_Model_Changes.md](Current_Model_Changes.md), section 1.14); measure them on the first pair.
 
 ## What has been checked, at revision M
 
@@ -55,7 +55,7 @@
 | Calculated mass | 249.84 kg against a limit of 250 kg |
 
 **The current model** weighs 262.9 kg with its base, 13.7 kg more than revision M, so it does **not** meet the 250 kg limit as that was
-written. The weight now quoted, 161.88 kg, is the telescope and fork mount only: it leaves out the base assembly (100.5 kg), eyepieces,
+written. The weight now quoted, 161.91 kg, is the telescope and fork mount only: it leaves out the base assembly (100.5 kg), eyepieces,
 observing chair and battery. Interference was
 re-checked for the changed parts only. Drive sizing, wind and tip-over were calculated again for the current model, but those records are internal and
 no person has reviewed them, so do not rely on the revision M figures above for the current model
@@ -123,7 +123,7 @@ Still open:
 
 - Both programs run on the real boards.
 - Mirror and eyepiece tolerances repeated with suppliers' real figures. The two sides must be bought as matched sets.
-- The lifting frame, its four lugs and the housing cart built and proof-tested, after a qualified person has checked drawing 138; the same for the pier truck and the lifting bar (139, 140).
+- The lifting frame, its four lugs and the housing cart built and proof-tested, after a qualified person has checked drawing 138; the same for the pier truck, the lifting bar and the block (139, 140, 141).
 - One cage clamp with its switch tried on the bench, then the whole shutoff on the real board, with the program halted too.
 - The latches of the quick release built and proof-tested.
 - Load tests of the lifting handles, wind drag, clutch friction and pinch forces measured on hardware.

@@ -16,7 +16,7 @@ static const msg_t MSG[] = {
     {GB16_EV_ENCODER, 0, 1, "Axis encoder not answering: stopped"},                               /*  6 */
     {GB16_EV_ENCODER, 0, 0, "Axis encoder not answering: motors stay off"},                       /*  7 */
     {GB16_EV_ENCODER, 0, 0, "Axis encoder not answering: go-to refused"},                         /*  8 */
-    {GB16_EV_ANVIL_LOST, 2, 1, "Anvil not fitted: altitude locked"},                              /*  9 */
+    {GB16_EV_ANVIL_LOST, 2, 1, "Right arm not seated: altitude locked"},                              /*  9 */
     {GB16_EV_SUN_REFUSED, 0, 1, "Sun within 15 deg: stopped"},                                    /* 10 */
     {GB16_EV_SUN_REFUSED, 0, 0, "Too close to the Sun (target)"},                                 /* 11 */
     {GB16_EV_SUN_REFUSED, 0, 0, "Too close to the Sun (path)"},                                   /* 12 */

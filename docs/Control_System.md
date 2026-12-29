@@ -396,7 +396,7 @@ and the check runs with every full check of the model.
 
 ### Connectors at tube and arms (current model, 28 December 2026)
 
-All three pairs are Glenair HiPer-D (`docs/Current_Model_Changes.md`, section 1.10): 280-018P2H26 with 280-019S2H26 at the tube, 280-030P3H44 with 280-031S3H44 at each arm.
+All three pairs are Glenair HiPer-D (`docs/Current_Model_Changes.md`, section 1.10): 280-018P2H26MTGN with 280-019S2H26MTN at the tube, 280-018P3H44MTGN with 280-019S3H44MTN at each arm (section 1.14).
 
 | Pair | Where | Carries |
 |---|---|---|
@@ -405,7 +405,7 @@ All three pairs are Glenair HiPer-D (`docs/Current_Model_Changes.md`, section 1.
 | 44 contacts, right arm foot | the same | altitude motor (J4) with several contacts in parallel per lead, safety loop on two short contacts, and a **link between two contacts that joins J20 pin 1 (ANVIL_OK) to pin 2 (GND)** |
 
 The tube lead still crosses on the altitude axis, now inside the closed left head, and twists about 100° over the 84 mm between its two clips. Pin numbers are not assigned yet. The 24 V for the plate-solving camera's computer comes from J1 through a 2 A fuse in the lead and uses the last two contacts at the tube, so none is spare there.
-**Open:** the voltage drop and current of those two wires with the real computer. Without the link in the right arm's plug the program reports "Anvil not fitted: altitude locked" and does not move the
+**Open:** the voltage drop and current of those two wires with the real computer. Without the link in the right arm's plug the program reports "Right arm not seated: altitude locked" and does not move the
 altitude axis: with this design the message means that the right arm is not seated. Mains: a locking powerCON TRUE1 TOP inlet at the pier replaces the fixed lead.
 
 The next section describes the lead up to round 16.
@@ -744,7 +744,7 @@ Implemented on 2026-12-16; record, before → after and evidence classes in `dvp
 
 | Change | What | Files |
 |---|---|---|
-| D-029 | docking-anvil interlock: microswitch `Sw_AnvilPresent` on the right fork-arm anvil seat, lead `Cbl_AnvilSwitch` along the right-arm lead route to the new board connector **J20** (MCV 1,5/3, pin 1 ANVIL_OK, pin 2 GND, pin 3 free) → Teensy pin 2; 10 kΩ pull-up, 1 kΩ + 100 nF, 3.3 V suppressor; active low, fail-safe. Firmware: debounced 50 ms, altitude axis held (go-to, park, tracking, handset) while not fitted, azimuth free, message "Anvil not fitted: altitude locked" | board script, `firmware/gb16/gb16_safety.c`, glue, config |
+| D-029 | docking-anvil interlock: microswitch `Sw_AnvilPresent` on the right fork-arm anvil seat, lead `Cbl_AnvilSwitch` along the right-arm lead route to the new board connector **J20** (MCV 1,5/3, pin 1 ANVIL_OK, pin 2 GND, pin 3 free) → Teensy pin 2; 10 kΩ pull-up, 1 kΩ + 100 nF, 3.3 V suppressor; active low, fail-safe. Firmware: debounced 50 ms, altitude axis held (go-to, park, tracking, handset) while not fitted, azimuth free, message "Right arm not seated: altitude locked" | board script, `firmware/gb16/gb16_safety.c`, glue, config |
 | P5-PRD-2 | coding profiles/keys on the same-family plugs: wrong mates 30 → 0 [CALC]; J20 is the only 3-way header | board script (BOM, part notes) |
 | P5-PRD-3 | twelve test pads TP1–TP12 (ten rails, two grounds), 1.5 mm, component side, 2.54 mm grid | board script, `kicad_board.py` |
 | P5-SAF-17 | common-mode choke footprints: **not placed** (board at router capacity); next board revision | — |

@@ -153,3 +153,7 @@ Lifting frame with weld sizes, second clip on the tube lead (29 December 2026): 
 ## round22_pier_truck_and_bar/
 
 Truck and lifting bar for the pier unit (29 December 2026): see its own `README.md`.
+
+## round23_arm_guides_and_block/
+
+Guide dowels and floating plates for the arm connectors, the block under the pier hub, eleven leads laid clear, corrected notes. See its README. Last round.

@@ -159,7 +159,7 @@ Not compiled for a target (no toolchain, H-FM-1); every OnStepX name in the glue
 
 | Item | What | Files |
 |---|---|---|
-| D-029 | docking-anvil interlock: input ANVIL_OK on Teensy pin 2 (board J20 pin 1, active low, pull-up on the board), debounced 5 × 10 ms, starts "not fitted"; while not fitted the altitude axis does not move (go-to, park, tracking and handset rates in altitude held at 0), azimuth is free; message "Anvil not fitted: altitude locked" | `gb16/gb16_safety.c`, glue, `OnStepX.Config.gb16.h` |
+| D-029 | docking-anvil interlock: input ANVIL_OK on Teensy pin 2 (board J20 pin 1, active low, pull-up on the board), debounced 5 × 10 ms, starts "not fitted"; while not fitted the altitude axis does not move (go-to, park, tracking and handset rates in altitude held at 0), azimuth is free; message "Right arm not seated: altitude locked" | `gb16/gb16_safety.c`, glue, `OnStepX.Config.gb16.h` |
 | P5-SAF-3 | Sun exclusion 15° (target and path; 1 Hz stop while tracking); per-power-cycle filter confirmation; no valid time → go-to refused; J2000 input precessed to the equinox of date first | `gb16/gb16_sun.c` (the Stage 5 safety copy plus its include), `gb16_safety.c`, glue |
 | P5-ENV-5 / P5-SAF-3b | park: altitude 0°, azimuth toward the celestial pole (north / south), path checked against the Sun | `gb16_safety.c`, config |
 | P5-SAF-8 | a slew started from any command channel (app, web page, computer) starts after a 2 s buzzer; wired-handset buttons at once; a stop cancels it | `gb16_safety.c`, glue |

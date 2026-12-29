@@ -149,7 +149,7 @@ static void gb16Anvil10ms() {                          // 100 Hz poll of ANVIL_O
     gb16StopAxis2();                                   // H-020: stop the altitude axis only (tracking in azimuth may go on)
     gb16CancelGotoIfAltitude();                        // H-020: a go-to in progress that moves altitude is aborted
     gb16Buzz();
-    gb16Report("Anvil not fitted: altitude locked");
+    gb16Report("Right arm not seated: altitude locked");
   }
 }
 // ---- safety loop: any cage clamp open or gone, red altitude lock pushed in, a broken wire or a pulled plug -------------
@@ -228,7 +228,7 @@ extern "C" int gb16GotoRequest(double ra, double dec, int coordsJ2000, int isPar
   }
   if (!isPark && (alt1 < AXIS2_LIMIT_MIN || alt1 > AXIS2_LIMIT_MAX)) { gb16Buzz(); gb16Report("Below the horizon: go-to refused"); return 6; }
   if (!isPark && coordsJ2000) gb16_precess_j2000_to_date(gb16JulianDateUT(), &ra, &dec);   // before: checked at the right place, then driven to the J2000 one, 0.4 deg off
-  if (!gb16_anvil_goto_allowed(&anvil, alt0, alt1)) { gb16Buzz(); gb16Report("Anvil not fitted: altitude locked"); return 2; }
+  if (!gb16_anvil_goto_allowed(&anvil, alt0, alt1)) { gb16Buzz(); gb16Report("Right arm not seated: altitude locked"); return 2; }
   gotoHeld = {true, isPark != 0, ra, dec, alt1, az1};
   gb16_sw_request(&slewWarn, source);                  // handset: GO at once; remote: 2 s warning first (P5-SAF-8)
   return 0;

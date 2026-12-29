@@ -1,5 +1,4 @@
 designation,quantity for one instrument
-4-40 UNC x 3/8 in - stainless,8
 DIN 8140 - M4 x 6 (1.5 d) wire thread insert,6
 DIN 8140 - M5 x 7.5 (1.5 d) wire thread insert,4
 DIN 8140 - M6 x 9 (1.5 d) wire thread insert,18
@@ -45,9 +44,9 @@ ISO 4762 - M2 x 5 - A2-70,4
 ISO 4762 - M2 x 8 - A2-70,8
 ISO 4762 - M2.5 x 10 - A2-70,8
 ISO 4762 - M2.5 x 12 - A2-70,4
-ISO 4762 - M2.5 x 4 - A2-70,2
+ISO 4762 - M2.5 x 4 - A2-70,6
 ISO 4762 - M2.5 x 6 - A2-70,2
-ISO 4762 - M2.5 x 8 - A2-70,8
+ISO 4762 - M2.5 x 8 - A2-70,12
 ISO 4762 - M3 x 10 - A2-70,22
 ISO 4762 - M3 x 12 - A2-70,27
 ISO 4762 - M3 x 14 - A2-70,2
@@ -90,6 +89,7 @@ ISO 7379 - 6 x 50.5 - M5 - 12.9,4
 ISO 7380 - M2.5 x 12 - A2-70,8
 ISO 7380 - M2.5 x 8 - A2-70,2
 "ISO 7380 - M4 x 8 - A2-70 (dew hood handles, not drawn)",4
+ISO 7380-1 - M2.5 x 10 - A2-70,4
 ISO 7380-1 - M3 x 6 - A2-70,4
 ISO 7380-1 - M3 x 8 - A2-70,18
 ISO 7380-1 - M4 x 10 - A2-70,14

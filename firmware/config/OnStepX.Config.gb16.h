@@ -271,7 +271,7 @@
 // --- rev L (Stage 5): safety functions of the fork (firmware/gb16/gb16_safety.c, gb16_sun.c; host tests dvp/stage5/revL/elec/fw_tests)
 // D-029 docking-anvil interlock: microswitch Sw_AnvilPresent on the right fork-arm anvil seat closes to GND when the -5 deg
 // anvil is fitted.  While ANVIL_OK is not asserted the altitude axis does not move (go-to, park, tracking and handset rates in
-// altitude are held at 0; azimuth is not affected) and the handset/web page show "Anvil not fitted: altitude locked".
+// altitude are held at 0; azimuth is not affected) and the handset/web page show "Right arm not seated: altitude locked".
 #define GB16_ANVIL_INTERLOCK            ON
 #define GB16_ANVIL_PIN                   2      // board J20 pin 1 (pull-up 10k on the board); low = anvil fitted
 #define GB16_ANVIL_DEBOUNCE_MS          50      // 5 equal reads 10 ms apart; starts 'not fitted' at power-up (fail-safe)
